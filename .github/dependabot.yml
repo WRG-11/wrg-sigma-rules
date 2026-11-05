@@ -1,11 +1,16 @@
 version: 2
 updates:
   - package-ecosystem: pip
-    directory: /
+    directories:
+      - /
+      - /plugins/wrg-sigma-rules/runtime
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
     versioning-strategy: increase-if-necessary
+    groups:
+      runtime-dependencies:
+        group-by: dependency-name
 
   - package-ecosystem: github-actions
     directory: /
