@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib.util
+import hashlib
 import sys
 from pathlib import Path
 
@@ -49,3 +50,49 @@ def test_runtime_differences_names_missing_and_changed_content(tmp_path: Path) -
         "content differs: server.py",
         "content differs: resources/content.txt",
     ]
+
+
+def test_runtime_parity_ignores_checkout_line_endings(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    runtime = tmp_path / "runtime"
+    source.mkdir()
+    runtime.mkdir()
+    _write_runtime_tree(source)
+    _write_runtime_tree(runtime)
+    source.joinpath("requirements.txt").write_bytes(b"pysigma>=2,<3\r\n")
+    runtime.joinpath("requirements.txt").write_bytes(b"pysigma>=2,<3\n")
+    source.joinpath("tools", "content.txt").write_bytes(b"same\r\ncontent\r\n")
+    runtime.joinpath("tools", "content.txt").write_bytes(b"same\ncontent\n")
+
+    assert runtime_sync.runtime_differences(source, runtime) == []
+
+
+def test_line_ending_guard_rejects_separate_mutant_and_restores_copy(
+    tmp_path: Path,
+) -> None:
+    source = SCRIPT.read_bytes()
+    digest = hashlib.sha256(source).hexdigest()
+    copy = tmp_path / "sync_codex_runtime.py"
+    copy.write_bytes(source)
+    original = copy.read_text(encoding="utf-8")
+    target = 'data.replace(b"\\r\\n", b"\\n")'
+    assert target in original
+    try:
+        copy.write_text(original.replace(target, "data", 1), encoding="utf-8")
+        spec = importlib.util.spec_from_file_location("sync_mutant", copy)
+        assert spec and spec.loader
+        mutant = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mutant)
+        source_tree = tmp_path / "source"
+        runtime_tree = tmp_path / "runtime"
+        source_tree.mkdir()
+        runtime_tree.mkdir()
+        _write_runtime_tree(source_tree)
+        _write_runtime_tree(runtime_tree)
+        source_tree.joinpath("requirements.txt").write_bytes(b"same\r\n")
+        runtime_tree.joinpath("requirements.txt").write_bytes(b"same\n")
+        assert mutant.runtime_differences(source_tree, runtime_tree)
+    finally:
+        copy.write_bytes(source)
+    assert hashlib.sha256(copy.read_bytes()).hexdigest() == digest
+    assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest() == digest
