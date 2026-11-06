@@ -1,0 +1,28 @@
+title: Azure Auditlogs Authentication Method Changed
+id: 4e7f1c72-aec9-44d2-b510-837e1da769b4
+status: experimental
+description: Detects successful registration, update or removal of a user's security information. Review the initiating identity and affected user to distinguish account recovery from an added attacker controlled factor.
+references:
+- https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+- https://attack.mitre.org/techniques/T1556/006/
+author: Detection Engineering
+date: '2026-11-06'
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    ActivityDisplayName:
+    - User registered security info
+    - Admin registered security info
+    - User updated security info
+    - Admin updated security info
+    - User deleted security info
+    - Admin deleted security info
+    Result: success
+  condition: selection
+falsepositives:
+- A help desk assisted account recovery or a planned migration to passkeys can replace registered factors; compare initiator, affected user and recovery ticket.
+level: high
+tags:
+- attack.t1556.006

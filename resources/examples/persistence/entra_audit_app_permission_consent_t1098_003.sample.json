@@ -1,0 +1,26 @@
+[
+  {
+    "expect_match": true,
+    "event": {
+      "ActivityDisplayName": "Consent to application",
+      "LoggedByService": "Core Directory",
+      "Result": "success"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "ActivityDisplayName": "Consent to application",
+      "LoggedByService": "Core Directory",
+      "Result": "failure"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "ActivityDisplayName": "Unrelated audit activity",
+      "LoggedByService": "Core Directory",
+      "Result": "success"
+    }
+  }
+]
