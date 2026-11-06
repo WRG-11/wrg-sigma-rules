@@ -51,8 +51,6 @@ falsepositives:
   the caller's granted permission set or the resolved resource's type;
   correlate with the API key's actual permission grant and the
   deleted resource's type to confirm a cross-type deletion occurred
-- Review for environment-specific tuning before
-  deployment
 level: medium
 tags:
 - attack.t1485

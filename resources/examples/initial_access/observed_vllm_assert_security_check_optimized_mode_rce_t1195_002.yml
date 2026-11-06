@@ -53,8 +53,6 @@ falsepositives:
   untrusted HuggingFace model -- this rule flags the configuration
   precondition, not confirmed exploitation; treat a hit as "review
   whether this deployment loads untrusted models", not as an attack alert
-- Review for environment-specific tuning before
-  deployment
 level: high
 tags:
 - attack.t1195.002

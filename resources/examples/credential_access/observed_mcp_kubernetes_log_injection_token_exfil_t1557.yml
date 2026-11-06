@@ -62,8 +62,6 @@ falsepositives:
   certificate) -- this rule cannot distinguish that from an attack by
   command-line content alone; correlate the `--server` target against a
   known-good cluster endpoint allowlist to reduce false positives
-- Review for environment-specific tuning before
-  deployment
 level: high
 tags:
 - attack.t1557

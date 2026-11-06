@@ -57,7 +57,8 @@ detection:
     TargetUserName|startswith: admin_
   condition: selection_logon and not filter_service_accounts and not filter_legit_admin_interactive_rdp
 falsepositives:
-- Review for environment-specific tuning before deployment
+- 'Authorized admin RDP maintenance logons (LogonType 10) triggered this rule
+  before tuning; filter_legit_admin_interactive_rdp now excludes admin_ accounts.'
 - 'an internal tuning cycle: aggregation (count() by TargetUserName > 3 in 15m) dropped --
   pySigma parses the pipe form but every real backend rejects it at conversion time (see T1567.001''s
   documented fix for the same class). Single-event precision narrow until a correlation-rule

@@ -53,8 +53,6 @@ falsepositives:
   logging (Sysmon and equivalents) does not capture socket flags, so most
   log sources cannot populate this selection; treat this as a template
   for whatever syscall-audit tooling a given environment actually runs
-- Review for environment-specific tuning before
-  deployment
 level: medium
 tags:
 - attack.t1685

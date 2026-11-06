@@ -77,8 +77,6 @@ falsepositives:
   intentionally co-located and the operator has configured a
   private-range `ollama_base_url` on purpose -- this rule cannot
   distinguish that from an attacker-supplied value by content alone'
-- Review for environment-specific tuning before
-  deployment
 level: critical
 tags:
 - attack.t1552

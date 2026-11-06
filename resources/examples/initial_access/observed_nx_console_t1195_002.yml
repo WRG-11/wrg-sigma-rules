@@ -79,7 +79,6 @@ falsepositives:
 - Legitimate developer install of nrwl.angular-console at safe versions (not v18.95.0; verify version pin against StepSecurity disclosure window) -- tune CommandLine substring to include affected version marker
 - Developer-tool egress to api.github.com is normal for project workflow -- combine parent-image VS Code filter AND credential-file substring to reduce noise
 - Legitimate Sigstore signing workflow (cosign / rekor) by your own release pipelines -- exclude known build identities from the selection_sigstore_artifact_indicator selection
-- Review for environment-specific tuning before deployment
 level: high
 tags:
 - attack.t1195.002

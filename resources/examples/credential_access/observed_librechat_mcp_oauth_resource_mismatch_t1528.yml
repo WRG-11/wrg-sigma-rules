@@ -57,8 +57,6 @@ falsepositives:
   this rule needs adaptation to whatever LibreChat's actual deployment
   logs capture (or an application-level hook added specifically to record
   the resource-origin comparison outcome)
-- Review for environment-specific tuning before
-  deployment
 level: high
 tags:
 - attack.t1528

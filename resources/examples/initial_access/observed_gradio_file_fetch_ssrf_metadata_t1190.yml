@@ -59,8 +59,6 @@ falsepositives:
   configured to fetch from private-range asset servers -- narrow in
   practice given the specific metadata/loopback/link-local ranges this
   rule targets, but possible in tightly-controlled internal-only setups
-- Review for environment-specific tuning before
-  deployment
 level: medium
 tags:
 - attack.t1190

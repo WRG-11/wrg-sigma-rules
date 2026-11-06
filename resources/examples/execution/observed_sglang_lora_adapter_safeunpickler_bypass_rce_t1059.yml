@@ -56,8 +56,6 @@ falsepositives:
   network proxy logs typically cannot inspect decoded pickle opcode
   content; correlate with network-exposure scope (this endpoint should
   not be internet-reachable) to prioritize investigation
-- Review for environment-specific tuning before
-  deployment
 level: critical
 tags:
 - attack.t1059

@@ -53,8 +53,6 @@ falsepositives:
   cannot distinguish the vulnerable model-configuration case from a safe
   one by request content alone; correlate with which model the request
   targets
-- Review for environment-specific tuning before
-  deployment
 level: medium
 tags:
 - attack.t1499

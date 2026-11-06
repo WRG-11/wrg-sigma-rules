@@ -55,8 +55,6 @@ falsepositives:
   source can capture the request body, correlate with a
   `mcpServerConfig.command` value outside a known-safe allow-list to
   confirm exploitation rather than routine internal traffic
-- Review for environment-specific tuning before
-  deployment
 level: critical
 tags:
 - attack.t1059

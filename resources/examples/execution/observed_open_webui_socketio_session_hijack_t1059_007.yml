@@ -57,8 +57,6 @@ falsepositives:
   documents the vulnerable CODE PATH, not a specific log line format;
   deploying this rule requires adapting it to whatever Open WebUI's
   actual application logs capture for this request shape
-- Review for environment-specific tuning before
-  deployment
 level: high
 tags:
 - attack.t1059.007
