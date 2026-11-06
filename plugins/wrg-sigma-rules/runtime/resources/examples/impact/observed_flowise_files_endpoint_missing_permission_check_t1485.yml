@@ -53,8 +53,6 @@ falsepositives:
   since web server logs cannot see the caller's `activeWorkspaceId` or
   the target path's owning workspace; correlate with the application's
   workspace assignment to confirm a cross-workspace operation occurred
-- Review for environment-specific tuning before
-  deployment
 level: medium
 tags:
 - attack.t1485

@@ -59,8 +59,6 @@ falsepositives:
   correctly-configured bearer-token header -- the missing-Authorization
   condition is the discriminator; a log source that does not capture
   request headers cannot safely deploy this rule as-is
-- Review for environment-specific tuning before
-  deployment
 level: critical
 tags:
 - attack.t1190

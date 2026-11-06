@@ -57,8 +57,6 @@ falsepositives:
   proxy logs typically cannot inspect the token's issuing-client claim;
   correlate with application-level OAuth audit logs to confirm a
   foreign-client token was actually accepted
-- Review for environment-specific tuning before
-  deployment
 level: high
 tags:
 - attack.t1528

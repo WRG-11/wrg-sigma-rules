@@ -62,8 +62,6 @@ falsepositives:
   from an attacker exploiting the wildcard-CORS/no-auth gap; correlate
   with the HTTP request's Origin header and auth state if the log source
   captures it
-- Review for environment-specific tuning before
-  deployment
 level: high
 tags:
 - attack.t1059.001

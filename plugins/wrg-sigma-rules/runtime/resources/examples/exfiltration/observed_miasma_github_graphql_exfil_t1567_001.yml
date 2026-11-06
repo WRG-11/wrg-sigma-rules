@@ -81,8 +81,6 @@ falsepositives:
   severity level rather than high; do not treat a hit on naming alone as
   high-confidence without the mutation-name signal or external
   corroboration
-- Review for environment-specific tuning before
-  deployment
 level: medium
 tags:
 - attack.t1567.001

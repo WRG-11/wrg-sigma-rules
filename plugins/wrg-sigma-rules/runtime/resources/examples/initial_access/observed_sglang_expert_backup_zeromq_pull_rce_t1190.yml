@@ -60,8 +60,6 @@ falsepositives:
   `SGLANG_BACKUP_PORT_BASE`'s default value), so deployment requires
   substituting the actual configured base port and excluding known
   cluster-node source addresses
-- Review for environment-specific tuning before
-  deployment
 level: critical
 tags:
 - attack.t1190

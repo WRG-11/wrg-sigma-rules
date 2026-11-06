@@ -318,10 +318,11 @@ stale against the rules. Reading it returns markdown beginning:
 ```markdown
 ## Summary
 
-- Rules: 294
+- Rules: 300
 - Incident rules (observed_*): 198
 - Pattern rules (template_*): 96
-- Distinct ATT&CK techniques covered: 116
+- Unprefixed rules: 6
+- Distinct ATT&CK techniques covered: 120
 - Tactic groupings: 16
 ```
 

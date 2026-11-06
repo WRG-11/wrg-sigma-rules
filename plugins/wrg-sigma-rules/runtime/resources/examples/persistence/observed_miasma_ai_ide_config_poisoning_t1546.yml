@@ -85,8 +85,6 @@ falsepositives:
 - CI scaffolding that generates one of these paths as part of a legitimate
   repository template/bootstrap step -- exclude by known-good CI runner
   identity
-- Review for environment-specific tuning before
-  deployment
 level: high
 tags:
 - attack.t1546

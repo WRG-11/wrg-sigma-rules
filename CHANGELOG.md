@@ -13,12 +13,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-Documentation and the container base image only. Corpus 294 → 294 rules
-(unchanged); no rule's detection logic, `id`, `level`, tags or references
-changed, and no tool or manifest changed.
+Corpus 294 → 300 rules. Existing rules retain their detection
+logic, `id`, `level`, tags and references; only their false-positive notes change.
 
 ### Changed
 
+- Replaced generic false-positive warnings in 64 rules with specific benign
+  scenarios and documented authorized administrator RDP maintenance logons
+  (`LogonType 10`) in one additional rule.
 - The README opens with the three tools, the size of the corpus and the Claude
   Code install commands, and goes from 264 lines to 204. The steps for Codex,
   Cursor and other MCP clients moved to `docs/install.md` unchanged.
@@ -41,6 +43,10 @@ changed, and no tool or manifest changed.
 
 ### Added
 
+- Six Entra audit detections for application consent, service principal
+  credentials, privileged role assignments, MFA method changes, Conditional
+  Access policy changes and federation trust changes. Each has positive and
+  negative event samples.
 - `tests/test_readme_links.py` fails when a relative link in the README or in
   a page directly under `docs/` points at a missing file or at a heading that
   is not there.

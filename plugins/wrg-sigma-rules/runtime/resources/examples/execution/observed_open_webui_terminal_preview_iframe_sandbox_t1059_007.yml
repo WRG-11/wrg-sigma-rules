@@ -56,8 +56,6 @@ falsepositives:
   intent from URL shape alone; the vulnerability is in the sandbox
   configuration applying to every HTML preview, not in any specific
   malicious pattern within the file
-- Review for environment-specific tuning before
-  deployment
 level: high
 tags:
 - attack.t1059.007

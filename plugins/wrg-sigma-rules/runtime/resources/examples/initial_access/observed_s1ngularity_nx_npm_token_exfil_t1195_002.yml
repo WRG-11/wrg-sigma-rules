@@ -140,7 +140,6 @@ falsepositives:
 - Build pipeline that reads .npmrc / GITHUB_TOKEN as part of normal CI workflow -- exclude by source-host identity (CI runner hostname) or session-user (svc account)
 - Developer-tool egress with curl / Invoke-WebRequest is common in install scripts that fetch supplementary assets -- combine with credential-file scan selection to reduce false positives
 - The `Computer`-level group-by correlates same-host activity, not same-process-tree activity -- a developer machine running many concurrent, unrelated npm installs and credential-adjacent tooling could coincidentally satisfy the ordering within the 5-minute window; narrow further with a process-tree/session correlation field if your log source provides one
-- Review for environment-specific tuning before deployment
 level: high
 tags:
 - attack.t1195.002

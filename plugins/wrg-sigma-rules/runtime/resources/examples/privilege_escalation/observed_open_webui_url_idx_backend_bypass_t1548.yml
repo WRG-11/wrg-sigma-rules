@@ -51,8 +51,6 @@ falsepositives:
   cannot distinguish that from an unauthorized cross-backend request by
   URL shape alone; correlate the accessed index against the caller's
   actual model permissions for confirmation
-- Review for environment-specific tuning before
-  deployment
 level: medium
 tags:
 - attack.t1548
