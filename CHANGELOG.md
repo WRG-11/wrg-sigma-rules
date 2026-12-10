@@ -13,9 +13,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-Documentation only. Corpus 294 → 294 rules (unchanged); no rule's detection
-logic, `id`, `level`, tags or references changed, and no tool or manifest
-changed.
+Documentation and the container base image only. Corpus 294 → 294 rules
+(unchanged); no rule's detection logic, `id`, `level`, tags or references
+changed, and no tool or manifest changed.
 
 ### Changed
 
@@ -26,6 +26,10 @@ changed.
   same. The audit commands are no longer repeated in the README, because
   `docs/evidence-review-audits.md` already lists them. "Scope" no longer
   repeats what "Rule status" says about `stable`.
+- The MCP container image builds on `python:3.13-slim` instead of
+  `python:3.12-slim`, still pinned to a sha256 digest. The pin test in
+  `tests/test_image_contents.py` now accepts any `python:3.X-slim` digest
+  pin, so a reviewed Dependabot bump of the minor version no longer fails it.
 
 ### Fixed
 
