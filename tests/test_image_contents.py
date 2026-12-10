@@ -140,13 +140,17 @@ def test_the_rule_corpus_is_not_excluded_from_the_build_context() -> None:
 
 
 def test_base_image_is_digest_pinned() -> None:
-    """The Docker base must be reproducible rather than follow a mutable tag."""
+    """The Docker base must be reproducible rather than follow a mutable tag.
+
+    Any ``python:3.X-slim`` minor passes: the digest is what makes the build
+    reproducible, and a reviewed Dependabot bump of the minor must not fail it.
+    """
     dockerfile = DOCKERFILE.read_text(encoding="utf-8")
     assert re.search(
-        r"^FROM python:3\.12-slim@sha256:[0-9a-f]{64}$",
+        r"^FROM python:3\.\d+-slim@sha256:[0-9a-f]{64}$",
         dockerfile,
         flags=re.MULTILINE,
-    ), "Dockerfile must pin python:3.12-slim to a sha256 digest"
+    ), "Dockerfile must pin a python:3.X-slim base to a sha256 digest"
 
 
 def test_ci_container_smokes_keep_the_runtime_filesystem_read_only() -> None:
