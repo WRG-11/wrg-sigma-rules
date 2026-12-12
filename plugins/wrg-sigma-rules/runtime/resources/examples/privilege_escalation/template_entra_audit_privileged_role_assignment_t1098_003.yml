@@ -1,0 +1,25 @@
+title: Azure Auditlogs Cloud Role Assignment Added
+id: 67161bb6-624f-459c-8926-d1f2079cd8a3
+status: experimental
+description: Detects a successful direct, eligible or scoped role membership addition. The audit event alone does not establish that the role is privileged; inspect the target role and principal before escalation.
+references:
+- https://learn.microsoft.com/en-us/entra/architecture/security-operations-applications
+- https://attack.mitre.org/techniques/T1098/003/
+author: Detection Engineering
+date: '2026-11-06'
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    ActivityDisplayName:
+    - Add member to role
+    - Add eligible member to role
+    - Add scoped member to role
+    Result: success
+  condition: selection
+falsepositives:
+- Approved privileged identity management activation or access review remediation can create eligible or scoped assignments; compare role identifier, principal and approval record.
+level: high
+tags:
+- attack.t1098.003

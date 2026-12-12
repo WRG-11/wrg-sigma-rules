@@ -53,8 +53,6 @@ falsepositives:
   deployment, EVERY minutely/hourly rule is expensive by construction,
   not only malicious ones, so this is closer to a configuration-risk
   signal than an attack-only one
-- Review for environment-specific tuning before
-  deployment
 level: medium
 tags:
 - attack.t1499

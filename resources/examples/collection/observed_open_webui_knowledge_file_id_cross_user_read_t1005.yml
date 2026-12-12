@@ -46,8 +46,6 @@ falsepositives:
   advisory documents the vulnerable CODE PATH (missing filter), not a
   specific log line format; deploying this rule requires adapting it to
   whatever Open WebUI''s actual application logs capture'
-- Review for environment-specific tuning before
-  deployment
 level: medium
 tags:
 - attack.t1005

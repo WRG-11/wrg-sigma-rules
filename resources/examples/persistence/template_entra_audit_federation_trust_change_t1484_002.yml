@@ -1,0 +1,24 @@
+title: Azure Auditlogs Federation Trust Changed
+id: 77582ee3-6118-4826-93d5-7c307d3a8206
+status: experimental
+description: Detects a successful change to domain federation settings or domain authentication mode. Review the affected domain and issuer configuration for an unauthorized trust path.
+references:
+- https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-monitor-federation-changes
+- https://attack.mitre.org/techniques/T1484/002/
+author: Detection Engineering
+date: '2026-11-06'
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    ActivityDisplayName:
+    - Set federation settings on domain
+    - Set domain authentication
+    Result: success
+  condition: selection
+falsepositives:
+- A planned identity provider certificate rollover or managed to federated domain migration changes federation settings; compare issuer, signing certificate and approved migration window.
+level: high
+tags:
+- attack.t1484.002

@@ -55,8 +55,6 @@ falsepositives:
   cannot distinguish that from a cross-origin `postMessage` trigger by
   header absence alone; correlate with browser-tab/session context
   (application-level logging) for higher confidence
-- Review for environment-specific tuning before
-  deployment
 level: high
 tags:
 - attack.t1059

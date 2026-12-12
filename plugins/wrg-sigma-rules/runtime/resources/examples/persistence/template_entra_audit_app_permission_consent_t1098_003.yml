@@ -1,0 +1,25 @@
+title: Azure Auditlogs Application Permission Consent
+id: 54a9b392-0f8d-4b81-93c2-8cfd72e42c01
+status: experimental
+description: Detects successful application consent or permission grants that can expand an application's access to cloud resources. Review the initiating identity, target application and granted scopes in the audit record.
+references:
+- https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/app-perms-audit-logs
+- https://attack.mitre.org/techniques/T1098/003/
+author: Detection Engineering
+date: '2026-11-06'
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    ActivityDisplayName:
+    - Consent to application
+    - Add delegated permission grant
+    - Add app role assignment to the service principal
+    Result: success
+  condition: selection
+falsepositives:
+- Approved application onboarding can grant delegated scopes or app roles through an administrator consent workflow; compare the target service principal and granted scope with the change record.
+level: high
+tags:
+- attack.t1098.003

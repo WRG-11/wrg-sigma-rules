@@ -66,8 +66,6 @@ falsepositives:
   rule cannot distinguish an LLM-agent-issued query from a human DBA's
   query by SQL content alone; correlate with the calling application
   identity if the log source captures it
-- Review for environment-specific tuning before
-  deployment
 level: critical
 tags:
 - attack.t1059

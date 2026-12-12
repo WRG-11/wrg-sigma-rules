@@ -57,8 +57,6 @@ falsepositives:
 - Legitimate local automation that happens to pass an absolute path to a
   correctly-scoped, patched bridge instance -- this rule targets the
   pre-fix behavior where the parameter was NOT confined at all
-- Review for environment-specific tuning before
-  deployment
 level: high
 tags:
 - attack.t1005

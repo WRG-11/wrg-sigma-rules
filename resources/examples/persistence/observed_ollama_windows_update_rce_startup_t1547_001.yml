@@ -61,8 +61,6 @@ falsepositives:
   installed binary rather than adding a new Startup entry, but a log
   source that cannot distinguish "new Startup file" from "existing
   Startup file rewritten" may alias the two
-- Review for environment-specific tuning before
-  deployment
 level: high
 tags:
 - attack.t1547.001

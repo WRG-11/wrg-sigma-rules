@@ -1,0 +1,26 @@
+[
+  {
+    "expect_match": true,
+    "event": {
+      "ActivityDisplayName": "Update Conditional Access policy",
+      "LoggedByService": "Conditional Access",
+      "Result": "success"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "ActivityDisplayName": "Update Conditional Access policy",
+      "LoggedByService": "Conditional Access",
+      "Result": "failure"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "ActivityDisplayName": "Unrelated audit activity",
+      "LoggedByService": "Conditional Access",
+      "Result": "success"
+    }
+  }
+]

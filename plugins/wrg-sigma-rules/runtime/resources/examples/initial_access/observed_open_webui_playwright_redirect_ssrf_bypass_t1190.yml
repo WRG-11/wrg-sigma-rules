@@ -63,8 +63,6 @@ falsepositives:
   documentation mirror deliberately allowlisted) -- narrow in practice
   since the whole point of RAG URL ingestion is external content, but
   possible in some internal-tooling deployments
-- Review for environment-specific tuning before
-  deployment
 level: high
 tags:
 - attack.t1190

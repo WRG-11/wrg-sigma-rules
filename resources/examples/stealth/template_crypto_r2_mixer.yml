@@ -24,4 +24,3 @@ tags:
 - wrg.tactic.stealth
 falsepositives:
 - Legitimate privacy-preserving usage (research, journalism, dissident)
-- Review for environment-specific tuning before deployment

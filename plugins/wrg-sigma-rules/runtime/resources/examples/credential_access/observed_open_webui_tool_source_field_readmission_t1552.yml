@@ -53,8 +53,6 @@ falsepositives:
   correlate with actual RESPONSE body content (application-level
   logging) to confirm source-code disclosure occurred, rather than
   treating every request as a hit
-- Review for environment-specific tuning before
-  deployment
 level: medium
 tags:
 - attack.t1552

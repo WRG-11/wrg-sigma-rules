@@ -55,8 +55,6 @@ falsepositives:
   command-line content alone; the process-lineage condition (child of
   `webui.py`) narrows the search space but does not resolve this
   ambiguity
-- Review for environment-specific tuning before
-  deployment
 level: critical
 tags:
 - attack.t1059

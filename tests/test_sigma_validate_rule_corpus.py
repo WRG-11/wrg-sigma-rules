@@ -190,3 +190,20 @@ def test_corpus_template_rules_have_status_experimental() -> None:
         assert status in ("experimental", "test"), (
             f"{p.name}: template rule has unexpected status='{status}'"
         )
+
+
+def test_corpus_rule_names_declare_their_provenance() -> None:
+    """Every rule file name starts with 'observed_' or 'template_'.
+
+    CONTRIBUTING.md makes the prefix the rule's provenance claim, and the two
+    tests above only look at rules that carry one: a rule named with neither
+    prefix passed both of them.
+    """
+    unlabelled = [
+        p.relative_to(_EXAMPLES_DIR).as_posix()
+        for p in _CORPUS_RULES
+        if not p.stem.startswith(("observed_", "template_"))
+    ]
+    assert not unlabelled, (
+        f"rules named with neither observed_ nor template_: {unlabelled}"
+    )

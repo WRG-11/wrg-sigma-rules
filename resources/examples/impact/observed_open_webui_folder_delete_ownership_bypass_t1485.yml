@@ -48,8 +48,6 @@ falsepositives:
   correlate the caller's identity against the folder's actual owner
   (from application-level audit logs) to confirm an unauthorized
   deletion rather than routine owner cleanup
-- Review for environment-specific tuning before
-  deployment
 level: high
 tags:
 - attack.t1485
