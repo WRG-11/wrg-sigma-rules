@@ -320,8 +320,7 @@ stale against the rules. Reading it returns markdown beginning:
 
 - Rules: 300
 - Incident rules (observed_*): 198
-- Pattern rules (template_*): 96
-- Unprefixed rules: 6
+- Pattern rules (template_*): 102
 - Distinct ATT&CK techniques covered: 120
 - Tactic groupings: 16
 ```

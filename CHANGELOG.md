@@ -43,10 +43,13 @@ logic, `id`, `level`, tags and references; only their false-positive notes chang
 
 ### Added
 
-- Six Entra audit detections for application consent, service principal
-  credentials, privileged role assignments, MFA method changes, Conditional
-  Access policy changes and federation trust changes. Each has positive and
-  negative event samples.
+- Six Entra audit detection templates (`template_entra_audit_*`) for
+  application consent, service principal credentials, privileged role
+  assignments, MFA method changes, Conditional Access policy changes and
+  federation trust changes. Each has positive and negative event samples.
+- `tests/test_sigma_validate_rule_corpus.py` fails when a rule's file name
+  starts with neither `observed_` nor `template_`. The existing prefix checks
+  only looked at rules that had one of the two.
 - `tests/test_readme_links.py` fails when a relative link in the README or in
   a page directly under `docs/` points at a missing file or at a heading that
   is not there.

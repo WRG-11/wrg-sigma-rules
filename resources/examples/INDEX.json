@@ -1,6 +1,6 @@
 {
   "_schema_version": 1,
-  "_generated_at": "2026-11-06",
+  "_generated_at": "2026-12-12",
   "total_rules": 300,
   "categories": {
     "code_review": [
@@ -91,10 +91,10 @@
       "credential_access/template_t1649_certificate_private_key_export.yml"
     ],
     "defense_impairment": [
-      "defense_impairment/entra_audit_conditional_access_change_t1556_009.yml",
       "defense_impairment/observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685.yml",
       "defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1685.yml",
       "defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1685.yml",
+      "defense_impairment/template_entra_audit_conditional_access_change_t1556_009.yml",
       "defense_impairment/template_scanner_crash_t1027.yml",
       "defense_impairment/template_t1112_registry_run_key_modification.yml",
       "defense_impairment/template_t1685_005_clear_windows_event_logs.yml",
@@ -268,22 +268,21 @@
       "lateral_movement/template_t1570_admin_share_file_transfer.yml"
     ],
     "persistence": [
-      "persistence/entra_audit_app_permission_consent_t1098_003.yml",
-      "persistence/entra_audit_federation_trust_change_t1484_002.yml",
-      "persistence/entra_audit_mfa_method_change_t1556_006.yml",
-      "persistence/entra_audit_service_principal_credential_t1098_001.yml",
       "persistence/observed_claude_code_worktree_git_confusion_t1546_004.yml",
       "persistence/observed_crypto24_t1543_003.yml",
       "persistence/observed_miasma_ai_ide_config_poisoning_t1546.yml",
       "persistence/observed_ollama_windows_update_rce_startup_t1547_001.yml",
       "persistence/observed_photo_zip_nodejs_run_key_persistence_t1547_001.yml",
+      "persistence/template_entra_audit_app_permission_consent_t1098_003.yml",
+      "persistence/template_entra_audit_federation_trust_change_t1484_002.yml",
+      "persistence/template_entra_audit_mfa_method_change_t1556_006.yml",
+      "persistence/template_entra_audit_service_principal_credential_t1098_001.yml",
       "persistence/template_t1053_005_scheduled_task_creation_from_scripting_host.yml",
       "persistence/template_t1136_windows_account_created.yml",
       "persistence/template_t1543_003_service_created_user_writable_binary.yml",
       "persistence/template_t1546_event_triggered_execution_ifeo_debugger_key_persistence.yml"
     ],
     "privilege_escalation": [
-      "privilege_escalation/entra_audit_privileged_role_assignment_t1098_003.yml",
       "privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1611.yml",
       "privilege_escalation/observed_flowise_stripe_subscription_idor_t1548.yml",
       "privilege_escalation/observed_mcp_toolbox_protocol_downgrade_scope_bypass_t1548.yml",
@@ -293,6 +292,7 @@
       "privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548.yml",
       "privilege_escalation/observed_open_webui_terminal_ws_role_gate_bypass_t1548.yml",
       "privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1548.yml",
+      "privilege_escalation/template_entra_audit_privileged_role_assignment_t1098_003.yml",
       "privilege_escalation/template_t1098_003_account_manipulation_aws_iam_wildcard_admin_policy_created.yml",
       "privilege_escalation/template_t1098_local_administrators_group_add.yml",
       "privilege_escalation/template_t1548_002_uac_bypass_via_auto_elevating_binary.yml"
@@ -633,7 +633,7 @@
       "credential_access/observed_shared_t1110_failed_logon_burst_per_source.yml",
       "credential_access/observed_storm_2949_azure_mgmt_plane_credential_harvest_t1552.yml",
       "credential_access/template_t1558_003_rc4_service_ticket_request.yml",
-      "defense_impairment/entra_audit_conditional_access_change_t1556_009.yml",
+      "defense_impairment/template_entra_audit_conditional_access_change_t1556_009.yml",
       "defense_impairment/template_scanner_crash_t1027.yml",
       "initial_access/observed_blackwater_t1133.yml",
       "initial_access/observed_lapsus_t1199.yml",
@@ -645,13 +645,13 @@
       "initial_access/template_t1078_002_domain_account_exploitation_nopac_cve_2021_42278_42287.yml",
       "lateral_movement/observed_play_t1021_002.yml",
       "lateral_movement/observed_shared_t1021_001_rdp_logon.yml",
-      "persistence/entra_audit_app_permission_consent_t1098_003.yml",
-      "persistence/entra_audit_federation_trust_change_t1484_002.yml",
-      "persistence/entra_audit_mfa_method_change_t1556_006.yml",
-      "persistence/entra_audit_service_principal_credential_t1098_001.yml",
+      "persistence/template_entra_audit_app_permission_consent_t1098_003.yml",
+      "persistence/template_entra_audit_federation_trust_change_t1484_002.yml",
+      "persistence/template_entra_audit_mfa_method_change_t1556_006.yml",
+      "persistence/template_entra_audit_service_principal_credential_t1098_001.yml",
       "persistence/template_t1136_windows_account_created.yml",
       "persistence/template_t1543_003_service_created_user_writable_binary.yml",
-      "privilege_escalation/entra_audit_privileged_role_assignment_t1098_003.yml",
+      "privilege_escalation/template_entra_audit_privileged_role_assignment_t1098_003.yml",
       "privilege_escalation/template_t1098_003_account_manipulation_aws_iam_wildcard_admin_policy_created.yml",
       "resource_development/observed_iran_nexus_tortoiseshell_t1585.yml"
     ],
@@ -694,12 +694,12 @@
     "azure": [
       "credential_access/observed_kali365_oauth_device_code_phishing_t1528.yml",
       "credential_access/observed_storm_2949_azure_mgmt_plane_credential_harvest_t1552.yml",
-      "defense_impairment/entra_audit_conditional_access_change_t1556_009.yml",
-      "persistence/entra_audit_app_permission_consent_t1098_003.yml",
-      "persistence/entra_audit_federation_trust_change_t1484_002.yml",
-      "persistence/entra_audit_mfa_method_change_t1556_006.yml",
-      "persistence/entra_audit_service_principal_credential_t1098_001.yml",
-      "privilege_escalation/entra_audit_privileged_role_assignment_t1098_003.yml"
+      "defense_impairment/template_entra_audit_conditional_access_change_t1556_009.yml",
+      "persistence/template_entra_audit_app_permission_consent_t1098_003.yml",
+      "persistence/template_entra_audit_federation_trust_change_t1484_002.yml",
+      "persistence/template_entra_audit_mfa_method_change_t1556_006.yml",
+      "persistence/template_entra_audit_service_principal_credential_t1098_001.yml",
+      "privilege_escalation/template_entra_audit_privileged_role_assignment_t1098_003.yml"
     ],
     "blockchain": [
       "impact/observed_sigma_rule_lazarus.yml",
