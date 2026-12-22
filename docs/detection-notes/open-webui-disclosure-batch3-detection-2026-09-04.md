@@ -41,7 +41,7 @@ Every one of these four is a variant of "one side of an operation was checked, t
 
 ## Known limitations (shared across #2, #3, #4)
 
-All three flag every request to their respective endpoint rather than confirmed cross-object access, since access logs typically cannot determine the caller's actual permission level, calendar ownership, or knowledge-base membership. Application-level access-control logs are needed to confirm an actual violation rather than routine, legitimately-scoped use. #1 is narrower: it requires both the channel prefix AND a caller-supplied message id together, but still can't confirm actual channel non-membership from application logs alone.
+All three flag every request to their respective endpoint rather than confirmed cross-object access, since access logs typically cannot determine the caller's actual permission level, calendar ownership or knowledge-base membership. Application-level access-control logs are needed to confirm an actual violation rather than routine, legitimately-scoped use. #1 is narrower: it requires both the channel prefix AND a caller-supplied message id together, but still can't confirm actual channel non-membership from application logs alone.
 
 All four: on a deployment upgraded past its fix, a matching event reflects rejected/inert behavior.
 

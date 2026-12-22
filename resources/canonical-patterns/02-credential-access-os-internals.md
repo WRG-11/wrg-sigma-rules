@@ -12,7 +12,7 @@ Security log.
 
 Adversary access to credential material at the OS-internals layer:
 LSASS memory access, SAM registry hive extraction, Kerberos
-ticket-granting service requests, MFA prompt bursts, and high-volume
+ticket-granting service requests, MFA prompt bursts and high-volume
 authentication failure patterns.
 
 ## Canonical detection shape
