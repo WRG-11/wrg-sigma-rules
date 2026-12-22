@@ -36,7 +36,7 @@ Five distinct ransomware/RaaS operations, each with its own CISA #StopRansomware
 
 **Cl0p/Play/Rhysida (shared):** any legitimate patch-management or vulnerability-scanning tool that spawns a shell on a web-server host during an authorized remediation window is expected, documented noise for all three — the rules cannot distinguish this from actual exploitation without correlating against a maintenance-window calendar or known-tool allowlist. None of the three rules encode the group-SPECIFIC initial-access vector (MOVEit's exact CVE for Cl0p, the specific exposed applications named in Play's advisory, Rhysida's phishing vector) — they detect the convergent web-shell-execution stage all three advisories describe, which means a hit attributes to "this generic TTP," not automatically to a SPECIFIC one of these three named groups without additional corroboration.
 
-**Akira:** flags EVERY interactive RDP logon, not just malicious ones — this is intentionally broad (per the advisory's own framing that the technique itself, not a specific tool, is the signal) and requires correlation with account/host context before escalating.
+**Akira:** flags EVERY interactive RDP logon, not just malicious ones; this is intentionally broad (per the advisory's own framing that the technique itself, not a specific tool, is the signal) and requires correlation with account/host context before escalating.
 
 RansomHouse: a single event cannot separate one legitimate logon from credential reuse across hosts, so the rule also fires on authorized administrator RDP sessions. The correlation rule for this family counts logons per account and does not require distinct hosts.
 
