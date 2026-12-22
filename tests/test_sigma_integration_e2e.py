@@ -71,12 +71,12 @@ def test_e2e_runtime_never_initializes_pysigma_disk_cache(
 ) -> None:
     """MCP validation/conversion must not reach pySigma's network-data cache.
 
-    pySigma declares ``diskcache`` for optional ATT&CK/D3FEND data-download
+    pySigma declares ``diskcache-community`` for optional ATT&CK/D3FEND data-download
     helpers. Those helpers deserialize cache entries, so the MCP runtime must
     stay on its local Sigma parse/convert path even when cache construction is
     unavailable or unsafe.
     """
-    diskcache = pytest.importorskip("diskcache", reason="pySigma runtime dependency")
+    diskcache = pytest.importorskip("diskcache_community", reason="pySigma runtime dependency")
 
     def reject_cache(*_args: object, **_kwargs: object) -> None:
         raise AssertionError("MCP validation/conversion must not open diskcache")

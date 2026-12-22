@@ -47,7 +47,7 @@ detection:
   selection_dunder_pattern:
     Message|contains: __
   selection_non_ascii_present:
-    Message|re: '[^\x00-\x7F]'
+    Message|re: "[^ -~\t\r\n]"
   condition: selection_customreadcsv_or_pythoncode_field and selection_dunder_pattern and selection_non_ascii_present
 falsepositives:
 - A deployment already upgraded past the fix, where the validator

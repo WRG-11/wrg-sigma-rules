@@ -254,7 +254,7 @@ Rule: `resources/examples/credential_access/template_t1110_brute_force_high_volu
 ```json
 {
   "ok": false,
-  "error": "backend 'elastic' does not support sigma correlation rules: Backend does not support correlation rules.",
+  "error": "backend 'elastic' does not support sigma correlation rules: it has no query-string form for correlation rules",
   "hint": "the rule is valid -- this backend cannot express this correlation shape. Targets in this plugin that can convert it: splunk, esql, eql, opensearch-ppl. A successful conversion lists in 'correlation_semantics' where the query changes the rule's window, order or threshold",
   "kind": "backend_capability_gap",
   "capability": "correlation_rules"
@@ -268,9 +268,11 @@ share it: measured across the corpus, they convert <!-- METRIC:lucene_convert_co
 <!-- METRIC:sigma_rule_count -->300<!-- /METRIC:sigma_rule_count --> rules, and all four fail on exactly the same set: the
 <!-- METRIC:correlation_rule_count -->27<!-- /METRIC:correlation_rule_count --> correlation rules — and on nothing else. For Elastic, the
 correlation route is `esql` or `eql` from the same backend package.
-`splunk` and `esql` convert <!-- METRIC:splunk_esql_convert_count -->297<!-- /METRIC:splunk_esql_convert_count -->: every rule except the
-<!-- METRIC:temporal_ordered_rule_count -->3<!-- /METRIC:temporal_ordered_rule_count --> `temporal_ordered` correlations, which neither backend can
-express. `eql` and `opensearch-ppl` convert all <!-- METRIC:sigma_rule_count -->300<!-- /METRIC:sigma_rule_count -->.
+`splunk` and `opensearch-ppl` convert all <!-- METRIC:sigma_rule_count -->300<!-- /METRIC:sigma_rule_count -->.
+`esql` converts <!-- METRIC:esql_convert_count -->297<!-- /METRIC:esql_convert_count -->: every rule except the
+<!-- METRIC:temporal_ordered_rule_count -->3<!-- /METRIC:temporal_ordered_rule_count --> `temporal_ordered` correlations.
+`eql` converts <!-- METRIC:eql_convert_count -->298<!-- /METRIC:eql_convert_count -->: it has no form for `value_count` or for
+unordered `temporal` correlations.
 
 Converting is not the same as keeping the rule. The same rule on
 `opensearch-ppl`:
@@ -295,16 +297,14 @@ pinned backends:
 
 | Code | Meaning | Seen on |
 |---|---|---|
-| `window_dropped` | the timespan is not in the query at all | `opensearch-ppl` (`event_count`, `value_count`), `eql` (`temporal`) |
+| `window_dropped` | the timespan is not in the query at all | `opensearch-ppl` (`event_count`, `value_count`) |
 | `fixed_window` | the window is a fixed bucket, not a sliding span | `splunk`, `esql`, `opensearch-ppl` |
 | `order_not_enforced` | a `temporal_ordered` query matches in any order | `opensearch-ppl` |
 | `subrule_identity_by_eventid` | sub-rules are told apart by distinct EventID | `opensearch-ppl` |
 | `cannot_fire_same_logsource` | ...and every sub-rule reads the same log type, so the query cannot reach its threshold | `opensearch-ppl` (all 3 corpus `temporal_ordered` rules) |
-| `value_count_joins_on_field` | a distinct-value count became a join on one repeated value | `eql` |
-| `threshold_off_by_one` | `gt N` became `runs=N`, one event short | `eql` |
 
-`eql`'s `sequence` is the one route that keeps a `temporal_ordered` rule's
-order and window. An empty list means none of these was found -- not that the
+`eql`'s `sequence` keeps a `temporal_ordered` rule's order and window;
+`splunk` keeps the order and buckets the window. An empty list means none of these was found -- not that the
 query behaves like the rule in your SIEM. `python scripts/correlation_conversion_audit.py`
 prints the per-target counts for the whole corpus.
 

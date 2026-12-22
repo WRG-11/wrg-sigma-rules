@@ -13,6 +13,26 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed: pySigma 2
+
+- The converter now needs pySigma 2.5 and the matching backends (Splunk 3.3,
+  Elasticsearch 2.3, OpenSearch 2.2) and pipelines (3.1). The 1.x line is no
+  longer supported.
+- Queries differ from the 1.x output for many rules. Among the differences:
+  ES|QL string matching is case-insensitive, regular expressions in the
+  Lucene, EQL and ES|QL targets match substrings, and Splunk now converts
+  `temporal_ordered` correlations with an ordering `where` clause.
+- `eql` no longer converts `value_count` or unordered `temporal`
+  correlations; the converter reports a capability gap and names the targets
+  that can.
+- The `windows-audit` pipeline now rejects a `User` value that holds a domain
+  and a user name (one rule: scheduled task creation from a scripting host).
+  Event 4688 keeps the two in separate fields, and the 1.x query filtered on a
+  `User` field that the event does not have, so that exclusion never applied.
+- One regular expression (Flowise Unicode homoglyph rule) is written without
+  `\x` escapes so that the Lucene-family targets can translate it. It now
+  ignores control characters and DEL.
+
 Corpus 294 → 300 rules. Existing rules retain their detection
 logic, `id`, `level`, tags and references; only their false-positive notes change.
 
