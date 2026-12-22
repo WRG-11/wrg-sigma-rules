@@ -20,17 +20,17 @@ Gradio's `FileExplorer` component had two separate code paths for reading files 
 
 ## The detection signal
 
-The corpus rule flags a request to a FileExplorer-backed endpoint whose path-segment parameter is either an absolute path or contains a `..` traversal component — the exact two shapes the fix's `_safe_join()` routing specifically targets (both `single` and `multiple` selection branches).
+A `FileExplorer` selection reaches the server as an array of path segments in the body of a POST. The rule flags a Gradio call whose body holds `".."` as a segment of its own, or an absolute path into a system directory: the two shapes the fix's tests reject.
 
 ## Known limitation
 
-The exact query-parameter shape a given FileExplorer-backed Gradio app uses may differ from this rule's generic assumptions — Gradio apps expose components through app-specific routing, so verify the actual parameter naming against your deployment before relying on this rule as written. A legitimate file-browsing path segment coincidentally containing `..` as part of a real filename is rare but possible on some filesystems.
+The rule needs request bodies. It names only common system directories for the absolute-path case, and another component that legitimately sends a `..` element would match.
 
 ## What to do right now
 
 1. **Upgrade to Gradio 6.16.0 or later**, where `FileExplorer.preprocess()` routes through the same `_safe_join()` helper `ls()` already used, rejecting out-of-root paths with `InvalidPathError`.
 2. If you cannot upgrade immediately and use `FileExplorer` in any app without `auth=` configured, add authentication in front of the app or audit whether the component's callback needs to be reachable at all without it.
-3. Deploy the detection rule above against proxy/access logs in front of any Gradio app using `FileExplorer`.
+3. Deploy the rule on a request log, with bodies, of any Gradio app that uses `FileExplorer`.
 
 ---
 

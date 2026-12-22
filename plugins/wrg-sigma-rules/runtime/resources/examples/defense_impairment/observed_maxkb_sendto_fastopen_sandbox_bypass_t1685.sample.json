@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "event": {"User": "sandbox", "Initiated": "true", "Protocol": "tcp", "DestinationIp": "127.0.0.1"}},
+  {"expect_match": false, "event": {"User": "sandbox", "Initiated": "true", "Protocol": "tcp", "DestinationIp": "93.184.216.34"}},
+  {"expect_match": false, "event": {"User": "root", "Initiated": "true", "Protocol": "tcp", "DestinationIp": "127.0.0.1"}}
+]

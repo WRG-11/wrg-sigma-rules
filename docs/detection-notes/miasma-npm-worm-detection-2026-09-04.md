@@ -22,9 +22,9 @@ Three Sigma rules covering three stages of a single self-propagating npm worm ("
 
 ## The detection signals
 
-- **Stage 1:** a `node-gyp rebuild`/`configure` step spawned by an npm-family package manager, immediately followed by a Bun binary being downloaded/executed as a child of the same install lineage — Bun has no legitimate reason to appear inside a native-addon compile step.
-- **Stage 2:** an npm-install-lineage process combined with EITHER the `createCommitOnBranch` GraphQL mutation name OR the exfil path/repo-naming pattern (`results/results-`, the Dune/Greek theme words) — deliberately `level: medium` since the naming-pattern half alone is weaker evidence (a coincidentally-named `cerberus-monitoring` repo is plausible).
-- **Stage 3:** creation of any of the six AI-IDE auto-executing config paths, attributed to a process descending from an npm-family package manager — NOT a developer hand-authoring one of these files, which is a normal, high-volume event this rule must not fire on. The process-lineage condition is load-bearing, not decorative.
+- **Stage 1:** a `node-gyp rebuild`/`configure` command started by Node or Bun, followed within five minutes by a Bun runtime download or execution on the same host. npm is a batch file on Windows, so the process that starts the command is `node.exe`.
+- **Stage 2:** a command started by Node or Bun, or through the `cmd /d /s /c` script shell, that carries the `createCommitOnBranch` mutation name or the exfil path or repository naming pattern.
+- **Stage 3:** creation of any of the six AI-IDE auto-executing config paths by a `node.exe`, `bun.exe` or `pnpm.exe` process, not by an editor.
 
 ## Known limitations (per rule)
 

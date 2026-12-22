@@ -37,6 +37,7 @@ references:
 - https://attack.mitre.org/techniques/T1059/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
   category: process_creation
   product: linux
@@ -47,6 +48,7 @@ detection:
   selection_unexpected_child_process:
     Image|endswith:
     - /sh
+    - /dash
     - /bash
   condition: selection_autogpt_backend_parent and selection_unexpected_child_process
 falsepositives:

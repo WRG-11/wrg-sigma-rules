@@ -17,11 +17,11 @@ description: |
   the privileged process to follow the symlink and overwrite an
   attacker-chosen file with the response text instead.
 
-  Detection logic flags the second, more severe attack: a symlink present
-  at the exact expected path (`/tmp/claude/response.md`) at the moment a
-  Claude Code process opens it for writing -- the pre-creation-then-victim-
-  writes sequence is the discriminator, not merely "a symlink exists in
-  /tmp" (routine and noisy on its own). Detecting the read-disclosure half
+  Detection logic flags the setup step of the second, more severe attack:
+  an `ln -s` command whose command line names the expected path
+  (`/claude/response.md`). It does not see the later write by the Claude
+  Code process, and it does not see a symlink planted by a program that
+  calls `symlink()` itself instead of running `ln`. Detecting the read-disclosure half
   of this advisory (case 1) from a host log is not attempted here: a
   world-readable file being read by another local user is, without
   additional context, indistinguishable from countless benign file reads,
@@ -34,17 +34,18 @@ references:
 - https://attack.mitre.org/techniques/T1552/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
-  category: file_event
+  category: process_creation
   product: linux
 detection:
   selection_symlink_created_at_target_path:
-    TargetFilename|endswith: /claude/response.md
+    CommandLine|contains: /claude/response.md
   selection_symlink_creation_syscall:
     Image|endswith:
     - /ln
   selection_symlink_flag:
-    CommandLine|contains: '-s'
+    CommandLine|re: '\s(-[a-zA-Z]*s[a-zA-Z]*|--symbolic)(\s|$)'
   condition: selection_symlink_created_at_target_path and selection_symlink_creation_syscall and selection_symlink_flag
 falsepositives:
 - A Claude Code deployment already upgraded to 2.1.128+, where the fix

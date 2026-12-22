@@ -10,20 +10,23 @@ references:
 - https://attack.mitre.org/techniques/T1570/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-09-16'
+modified: '2026-12-22'
 logsource:
   category: process_creation
   product: windows
 detection:
   selection_copy_tool:
     Image|endswith:
-    - '\copy.exe'
     - '\xcopy.exe'
     - '\robocopy.exe'
+  selection_cmd_builtin_copy:
+    Image|endswith: '\cmd.exe'
+    CommandLine|contains: 'copy '
   selection_admin_share:
     CommandLine|contains:
     - '\ADMIN$\'
     - '\C$\'
-  condition: selection_copy_tool and selection_admin_share
+  condition: (selection_copy_tool or selection_cmd_builtin_copy) and selection_admin_share
 falsepositives:
 - Approved software deployment, backup, or endpoint-management distribution
 - Administrator file transfer during an authorized incident response

@@ -7,9 +7,9 @@ references:
 - https://attack.mitre.org/techniques/T1491/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-22'
 logsource:
   category: file_event
-  product: windows
 detection:
   selection_web_root_write:
     TargetFilename|contains:
@@ -30,6 +30,9 @@ detection:
     - \w3wp.exe
     - \httpd.exe
     - \nginx.exe
+    - /nginx
+    - /apache2
+    - /httpd
   condition: selection_web_root_write and not filter_legit_webserver_writes
 falsepositives:
 - A CI/CD pipeline deploying to the web root during a release

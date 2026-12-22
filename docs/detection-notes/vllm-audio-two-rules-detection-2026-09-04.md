@@ -24,14 +24,14 @@ Read together, these are the two ways a size limit can fail even when someone cl
 
 ## The detection signals
 
-- **#1 (proxy logsource):** a request to `/v1/audio/transcriptions` or `/v1/audio/translations` whose body exceeds the documented limit (`cs-bytes > 26214400`, i.e. >25MB) — this rule catches the oversized-request shape directly.
-- **#2 (proxy logsource):** a request to `/v1/audio/transcriptions` using an OPUS codec (the high-compression-ratio format the advisory measured) at a size approaching but not exceeding the 25MB limit — the specific shape that passes the compressed-size check while still expanding to a memory-exhausting decoded size.
+- **#1 (webserver logsource):** a request to `/v1/audio/transcriptions` or `/v1/audio/translations` whose body exceeds the documented limit (`cs-bytes > 26214400`, i.e. >25MB) — this rule catches the oversized-request shape directly.
+- **#2 (webserver logsource):** a POST to `/v1/audio/transcriptions` with an upload between 20 and 25 MiB: accepted by the size limit and large enough to expand to gigabytes when the codec has a high ratio. The codec is inside the multipart body, so the log does not show it.
 
 ## Known limitations (per rule)
 
 **#1** is a fairly direct signal (an oversized request to these endpoints IS the vulnerability manifesting on an unpatched deployment) — the main caveat is that a fixed deployment (0.24.0+) rejects the same oversized request cleanly before allocating, so a match there reflects normal, safe rejection.
 
-**#2** is a proxy heuristic, not a certainty — not every near-limit OPUS upload is a decompression bomb (a legitimate long-form audio file compresses similarly), and the rule cannot measure the actual decode-time expansion from request metadata alone. Treat a match as "worth checking resource usage during processing," not confirmed abuse.
+**#2** is a volume heuristic, so it is `level: low`: a long legitimate recording matches, and a much smaller OPUS file also expands many times over without matching.
 
 Both: on a deployment upgraded to 0.24.0+, a matching request is rejected/bounded rather than causing the described exhaustion.
 

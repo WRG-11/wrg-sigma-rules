@@ -27,8 +27,8 @@ Three different initial-access vectors — account takeover, fabricated human tr
 
 ## The detection signals
 
-- **#1 (dns logsource):** a DNS query for `npm-cache.com`, optionally correlated with an npm-family process-lineage parent (the domain alone is sufficient given how specific it is; the process correlation just adds confidence).
-- **#2 (dns/network logsource):** a DNS query for `sfrclak.com` OR a network connection to `142.11.206.73:8000`, optionally correlated with an npm-family process-lineage parent.
+- **#1 (dns_query logsource):** a DNS query for `npm-cache.com`.
+- **#2 (dns_query logsource, plus a network_connection rule):** a DNS query for `sfrclak.com`; the connection to `142.11.206.73:8000` is the separate rule `observed_unc1069_axios_waveshaper_c2_address_t1071.yml`.
 - **#3 (process_creation logsource):** an npm-family install targeting the Nx package family, followed by post-install child processes that either touch credential files (`.npmrc`, `.aws/credentials`, token env-var names, `.ssh/id_`) OR egress via `curl`/`wget`/`Invoke-WebRequest`/`Invoke-RestMethod` with `-X POST`.
 
 ## Known limitations (per rule)

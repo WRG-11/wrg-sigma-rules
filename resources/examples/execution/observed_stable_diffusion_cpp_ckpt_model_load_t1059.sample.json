@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "event": {"Image": "/opt/sd.cpp/bin/sd-cli", "CommandLine": "./sd-cli -m models/unknown.ckpt -p cat"}},
+  {"expect_match": false, "event": {"Image": "/opt/sd.cpp/bin/sd-cli", "CommandLine": "./sd-cli -m models/v1-5.safetensors -p cat"}},
+  {"expect_match": false, "event": {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -f x.ckpt"}}
+]

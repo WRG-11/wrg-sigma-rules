@@ -37,26 +37,24 @@ references:
 - https://hackerone.com/reports/3646509
 author: WinstonRedGuard -- sigma plugin observed rules (derived from researcher disclosure; extension of socks5_null_byte_egress_t1041)
 date: '2026-05-24'
+modified: '2026-12-22'
 logsource:
   category: proxy
   product: zeek
+  definition: 'Needs a proxy log that records dest_port, query, request_host, request_method and socks5_request_host; the standard Sigma proxy fields do not include them.'
 detection:
   selection_dns_backslash_x_form:
     query|contains:
     - '\x00'
-    - '\\x00'
   selection_dns_backslash_u_form:
     query|contains:
     - '\u0000'
-    - '\\u0000'
   selection_socks5_connect_backslash_x_form:
     socks5_request_host|contains:
     - '\x00'
-    - '\\x00'
   selection_socks5_connect_backslash_u_form:
     socks5_request_host|contains:
     - '\u0000'
-    - '\\u0000'
   selection_double_suffix_backslash_pattern:
     query|contains:
     - '.com\x00.'

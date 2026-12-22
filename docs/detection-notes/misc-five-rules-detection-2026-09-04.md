@@ -3,7 +3,7 @@ Companion detection note covering FIVE unrelated single-vendor Sigma rules, grou
 authoring efficiency (each is genuinely distinct, no shared vendor or mechanism):
 - resources/examples/execution/observed_apostrophecms_apos_create_password_injection_t1059_004.yml
 - resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557.yml
-- resources/examples/collection/observed_stable_diffusion_cpp_ckpt_missing_bounds_check_oob_read_t1005.yml
+- resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059.yml
 - resources/examples/execution/observed_ragflow_agent_node_name_stored_xss_t1059_007.yml
 - resources/examples/initial_access/observed_gradio_file_fetch_ssrf_metadata_t1190.yml
 Advisory sources: GHSA-hcwq-x9fw-8cfq (apostrophecms/apostrophe) / GHSA-6mx4-4h42-r8vh (global advisory
@@ -34,9 +34,9 @@ Five unrelated vulnerabilities across five different projects, each distinct eno
 
 - **#1 (process-creation logsource):** a shell process spawned as a child of `apos create`, whose command line shows a shell metacharacter following an `echo "` prefix.
 - **#2 (process-creation logsource):** a `kubectl` invocation carrying both `--server=` and `--insecure-skip-tls-verify` together — the specific combination that redirects AND disables verification.
-- **#3 (file-event logsource):** a `.ckpt` file loaded by a stable-diffusion.cpp process — identical coarse signal to this corpus's sibling `.ckpt` rules, since host-level file-event logging can't distinguish which opcode handler within the load is reached.
+- **#3 (process-creation logsource):** `sd`, `sd-cli` or `sd-server` started with a `.ckpt` path on its command line. The same rule covers the two sibling parser bugs.
 - **#4 (application logsource):** an agent-update (`normalize_dsl`) event whose content contains HTML/script injection markup (`<script`, `<svg`, `onerror=`, etc.).
-- **#5 (proxy logsource):** a `/gradio_api/file=` request whose target is a private/loopback/link-local/metadata address.
+- **#5 (webserver logsource):** a `/gradio_api/file=` request whose URL, written into the path, points at a loopback, private or link-local host.
 
 ## Known limitations (per rule)
 
@@ -44,7 +44,7 @@ Five unrelated vulnerabilities across five different projects, each distinct eno
 
 **#2** requires both flags together as the discriminator; either alone (a legitimate use of `--insecure-skip-tls-verify` in a dev/test cluster, or a legitimate `--server=` override for multi-cluster tooling) is common and would be noisy alone.
 
-**#3** shares the exact same coarse-signal limitation as this corpus's other `.ckpt` rules: cannot distinguish this specific opcode-handler bug from any other `.ckpt`-load event by file-event logging alone; content-level inspection would be needed for precision.
+**#3** cannot tell a crafted model from a trusted one: the defect is inside the file, and the command line only shows that a `.ckpt` model was passed.
 
 **#4** cannot rule out a legitimate node name that happens to contain HTML-like text for unrelated documentation purposes — narrow in practice given the specific markup patterns matched.
 

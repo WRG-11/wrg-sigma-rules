@@ -31,15 +31,15 @@ Five unrelated, high-quality disclosures — a vendor's own official postmortem,
 
 ## The detection signals
 
-- **#1 (github/audit logsource):** a `workflow_run` event whose `workflow_ref` contains `pull_request_target` AND whose triggering pull request's `head.repo.fork` is `true`.
+- **#1 (github/audit logsource):** a `workflows.created_workflow_run` event whose `event` is `pull_request_target`. The audit log does not record whether the pull request came from a fork (revised 2026-12-22).
 - **#2 (file_event logsource):** a new executable created inside a user's Startup folder (`...\Microsoft\Windows\Start Menu\Programs\Startup\`), attributed to a process image containing `ollama`.
 - **#3 (azure activitylogs logsource):** any single occurrence of the three named ARM operations (publish-profile retrieval, SQL firewall-rule write, storage-account key listing) — deliberately `level: high` not `critical` since each is individually a real admin action; true correlation (same caller, multiple operations, short window) needs a Sigma correlation document this corpus's rule format doesn't yet render.
-- **#4 (file_access logsource):** a `Code.exe`/`code.exe`-attributed process whose target filename contains `file://` AND references a sensitive out-of-workspace path (`/etc/passwd`, `/etc/shadow`, `.ssh/id_`, `.aws/credentials`).
+- **#4 (file_access logsource):** a `Code.exe`/`code.exe`-attributed process reading a sensitive out-of-workspace path (`/etc/passwd`, `/etc/shadow`, `.ssh/id_`, `.aws/credentials`). File telemetry records the resolved path, so the `file://` scheme itself is not visible to the rule.
 - **#5 (process_creation logsource):** an `svchost.exe`-named image running from a `\Documents\` path (masquerade) OR a command line containing `cloudflared`/`Cloudflared` (tunnel persistence) — either condition alone is sufficient.
 
 ## Known limitations (per rule)
 
-**#1** should not fire on a deliberately-hardened `pull_request_target` workflow that already restricts itself to read-only permissions and never checks out/executes fork content (the safe pattern) — confirm the workflow's actual permission/checkout behavior before escalating. Bot-authored dependency-update PRs from forks on repos using `pull_request_target` for label/triage automation only are also expected noise.
+**#1** fires on every `pull_request_target` run, including hardened and labelling workflows — it is a review queue, not an alert. Confirm the fork origin and the workflow's checkout behavior before escalating.
 
 **#2** has no fixed-version negative case — treat every match as needing manual review. Cannot fully rule out a user/admin legitimately using Ollama's own updater to place a shortcut in Startup by explicit configuration, though ordinary updates replace the existing binary rather than adding a new Startup entry; a log source that can't distinguish "new Startup file" from "existing file rewritten" may alias the two.
 

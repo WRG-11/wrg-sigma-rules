@@ -8,9 +8,10 @@ references:
 - https://attack.mitre.org/techniques/T1078/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-22'
 logsource:
-  category: authentication
   product: windows
+  service: security
 detection:
   selection_logon:
     EventID:
@@ -39,7 +40,7 @@ detection:
 falsepositives:
 - Administrators working a planned maintenance window outside business hours
 - Staff in another timezone, or on call, whose normal hours differ from the baseline
-level: medium
+level: low
 tags:
 - attack.t1078
 - wrg.template

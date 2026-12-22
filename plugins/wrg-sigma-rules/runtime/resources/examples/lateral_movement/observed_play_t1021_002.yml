@@ -5,6 +5,7 @@ status: test
 description: Breach intel signature for actor play, MITRE technique T1021.002. Derived from observed incident reporting; see references.
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-06-04'
+modified: '2026-12-22'
 logsource:
   product: windows
   service: security
@@ -16,7 +17,7 @@ detection:
     - C$
     - IPC$
   filter_local_machine_account:
-    AccountName|endswith: $
+    SubjectUserName|endswith: $
   condition: selection_admin_share and not filter_local_machine_account
 level: medium
 tags:
@@ -52,6 +53,7 @@ references:
 - https://www.ransomware.live/id/VXJzY2hlbCBMYWJvcmF0b3JpZXNAcGxheQ==
 falsepositives:
 - Approved software deployment or administrative file-share access using an administrative share can produce the same SMB telemetry.
+level: medium
 tags:
 - attack.t1021.002
 - wrg.observed

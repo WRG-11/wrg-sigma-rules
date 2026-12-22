@@ -9,6 +9,7 @@ references:
 - https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-353a
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2023-09-10'
+modified: '2026-12-22'
 logsource:
   category: process_creation
   product: windows
@@ -19,7 +20,7 @@ detection:
     - ' -enc '
     - ' -EncodedCommand '
     - ' -e '
-  # Same false-positive fix as the filter on observed_alphv_t1027_obfuscation: the
+  # Same false-positive fix as the filter on the shared T1027 rule: the
   # same legit encoded-PS SCCM benign event tripped both rules (T1027 from
   # the obfuscated-payload side, T1059.001 from the powershell.exe Image
   # side). Filter is duplicated per-rule rather than shared because Sigma
@@ -27,6 +28,7 @@ detection:
   # self-contain its detection logic for downstream SIEM deploy
   # portability.
   filter_legit_sccm_installer_encoded_ps:
+    ParentImage|endswith: \CcmExec.exe
     CommandLine|contains: ' -NoProfile -EncodedCommand '
   condition: selection_pwsh_encoded and not filter_legit_sccm_installer_encoded_ps
 falsepositives:

@@ -17,13 +17,10 @@ description: |
   (buffer-before-check), but reached through a completely different
   mechanism: high compression ratio rather than a missing check ordering.
 
-  Detection logic flags an audio-transcription upload using a
-  high-compression-ratio codec (OPUS, or other codecs with similarly
-  extreme compressed:decoded ratios) at or near the compressed-size
-  limit -- since the vulnerable code path bounds only the compressed
-  size, a request maximizing that size while using a high-ratio codec is
-  the specific shape that triggers the largest possible decoded
-  allocation.
+  Detection logic flags a transcription upload between 20 and 25 MiB, accepted
+  by the size limit and large enough to expand to gigabytes when the codec has a
+  high ratio. The log does not show the codec, and a smaller OPUS file also
+  expands many times over.
 
   Aggregated from 1 first-party vendor security advisory (vllm-project,
   via GHSA and NVD, citing the exact fix PR and the measured 25MB->14.9GB
@@ -34,36 +31,27 @@ references:
 - https://attack.mitre.org/techniques/T1499/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
   category: webserver
 detection:
   selection_audio_transcription_endpoint:
+    cs-method: POST
     cs-uri-stem|contains: /v1/audio/transcriptions
-  selection_high_ratio_codec_near_limit:
-    cs-uri-query|contains: opus
-  selection_near_size_limit:
+  selection_upload_near_size_limit:
     cs-bytes|gt: 20971520
-  condition: selection_audio_transcription_endpoint and selection_high_ratio_codec_near_limit and selection_near_size_limit
+    cs-bytes|lte: 26214400
+  condition: selection_audio_transcription_endpoint and selection_upload_near_size_limit
 falsepositives:
-- A deployment already upgraded to 0.23.1rc0+, where decoded PCM output
-  size is bounded independently of the compressed upload limit -- a
-  matching upload on a fixed deployment is rejected once decoded size
-  exceeds the new bound, before memory exhaustion occurs
-- A legitimate, ordinary OPUS audio transcription request near the size
-  limit for genuine business reasons -- OPUS is a normal, widely-used
-  codec; this rule flags every large OPUS upload since it cannot
-  distinguish benign large audio files from a deliberate
-  decompression-bomb attempt by request metadata alone
-- Review for environment-specific tuning before
-  deployment; the codec detection and size threshold are approximations
-  and need tuning against a deployment's actual upload patterns
-level: medium
+- A legitimate long recording close to the upload limit
+- A release that bounds the decoded length, where the upload is refused during decoding
+level: low
 tags:
 - attack.t1499
 - wrg.observed.cve.cve_2026_54233
 - wrg.observed.source.vllm_ghsa_6pr9_rp53_2pmc
 - wrg.observed.vector.compressed_size_check_ignores_decoded_expansion
 - wrg.observed.cluster.vllm_audio_endpoint_dos
-- wrg.severity.medium
+- wrg.severity.low
 - wrg.observed
 - wrg.tactic.impact

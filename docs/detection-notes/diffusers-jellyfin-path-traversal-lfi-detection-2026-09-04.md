@@ -24,7 +24,7 @@ Both flaws are the same underlying mistake in a different guise: a value with a 
 
 ## The detection signals
 
-- **#1 (file_access logsource, requires object-access auditing — see limitation below):** a `.safetensors`-suffixed `TargetFilename` whose path also contains a `../` or `..\` traversal marker.
+- **#1 (file_access logsource, requires object-access auditing — see limitation below):** a `.safetensors`-suffixed `FileName` whose path also contains a `../` or `..\` traversal marker.
 - **#2 (process_creation logsource):** an `ffmpeg`/`ffmpeg.exe`-suffixed image whose command line contains BOTH `drawtext` AND `textfile=` — Jellyfin's own transcoding pipeline never legitimately emits this filter combination (confirmed absent from `EncodingHelper.cs`; Jellyfin uses `subtitles`/overlay filters for subtitle burn-in and Skia, not FFmpeg drawtext, for image text), so the co-occurrence is high-fidelity for this specific injection.
 
 ## Known limitations (per rule)

@@ -35,17 +35,19 @@ references:
 - https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
-  category: proxy
+  category: webserver
+  definition: 'MCP sends JSON-RPC in the body of an HTTP POST, so this needs a web server or reverse proxy log that records cs-body and cs(Authorization); the standard Sigma webserver fields do not include them.'
 detection:
   selection_mcp_endpoint:
-    c-uri|contains:
+    cs-uri-stem|contains:
     - /mcp
     - /mcp/
   selection_method_post:
     cs-method: POST
   selection_terminal_execute_call:
-    cs-uri-query|contains: terminal_execute
+    cs-body|contains: terminal_execute
   selection_no_auth_header:
     cs(Authorization): null
   condition: selection_mcp_endpoint and selection_method_post and selection_terminal_execute_call and selection_no_auth_header

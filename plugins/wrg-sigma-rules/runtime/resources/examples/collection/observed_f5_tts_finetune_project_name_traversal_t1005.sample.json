@@ -1,4 +1,4 @@
 [
-  {"expect_match": true, "event": {"cs-uri-query": "project_name=/tmp/EVIL"}},
-  {"expect_match": false, "event": {"cs-uri-query": "project_name=my_voice_model"}}
+  {"expect_match": true, "event": {"cs-method": "POST", "cs-uri-stem": "/gradio_api/queue/join", "cs-body": "{\"data\":[\"/tmp/F5TTS_PWND\",\"pinyin\"],\"fn_index\":3}"}},
+  {"expect_match": false, "event": {"cs-method": "POST", "cs-uri-stem": "/gradio_api/queue/join", "cs-body": "{\"data\":[\"my_project\",\"pinyin\"],\"fn_index\":3}"}}
 ]

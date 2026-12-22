@@ -20,18 +20,18 @@ This is the same root shape as three other GitHub-Actions-supply-chain rules alr
 
 ## The detection signal
 
-The corpus rule (`execution/observed_praisonai_claude_gha_branch_injection_t1059_004.yml`) requires both a `git fetch origin pull/` command line and a shell-metacharacter marker (`;`, `${IFS}`, `$GITHUB_PATH`, `$(GITHUB_PATH)`) in the same command line — the specific combination the exploit needs, distinct from either condition appearing alone in ordinary CI activity.
+The shell splits the branch name at `;`, so `git` receives only the part before it and the injected commands run as separate children of the same step shell. A rule that looks for `;` or `${IFS}` in the `git` command line therefore never fires. The corpus rule looks for the sequence instead: a step script fetches a pull request head, then the same shell (same `ParentProcessGuid`) runs a download, shell or file tool within a minute.
 
 ## Known limitation
 
-On a repository already upgraded to PraisonAI 4.6.40+ (where the fix quotes the branch name and/or gates the trigger on `author_association`), a matching command line reflects a rejected or inert attempt rather than successful exploitation. Separately, a legitimate branch name containing a semicolon or `$` sequence for unrelated reasons is rare given normal git ref naming conventions, but a log source that cannot distinguish a PR-sourced branch name from a maintainer-created one will still flag it as a coincidental match.
+Injected shell built-ins, such as a redirect into `$GITHUB_PATH`, start no process and are not seen. A workflow step that fetches a pull request head and then runs one of these tools by design will match. The rule needs process events with the parent's GUID and command line from the runner.
 
 ## What to do right now
 
 1. **Upgrade to PraisonAI 4.6.40 or later.** The fix both quotes the branch-name interpolation and gates the `@claude` trigger on commenter authorization.
 2. If you maintain any similar custom CI workflow that interpolates a PR-controlled branch name (or any other attacker-influenceable git ref) into a shell command without quoting, treat this as a template for the same bug class — check for it directly rather than assuming it's PraisonAI-specific.
 3. Audit which permissions your `@claude`-triggered (or similarly comment-triggered) CI jobs actually need; `id-token: write` alongside three other write scopes is a large blast radius for a job reachable by an unvetted commenter.
-4. Deploy the detection rule above against process-creation telemetry on GitHub Actions runners.
+4. Deploy the rule on process-creation telemetry of the runner that runs this workflow.
 
 ---
 

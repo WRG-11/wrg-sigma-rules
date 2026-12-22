@@ -1,0 +1,58 @@
+title: Template -- MFA request generation (prompt burst) (base)
+name: t1621_mfa_request_failed_base
+id: b0b7f7a4-3c5e-5f43-9a0e-4f6c2d8e1a17
+status: experimental
+description: A sign-in whose MFA request failed. One event on its own is not the alert.
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-05-21'
+modified: '2026-12-22'
+logsource:
+  product: azure
+  service: signinlogs
+detection:
+  selection_mfa_request_failed:
+    ResultType: 500121
+    ResultDescription|contains: Authentication failed during strong authentication request
+  condition: selection_mfa_request_failed
+level: informational
+tags:
+- attack.t1621
+---
+title: Template -- MFA request generation (prompt burst)
+id: a2d94b0e-7c16-5a8b-b2f3-91c4e0d65b28
+related:
+- id: cb7a28a8-78f0-52c6-bc9d-0bbfc44bc05b
+  type: obsolete
+status: experimental
+description: |
+  Repeated failed MFA requests for one account in a short window: the
+  pattern of MFA prompt bombing (T1621), where an attacker holding the
+  password keeps triggering prompts until the user approves one.
+
+  The earlier version counted permission changes (event 4670) on objects
+  named "MFA", which is not what a prompt burst produces. Field values
+  follow the SigmaHQ rule "Multifactor Authentication Interrupted".
+references:
+- https://attack.mitre.org/techniques/T1621/
+- https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/azure/signin_logs/azure_mfa_interrupted.yml
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-05-21'
+modified: '2026-12-22'
+correlation:
+  type: event_count
+  rules:
+  - t1621_mfa_request_failed_base
+  group-by:
+  - UserPrincipalName
+  timespan: 10m
+  condition:
+    gte: 5
+falsepositives:
+- A user repeatedly missing or dismissing prompts, for example with a phone that is off or out of reach
+- A client stuck in a re-authentication loop
+level: medium
+tags:
+- attack.t1621
+- wrg.template
+- wrg.tactic.credential_access
+- wrg.correlation

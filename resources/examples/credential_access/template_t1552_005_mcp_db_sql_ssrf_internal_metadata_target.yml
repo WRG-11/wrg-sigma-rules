@@ -44,10 +44,11 @@ references:
   - https://attack.mitre.org/techniques/T1090/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-06-08'
+modified: '2026-12-22'
 tags:
-  - attack.credential_access
+  - attack.credential-access
   - attack.t1552.005
-  - attack.command_and_control
+  - attack.command-and-control
   - attack.t1090
   - owasp.llm06.2025
   - wrg.template
@@ -55,6 +56,7 @@ tags:
 logsource:
   category: application
   product: mcp_db_server
+  definition: Needs the database MCP server to log the SQL text it runs, as QueryText.
 detection:
   selection_remote_fetch:
     QueryText|contains:
@@ -70,7 +72,7 @@ detection:
   selection_internal_target:
     QueryText|contains:
       - '169.254.169.254'
-      - '169.254.'
+      - '://169.254.'
       - 'metadata.google'
       - 'metadata.azure'
       - 'computeMetadata'

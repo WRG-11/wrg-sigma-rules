@@ -102,7 +102,7 @@ references:
 - https://github.com/advisories/GHSA-qmg3-hpqr-gqvc
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2025-03-14'
-modified: '2026-09-30'
+modified: '2026-12-22'
 related:
 - id: 7bfeedfd-c1fb-5811-a147-f62d012fa404
   type: merged
@@ -122,7 +122,7 @@ correlation:
 falsepositives:
 - Approved vendor remote access, software supply-chain deployment, or account onboarding can
   produce the same access telemetry.
-level: critical
+level: medium
 tags:
 - attack.initial-access
 - attack.persistence

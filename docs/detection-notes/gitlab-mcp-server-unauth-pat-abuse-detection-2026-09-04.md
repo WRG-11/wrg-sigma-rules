@@ -6,7 +6,7 @@ Advisory source: https://github.com/yoda-digital/mcp-gitlab-server/security/advi
 Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
 -->
 
-# Detecting Unauthenticated PAT Abuse via GitLab MCP Server (CVE-2026-44895, CVSS 9.2)
+# Detecting Unauthenticated PAT Abuse via GitLab MCP Server (CVE-2026-44895, CVSS 4.0 8.8)
 
 `mcp-gitlab-server` lets an AI agent operate on GitLab through the operator's own Personal Access Token. Before 0.6.0, its HTTP transport had no authentication layer at all, bound to every network interface by default, and set a wildcard CORS header on every response — three separate mistakes that combine into full, unauthenticated confused-deputy access to the operator's GitLab account.
 
@@ -18,7 +18,7 @@ Neither the `/sse` nor the `/messages?sessionId=<id>` endpoint checked for any c
 
 ## The detection signal
 
-The corpus rule (`initial_access/observed_gitlab_mcp_server_unauth_pat_abuse_t1190.yml`) requires three things together: a request to `/sse` or `/messages`, a destructive/mutating tool name in the query (`delete_repository`, `push_files`, `create_or_update_file`, `merge_merge_request`), and no `Authorization` header present. The combination — mutation-capable operation, reachable endpoint, missing credential — is what distinguishes an exploit attempt from routine authenticated agent traffic once the fix's auth requirement is active.
+The corpus rule (`initial_access/observed_gitlab_mcp_server_unauth_pat_abuse_t1190.yml`) requires three things together: a request to `/sse` or `/messages`, a destructive/mutating tool name in the request body (`delete_repository`, `push_files`, `create_or_update_file`, `merge_merge_request`), and no `Authorization` header present. The combination — mutation-capable operation, reachable endpoint, missing credential — is what distinguishes an exploit attempt from routine authenticated agent traffic once the fix's auth requirement is active.
 
 ## Known limitation
 

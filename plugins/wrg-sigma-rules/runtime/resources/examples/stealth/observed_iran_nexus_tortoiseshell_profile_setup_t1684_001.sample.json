@@ -5,32 +5,32 @@
       {
         "cs-host": "linkedin.com",
         "cs-uri-stem": "/profile/edit",
-        "cs-uri-query": "displayName=CEO"
+        "cs-body": "displayName=CEO"
       },
       {
         "cs-host": "linkedin.com",
         "cs-uri-stem": "/profile/edit",
-        "cs-uri-query": "displayName=CEO"
+        "cs-body": "displayName=CEO"
       },
       {
         "cs-host": "linkedin.com",
         "cs-uri-stem": "/profile/edit",
-        "cs-uri-query": "displayName=CEO"
+        "cs-body": "displayName=CEO"
       },
       {
         "cs-host": "linkedin.com",
         "cs-uri-stem": "/profile/edit",
-        "cs-uri-query": "displayName=CEO"
+        "cs-body": "displayName=CEO"
       },
       {
         "cs-host": "linkedin.com",
         "cs-uri-stem": "/profile/edit",
-        "cs-uri-query": "displayName=CEO"
+        "cs-body": "displayName=CEO"
       },
       {
         "cs-host": "linkedin.com",
         "cs-uri-stem": "/profile/edit",
-        "cs-uri-query": "displayName=CEO"
+        "cs-body": "displayName=CEO"
       }
     ]
   },
@@ -40,27 +40,27 @@
       {
         "cs-host": "linkedin.com",
         "cs-uri-stem": "/profile/edit",
-        "cs-uri-query": "displayName=CEO"
+        "cs-body": "displayName=CEO"
       },
       {
         "cs-host": "linkedin.com",
         "cs-uri-stem": "/profile/edit",
-        "cs-uri-query": "displayName=CEO"
+        "cs-body": "displayName=CEO"
       },
       {
         "cs-host": "linkedin.com",
         "cs-uri-stem": "/profile/edit",
-        "cs-uri-query": "displayName=CEO"
+        "cs-body": "displayName=CEO"
       },
       {
         "cs-host": "linkedin.com",
         "cs-uri-stem": "/profile/edit",
-        "cs-uri-query": "displayName=CEO"
+        "cs-body": "displayName=CEO"
       },
       {
         "cs-host": "linkedin.com",
         "cs-uri-stem": "/profile/edit",
-        "cs-uri-query": "displayName=CEO"
+        "cs-body": "displayName=CEO"
       }
     ]
   }

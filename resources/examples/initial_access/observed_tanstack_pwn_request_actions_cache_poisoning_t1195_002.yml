@@ -17,8 +17,10 @@ description: 'Real npm supply chain compromise, first published by TanStack''s o
   attestations, meaning provenance verification alone would not have caught this.
 
 
-  This rule targets the initiating, detectable event: a pull_request_target-triggered workflow run whose pull request originates
-  from a fork rather than the base repository -- the precondition every source agrees the attack chain requires.'
+  This rule surfaces the initiating event, a workflow run started by
+  pull_request_target. The GitHub audit log does not say whether the pull
+  request came from a fork, so every such run matches: use it to review
+  those runs, and confirm the fork and the checkout step before escalating.'
 references:
 - https://tanstack.com/blog/npm-supply-chain-compromise-postmortem
 - https://orca.security/resources/blog/tanstack-npm-supply-chain-worm/
@@ -26,23 +28,20 @@ references:
 - https://attack.mitre.org/techniques/T1552/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-05'
+modified: '2026-12-22'
 logsource:
   product: github
   service: audit
+  definition: 'Needs the GitHub audit log through the REST API or audit log streaming; workflow run events are not shown in the web interface.'
 detection:
-  selection_workflow_run:
-    action: workflow_run
-  selection_pwn_request_trigger:
-    workflow_ref|contains: pull_request_target
-  selection_fork_origin:
-    pull_request.head.repo.fork: 'true'
-  condition: selection_workflow_run and selection_pwn_request_trigger and selection_fork_origin
+  selection_pull_request_target_run:
+    action: workflows.created_workflow_run
+    event: pull_request_target
+  condition: selection_pull_request_target_run
 falsepositives:
-- A deliberately-hardened pull_request_target workflow that already restricts itself to read-only permissions and never checks
-  out or executes fork content (the safe pattern) -- confirm the workflow's actual permission/checkout behavior before escalating
-- Bot-authored dependency-update PRs from forks on repositories that legitimately use pull_request_target for label/triage
-  automation only
-level: high
+- Every legitimate pull_request_target run, including labelling and triage
+  workflows that never check out fork code
+level: low
 tags:
 - attack.t1195.002
 - attack.t1552
@@ -50,6 +49,6 @@ tags:
 - wrg.observed.vector.github_actions_pull_request_target
 - wrg.observed.vector.actions_cache_poisoning
 - wrg.observed.vector.oidc_token_memory_extraction
-- wrg.severity.high
+- wrg.severity.low
 - wrg.observed
 - wrg.tactic.initial_access

@@ -27,6 +27,7 @@ references:
 - https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-05'
+modified: '2026-12-22'
 logsource:
   category: process_creation
   product: windows
@@ -37,7 +38,6 @@ detection:
   selection_cloudflared_tunnel_service:
     CommandLine|contains:
     - cloudflared
-    - Cloudflared
   condition: selection_svchost_documents_masquerade or selection_cloudflared_tunnel_service
 falsepositives:
 - Legitimate, sanctioned use of Cloudflare Tunnel for remote access elsewhere in the environment -- verify against a known-tunnel
@@ -49,7 +49,7 @@ tags:
 - attack.t1572
 - attack.t1190
 - attack.t1036.005
-- cve.2026.18577
+- cve.2026-18577
 - wrg.observed.campaign.ncentral_cve_2026_18577
 - wrg.observed.vector.rmm_auth_bypass
 - wrg.observed.vector.cloudflare_tunnel_persistence

@@ -17,7 +17,7 @@ The `whatsapp-bridge` HTTP API listened on `127.0.0.1:8080` with no authenticati
 
 ## The detection signal
 
-The corpus rule flags a `POST /api/send` request whose `media_path` field is an absolute path (or contains a `..` traversal segment) rather than a filename confined to the bridge's own media directory — the fix specifically introduces path confinement, so a request the fixed version would reject is the discriminator.
+The corpus rule flags a `POST /api/send` whose JSON body gives `media_path` as an absolute path (`/...` or a drive letter) or one containing `..`. The bridge's handler reads `media_path` from the body, so a rule that looks for it in the URL query never fires.
 
 ## Known limitation
 
@@ -27,7 +27,7 @@ Correlate with the response status code where your log source captures it — a 
 
 1. **Upgrade to whatsapp-mcp 0.2.1 or later.**
 2. This bug is a useful general reminder: a `127.0.0.1`-bound service is not automatically safe from remote reach — a missing Host-header check turns a "local-only" bind into something a malicious webpage can trigger via DNS rebinding. If you run any local bridge/agent service bound to loopback, verify it validates the Host header, not just the bind address.
-3. Deploy the detection rule above against proxy/access logs in front of the WhatsApp bridge, correlated with response status where available.
+3. Deploy the rule on a request log of the bridge that records bodies. The bridge listens on loopback, so a network proxy does not see these requests; a reverse proxy placed in front of it does.
 
 ---
 

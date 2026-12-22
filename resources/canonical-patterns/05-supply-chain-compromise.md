@@ -4,8 +4,8 @@
 (Compromise Software Dependencies), T1195.002 (Compromise Software
 Supply Chain), T1583 (Acquire Infrastructure), T1583.006 (Web Services).
 
-**Detection type**: `process_creation` + `file_event` (cross-platform
-Windows / Linux / macOS).
+**Detection type**: `image_load` and `process_creation`. The technique is
+cross-platform; the two shapes below are written for Windows telemetry.
 
 ## What it detects
 
@@ -17,24 +17,33 @@ breaches that pivot to customer infrastructure.
 
 ## Canonical detection shape
 
+A Sigma rule has exactly one `logsource`, so each log source below is its own
+rule. The documents are separated by `---`.
+
 ```yaml
+# Unsigned code loaded from a download or staging folder -- Sysmon ImageLoad
+# (event 7, off by default)
 logsource:
-  category: process_creation
-  product: windows  # works for linux + macos with path normalisation
+  category: image_load
+  product: windows
 detection:
-  selection_unsigned_install:
-    Image|contains:
+  selection_unsigned_load:
+    ImageLoaded|contains:
     - '\AppData\Local\Temp\'
     - '\Downloads\'
     - '\Installers\'
-    - '/tmp/'
-    - '/var/tmp/'
-    Image|endswith:
+    ImageLoaded|endswith:
     - '.exe'
-    - '.msi'
     - '.dll'
-    - '.dylib'
-    - '.so'
+  filter_signed:
+    Signed: 'true'
+  condition: selection_unsigned_load and not filter_signed
+---
+# Install-time scripts run by a package manager
+logsource:
+  category: process_creation
+  product: windows
+detection:
   selection_pkg_install_script:
     ParentImage|endswith:
     - '\npm.exe'
@@ -48,40 +57,30 @@ detection:
     - 'preinstall'
     - 'install.js'
     - 'setup.py'
-  filter_signed:
-    Signed: 'true'
-  filter_known_pkg_registry:
-    cs-host|endswith:
-    - '.npmjs.org'
-    - '.pypi.org'
-    - '.rubygems.org'
-    - '.crates.io'
-  condition: |
-    (selection_unsigned_install or selection_pkg_install_script)
-    and not filter_signed
+  condition: selection_pkg_install_script
 ```
 
 ## Why it works
 
-- **Unsigned install selection** catches the canonical post-download
-  installer execution from temp + downloads + installers paths.
-  The `Signed` filter excludes legitimate signed installers.
+- **Unsigned load selection** catches unsigned executables and libraries
+  loaded from temp, downloads and installers paths. The `Signed` filter
+  excludes signed ones. Process-creation events carry no signature field,
+  which is why this shape reads image loads.
 - **Package install script selection** catches NPM / pip / gem /
   cargo install-time scripts -- the most common supply chain attack
   vector circa 2022-2026. The `ParentImage` filter ensures the rule
   fires only on script execution under package manager parents, not
   on developer-written scripts that happen to share names.
-- **Package registry filter** allows install-time script execution
-  from known good package registry hosts (npmjs.org, pypi.org, etc.)
-  while still detecting install-time execution from foreign registries
-  or direct-from-git installs.
+- **No registry filter**: process events carry no destination host, so
+  limiting the rule to unexpected registries needs a proxy log and a
+  correlation; the shapes above do not attempt it.
 
 ## False positives
 
 - **Legitimate package installs**: every `npm install` triggers
-  install scripts for some dependencies. The `not filter_signed`
-  branch will dominate -- consider scoping the rule to specific
-  user contexts (build server vs developer workstation).
+  install scripts for some dependencies, so the script shape is noisy
+  on its own -- scope it to specific user contexts (build server vs
+  developer workstation).
 - **CI/CD pipelines**: build agents run package installs continuously.
   Whitelist by parent process being a known CI runner (`gha-runner`,
   `gitlab-runner`, etc.).
@@ -92,7 +91,6 @@ detection:
 ## Reference rules from corpus
 
 - `initial_access/template_t1195_supply_chain_compromise_untrusted_installer_execution.yml`
-- `resource_development/template_t1583_acquire_infrastructure_newly_registered_domain_query.yml`
 - `resource_development/template_t1583_001_acquire_infrastructure_domains_lookalike_domain.yml`
 - `resource_development/template_t1585_001_establish_accounts_social_media_signup_hosts.yml`
 

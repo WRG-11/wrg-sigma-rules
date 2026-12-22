@@ -1,8 +1,7 @@
 <!--
-Companion detection note covering THREE sibling Sigma rules against the same project (open-webui/open-webui),
+Companion detection note covering TWO Sigma rules for three flaws in the same project (open-webui/open-webui),
 grouped by shared mechanism (a URL-validation check that a specific request shape routes around):
-- resources/examples/initial_access/observed_open_webui_playwright_redirect_ssrf_bypass_t1190.yml
-- resources/examples/initial_access/observed_open_webui_playwright_subresource_ssrf_t1190.yml
+- resources/examples/initial_access/observed_open_webui_playwright_internal_connection_t1190.yml (#1 and #2)
 - resources/examples/initial_access/observed_open_webui_nat64_ipv6_transition_ssrf_t1190.yml
 This is 2 of 3 grouped notes for this corpus's 13 uncovered Open WebUI rules; the other two cover
 stored-XSS-rendering and access-control/ownership-bypass rules respectively.
@@ -29,26 +28,21 @@ All three SSRF guards are real, working code — none of these is "no validation
 
 ## The detection signals
 
-- **#1 (proxy logsource):** a Playwright-loader fetch that receives a 301/302 whose `Location` header targets a private/loopback/link-local address — the redirect TARGET is the signal, not the initial URL.
-- **#2 (proxy logsource):** a Playwright-loader context where a captured sub-resource request targets a private/loopback/link-local address — requires browser-context network-request logging correlated to the loader process.
-- **#3 (proxy logsource):** a URL-ingestion request (`image_url` or `url=` parameter) whose value contains the NAT64 well-known prefix `64:ff9b:`.
+- **#1 and #2 (network-connection logsource):** a browser started by Playwright (its path contains `ms-playwright`) connects to a private, loopback or link-local address. A redirect and a script-issued sub-request both end in this connection, so one rule covers both. A web or proxy log in front of Open WebUI only sees the URL the user submitted.
+- **#3 (webserver logsource):** a POST to `/api/v1/retrieval/process/` whose body carries an address in the NAT64 well-known prefix `64:ff9b:`.
 
 ## Known limitations (per rule)
 
-**#1** won't fire on a deployment with a legitimate, deliberately-allowlisted internal redirect target (rare, since the point of RAG URL ingestion is external content, but possible in some internal-tooling deployments).
+**#1 and #2** need network-connection events from the host or container that runs the browser, for example Sysmon for Linux. A loader that is meant to read internal pages, or Playwright tests against a local application on the same host, match too. Browsers installed outside an `ms-playwright` directory are not covered.
 
-**#2** is specific to `WEB_LOADER_ENGINE=playwright` — deployments on the default or another loader engine are simply not affected and won't produce the vulnerable request shape at all. It also needs a log source most infrastructure doesn't provide (browser-context sub-resource requests correlated to the loader process).
-
-**#3** requires a NAT64 gateway to actually be exploitable — a deployment without one sees the wrapped address simply fail to route, so a matching literal in your logs without a NAT64 gateway present is not a real risk even pre-patch.
-
-All three: on a deployment upgraded past the fix (#1 and #2: relevant version per CVE, #3: 0.11.0+), a matching event reflects a rejected attempt, not successful exploitation.
+**#3** needs request bodies in the log. It covers NAT64 only, not the other transition encodings the fix also rejects, and a deployment without a NAT64 gateway is not exposed.
 
 ## What to do right now
 
 1. **Upgrade**: #1 to Open WebUI 0.9.6+; #2 and #3 to 0.11.0+.
 2. If you maintain any URL/address validation logic of your own (in Open WebUI or elsewhere), run it through the three-question checklist above: redirect-survival, sub-request-scope, and encoding-unwrap completeness.
 3. If you cannot upgrade immediately and use `WEB_LOADER_ENGINE=playwright`, consider network-layer egress restriction from the Playwright loader's host to private/metadata ranges as a compensating control for #1 and #2 — it doesn't depend on the application-level check working correctly.
-4. Deploy the three detection rules above against proxy/access logs with the specific log-field requirements each rule needs.
+4. Deploy the two rules: the network-connection rule on the loader's host, the NAT64 rule on the Open WebUI request log.
 
 ---
 

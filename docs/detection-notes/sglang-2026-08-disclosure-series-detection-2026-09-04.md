@@ -40,12 +40,12 @@ SGLang, a high-performance LLM/VLM serving engine, shipped six distinct vulnerab
 
 Each rule targets its own trigger surface rather than a shared signature, because the six vulnerabilities are reached through different protocols:
 
-- **LoRA adapter (proxy logsource):** a `POST` to `/load_lora_adapter_from_tensors`.
+- **LoRA adapter (webserver logsource):** a `POST` to `/load_lora_adapter_from_tensors`.
 - **Dumper subsystem (process-creation logsource):** an SGLang process whose command line sets `DUMPER_SERVER_PORT` — this flags the precondition (feature enabled), not a specific exploitation payload, since none is quoted in any source checked for this note.
-- **Weight loading (proxy logsource):** a `POST` to `/update_weights_from_disk` or `/update_weights_from_huggingface`.
+- **Weight loading (webserver logsource):** a `POST` to `/update_weights_from_disk` or `/update_weights_from_huggingface`.
 - **Expert-backup socket (network-connection logsource):** an inbound connection to a computed port in the 30000-40000 range (a coarse placeholder — see limitation below) to an SGLang process.
-- **`/server_info` (proxy logsource):** a `GET` to `/server_info` — every request is flagged, since proxy logs typically cannot inspect the response body or the deployment's configured auth mode.
-- **NCCL weight broadcast (proxy logsource):** a request to the weight-broadcast-trigger endpoint (route names inferred from the mechanism description, not quoted verbatim by any source checked for this note).
+- **`/server_info` (webserver logsource):** a `GET` to `/server_info` — every request is flagged, since access logs typically cannot inspect the response body or the deployment's configured auth mode.
+- **NCCL weight broadcast (webserver logsource):** a request to the weight-broadcast-trigger endpoint (route names inferred from the mechanism description, not quoted verbatim by any source checked for this note).
 
 ## Known limitations (apply across all six)
 
@@ -55,7 +55,7 @@ The dumper-subsystem rule specifically flags configuration state, not an attack 
 
 The expert-backup rule's port range is an explicit placeholder — the CERT/CC note does not state `SGLANG_BACKUP_PORT_BASE`'s default value, so deploying this rule requires substituting your actual configured base port and excluding known cluster-node source addresses, or you will alert on your own nodes' normal expert-parallel weight synchronization traffic.
 
-The two RCE proxy-logsource rules (LoRA adapter, weight loading) flag every request to their respective endpoints regardless of payload content, since proxy logs typically cannot inspect decoded pickle opcodes or the source repository's trust status — correlate with network-exposure scope (these endpoints should not be internet-reachable at all) and, for weight loading, an allowlist of approved HuggingFace repositories.
+The two RCE webserver-logsource rules (LoRA adapter, weight loading) flag every request to their respective endpoints regardless of payload content, since access logs typically cannot inspect decoded pickle opcodes or the source repository's trust status — correlate with network-exposure scope (these endpoints should not be internet-reachable at all) and, for weight loading, an allowlist of approved HuggingFace repositories.
 
 **`/server_info`** cannot distinguish the specific vulnerable configuration (admin-api-key-only) from any other auth setup by request pattern alone — every request is flagged. **NCCL weight broadcast** cannot distinguish legitimate internal multi-node weight synchronization from an external attacker by endpoint name alone — correlate the caller's source address against known internal cluster nodes, and note the endpoint path names in this rule are inferred from the mechanism description rather than quoted verbatim from any source, since no source checked for this note states the exact route strings.
 
@@ -68,7 +68,7 @@ CERT/CC's note states the SGLang maintainers did not respond during the coordina
 3. **Always configure an API key**, even on deployments believed to be internal-only — this closes both #5 (`/server_info`) and #6 (NCCL weight exfil) directly, and neither depends on any code fix shipping.
 4. **Network-isolate every SGLang deployment.** None of these six endpoints/sockets should be reachable from outside a trusted cluster network — restrict access at the network layer (firewall rules, security groups) rather than relying on any authentication these code paths currently lack.
 5. **Curate the HuggingFace repositories SGLang is allowed to fetch weights from**, and reject `.bin` files from anything outside that allowlist for the `update_weights_from_disk`/`update_weights_from_huggingface` paths.
-6. Deploy the six detection rules above against the appropriate log source for each (proxy, process-creation, network-connection) — and revisit this note once a patched SGLang version exists, since several of the "no negative case" limitations above will change.
+6. Deploy the six detection rules above against the appropriate log source for each (webserver, process-creation, network-connection) — and revisit this note once a patched SGLang version exists, since several of the "no negative case" limitations above will change.
 
 ---
 

@@ -6,7 +6,7 @@ description: 'Campaign-bound sigma detection for the axios npm supply chain atta
   a malicious dependency plain-crypto-js (v4.2.0/v4.2.1, published ~22 minutes before the malicious axios release) into axios
   releases v1.14.1 and v0.30.4 (100M+ / 83M+ weekly downloads). The dependency''s postinstall hook runs an obfuscated dropper
   that deploys WAVESHAPER.V2 -- an updated variant of the WAVESHAPER backdoor previously attributed to UNC1069 -- across Windows/macOS/Linux.
-  Detects outbound C2 communication to sfrclak.com or to 142.11.206.73 port 8000, the C2 address GTIG reports sfrclak.com resolving to.
+  Detects DNS resolution of sfrclak.com. The address GTIG reports it resolving to is covered by the separate rule observed_unc1069_axios_waveshaper_c2_address_t1071.
 
 
   Attribution basis (GTIG): backdoor variant match + infrastructure overlap with prior UNC1069 operations + VPN node connections.
@@ -30,25 +30,14 @@ references:
 - https://attack.mitre.org/techniques/T1071/001/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-05'
+modified: '2026-12-22'
 logsource:
-  category: dns
+  category: dns_query
   product: windows
 detection:
   selection_dns_query_c2:
     QueryName|contains: sfrclak.com
-  selection_network_ip_c2:
-    DestinationIp: 142.11.206.73
-    DestinationPort: 8000
-  selection_npm_process_parent:
-    ParentImage|endswith:
-    - \node.exe
-    - \npm.cmd
-    - \npm.exe
-    - \yarn.cmd
-    - \yarn.exe
-    - \pnpm.cmd
-    - \pnpm.exe
-  condition: selection_dns_query_c2 or selection_network_ip_c2 or (selection_npm_process_parent and selection_dns_query_c2)
+  condition: selection_dns_query_c2
 falsepositives:
 - Threat-intel enrichment tooling or a sandbox resolving the indicator domain during analysis
 - The security team's own verification lookups after this rule fires

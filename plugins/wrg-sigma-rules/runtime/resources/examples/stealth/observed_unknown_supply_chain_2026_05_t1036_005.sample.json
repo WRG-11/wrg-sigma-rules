@@ -8,5 +8,12 @@
   {
     "expect_match": false,
     "event": {}
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "OriginalFileName": "explorer.exe",
+      "Image": "C:\\Windows\\explorer.exe"
+    }
   }
 ]

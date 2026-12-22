@@ -25,11 +25,9 @@ description: |
   unwrapped target -- recurs across multiple SSRF-protection
   implementations); this rule is Open WebUI's own specific instance.
 
-  Detection logic flags a URL-ingestion request whose target hostname is
-  an IPv6 literal within the NAT64 well-known prefix
-  (`64:ff9b::/96`) -- a legitimate public URL has no reason to be
-  expressed in NAT64-wrapped form rather than a plain IPv4/IPv6 address
-  or hostname.
+  Detection logic flags a URL-ingestion request whose body carries an address
+  in the NAT64 well-known prefix `64:ff9b:`. Other transition encodings the fix
+  also rejects are not covered.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD, citing the exact fix commit), fixed in 0.11.0.
@@ -39,16 +37,17 @@ references:
 - https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
-  category: proxy
+  category: webserver
+  definition: "Needs a request log of the Open WebUI server that records cs-body; the standard Sigma webserver fields do not include it."
 detection:
-  selection_url_ingest_context:
-    cs-uri-query|contains:
-    - image_url
-    - 'url='
+  selection_url_ingest_endpoints:
+    cs-method: POST
+    cs-uri-stem|contains: /api/v1/retrieval/process/
   selection_nat64_wrapped_target:
-    cs-uri-query|contains: '64:ff9b:'
-  condition: selection_url_ingest_context and selection_nat64_wrapped_target
+    cs-body|contains: '64:ff9b:'
+  condition: selection_url_ingest_endpoints and selection_nat64_wrapped_target
 falsepositives:
 - A deployment already upgraded to 0.11.0+, where the fix decodes NAT64
   (and other transition-encoding) wrapped addresses back to their IPv4

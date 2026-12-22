@@ -1,3 +1,44 @@
+title: Open WebUI postMessage -- cross-site navigation to the application (base)
+name: open_webui_cross_site_navigation_base
+id: 5b0c7d2a-9e14-4f3b-a8d6-1c2e3f4a5b60
+description: A page on another site opened Open WebUI; not an alert on its own.
+status: experimental
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-08-11'
+modified: '2026-12-22'
+logsource:
+  category: webserver
+  definition: "Needs a request log of the Open WebUI server that records the cs(Sec-Fetch-Site) and cs(Sec-Fetch-Mode) headers."
+detection:
+  selection_cross_site_navigation:
+    cs-method: GET
+    cs(Sec-Fetch-Site): cross-site
+    cs(Sec-Fetch-Mode): navigate
+  condition: selection_cross_site_navigation
+level: informational
+tags:
+- attack.t1059
+---
+title: Open WebUI postMessage -- chat completion request (base)
+name: open_webui_chat_completion_base
+id: 6c1d8e3b-0f25-4a4c-b9e7-2d3f4a5b6c71
+description: A prompt was submitted; not an alert on its own.
+status: experimental
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-08-11'
+modified: '2026-12-22'
+logsource:
+  category: webserver
+  definition: "Needs a request log of the Open WebUI server that records the cs(Sec-Fetch-Site) and cs(Sec-Fetch-Mode) headers."
+detection:
+  selection_chat_completion:
+    cs-method: POST
+    cs-uri-stem|contains: /api/chat/completions
+  condition: selection_chat_completion
+level: informational
+tags:
+- attack.t1059
+---
 title: Open WebUI chat listener -- T1059 non-same-origin postMessage triggers submitPrompt() in victim session
 id: b68d99aa-5819-40e4-80bb-62191e4f98ac
 status: experimental
@@ -18,13 +59,11 @@ description: |
   tool execution under the victim's own privileges, entirely without
   their consent or awareness.
 
-  Detection logic flags a `POST /api/chat/completions` or
-  `POST /api/v1/chats/new` request whose Referer/Origin header is ABSENT
-  or does not match the Open WebUI deployment's own origin, combined with
-  timing consistent with a `postMessage`-triggered auto-submission rather
-  than direct user interaction -- since the vulnerable listener has no
-  origin gate, any successful cross-origin trigger reaches these
-  endpoints as if it were a same-origin request.
+  Detection logic looks for the sequence the advisory's proof of concept
+  produces: another site opens Open WebUI, and the same client submits a prompt
+  within a minute. The requests the injected prompt triggers come from the Open
+  WebUI page itself, so their Referer and Origin look normal. An attack that
+  frames the application inside another page produces the same first request.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD, describing the researcher's own cross-origin
@@ -34,34 +73,24 @@ references:
 - https://attack.mitre.org/techniques/T1059/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-logsource:
-  category: proxy
-detection:
-  selection_chat_action_endpoints:
-    cs-uri-stem|contains:
-    - /api/v1/chats/new
-    - /api/chat/completions
-  selection_missing_or_foreign_origin:
-    cs(Referer): null
-  condition: selection_chat_action_endpoints and selection_missing_or_foreign_origin
+correlation:
+  type: temporal_ordered
+  rules:
+  - open_webui_cross_site_navigation_base
+  - open_webui_chat_completion_base
+  group-by:
+  - c-ip
+  timespan: 1m
 falsepositives:
-- A deployment already upgraded to 0.9.6+, where the chat listener
-  validates the sending window's origin before acting on
-  `input:prompt`/`action:submit` messages -- a matching cross-origin
-  trigger on a fixed deployment would be silently ignored, never
-  reaching these endpoints
-- A legitimate API client, mobile app, or browser extension that
-  genuinely omits a Referer header for unrelated reasons -- this rule
-  cannot distinguish that from a cross-origin `postMessage` trigger by
-  header absence alone; correlate with browser-tab/session context
-  (application-level logging) for higher confidence
-level: high
+- A user who follows a link from another site to Open WebUI and sends a prompt within a minute
+- A deployment already upgraded to 0.9.6, where the posted message is ignored
+level: medium
 tags:
 - attack.t1059
 - wrg.observed.cve.cve_2026_54007
 - wrg.observed.source.open_webui_ghsa_3vv5_8xxp_4f55
 - wrg.observed.vector.postmessage_missing_origin_check
 - wrg.observed.vector.cross_site_forced_model_execution
-- wrg.severity.high
+- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.execution

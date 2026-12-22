@@ -7,6 +7,7 @@ references:
 - https://attack.mitre.org/techniques/T1059/001/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-22'
 logsource:
   category: process_creation
   product: windows
@@ -28,6 +29,7 @@ detection:
   # gap (the T1027 template has the long_base64_blob selection; this
   # template does not, so the filter is the primary tradeoff knob).
   filter_legit_sccm_installer_encoded_ps:
+    ParentImage|endswith: \CcmExec.exe
     CommandLine|contains: ' -NoProfile -EncodedCommand '
   condition: selection_pwsh_encoded and not filter_legit_sccm_installer_encoded_ps
 falsepositives:

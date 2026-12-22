@@ -1,10 +1,9 @@
 <!--
 Companion detection note covering two LAPSUS$-labelled Sigma rules. The cited
 Microsoft report documents the actor's identity-centric access tradecraft, but
-does NOT establish either rule's Windows Security EventID selection or its
-correlation threshold. These remain test-tier review hypotheses, not actor
+does NOT establish either rule's log selection or correlation threshold. These remain test-tier review hypotheses, not actor
 attribution on a hit.
-- resources/examples/credential_access/observed_lapsus_t1556.yml
+- resources/examples/credential_access/observed_lapsus_t1621.yml
 - resources/examples/initial_access/observed_lapsus_t1199.yml
 Primary source: https://www.microsoft.com/en-us/security/blog/2022/03/22/dev-0537-criminal-actor-targeting-organizations-for-data-exfiltration-and-destruction/
 No exploit or PoC involved; defensive documentation only.
@@ -20,13 +19,13 @@ is not evidence that an individual Windows Security event identifies LAPSUS$.
 
 ## What the rules actually detect
 
-**`observed_lapsus_t1556.yml`** matches Windows Security event IDs 4670, 4738
-or 4720 whose `ObjectName` contains an MFA-related string, then its second
-document alerts when four such matches share an object name within one minute.
-This is a generic burst heuristic for suspicious identity-administration
-activity. The source describes MFA-prompt abuse, account recovery and help-desk
-password resets; it does not map those behaviours to these event IDs, object
-names or the four-per-minute threshold.
+**`observed_lapsus_t1621.yml`** matches Entra ID sign-in events whose MFA request failed
+(`ResultType` 500121) and alerts when one account has five within ten minutes.
+MITRE records that LAPSUS$ spammed users with MFA prompts (T1621); the result code
+and description follow the SigmaHQ rule "Multifactor Authentication Interrupted".
+The five-in-ten-minutes threshold is a starting value, not one taken from the
+source. An earlier T1556 version counted permission changes on objects named
+"MFA", which a prompt burst does not produce.
 
 **`observed_lapsus_t1199.yml`** matches a successful Kerberos Windows logon
 (4624, type 3 or 10) except a workstation beginning `INT-`. This is a generic
@@ -37,7 +36,7 @@ and vendor access using the supplied `INT-` filter.
 
 ## What the source supports — and what it does not
 
-The source supports treating unusual MFA administration, account-recovery
+The source supports treating repeated MFA prompts, account-recovery
 activity and third-party access as investigation context when other evidence
 already points to this actor. It does not supply a Windows capture, field
 mapping, baseline, threshold rationale or an actor-specific indicator for
@@ -51,7 +50,7 @@ real-environment tuning result exist.
 
 ## Triage guidance
 
-1. For MFA or account changes, identify the initiating identity, approval
+1. For MFA prompt bursts, identify the initiating identity, approval
    record, help-desk ticket and normal administration workflow before treating
    the event as suspicious.
 2. For remote logons, compare the account, source, device posture and expected
@@ -66,5 +65,5 @@ real-environment tuning result exist.
 Intelligence: DEV-0537 criminal actor targeting organizations for data
 exfiltration and destruction](https://www.microsoft.com/en-us/security/blog/2022/03/22/dev-0537-criminal-actor-targeting-organizations-for-data-exfiltration-and-destruction/),
 [MITRE ATT&CK: LAPSUS$](https://attack.mitre.org/groups/G1004/), [MITRE ATT&CK:
-T1556](https://attack.mitre.org/techniques/T1556/) and [MITRE ATT&CK:
+T1621](https://attack.mitre.org/techniques/T1621/) and [MITRE ATT&CK:
 T1199](https://attack.mitre.org/techniques/T1199/).*

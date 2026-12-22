@@ -10,6 +10,7 @@ date: '2026-05-21'
 logsource:
   product: blockchain
   category: transaction
+  definition: Replace <MIXER_ADDRESS> with the mixer contract addresses you track; as shipped the rule matches nothing.
 detection:
   selection:
     counterparty_address: <MIXER_ADDRESS>

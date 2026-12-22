@@ -1,4 +1,5 @@
 [
-  {"expect_match": true, "event": {"cs-uri-stem": "/api/v1/tools/id/tool123", "cs-uri-query": "source=true"}},
-  {"expect_match": false, "event": {"cs-uri-stem": "/api/v1/tools/id/tool123", "cs-uri-query": ""}}
+  {"expect_match": true, "event": {"cs-method": "GET", "cs-uri-stem": "/api/v1/tools/id/poctool"}},
+  {"expect_match": false, "event": {"cs-method": "POST", "cs-uri-stem": "/api/v1/tools/create"}},
+  {"expect_match": false, "event": {"cs-method": "GET", "cs-uri-stem": "/api/v1/tools/export"}}
 ]

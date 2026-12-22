@@ -1,3 +1,48 @@
+title: Open WebUI realtime auth -- sign-out (base)
+name: open_webui_signout_base
+id: 0a8d3f61-6b24-5e9c-9d17-c4b2a70e5f83
+description: A sign-out request; not an alert on its own.
+status: experimental
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-08-11'
+modified: '2026-12-22'
+logsource:
+  category: application
+  product: open_webui
+  definition: Needs Open WebUI request and Socket.IO connection records carrying the user id as user_id and a timestamp; match the two records on user_id.
+detection:
+  selection_signout_event:
+    Message|contains: /api/v1/auths/signout
+  condition: selection_signout_event
+level: informational
+tags:
+- attack.t1550
+---
+title: Open WebUI realtime auth -- realtime connection (base)
+name: open_webui_realtime_connect_base
+id: 7e42c9b5-1d08-5a3f-8b66-2f9e4c1a0d37
+description: A Socket.IO or terminal WebSocket connection; not an alert on its own.
+status: experimental
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-08-11'
+modified: '2026-12-22'
+logsource:
+  category: application
+  product: open_webui
+  definition: Needs Open WebUI request and Socket.IO connection records carrying the user id as user_id and a timestamp; match the two records on user_id.
+detection:
+  selection_realtime_connect_event:
+    Message|contains:
+    - socket.io
+    - user-join
+    - join-channels
+    - join-note
+    - terminal websocket
+  condition: selection_realtime_connect_event
+level: informational
+tags:
+- attack.t1550
+---
 title: Open WebUI realtime auth -- T1550 Redis-revoked JWT still authenticates Socket.IO and terminal WebSocket connections
 id: 4c5d6e7f-8091-4a23-bc3d-4e5f60718293
 status: experimental
@@ -23,11 +68,9 @@ description: |
   terminal WebSocket auth where terminal servers are configured. HTTP
   remains correctly protected throughout.
 
-  Detection logic flags a Socket.IO or terminal-WebSocket connection
-  authenticated with a JWT `jti` that a `POST /api/v1/auths/signout`
-  or OIDC back-channel logout event for the same `jti` preceded -- the
-  exact revoked-but-still-authenticating sequence this advisory
-  describes.
+  Detection logic flags a realtime connection by a user within an hour of
+  that user's sign-out. It is a two-event sequence; an earlier version
+  required both strings in one log line and could not fire.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD, citing the exact functions, source files, and a
@@ -39,37 +82,19 @@ references:
 - https://attack.mitre.org/techniques/T1550/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-logsource:
-  category: application
-  product: open_webui
-detection:
-  selection_signout_event:
-    Message|contains: /api/v1/auths/signout
-  selection_realtime_connect_event:
-    Message|contains:
-    - socket.io
-    - user-join
-    - join-channels
-    - join-note
-    - terminal websocket
-  condition: selection_signout_event and selection_realtime_connect_event
+modified: '2026-12-22'
+correlation:
+  type: temporal_ordered
+  rules:
+  - open_webui_signout_base
+  - open_webui_realtime_connect_base
+  group-by:
+  - user_id
+  timespan: 1h
 falsepositives:
-- A deployment already upgraded to v0.10.0+, where Socket.IO connect,
-  user-join, join-channels, join-note, and the terminal WebSocket
-  first-message auth all consult `is_token_revoked()` before accepting
-  a connection -- a matching revoked token on a fixed deployment is
-  rejected on the realtime path the same way HTTP already was
-- A deployment with no Redis configured -- per-token revocation is not
-  supported without Redis and sign-out does not invalidate JWTs by
-  design in that configuration, so there is nothing this rule can
-  detect there
-- Review for environment-specific tuning before
-  deployment; correlating a specific revoked `jti` with a subsequent
-  realtime connection using that same token requires application-level
-  logging most infrastructure log sources do not capture by default --
-  this rule flags the coarser signal of both event classes appearing
-  together
-level: high
+- The same user signing in again within the hour and opening a new realtime connection with the new token
+- A deployment already upgraded to v0.10.0 or later, where a revoked token is rejected
+level: medium
 tags:
 - attack.t1550
 - wrg.observed.cve.cve_2026_59219

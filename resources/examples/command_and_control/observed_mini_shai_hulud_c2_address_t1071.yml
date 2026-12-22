@@ -1,0 +1,32 @@
+title: Mini Shai-Hulud -- T1071 connection to the address t.m-kosche.com resolved to
+id: a46284f5-7e84-5400-9a1b-d4b920c3ce40
+status: experimental
+description: 'Detects a network connection to 185.95.159.32. This address is not an IOC in the cited source: it
+  is what t.m-kosche.com, the published C2 domain, resolved to when checked on 2026-09-30. The address behind a
+  domain can change, so treat a hit as a lead and confirm it against the DNS rule observed_mini_shai_hulud_npm_supply_chain_c2_t1071.'
+references:
+- https://attack.mitre.org/techniques/T1071/
+- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1041/
+- https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-12-22'
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_c2_address:
+    DestinationIp: 185.95.159.32
+  condition: selection_c2_address
+falsepositives:
+- Unrelated services later hosted on the same address
+- Threat-intel tooling or a sandbox contacting the indicator during analysis
+level: medium
+tags:
+- attack.t1071
+- attack.t1195.002
+- wrg.observed.campaign.mini_shai_hulud
+- wrg.observed.ioc.ip_185_95_159_32
+- wrg.severity.medium
+- wrg.observed
+- wrg.tactic.command_and_control

@@ -8,6 +8,7 @@ references:
 - https://attack.mitre.org/techniques/T1036/005/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-22'
 logsource:
   category: process_creation
   product: windows
@@ -25,6 +26,7 @@ detection:
     Image|startswith:
     - C:\Windows\System32\
     - C:\Windows\SysWOW64\
+    - C:\Windows\explorer.exe
   condition: selection_legit_name_anomalous_path and not filter_canonical_path
 falsepositives:
 - Portable applications run from a user profile or removable media by design

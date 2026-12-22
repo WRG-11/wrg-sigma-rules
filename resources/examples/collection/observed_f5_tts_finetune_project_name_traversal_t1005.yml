@@ -19,12 +19,9 @@ description: |
   exact directory before the patch, and raises
   `ValueError: invalid project_name: '/tmp/F5TTS_PWND_pinyin'` after it.
 
-  Detection logic flags a finetune-handler request whose `project_name`
-  value is an absolute path (starts with `/` or a Windows drive letter)
-  or contains a `..` traversal segment -- the two shapes the advisory's
-  own fix (`_safe_project_path()`, adding early rejection of absolute
-  paths, null bytes, and path separators, plus a `realpath()` containment
-  check) specifically targets.
+  Detection logic flags a Gradio call whose first argument, where the affected
+  handlers take the project name, is an absolute path or starts with `..`.
+  Traversal placed later in the name is not matched.
 
   Aggregated from 1 first-party vendor fix (SWivid/F5-TTS, via the merged
   PR quoting the vulnerable pattern, the ten affected call sites, and the
@@ -37,26 +34,23 @@ references:
 - https://attack.mitre.org/techniques/T1005/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
-  category: proxy
+  category: webserver
+  definition: "Apply to the F5-TTS finetune web application only, with a request log that records cs-body. Gradio sends handler arguments as a positional `data` array without parameter names."
 detection:
-  selection_finetune_endpoint:
-    cs-uri-query|contains: project_name
-  selection_absolute_or_traversal_project_name:
-    cs-uri-query|contains:
-    - 'project_name=/'
-    - 'project_name=%2F'
-    - 'project_name=..'
-    - 'project_name=C:'
-  condition: selection_finetune_endpoint and selection_absolute_or_traversal_project_name
+  selection_gradio_call:
+    cs-method: POST
+    cs-uri-stem|contains:
+    - /queue/join
+    - /run/
+    - /call/
+  selection_first_argument_leaves_base:
+    cs-body|re: '"data"\s*:\s*\[\s*"(/|\.\.|[A-Za-z]:)'
+  condition: selection_gradio_call and selection_first_argument_leaves_base
 falsepositives:
-- A deployment already upgraded to the version containing this fix, where
-  `_safe_project_path()` rejects absolute paths, null bytes, and path
-  separators before any file operation -- a matching request on a fixed
-  deployment raises a `ValueError` rather than creating the directory
-- A legitimate project name that happens to start with a character this
-  rule's substring match treats as path-like for unrelated reasons --
-  narrow in practice given the specific patterns matched
+- A deployment that contains the fix, which rejects these names
+- Another handler in the same application whose first argument is legitimately an absolute path
 level: high
 tags:
 - attack.t1005

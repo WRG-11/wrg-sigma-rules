@@ -9,6 +9,7 @@ references:
 - https://www.ransomware.live/group/blackwater
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-19'
+modified: '2026-12-22'
 logsource:
   product: windows
   service: security
@@ -16,13 +17,15 @@ detection:
   selection_remote_service:
     EventID: 4624
     LogonType: 10
-  filter_internal_source:
-    IpAddress|startswith:
-    - '10.'
-    - '172.'
-    - 192.168.
-    - '-'
-  condition: selection_remote_service and not filter_internal_source
+  filter_internal_range:
+    IpAddress|cidr:
+    - '10.0.0.0/8'
+    - '172.16.0.0/12'
+    - '192.168.0.0/16'
+    - '127.0.0.0/8'
+  filter_no_source_address:
+    IpAddress: '-'
+  condition: selection_remote_service and not 1 of filter_*
 falsepositives:
 - 'an internal tuning cycle: aggregation (count() by IpAddress > 5 in 10m) dropped -- pySigma parses
   the pipe form but every real backend rejects it at conversion time (see T1567.001''s

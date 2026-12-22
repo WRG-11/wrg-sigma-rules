@@ -8,9 +8,10 @@ references:
 - https://attack.mitre.org/techniques/T1684/001/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-22'
 logsource:
   category: proxy
-  product: windows
+  definition: "Needs a TLS-inspecting proxy that records cs-body. It only sees profile preparation done from hosts you monitor; an actor building a persona on their own infrastructure leaves nothing in your logs."
 detection:
   selection_brand_persona_profile_edit:
     cs-host|contains:
@@ -26,9 +27,9 @@ detection:
     - /me/edit
     - /i/profile
     - /edit-profile
-    cs-uri-query|re: .*(displayName|bio|company|jobTitle|title)=.*(CEO|CFO|CTO|director|VP|founder|spokesperson|journalist|reporter|professor|researcher|analyst).*
+    cs-body|re: .*(displayName|bio|company|jobTitle|title)=.*(CEO|CFO|CTO|director|VP|founder|spokesperson|journalist|reporter|professor|researcher|analyst).*
   filter_corporate_brand_tooling:
-    cs-user-agent|contains:
+    c-useragent|contains:
     - BrandProtection
     - ExecutiveBranding
     - RecruiterAPI

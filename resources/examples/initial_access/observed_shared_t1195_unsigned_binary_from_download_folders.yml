@@ -42,7 +42,7 @@ references:
 - https://www.dataminr.com/resources/intel-brief/xpl0itrs-claims-rapidfort-breach/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2025-03-14'
-modified: '2026-09-30'
+modified: '2026-12-22'
 related:
 - id: c602c1d8-13aa-5b5c-a2e3-69632dbe2f45
   type: merged
@@ -53,17 +53,17 @@ related:
 - id: cc8b417f-0185-5026-98df-b99bfd056bed
   type: merged
 logsource:
-  category: process_creation
+  category: image_load
   product: windows
+  definition: 'Requires Sysmon ImageLoad (event 7); the default Sysmon configuration does not collect it.'
 detection:
   selection_unsigned_install:
-    Image|contains:
+    ImageLoaded|contains:
     - \AppData\Local\Temp\
     - \Downloads\
     - \Installers\
-    Image|endswith:
+    ImageLoaded|endswith:
     - .exe
-    - .msi
     - .dll
   filter_signed:
     Signed: 'true'

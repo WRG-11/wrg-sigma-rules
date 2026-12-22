@@ -6,9 +6,11 @@ description: Base event match for the DragonForce T1003 LSASS-access burst corre
   below -- a single LSASS memory read, on its own, is not the alert.
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-06-05'
+modified: '2026-12-22'
 logsource:
-  category: process_creation
+  category: process_access
   product: windows
+  definition: 'Requires Sysmon ProcessAccess (event 10) configured for lsass.exe; the default Sysmon configuration does not collect it.'
 detection:
   selection_lsass:
     TargetImage|endswith: \lsass.exe
@@ -41,6 +43,7 @@ references:
 - https://www.ransomware.live/id/UkVIQS1BQ1RJVkBkcmFnb25mb3JjZQ==
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-06-05'
+modified: '2026-12-22'
 correlation:
   type: event_count
   rules:

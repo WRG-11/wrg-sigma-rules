@@ -8,8 +8,9 @@ references:
 - https://attack.mitre.org/techniques/T1027/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-22'
 logsource:
-  category: file_event
+  category: process_creation
   product: windows
 detection:
   selection_encoded_powershell:
@@ -22,7 +23,7 @@ detection:
     - ' -e '
   selection_long_base64_blob:
     CommandLine|re: '[A-Za-z0-9+/]{200,}={0,2}'
-  # Filter added to match observed_alphv_t1027_obfuscation.
+  # Filter added to match observed_shared_t1027_encoded_powershell_or_long_base64_blob.
   # Legit SCCM / installer / management-context
   # PowerShell uses the `-NoProfile -EncodedCommand <short payload>`
   # combination for system-context execution; the selection_* blocks
@@ -34,6 +35,7 @@ detection:
   # selection_long_base64_blob (200+ char payload) from the filter
   # closes that gap.
   filter_legit_sccm_installer_encoded_ps:
+    ParentImage|endswith: \CcmExec.exe
     CommandLine|contains: ' -NoProfile -EncodedCommand '
   condition: (selection_encoded_powershell or selection_long_base64_blob) and not filter_legit_sccm_installer_encoded_ps
 falsepositives:

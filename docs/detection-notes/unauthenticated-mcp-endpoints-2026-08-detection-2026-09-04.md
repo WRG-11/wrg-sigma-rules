@@ -29,9 +29,9 @@ None of these three is "forgot to add auth." One is a secure default that wasn't
 
 Each rule targets its vendor's specific protocol shape, since the three are not interchangeable:
 
-- **mcp-pinot (proxy logsource):** a request to port 8080 naming a mutation tool (`create_schema`, `update_schema`, `create_table_config`, `update_table_config`) with no `Authorization` header.
-- **Ruflo (proxy logsource):** a `POST` to `/mcp` or `/mcp/` whose query names `terminal_execute`, with no `Authorization` header — the MCP protocol's own `tools/call` envelope is the discriminator here, the first rule in this corpus targeting the MCP request shape itself rather than a downstream OS-level effect.
-- **Network-AI (proxy logsource):** a `tools/call` request naming a privileged tool (`config_set`, `agent_spawn`, `blackboard_write`, `token_*`) whose query shows an explicitly empty `"secret":""` field — deliberately narrower than "no secret field at all," since for this specific bug, "credential absent" and "credential present but wrong" are not equivalent signals.
+- **mcp-pinot (webserver logsource):** a request to port 8080 naming a mutation tool (`create_schema`, `update_schema`, `create_table_config`, `update_table_config`) with no `Authorization` header.
+- **Ruflo (webserver logsource):** a `POST` to `/mcp` or `/mcp/` whose body names `terminal_execute`, with no `Authorization` header — the MCP protocol's own `tools/call` envelope is the discriminator here, the first rule in this corpus targeting the MCP request shape itself rather than a downstream OS-level effect.
+- **Network-AI (webserver logsource):** a `tools/call` request naming a privileged tool (`config_set`, `agent_spawn`, `blackboard_write`, `token_*`) whose query shows an explicitly empty `"secret":""` field — deliberately narrower than "no secret field at all," since for this specific bug, "credential absent" and "credential present but wrong" are not equivalent signals.
 
 ## Known limitations (per rule)
 

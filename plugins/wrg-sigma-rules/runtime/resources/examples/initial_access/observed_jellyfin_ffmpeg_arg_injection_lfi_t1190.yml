@@ -42,9 +42,9 @@ references:
 author: WinstonRedGuard -- sigma plugin observed rules (derived from public CVE disclosure + source diff)
 date: '2026-06-07'
 tags:
-  - attack.initial_access
+  - attack.initial-access
   - attack.t1190
-  - cve.2026.35033
+  - cve.2026-35033
   - wrg.observed.cve.cve_2026_35033_jellyfin_ffmpeg_arg_injection
   - wrg.observed.vector.ffmpeg_argument_injection_drawtext_textfile_lfi
   - wrg.observed.source.jellyfin_advisory_ghsa_jh22_fw8w_2v9x

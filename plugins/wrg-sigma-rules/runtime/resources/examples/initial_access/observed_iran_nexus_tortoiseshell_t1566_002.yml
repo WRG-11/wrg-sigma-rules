@@ -11,9 +11,9 @@ references:
 - https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2021-07-08'
+modified: '2026-12-22'
 logsource:
   category: email
-  product: windows
 detection:
   selection_phish_link_indicator:
     Subject|contains:
@@ -29,7 +29,7 @@ detection:
     - /secure/
     - /confirm/
     - /update-info/
-    - /auth/login?next=
+    - /auth/login\?next=
   filter_known_safe_workflow:
     Sender|endswith:
     - '@docusign.net'
