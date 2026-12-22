@@ -27,6 +27,7 @@ before upgrading.
 - The T1078 logon rules excluded RDP sessions by accounts starting with
   `admin_`, which is what a stolen administrator account looks like. The
   exclusion is removed; expect hits from planned maintenance.
+- The T1021.001 RDP template carried the same `admin_` exclusion. Removed.
 - Rules selected fields their log source never emits. Moved to the log source
   that has them: `process_creation` (T1005 and T1027 `file_event` rules, the
   `email` and `webserver` rules that read `Image`), `process_access` (LSASS
