@@ -24,7 +24,7 @@
     }
   },
   {
-    "expect_match": false,
+    "expect_match": true,
     "event": {
       "EventID": 4624,
       "LogonType": 10,

@@ -40,8 +40,7 @@ detection:
     LogonType: 10
   condition: selection_rdp
 falsepositives:
-- Authorized IT-admin interactive RDP sessions for routine maintenance (see the T1078 rule's
-  filter_legit_admin_interactive_rdp for the same distinction applied to logon-burst detection)
+- Authorized IT-admin interactive RDP sessions for routine maintenance
 - Authorized IT-admin or helpdesk interactive RDP sessions for routine remote support
 level: low
 tags:

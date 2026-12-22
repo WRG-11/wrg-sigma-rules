@@ -7,7 +7,7 @@ description: Base event match for the shared rule 'Burst of Network or RDP Logon
   and the actor list.
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2025-03-14'
-modified: '2026-09-30'
+modified: '2026-12-22'
 related:
 - id: 541c9329-ea0d-5f4a-b8e2-5499a8402f15
   type: merged
@@ -28,30 +28,7 @@ detection:
     - 10
   filter_service_accounts:
     TargetUserName|startswith: svc_
-  # false-positive fix (first tuning cycle): legitimate admin
-  # interactive RDP (LogonType 10) tripped the rule). Authorized
-  # admin operators routinely access servers via RDP for maintenance;
-  # the rule fired on legit_rdp_logon (admin_dave / LogonType 10).
-  #
-  # Narrow exclusion (chosen over a broader filter):
-  # exclude interactive RDP (LogonType 10) by admin-prefixed accounts.
-  # Filter requires BOTH conditions (selection-shape: multi-clause
-  # within one filter block = AND).
-  #
-  # A logon built from selection_logon's first values (EventID=4624,
-  # LogonType=3, no TargetUserName) does NOT match LogonType=10, so the
-  # filter does not suppress the rule's basic positive case.
-  #
-  # Known tradeoff: the filter is a SINGLE-EVENT precision narrow. The
-  # lapsus actor signature is multi-host admin-credential reuse within
-  # a short window -- proper detection requires correlation (count()
-  # by account across hosts over time). The correlation below counts
-  # events per account but does not require distinct hosts; the filter
-  # only keeps benign admin RDP logons out of that count.
-  filter_legit_admin_interactive_rdp:
-    LogonType: 10
-    TargetUserName|startswith: admin_
-  condition: selection_logon and not filter_service_accounts and not filter_legit_admin_interactive_rdp
+  condition: selection_logon and not filter_service_accounts
 level: informational
 tags:
 - attack.t1078
@@ -122,6 +99,8 @@ correlation:
 falsepositives:
 - Approved vendor remote access, software supply-chain deployment, or account onboarding can
   produce the same access telemetry.
+- An administrator working through several servers over RDP can pass the threshold; tune
+  by source address, not by account name.
 level: medium
 tags:
 - attack.initial-access
