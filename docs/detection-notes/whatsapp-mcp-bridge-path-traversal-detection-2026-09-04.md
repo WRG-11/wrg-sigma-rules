@@ -25,8 +25,8 @@ Correlate with the response status code where your log source captures it — a 
 
 ## What to do right now
 
-1. **Upgrade to whatsapp-mcp 0.2.1 or later.**
-2. This bug is a useful general reminder: a `127.0.0.1`-bound service is not automatically safe from remote reach — a missing Host-header check turns a "local-only" bind into something a malicious webpage can trigger via DNS rebinding. If you run any local bridge/agent service bound to loopback, verify it validates the Host header, not just the bind address.
+1. Upgrade to whatsapp-mcp 0.2.1 or later.
+2. This bug is a useful general reminder: a `127.0.0.1`-bound service is not automatically safe from remote reach; a missing Host-header check turns a "local-only" bind into something a malicious webpage can trigger via DNS rebinding. If you run any local bridge/agent service bound to loopback, verify it validates the Host header, not just the bind address.
 3. Deploy the rule on a request log of the bridge that records bodies. The bridge listens on loopback, so a network proxy does not see these requests; a reverse proxy placed in front of it does.
 
 ---

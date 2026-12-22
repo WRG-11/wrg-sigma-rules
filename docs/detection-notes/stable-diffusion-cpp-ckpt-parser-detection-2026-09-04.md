@@ -7,7 +7,7 @@ Advisory sources: GHSA-v37x-jwp7-mcvc / GHSA-2c29-5hxg-fv9g, both fetched via
 Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
 -->
 
-# Detecting stable-diffusion.cpp .ckpt Parser Bugs (CVSS 5.5-7.8)
+# Detecting stable-diffusion.cpp .ckpt parser bugs
 
 Two memory-corruption bugs and one out-of-bounds read (CVE-2026-47748) in the same
 pickle `.ckpt` parser, fixed in the same commit. One rule covers all three.
@@ -22,7 +22,7 @@ Both live in `src/model.cpp`'s pickle parser and were disclosed together, fixed 
 
 ## The detection signal
 
-**process_creation logsource:** `sd`, `sd-cli` or `sd-server` started with a `.ckpt`
+process_creation logsource: `sd`, `sd-cli` or `sd-server` started with a `.ckpt`
 path on its command line. All three defects are reached by loading a crafted file,
 and which opcode handler is reached is decided by bytes inside it, which a process
 log cannot see. Three earlier rules looked for this in file-creation events, which
@@ -37,9 +37,9 @@ another program. The advisory's recommended mitigation, `.safetensors` instead o
 
 ## What to do right now
 
-1. **Upgrade past `master-584-0a7ae07`** — all three are fixed in the same commit.
-2. **Prefer `.safetensors` over `.ckpt`** wherever your workflow allows it — this is the advisory's own recommended workaround and eliminates the entire pickle-parsing attack surface these two bugs (and any future ones in the same parser) share, rather than patching one opcode handler at a time.
-3. If you must load untrusted `.ckpt` files pre-upgrade, do so in an isolated/sandboxed process — the advisory notes code-execution potential depending on heap layout, not merely a crash.
+1. Upgrade past `master-584-0a7ae07`: all three are fixed in the same commit.
+2. Prefer `.safetensors` over `.ckpt` wherever your workflow allows it: this is the advisory's own recommended workaround and eliminates the entire pickle-parsing attack surface these two bugs (and any future ones in the same parser) share, rather than patching one opcode handler at a time.
+3. If you must load untrusted `.ckpt` files pre-upgrade, do so in an isolated/sandboxed process: the advisory notes code-execution potential depending on heap layout, not merely a crash.
 4. Deploy the rule against process-creation telemetry on any host running stable-diffusion.cpp.
 
 ---

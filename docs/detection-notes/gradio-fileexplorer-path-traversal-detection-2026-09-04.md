@@ -28,7 +28,7 @@ The rule needs request bodies. It names only common system directories for the a
 
 ## What to do right now
 
-1. **Upgrade to Gradio 6.16.0 or later**, where `FileExplorer.preprocess()` routes through the same `_safe_join()` helper `ls()` already used, rejecting out-of-root paths with `InvalidPathError`.
+1. Upgrade to Gradio 6.16.0 or later, where `FileExplorer.preprocess()` routes through the same `_safe_join()` helper `ls()` already used, rejecting out-of-root paths with `InvalidPathError`.
 2. If you cannot upgrade immediately and use `FileExplorer` in any app without `auth=` configured, add authentication in front of the app or audit whether the component's callback needs to be reachable at all without it.
 3. Deploy the rule on a request log, with bodies, of any Gradio app that uses `FileExplorer`.
 

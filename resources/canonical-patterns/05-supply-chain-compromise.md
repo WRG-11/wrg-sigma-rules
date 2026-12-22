@@ -4,7 +4,7 @@
 (Compromise Software Dependencies), T1195.002 (Compromise Software
 Supply Chain), T1583 (Acquire Infrastructure), T1583.006 (Web Services).
 
-**Detection type**: `image_load` and `process_creation`. The technique is
+Detection type: `image_load` and `process_creation`. The technique is
 cross-platform; the two shapes below are written for Windows telemetry.
 
 ## What it detects
@@ -62,16 +62,16 @@ detection:
 
 ## Why it works
 
-- **Unsigned load selection** catches unsigned executables and libraries
+- Unsigned load selection catches unsigned executables and libraries
   loaded from temp, downloads and installers paths. The `Signed` filter
   excludes signed ones. Process-creation events carry no signature field,
   which is why this shape reads image loads.
-- **Package install script selection** catches NPM / pip / gem /
+- Package install script selection catches NPM / pip / gem /
   cargo install-time scripts -- the most common supply chain attack
   vector circa 2022-2026. The `ParentImage` filter ensures the rule
   fires only on script execution under package manager parents, not
   on developer-written scripts that happen to share names.
-- **No registry filter**: process events carry no destination host, so
+- No registry filter: process events carry no destination host, so
   limiting the rule to unexpected registries needs a proxy log and a
   correlation; the shapes above do not attempt it.
 

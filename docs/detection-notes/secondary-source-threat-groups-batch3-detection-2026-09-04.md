@@ -17,7 +17,7 @@ The last four rules in this corpus's secondary-source actor cluster (see batch 1
 
 ## What each rule actually detects
 
-**1. LAPSUS$ — the shared remote-logon rule (T1078), with a real named incident behind the tag.** LAPSUS$ is a MITRE-catalogued group (`G1004`); its references include the 2022 Vodafone Portugal cyberattack (BleepingComputer). The link to LAPSUS$ is weaker than the incident itself: Security Boulevard reports that LAPSUS$ admitted responsibility on its Telegram channel on 24 February 2022, while The Portugal News reported the same day that the group had not yet claimed the attack, so treat the attribution as an actor self-claim. LAPSUS$ had its own file with the same selection under `category: authentication`, which is not a Sigma log source; it is now a tag on `observed_shared_t1078_network_or_rdp_logon.yml`. That rule matches every network or RDP logon outside the `svc_`/`admin_` prefixes, so it is `level: low`.
+1. LAPSUS$: the shared remote-logon rule (T1078), with a real named incident behind the tag. LAPSUS$ is a MITRE-catalogued group (`G1004`); its references include the 2022 Vodafone Portugal cyberattack (BleepingComputer). The link to LAPSUS$ is weaker than the incident itself: Security Boulevard reports that LAPSUS$ admitted responsibility on its Telegram channel on 24 February 2022, while The Portugal News reported the same day that the group had not yet claimed the attack, so treat the attribution as an actor self-claim. LAPSUS$ had its own file with the same selection under `category: authentication`, which is not a Sigma log source; it is now a tag on `observed_shared_t1078_network_or_rdp_logon.yml`. That rule matches every network or RDP logon outside the `svc_`/`admin_` prefixes, so it is `level: low`.
 
 **2 & 3. NightSpire and Nova — BYTE-IDENTICAL webshell-spawn detection logic to KillSec's (T1190).** KillSec's rule (batch 2) and these two had the exact same `detection:` block, and since 2026-09-30 they are one rule, `observed_shared_t1190_web_server_spawns_shell.yml`, with Cl0p, Play and Rhysida as well: a shell process (`cmd.exe`/`powershell.exe`/`bash`/`sh`) spawned from a webserver worker process (`w3wp.exe`/`httpd.exe`/`nginx.exe`). NightSpire is documented (socradar, Picus Security, Barracuda) as an active 2026 ransomware group; Nova is documented (Xcitium, Cyjax) as a rebrand of the earlier RALord RaaS operation. Nothing in the detection LOGIC distinguishes one actor from another — before the merge the only differences between their files were the `tags:` actor label and the `falsepositives:` prose, not the detection mechanism.
 
@@ -25,13 +25,13 @@ The last four rules in this corpus's secondary-source actor cluster (see batch 1
 
 ## The detection signals
 
-- **#1 (windows/security):** `EventID` 4624 or 4625 with `LogonType` 3 or 10, excluding `svc_`-prefixed and RDP-via-`admin_`-prefixed accounts.
-- **#2, #3 (process_creation):** identical — `ParentImage` ending in a webserver worker binary, `Image` ending in a shell binary.
-- **#4 (process_creation):** `Image` under a Temp/Downloads/Installers path, ending in `.exe`/`.msi`/`.dll`, excluding anything with `Signed: true`.
+- #1 (windows/security): `EventID` 4624 or 4625 with `LogonType` 3 or 10, excluding `svc_`-prefixed and RDP-via-`admin_`-prefixed accounts.
+- #2, #3 (process_creation): identical; `ParentImage` ending in a webserver worker binary, `Image` ending in a shell binary.
+- #4 (process_creation): `Image` under a Temp/Downloads/Installers path, ending in `.exe`/`.msi`/`.dll`, excluding anything with `Signed: true`.
 
 ## Known limitations (per rule)
 
-**#1** is one event per logon: a single-event precision narrow standing in for the correlation rule the actor's actual multi-host-credential-reuse signature requires (per the rule's own inline authoring comments). LAPSUS$'s stronger sourcing (a real confirmed incident) does not change the detection logic's limitation — it changes only how much weight to put on the ACTOR label when a hit does occur.
+#1 is one event per logon: a single-event precision narrow standing in for the correlation rule the actor's actual multi-host-credential-reuse signature requires (per the rule's own inline authoring comments). LAPSUS$'s stronger sourcing (a real confirmed incident) does not change the detection logic's limitation: it changes only how much weight to put on the ACTOR label when a hit does occur.
 
 **#2, #3** cannot distinguish a legitimate WAF/APM/monitoring agent's diagnostic shell, or scheduled maintenance scripts, from actual webshell exploitation — same limitation documented for KillSec in batch 2. Because THREE actor-labeled rules in this corpus share this identical pattern byte-for-byte, treat the actor attribution on any hit as essentially unsupported by the rule's own logic; the entry vector that let a process reach the webserver worker is where real actor-specific evidence would live, not the webshell-spawn signal itself.
 

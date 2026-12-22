@@ -24,8 +24,8 @@ The rule needs request bodies and should be applied to the finetune application 
 
 ## What to do right now
 
-1. **Upgrade to the version containing PR #1294's fix** (the PR doesn't state a specific release version — verify against the commit `2f53ded68e5f69e248ceb200a51ef4d1dc647936` directly if you need to confirm your installed version).
-2. If you cannot upgrade immediately, restrict who can reach the finetune Gradio interface at all — this endpoint accepts unauthenticated requests by default, and the vulnerability requires no special privilege beyond reaching it.
+1. Upgrade to the version containing PR #1294's fix (the PR doesn't state a specific release version: verify against the commit `2f53ded68e5f69e248ceb200a51ef4d1dc647936` directly if you need to confirm your installed version).
+2. If you cannot upgrade immediately, restrict who can reach the finetune Gradio interface at all: this endpoint accepts unauthenticated requests by default, and the vulnerability requires no special privilege beyond reaching it.
 3. Deploy the rule on a request log of the finetune application that records bodies.
 
 ---

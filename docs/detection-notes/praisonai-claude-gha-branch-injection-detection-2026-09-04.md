@@ -28,8 +28,8 @@ Injected shell built-ins, such as a redirect into `$GITHUB_PATH`, start no proce
 
 ## What to do right now
 
-1. **Upgrade to PraisonAI 4.6.40 or later.** The fix both quotes the branch-name interpolation and gates the `@claude` trigger on commenter authorization.
-2. If you maintain any similar custom CI workflow that interpolates a PR-controlled branch name (or any other attacker-influenceable git ref) into a shell command without quoting, treat this as a template for the same bug class — check for it directly rather than assuming it's PraisonAI-specific.
+1. Upgrade to PraisonAI 4.6.40 or later. The fix both quotes the branch-name interpolation and gates the `@claude` trigger on commenter authorization.
+2. If you maintain any similar custom CI workflow that interpolates a PR-controlled branch name (or any other attacker-influenceable git ref) into a shell command without quoting, treat this as a template for the same bug class: check for it directly rather than assuming it's PraisonAI-specific.
 3. Audit which permissions your `@claude`-triggered (or similarly comment-triggered) CI jobs actually need; `id-token: write` alongside three other write scopes is a large blast radius for a job reachable by an unvetted commenter.
 4. Deploy the rule on process-creation telemetry of the runner that runs this workflow.
 

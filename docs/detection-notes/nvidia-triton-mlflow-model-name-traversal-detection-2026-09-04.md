@@ -24,7 +24,7 @@ Deployments made from Python code leave no such command line. On a release that 
 
 ## What to do right now
 
-1. **Upgrade to Triton Server r26.03 or later.** NVIDIA's bulletin lists 0.0-26.02 as affected and 26.03 as fixed.
+1. Upgrade to Triton Server r26.03 or later. NVIDIA's bulletin lists 0.0-26.02 as affected and 26.03 as fixed.
 2. If you cannot upgrade immediately, restrict who can run deployments with the plugin and against which model repository.
 3. Deploy the rule on process-creation telemetry of the hosts that run these deployments.
 

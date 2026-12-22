@@ -32,20 +32,20 @@ All four repeat a lesson this corpus's earlier Open WebUI access-control note al
 
 ## The detection signals
 
-- **#1 (application logsource):** a chat-completions request whose `image_url.url` value matches a bare-identifier shape (not `http(s)://` or `data:image/`) — the specific ambiguity the vulnerable parsing exploited.
-- **#2 (webserver logsource):** a GET of `/api/v1/tools/`, `/list` or `/id/<id>`. The leaked field is in the response, which these logs do not hold.
-- **#3 (application logsource):** an inline knowledge attachment reference lacking an `authorized: true` marker in application logs (illustrative field name, see limitation).
-- **#4 (webserver logsource):** a `/cache/` request path that still contains a `..` segment, plain or percent-encoded.
+- #1 (application logsource): a chat-completions request whose `image_url.url` value matches a bare-identifier shape (not `http(s)://` or `data:image/`), the specific ambiguity the vulnerable parsing exploited.
+- #2 (webserver logsource): a GET of `/api/v1/tools/`, `/list` or `/id/<id>`. The leaked field is in the response, which these logs do not hold.
+- #3 (application logsource): an inline knowledge attachment reference lacking an `authorized: true` marker in application logs (illustrative field name, see limitation).
+- #4 (webserver logsource): a `/cache/` request path that still contains a `..` segment, plain or percent-encoded.
 
 ## Known limitations (per rule)
 
 **#1** cannot distinguish a legitimate use of `image_url.url` pointing to the caller's OWN file from a foreign-file attempt by request shape alone — both submit a bare file-id-shaped string; correlate the referenced file's actual owner against the requesting user.
 
-**#2** lists every read of the affected endpoints, so it is `level: low`; only the response shows whether source was disclosed.
+#2 lists every read of the affected endpoints, so it is `level: low`; only the response shows whether source was disclosed.
 
 **#3**'s log-field marker is illustrative (approximating what a hardened build's access-check logging might record), not a quote from the advisory — adapt to your actual application logs before relying on it.
 
-**#4** needs the request path as received. Browsers and many proxies normalise `..` before the server sees it, which is also why exploitation needs a raw client.
+#4 needs the request path as received. Browsers and many proxies normalise `..` before the server sees it, which is also why exploitation needs a raw client.
 
 All four: on a deployment upgraded past its fix, a matching event reflects rejected/inert behavior rather than confirmed exploitation.
 

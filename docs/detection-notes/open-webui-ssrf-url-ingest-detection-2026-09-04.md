@@ -28,20 +28,20 @@ All three SSRF guards are real, working code — none of these is "no validation
 
 ## The detection signals
 
-- **#1 and #2 (network-connection logsource):** a browser started by Playwright (its path contains `ms-playwright`) connects to a private, loopback or link-local address. A redirect and a script-issued sub-request both end in this connection, so one rule covers both. A web or proxy log in front of Open WebUI only sees the URL the user submitted.
-- **#3 (webserver logsource):** a POST to `/api/v1/retrieval/process/` whose body carries an address in the NAT64 well-known prefix `64:ff9b:`.
+- #1 and #2 (network-connection logsource): a browser started by Playwright (its path contains `ms-playwright`) connects to a private, loopback or link-local address. A redirect and a script-issued sub-request both end in this connection, so one rule covers both. A web or proxy log in front of Open WebUI only sees the URL the user submitted.
+- #3 (webserver logsource): a POST to `/api/v1/retrieval/process/` whose body carries an address in the NAT64 well-known prefix `64:ff9b:`.
 
 ## Known limitations (per rule)
 
-**#1 and #2** need network-connection events from the host or container that runs the browser, for example Sysmon for Linux. A loader that is meant to read internal pages, or Playwright tests against a local application on the same host, match too. Browsers installed outside an `ms-playwright` directory are not covered.
+#1 and #2 need network-connection events from the host or container that runs the browser, for example Sysmon for Linux. A loader that is meant to read internal pages, or Playwright tests against a local application on the same host, match too. Browsers installed outside an `ms-playwright` directory are not covered.
 
-**#3** needs request bodies in the log. It covers NAT64 only, not the other transition encodings the fix also rejects, and a deployment without a NAT64 gateway is not exposed.
+#3 needs request bodies in the log. It covers NAT64 only, not the other transition encodings the fix also rejects, and a deployment without a NAT64 gateway is not exposed.
 
 ## What to do right now
 
-1. **Upgrade**: #1 to Open WebUI 0.9.6+; #2 and #3 to 0.11.0+.
+1. Upgrade: #1 to Open WebUI 0.9.6+; #2 and #3 to 0.11.0+.
 2. If you maintain any URL/address validation logic of your own (in Open WebUI or elsewhere), run it through the three-question checklist above: redirect-survival, sub-request-scope, and encoding-unwrap completeness.
-3. If you cannot upgrade immediately and use `WEB_LOADER_ENGINE=playwright`, consider network-layer egress restriction from the Playwright loader's host to private/metadata ranges as a compensating control for #1 and #2 — it doesn't depend on the application-level check working correctly.
+3. If you cannot upgrade immediately and use `WEB_LOADER_ENGINE=playwright`, consider network-layer egress restriction from the Playwright loader's host to private/metadata ranges as a compensating control for #1 and #2: it doesn't depend on the application-level check working correctly.
 4. Deploy the two rules: the network-connection rule on the loader's host, the NAT64 rule on the Open WebUI request log.
 
 ---

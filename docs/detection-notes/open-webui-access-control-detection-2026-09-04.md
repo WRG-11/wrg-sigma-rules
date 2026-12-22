@@ -43,21 +43,21 @@ Six of these seven (all but #2, which is a sandbox-configuration bug) are the sa
 
 ## The detection signals
 
-- **#1 (application logsource):** a `file_id` attachment followed by a chat share, followed by a file-endpoint request against the same `file_id` from the sharing user.
-- **#2 (webserver logsource):** a GET of an HTML file through `/api/v1/terminals/<id>/files/serve/`, the path the preview iframe loads.
-- **#3 (webserver logsource):** a `POST` to `/oauth/<provider>/token/exchange` — every request is flagged, since access logs cannot inspect the token's issuing-client claim; correlate with OAuth audit logs.
-- **#4 (webserver logsource):** a `DELETE` to `/api/v1/folders/<id>` — every request is flagged; correlate the caller against the folder's actual owner.
-- **#5 (application logsource):** a chat-completions request whose body carries a `session_id` not matching the connection's own authenticated session.
-- **#6 (application logsource):** a model create/update/import request whose `meta.knowledge` references a `file_id` not owned by the requester.
-- **#7 (webserver logsource, correlation):** another site opens Open WebUI (`Sec-Fetch-Site: cross-site` navigation) and the same client posts to `/api/chat/completions` within a minute. The injected prompt is submitted by the Open WebUI page itself, so its `Referer` and `Origin` are the application's own.
+- #1 (application logsource): a `file_id` attachment followed by a chat share, followed by a file-endpoint request against the same `file_id` from the sharing user.
+- #2 (webserver logsource): a GET of an HTML file through `/api/v1/terminals/<id>/files/serve/`, the path the preview iframe loads.
+- #3 (webserver logsource): a `POST` to `/oauth/<provider>/token/exchange`; every request is flagged, since access logs cannot inspect the token's issuing-client claim; correlate with OAuth audit logs.
+- #4 (webserver logsource): a `DELETE` to `/api/v1/folders/<id>`; every request is flagged; correlate the caller against the folder's actual owner.
+- #5 (application logsource): a chat-completions request whose body carries a `session_id` not matching the connection's own authenticated session.
+- #6 (application logsource): a model create/update/import request whose `meta.knowledge` references a `file_id` not owned by the requester.
+- #7 (webserver logsource, correlation): another site opens Open WebUI (`Sec-Fetch-Site: cross-site` navigation) and the same client posts to `/api/chat/completions` within a minute. The injected prompt is submitted by the Open WebUI page itself, so its `Referer` and `Origin` are the application's own.
 
 ## Known limitations (shared pattern across most of these)
 
-**#3 and #4 flag every request to their endpoint** — access logs cannot inspect the token's issuer or the folder's owner. **#7** also matches a user who follows a link to Open WebUI and sends a prompt within a minute, and needs the `Sec-Fetch-*` headers in the log. All three need application-level audit logs for real confidence.
+#3 and #4 flag every request to their endpoint: access logs cannot inspect the token's issuer or the folder's owner. #7 also matches a user who follows a link to Open WebUI and sends a prompt within a minute, and needs the `Sec-Fetch-*` headers in the log. All three need application-level audit logs for real confidence.
 
 **#5 and #6** ship with illustrative log-field markers (`session_owner_match`, `file_owner_match`) that approximate what a hardened build's logging MIGHT record — the advisories document the vulnerable code path, not a captured production log line. Deploying either rule requires adapting it to your actual Open WebUI application logs first.
 
-**#2** lists every HTML preview, so it is `level: low`: the flaw is in the sandbox, not in a payload pattern a log can see.
+#2 lists every HTML preview, so it is `level: low`: the flaw is in the sandbox, not in a payload pattern a log can see.
 
 All seven: on a deployment upgraded past its fix, a matching event reflects rejected/inert behavior rather than successful exploitation.
 

@@ -32,11 +32,11 @@ Five unrelated vulnerabilities across five different projects, each distinct eno
 
 ## The detection signals
 
-- **#1 (process-creation logsource):** a shell process spawned as a child of `apos create`, whose command line shows a shell metacharacter following an `echo "` prefix.
-- **#2 (process-creation logsource):** a `kubectl` invocation carrying both `--server=` and `--insecure-skip-tls-verify` together — the specific combination that redirects AND disables verification.
-- **#3 (process-creation logsource):** `sd`, `sd-cli` or `sd-server` started with a `.ckpt` path on its command line. The same rule covers the two sibling parser bugs.
-- **#4 (application logsource):** an agent-update (`normalize_dsl`) event whose content contains HTML/script injection markup (`<script`, `<svg`, `onerror=`, etc.).
-- **#5 (webserver logsource):** a `/gradio_api/file=` request whose URL, written into the path, points at a loopback, private or link-local host.
+- #1 (process-creation logsource): a shell process spawned as a child of `apos create`, whose command line shows a shell metacharacter following an `echo "` prefix.
+- #2 (process-creation logsource): a `kubectl` invocation carrying both `--server=` and `--insecure-skip-tls-verify` together, the specific combination that redirects AND disables verification.
+- #3 (process-creation logsource): `sd`, `sd-cli` or `sd-server` started with a `.ckpt` path on its command line. The same rule covers the two sibling parser bugs.
+- #4 (application logsource): an agent-update (`normalize_dsl`) event whose content contains HTML/script injection markup (`<script`, `<svg`, `onerror=`, etc.).
+- #5 (webserver logsource): a `/gradio_api/file=` request whose URL, written into the path, points at a loopback, private or link-local host.
 
 ## Known limitations (per rule)
 
@@ -44,7 +44,7 @@ Five unrelated vulnerabilities across five different projects, each distinct eno
 
 **#2** requires both flags together as the discriminator; either alone (a legitimate use of `--insecure-skip-tls-verify` in a dev/test cluster, or a legitimate `--server=` override for multi-cluster tooling) is common and would be noisy alone.
 
-**#3** cannot tell a crafted model from a trusted one: the defect is inside the file, and the command line only shows that a `.ckpt` model was passed.
+#3 cannot tell a crafted model from a trusted one: the defect is inside the file, and the command line only shows that a `.ckpt` model was passed.
 
 **#4** cannot rule out a legitimate node name that happens to contain HTML-like text for unrelated documentation purposes — narrow in practice given the specific markup patterns matched.
 

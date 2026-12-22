@@ -266,7 +266,7 @@ rather than returning a bare parse error that reads as "your rule is broken".
 The Lucene-family targets (`elastic`, `kibana`, `wazuh`, `opensearch`) all
 share it: measured across the corpus, they convert <!-- METRIC:lucene_convert_count -->260<!-- /METRIC:lucene_convert_count --> of
 <!-- METRIC:sigma_rule_count -->294<!-- /METRIC:sigma_rule_count --> rules, and all four fail on exactly the same set: the
-<!-- METRIC:correlation_rule_count -->34<!-- /METRIC:correlation_rule_count --> correlation rules — and on nothing else. For Elastic, the
+<!-- METRIC:correlation_rule_count -->34<!-- /METRIC:correlation_rule_count --> correlation rules, and on nothing else. For Elastic, the
 correlation route is `esql` or `eql` from the same backend package.
 `splunk` and `esql` convert <!-- METRIC:splunk_esql_convert_count -->287<!-- /METRIC:splunk_esql_convert_count -->: every rule except the
 <!-- METRIC:temporal_ordered_rule_count -->7<!-- /METRIC:temporal_ordered_rule_count --> `temporal_ordered` correlations, which neither backend can

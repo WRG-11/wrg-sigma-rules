@@ -4,7 +4,7 @@
 (HTTP/HTTPS), T1572 (Protocol Tunneling), T1090 (Proxy), T1567
 (Exfiltration Over Web Service).
 
-**Detection type**: `network_connection`, `dns_query` and `proxy` logs.
+Detection type: `network_connection`, `dns_query` and `proxy` logs.
 
 ## What it detects
 
@@ -64,18 +64,18 @@ detection:
 
 ## Why it works
 
-- **C2 HTTP selection** ties outbound web traffic to specific high-risk
+- C2 HTTP selection ties outbound web traffic to specific high-risk
   processes (scripting interpreters + LOLBins). Most legitimate HTTPS
   traffic comes from browsers + signed apps; these processes are
   anomalous.
-- **DNS tunnel selection** uses a regex on QueryName to detect the
+- DNS tunnel selection uses a regex on QueryName to detect the
   long-subdomain pattern typical of DNS tunneling
   (`<base64-data>.attacker.tld`). The `>=32 chars` threshold filters
   out legitimate-but-long DNS labels.
-- **Lookalike domain selection** catches typosquatted brand domains
+- Lookalike domain selection catches typosquatted brand domains
   used in phishing + C2 hosting. Combine with parental process
   filter to reduce false positives.
-- **Aggregation** (not shown in the basic shape): add an `event_count`
+- Aggregation (not shown in the basic shape): add an `event_count`
   correlation grouped by `DestinationHostname`, for example more than 30
   in 30 minutes, to fire on beacon-like bursts rather than single
   connections.

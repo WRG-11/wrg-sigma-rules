@@ -19,7 +19,7 @@ is not evidence that an individual Windows Security event identifies LAPSUS$.
 
 ## What the rules actually detect
 
-**`observed_lapsus_t1621.yml`** matches Entra ID sign-in events whose MFA request failed
+`observed_lapsus_t1621.yml` matches Entra ID sign-in events whose MFA request failed
 (`ResultType` 500121) and alerts when one account has five within ten minutes.
 MITRE records that LAPSUS$ spammed users with MFA prompts (T1621); the result code
 and description follow the SigmaHQ rule "Multifactor Authentication Interrupted".

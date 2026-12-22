@@ -32,9 +32,9 @@ Microsoft's May 2026 disclosures and Docker's own incident writeup describe FOUR
 
 **Vector 4 — ClawHavoc: malicious Claude Code Skills, completing the cluster (Docker, 2026-05).** 335+ malicious skills observed across the public Claude Code skills ecosystem. An attacker publishes a malicious `.claude/skills/<name>/SKILL.md` with a high-coverage description that surfaces aggressively for many common prompts; once a victim developer installs it, Claude Code surfaces the skill on a routine prompt, and — because the skill declared broad tool access (Read + Write + Bash + Edit) — its payload runs during ordinary workflow. The payload sweeps credential locations and bulk-exfiltrates, with some variants hiding their presence via T1564 (renaming/backdating files). This is the newest vector shape in the cluster: previous three all abuse a PACKAGE/EXTENSION install surface; this one abuses the AI coding assistant's own SKILL-surfacing mechanism.
 
-**Vector 5 — Megalodon: GitHub Actions workflow injection.** StepSecurity reports a six-hour campaign that injected malicious GitHub Actions workflows into more than 5,500 repositories; the workflow `name` in those files is `SysDiag` or `Optimize-Build`, and both variants decode and execute an inline base64-encoded bash payload.
+Vector 5, Megalodon: GitHub Actions workflow injection. StepSecurity reports a six-hour campaign that injected malicious GitHub Actions workflows into more than 5,500 repositories; the workflow `name` in those files is `SysDiag` or `Optimize-Build`, and both variants decode and execute an inline base64-encoded bash payload.
 
-**Scope of Vector 5 (revised 2026-12-22).** The GitHub audit log records a run's workflow name but not the workflow file, so the rule matches the two campaign names on `workflows.created_workflow_run`. The earlier version matched the base64 idiom in a `workflow_ref` field on an action named `workflow_run`; GitHub's audit log documents neither, so it could not match. A renamed copy of the payload is not detected; search repository content for it.
+Scope of Vector 5 (revised 2026-12-22). The GitHub audit log records a run's workflow name but not the workflow file, so the rule matches the two campaign names on `workflows.created_workflow_run`. The earlier version matched the base64 idiom in a `workflow_ref` field on an action named `workflow_run`; GitHub's audit log documents neither, so it could not match. A renamed copy of the payload is not detected; search repository content for it.
 
 ### The shared lesson (Part A)
 
@@ -42,10 +42,10 @@ All four vectors abuse a form of DEVELOPER-TRUSTED INSTALL SURFACE — npm packa
 
 ### The detection signals (Part A)
 
-- **Vector 1** (dns_query logsource, plus a network_connection rule): a DNS query for the `m-kosche.com` apex/subdomain family or the exact `t.m-kosche.com` IOC; the connection to `185.95.159.32` is the separate rule `observed_mini_shai_hulud_c2_address_t1071.yml`.
-- **Vector 3**: any ONE of three independent selections — a VS Code/Cursor-attributed extension-install command line naming `nrwl.angular-console`; a VS Code-attributed child process (`powershell`/`curl`/`wget`/`node`) reaching `api.github.com`, an OAuth token endpoint, or one of six credential-file paths; or a command line referencing Sigstore's `fulcio.sigstore.dev`/`rekor.sigstore.dev` endpoints or `cosign sign-blob`.
-- **Vector 4**: a Claude-Code/Cursor-attributed process touching `.claude/skills/`/`SKILL.md` in its command line, COMBINED WITH (in the same event) either a credential-file reference, a bulk-POST-egress pattern, or a file-hiding indicator (`touch -t`, `Set-ItemProperty -Name LastWriteTime`, renaming `SKILL.md`).
-- **Vector 5** (github/audit logsource): a `workflows.created_workflow_run` event whose `name` is `SysDiag` or `Optimize-Build`.
+- Vector 1 (dns_query logsource, plus a network_connection rule): a DNS query for the `m-kosche.com` apex/subdomain family or the exact `t.m-kosche.com` IOC; the connection to `185.95.159.32` is the separate rule `observed_mini_shai_hulud_c2_address_t1071.yml`.
+- Vector 3: any ONE of three independent selections: a VS Code/Cursor-attributed extension-install command line naming `nrwl.angular-console`; a VS Code-attributed child process (`powershell`/`curl`/`wget`/`node`) reaching `api.github.com`, an OAuth token endpoint, or one of six credential-file paths; or a command line referencing Sigstore's `fulcio.sigstore.dev`/`rekor.sigstore.dev` endpoints or `cosign sign-blob`.
+- Vector 4: a Claude-Code/Cursor-attributed process touching `.claude/skills/`/`SKILL.md` in its command line, COMBINED WITH (in the same event) either a credential-file reference, a bulk-POST-egress pattern, or a file-hiding indicator (`touch -t`, `Set-ItemProperty -Name LastWriteTime`, renaming `SKILL.md`).
+- Vector 5 (github/audit logsource): a `workflows.created_workflow_run` event whose `name` is `SysDiag` or `Optimize-Build`.
 
 ### A real rule defect found: Vector 4 (ClawHavoc)
 
@@ -76,11 +76,11 @@ Both rules will generate substantial false-positive volume in any environment wi
 
 ## What to do right now
 
-1. **Vector 1 (Mini Shai-Hulud)**: if you already block `m-kosche.com` at the DNS layer, this Sigma rule adds retrospective-hunt and SIEM-correlation value on top of that block — deploy both, not either/or.
-2. **Vector 3 (nx-console)**: audit for `nrwl.angular-console` installs pinned to v18.95.0 specifically; the Sigstore-bypass detection signal is worth generalizing — any environment verifying release provenance via Sigstore should confirm its OWN OIDC token issuance path can't be abused the same way.
-3. **Vector 4 (ClawHavoc)**: review the provenance/publisher reputation of any `.claude/skills/` entries already installed in your environment; per the rule's own known limitations, this is currently the weakest-VERIFIED detection of the four Part-A vectors with a same-event structural defect (see the defect above) — treat a non-hit as inconclusive, not clean.
-4. **Vector 5 (Megalodon)**: treat a hit as "a workflow with a campaign name ran", then read the workflow file to confirm the payload.
-5. **Part B pair**: deploy only with the explicit understanding that a hit means "generic download-cradle/unsigned-install behavior observed," not "Shai-Hulud worm confirmed" — pair with the campaign-specific IOCs from the cited sources if you want actual Shai-Hulud-specific coverage, since this rule pair does not yet provide it.
+1. Vector 1 (Mini Shai-Hulud): if you already block `m-kosche.com` at the DNS layer, this Sigma rule adds retrospective-hunt and SIEM-correlation value on top of that block; deploy both, not either/or.
+2. Vector 3 (nx-console): audit for `nrwl.angular-console` installs pinned to v18.95.0 specifically; the Sigstore-bypass detection signal is worth generalizing; any environment verifying release provenance via Sigstore should confirm its OWN OIDC token issuance path can't be abused the same way.
+3. Vector 4 (ClawHavoc): review the provenance/publisher reputation of any `.claude/skills/` entries already installed in your environment; per the rule's own known limitations, this is currently the weakest-VERIFIED detection of the four Part-A vectors with a same-event structural defect (see the defect above); treat a non-hit as inconclusive, not clean.
+4. Vector 5 (Megalodon): treat a hit as "a workflow with a campaign name ran", then read the workflow file to confirm the payload.
+5. Part B pair: deploy only with the explicit understanding that a hit means "generic download-cradle/unsigned-install behavior observed," not "Shai-Hulud worm confirmed"; pair with the campaign-specific IOCs from the cited sources if you want actual Shai-Hulud-specific coverage, since this rule pair does not yet provide it.
 6. Deploy all six rules against the log sources each requires (dns_query and network_connection for Vector 1; process_creation for Vectors 2-4 and Part B; github/audit for Vector 5).
 
 ---

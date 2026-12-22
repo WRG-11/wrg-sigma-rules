@@ -119,7 +119,7 @@ before upgrading.
   variant of Megalodon, and a broker-and-replay chain attributed to TeamPCP.
 - The Hudson Rock figure is 331 of 978 GitHub usernames matching
   infostealer-infected computers, not a share of affected organisations.
-- Corrected the CVSS score of the Flowise CSVAgent advisory and noted the two
+- Corrected the severity score of the Flowise CSVAgent advisory and noted the two
   scores published for the GitLab MCP server advisory.
 - Replaced advisory and issue links that now return 404 with NVD records.
 - Logon rules that match every remote logon are `low`; the four-in-15-minutes

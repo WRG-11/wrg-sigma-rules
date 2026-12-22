@@ -5,7 +5,7 @@
 T1555 (Credentials from Password Stores), T1621 (Multi-Factor
 Authentication Request Generation).
 
-**Detection type**: `process_access`, `process_creation` and the Windows
+Detection type: `process_access`, `process_creation` and the Windows
 Security log.
 
 ## What it detects
@@ -64,28 +64,28 @@ detection:
 
 ## Why it works
 
-- **LSASS handle access selection** catches the canonical mimikatz /
+- LSASS handle access selection catches the canonical mimikatz /
   comsvcs.dll / built-in MiniDump flow. The three `GrantedAccess`
   values (`0x1010` / `0x1410` / `0x1438`) cover the documented
   process-access masks an attacker needs to dump LSASS memory.
-- **Hive save selection** catches `reg save` of the SAM, SECURITY and SYSTEM
+- Hive save selection catches `reg save` of the SAM, SECURITY and SYSTEM
   hives, the input that offline tools such as `secretsdump.py` read.
-- **Brute force selection** catches credential stuffing via the
+- Brute force selection catches credential stuffing via the
   EventID 4625 (failed logon) + LogonType filter (interactive, network
   and remote interactive). Turn the single events into an alert with an
   `event_count` correlation, for example more than 10 in 10 minutes per
   source address.
-- **Filter** excludes a named security product. Exclude only the AV/EDR
+- Filter excludes a named security product. Exclude only the AV/EDR
   binaries you run, and do not exclude dumping utilities such as
   `procdump.exe`: attackers use them for exactly this.
 
 ## False positives
 
-- **Endpoint security agents**: AV/EDR products legitimately access
+- Endpoint security agents: AV/EDR products legitimately access
   LSASS for memory scanning. Whitelist signed AV binaries by hash.
-- **Hive exports**: administrators and backup scripts also run `reg save`.
+- Hive exports: administrators and backup scripts also run `reg save`.
   Filter by the parent process of the known job.
-- **Password reset workflows**: high failed-logon counts can come
+- Password reset workflows: high failed-logon counts can come
   from misconfigured service accounts hitting password rotation.
   Filter by `TargetUserName|startswith: 'svc_'`.
 
@@ -99,12 +99,12 @@ detection:
 
 ## Specialisations
 
-- **Kerberoasting (T1558.003)**: pivot to TGS request volume + SPN
+- Kerberoasting (T1558.003): pivot to TGS request volume + SPN
   enumeration -- `EventID 4769` filtered by `TicketEncryptionType 0x17`.
-- **MFA prompt bombing (T1621)**: count failed MFA requests per account
+- MFA prompt bombing (T1621): count failed MFA requests per account
   in the identity provider's sign-in log (Entra ID `ResultType 500121`);
   Windows object-permission events do not record prompts.
-- **Browser password store extraction (T1555 sub-variant)**: replace
+- Browser password store extraction (T1555 sub-variant): replace
   LSASS selection with browser credential store file access --
   `\Google\Chrome\User Data\*\Login Data`, `\Mozilla\Firefox\Profiles\
   *\logins.json`, etc.

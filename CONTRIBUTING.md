@@ -70,7 +70,7 @@ Every rule:
 
 - [ ] Filed under `resources/examples/<tactic>/`
 - [ ] `observed_*` prefix for incident-specific rules, `template_*` for
-      canonical pattern templates — the prefix is a claim about provenance,
+      canonical pattern templates: the prefix is a claim about provenance,
       so do not label a generic pattern `observed_`
 - [ ] If the corpus already has a rule with the same `logsource`,
       `detection:` and `correlation:` for another actor, add your actor's
