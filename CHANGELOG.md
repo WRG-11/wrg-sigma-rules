@@ -96,7 +96,7 @@ before upgrading.
   creation, not proxy traffic.
 - Two Playwright SSRF rules are one `network_connection` rule on the loader's
   browser.
-- 23 rules about requests a server receives moved from `proxy` (a client's
+- 31 rules about requests a server receives moved from `proxy` (a client's
   outbound log) to `webserver`, with the webserver field names.
 - Process rules named `npm.cmd`, `.bat` or `.msi` as process images; a batch
   file runs inside `cmd.exe` and npm inside `node.exe`.
