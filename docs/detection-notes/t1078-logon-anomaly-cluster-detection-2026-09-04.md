@@ -15,7 +15,7 @@ Same shape as this corpus's other generic-template clusters (T1567, T1486, T1110
 
 ## The shared detection logic
 
-**Base rule** (`security` service logsource): `EventID` 4624 (successful logon) or 4625 (failed logon) with `LogonType` 3 (network) or 10 (RemoteInteractive/RDP), EXCLUDING service accounts (`TargetUserName` starting with `svc_`).
+Base rule (`security` service logsource): `EventID` 4624 (successful logon) or 4625 (failed logon) with `LogonType` 3 (network) or 10 (RemoteInteractive/RDP), EXCLUDING service accounts (`TargetUserName` starting with `svc_`).
 
 **Correlation rule**: the alert fires when the SAME `TargetUserName` produces 4+ of these events within a **15-minute window** — the same account logging on/failing to log on across this volume in this window, which the base rule's own filter comment (see below) frames as a cross-host credential-reuse signature.
 
@@ -37,13 +37,13 @@ Two things worth flagging about this comment, read plainly rather than edited in
 
 **The filter's own documented tradeoff (from the comment above)**: this is explicitly a single-event precision narrow, not the multi-host aggregation the underlying technique actually needs — the correlation groups by `TargetUserName` alone, which catches repeated logon activity for one account but does not distinguish "same account, same host, legitimately busy" from "same account, many DIFFERENT hosts, credential reuse" the way a host-aware correlation would. A legitimate account performing routine cross-application authentication (a service-desk operator touching several systems in sequence, a monitoring tool authenticating to multiple hosts) could cross the 4-in-15-minutes threshold.
 
-**The `svc_` prefix exclusion depends on a naming convention** — an environment whose service accounts do not use that prefix gets no benefit from the filter, and the rule will report ordinary service-account activity as anomalous.
+The `svc_` prefix exclusion depends on a naming convention: an environment whose service accounts do not use that prefix gets no benefit from the filter, and the rule will report ordinary service-account activity as anomalous.
 
 **All three actor attributions are borrowed from a shared template originally reasoned about for LAPSUS$'s specific tradecraft** (per the inline comment) — a hit does not indicate the SPECIFIC named actor any more than the T1110/T1071/T1567/T1486 clusters' shared signatures do; treat it as "cross-host credential-reuse-shaped activity for one account," not actor attribution.
 
 ## What to do with a hit
 
-1. Treat any hit as "one account authenticated (or failed to) an unusual number of times within 15 minutes" — investigate the account's actual activity across hosts before assuming compromise; this could be legitimate but unusual behavior (an admin doing a multi-server maintenance sweep) as easily as credential reuse.
+1. Treat any hit as "one account authenticated (or failed to) an unusual number of times within 15 minutes": investigate the account's actual activity across hosts before assuming compromise; this could be legitimate but unusual behavior (an admin doing a multi-server maintenance sweep) as easily as credential reuse.
 2. Verify that your service accounts use the `svc_` prefix before deploying; adjust the filter to your naming convention or expect the exclusion to do nothing.
 3. If your correlation engine supports it, extend this rule's grouping to include host/`ComputerName` diversity (not just `TargetUserName` volume) to get closer to the cross-host signature the filter's own comment says is the actual goal.
 4. Deploy the rule once against `security`-service Windows logon telemetry (EventID 4624/4625); the three actor tags sit on the one rule.

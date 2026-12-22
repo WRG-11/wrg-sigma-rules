@@ -30,7 +30,7 @@ Five distinct ransomware/RaaS operations, each with its own CISA #StopRansomware
 
 - **Cl0p, Play, Rhysida (one shared rule since 2026-09-30, `observed_shared_t1190_web_server_spawns_shell.yml`, with KillSec, NightSpire and Nova):** a process attributed to a webserver/app-server parent (`w3wp.exe`, `httpd.exe`, `nginx.exe`) spawning a shell/interpreter child (`cmd.exe`, `powershell.exe`, `bash`, `sh`) — the generic "web shell got a shell" pattern these three advisories all describe as part of each group's initial-access-to-execution chain, independent of which specific CVE or exposed application got them there.
 - **Akira, Anubis (one shared rule since 2026-09-30, `observed_shared_t1021_001_rdp_logon.yml`; see the separate Anubis note):** `EventID: 4624` + `LogonType: 10` (interactive/RDP logon) — flags ANY successful RDP logon, deliberately broad since the advisory's point is that Akira uses ordinary RDP, not a specific malicious binary.
-- **RansomHouse (shared with AuditTeam since 2026-09-30, `observed_shared_t1078_network_or_rdp_logon.yml`):** `EventID: 4624 or 4625` (successful OR failed logon) with `LogonType: 3 or 10` (network or RDP), narrowed by one exclusion filter for service accounts (`svc_` prefix). An exclusion for `admin_`-prefixed accounts on interactive RDP was removed on 2026-12-22: a stolen administrator account signing in over RDP looks exactly like the excluded event.
+- RansomHouse (shared with AuditTeam since 2026-09-30, `observed_shared_t1078_network_or_rdp_logon.yml`): `EventID: 4624 or 4625` (successful OR failed logon) with `LogonType: 3 or 10` (network or RDP), narrowed by one exclusion filter for service accounts (`svc_` prefix). An exclusion for `admin_`-prefixed accounts on interactive RDP was removed on 2026-12-22: a stolen administrator account signing in over RDP looks exactly like the excluded event.
 
 ## Known limitations (per rule)
 
@@ -38,7 +38,7 @@ Five distinct ransomware/RaaS operations, each with its own CISA #StopRansomware
 
 **Akira:** flags EVERY interactive RDP logon, not just malicious ones — this is intentionally broad (per the advisory's own framing that the technique itself, not a specific tool, is the signal) and requires correlation with account/host context (compare against the equivalent admin-exclusion filter this corpus's T1078 rule for RansomHouse already documents) before escalating.
 
-**RansomHouse:** a single event cannot separate one legitimate logon from credential reuse across hosts, so the rule also fires on authorized administrator RDP sessions. The correlation rule for this family counts logons per account and does not require distinct hosts.
+RansomHouse: a single event cannot separate one legitimate logon from credential reuse across hosts, so the rule also fires on authorized administrator RDP sessions. The correlation rule for this family counts logons per account and does not require distinct hosts.
 
 ## What to do right now
 
