@@ -87,7 +87,8 @@ detection:
   Filter by the parent process of the known job.
 - Password reset workflows: high failed-logon counts can come
   from misconfigured service accounts hitting password rotation.
-  Filter by `TargetUserName|startswith: 'svc_'`.
+  Tune by the source address or an exact account list; a name prefix such
+  as `svc_` would also hide a stolen or newly created account.
 
 ## Reference rules from corpus
 

@@ -28,6 +28,9 @@ before upgrading.
   `admin_`, which is what a stolen administrator account looks like. The
   exclusion is removed; expect hits from planned maintenance.
 - The T1021.001 RDP template carried the same `admin_` exclusion. Removed.
+- The T1078 logon rules also excluded accounts starting with `svc_`. A name
+  prefix is not proof of a service account, so that exclusion is removed too;
+  expect hits from scheduled service logons.
 - Rules selected fields their log source never emits. Moved to the log source
   that has them: `process_creation` (T1005 and T1027 `file_event` rules, the
   `email` and `webserver` rules that read `Image`), `process_access` (LSASS

@@ -20,10 +20,10 @@ detection:
     LogonType:
     - 3
     - 10
-  filter_service_accounts:
-    TargetUserName|startswith: svc_
-  condition: selection_logon and not filter_service_accounts
+  condition: selection_logon
 falsepositives:
+- Service accounts that sign in over the network on a schedule; tune by source address
+  or an exact account list, not by a name prefix
 - Authorized administrators opening RDP sessions (LogonType 10) for maintenance; tune
   by known jump hosts or source addresses, not by account name
 - Administrators working a planned maintenance window outside business hours

@@ -26,9 +26,7 @@ detection:
     LogonType:
     - 3
     - 10
-  filter_service_accounts:
-    TargetUserName|startswith: svc_
-  condition: selection_logon and not filter_service_accounts
+  condition: selection_logon
 level: informational
 tags:
 - attack.t1078
@@ -101,6 +99,8 @@ falsepositives:
   produce the same access telemetry.
 - An administrator working through several servers over RDP can pass the threshold; tune
   by source address, not by account name.
+- A service account repeating network logons passes the threshold easily; tune by source
+  address or an exact account list, not by a name prefix.
 level: medium
 tags:
 - attack.initial-access
