@@ -7,7 +7,7 @@ description: Base event match for the shared rule 'Burst of File Writes with Ran
   list.
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2023-02-23'
-modified: '2026-09-30'
+modified: '2026-12-23'
 related:
 - id: 46a96a47-1c5a-5f2d-9f52-193e805db153
   type: merged
@@ -37,7 +37,11 @@ detection:
     - .alphv
     - .akira
     - .clop
-  condition: selection_extension
+  # Tcl, which ships with Python, stores its character tables as .enc files.
+  filter_tcl_encodings:
+    TargetFilename|contains: \tcl8
+    TargetFilename|endswith: .enc
+  condition: selection_extension and not filter_tcl_encodings
 level: informational
 tags:
 - attack.t1486
@@ -74,7 +78,7 @@ references:
 - https://www.ransomware.live/group/securotrop
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2023-02-23'
-modified: '2026-09-30'
+modified: '2026-12-23'
 related:
 - id: 13fc531e-840a-551a-b228-67ce8371c006
   type: merged

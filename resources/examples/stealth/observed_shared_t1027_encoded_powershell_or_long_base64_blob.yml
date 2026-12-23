@@ -11,7 +11,7 @@ references:
 - https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2023-09-10'
-modified: '2026-12-22'
+modified: '2026-12-23'
 related:
 - id: c4ec65bc-6e83-589a-932e-8180abb3f7e8
   type: merged
@@ -44,6 +44,7 @@ detection:
     CommandLine|contains: ' -NoProfile -EncodedCommand '
   condition: (selection_encoded_powershell or selection_long_base64_blob) and not filter_legit_sccm_installer_encoded_ps
 falsepositives:
+- Chromium-based applications and software updaters, which pass long base64 values in their own arguments
 - Commercial installers and licensing wrappers that ship packed or obfuscated payloads
 level: high
 tags:

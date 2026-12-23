@@ -12,5 +12,26 @@
       "Image": "C:\\Windows\\System32\\cmd.exe",
       "CommandLine": "cmd.exe /c dir C:\\Users"
     }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "Image": "C:\\Windows\\System32\\cmd.exe",
+      "CommandLine": "cmd.exe /c \"dir /s C:\\Users\""
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "Image": "C:\\Windows\\System32\\cmd.exe",
+      "CommandLine": "cmd.exe /c whoami&dir /a C:\\Users"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "Image": "C:\\Windows\\SysWOW64\\cmd.exe",
+      "CommandLine": "cmd.exe /c rmdir /s /q \"C:\\Program Files (x86)\\VideoLAN\\VLC\""
+    }
   }
 ]

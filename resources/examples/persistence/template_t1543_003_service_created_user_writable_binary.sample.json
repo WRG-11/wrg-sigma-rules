@@ -2,5 +2,7 @@
   {"expect_match": true, "event": {"EventID": 7045, "ServiceName": "UpdaterSvc", "ImagePath": "C:\\ProgramData\\upd\\svc.exe"}},
   {"expect_match": true, "event": {"EventID": 7045, "ServiceName": "tmpsvc", "ImagePath": "C:\\Windows\\Temp\\x.exe"}},
   {"expect_match": false, "event": {"EventID": 7045, "ServiceName": "VendorAgent", "ImagePath": "\"C:\\Program Files\\Vendor\\agent.exe\""}},
-  {"expect_match": false, "event": {"EventID": 7036, "ServiceName": "UpdaterSvc", "ImagePath": "C:\\ProgramData\\upd\\svc.exe"}}
+  {"expect_match": false, "event": {"EventID": 7036, "ServiceName": "UpdaterSvc", "ImagePath": "C:\\ProgramData\\upd\\svc.exe"}},
+  {"expect_match": true, "event": {"EventID": 7045, "ServiceName": "upd", "ImagePath": "cmd.exe /c C:\\Users\\Public\\run.bat"}},
+  {"expect_match": false, "event": {"EventID": 7045, "ServiceName": "ZoomCptService", "ImagePath": "\"C:\\Program Files\\Common Files\\Zoom\\Support\\CptService.exe\" -user_path \"C:\\Users\\analyst\\AppData\\Roaming\\Zoom\""}}
 ]

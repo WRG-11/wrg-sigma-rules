@@ -6,6 +6,7 @@ description: Base event match for the T1486 ransomware-extension burst correlati
   below -- a single known-ransomware-extension write, on its own, is not the alert.
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-23'
 logsource:
   category: file_event
   product: windows
@@ -20,7 +21,11 @@ detection:
     - .alphv
     - .akira
     - .clop
-  condition: selection_extension
+  # Tcl, which ships with Python, stores its character tables as .enc files.
+  filter_tcl_encodings:
+    TargetFilename|contains: \tcl8
+    TargetFilename|endswith: .enc
+  condition: selection_extension and not filter_tcl_encodings
 level: informational
 tags:
 - attack.t1486
@@ -35,6 +40,7 @@ references:
 - https://attack.mitre.org/techniques/T1486/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-23'
 correlation:
   type: event_count
   rules:

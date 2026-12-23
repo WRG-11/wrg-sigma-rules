@@ -9,6 +9,7 @@ references:
 - https://www.bleepingcomputer.com/news/security/jdownloader-site-hacked-to-replace-installers-with-python-rat-malware/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-05-06'
+modified: '2026-12-23'
 logsource:
   category: process_creation
   product: windows
@@ -26,12 +27,13 @@ detection:
     - \mshta.exe
   condition: selection_python_shell_parent
 falsepositives:
+- Editors and developers starting Python from a shell, for example VS Code probing its interpreter
 - A legitimate automation script invoking Python from a scheduled task launched via
   cmd.exe/powershell.exe
-level: high
+level: medium
 tags:
 - attack.t1059.006
 - wrg.observed.actor.unknown_supply_chain_2026_05
-- wrg.severity.high
+- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.execution
