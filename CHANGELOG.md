@@ -18,6 +18,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The converter now needs pySigma 2.5 and the matching backends (Splunk 3.3,
   Elasticsearch 2.3, OpenSearch 2.2) and pipelines (3.1). The 1.x line is no
   longer supported.
+- Security: pySigma up to 1.5.1 is affected by GHSA-h72c-mm3x-7r8c, and versions
+  before 2.1.1 by GHSA-2j5x-hjg8-c64g. In both, a hostile processing pipeline
+  file can run commands. The converter here only uses the pipelines that ship
+  with the pinned packages and does not load pipeline files, but the old
+  requirement installed an affected version.
 - Queries differ from the 1.x output for many rules. Among the differences:
   ES|QL string matching is case-insensitive, regular expressions in the
   Lucene, EQL and ES|QL targets match substrings, and Splunk now converts
