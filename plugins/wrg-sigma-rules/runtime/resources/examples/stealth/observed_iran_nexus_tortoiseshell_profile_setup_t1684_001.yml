@@ -1,5 +1,4 @@
-title: Iran-nexus Tortoiseshell (Imperial Kitten / TA456) recruitment-deception cluster
-  — T1684.001 (base)
+title: Iran-nexus Tortoiseshell (Imperial Kitten / TA456) recruitment-deception cluster — T1684.001 profile setup (base)
 name: wrg_3c5e55c0da7459b5
 id: 3c5e55c0-da74-59b5-96ab-fc6ca37e996b
 status: test
@@ -7,9 +6,10 @@ description: Base event match for Breach intel signature for actor iran_nexus_to
   MITRE technique T1684.001. Derived from observed incident reporting (see references); the correlation document carries the alert threshold.
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2021-07-08'
+modified: '2026-12-22'
 logsource:
   category: proxy
-  product: windows
+  definition: "Needs a TLS-inspecting proxy that records cs-body. It only sees profile preparation done from hosts you monitor; an actor building a persona on their own infrastructure leaves nothing in your logs."
 detection:
   selection_brand_persona_profile_edit:
     cs-host|contains:
@@ -25,9 +25,9 @@ detection:
     - /me/edit
     - /i/profile
     - /edit-profile
-    cs-uri-query|re: .*(displayName|bio|company|jobTitle|title)=.*(CEO|CFO|CTO|director|VP|founder|spokesperson|journalist|reporter|professor|researcher|analyst).*
+    cs-body|re: .*(displayName|bio|company|jobTitle|title)=.*(CEO|CFO|CTO|director|VP|founder|spokesperson|journalist|reporter|professor|researcher|analyst).*
   filter_corporate_brand_tooling:
-    cs-user-agent|contains:
+    c-useragent|contains:
     - BrandProtection
     - ExecutiveBranding
     - RecruiterAPI
@@ -37,8 +37,7 @@ level: informational
 tags:
 - attack.t1684.001
 ---
-title: Iran-nexus Tortoiseshell (Imperial Kitten / TA456) recruitment-deception cluster
-  — T1684.001
+title: Iran-nexus Tortoiseshell (Imperial Kitten / TA456) recruitment-deception cluster — T1684.001 profile setup
 id: 0406f2bb-4bd0-5d83-84a0-f5f3ef9c989e
 status: test
 description: Breach intel signature for actor iran_nexus_tortoiseshell, MITRE technique
@@ -50,6 +49,7 @@ references:
 - https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2021-07-08'
+modified: '2026-12-22'
 correlation:
   type: event_count
   rules:

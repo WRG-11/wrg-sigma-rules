@@ -1,4 +1,4 @@
 [
-  {"expect_match": true, "event": {"c-uri": "/mcp", "cs-method": "POST", "cs-uri-query": "tool=terminal_execute"}},
-  {"expect_match": false, "event": {"c-uri": "/mcp", "cs-method": "POST", "cs-uri-query": "tool=terminal_execute", "cs(Authorization)": "Bearer mcp-token"}}
+  {"expect_match": true, "event": {"cs-uri-stem": "/mcp", "cs-method": "POST", "cs-body": "tool=terminal_execute"}},
+  {"expect_match": false, "event": {"cs-uri-stem": "/mcp", "cs-method": "POST", "cs(Authorization)": "Bearer mcp-token", "cs-body": "tool=terminal_execute"}}
 ]

@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "event": {"Image": "/ms-playwright/chromium-1181/chrome-linux/chrome", "Initiated": "true", "DestinationIp": "169.254.169.254"}},
+  {"expect_match": false, "event": {"Image": "/ms-playwright/chromium-1181/chrome-linux/chrome", "Initiated": "true", "DestinationIp": "93.184.216.34"}},
+  {"expect_match": false, "event": {"Image": "/usr/bin/curl", "Initiated": "true", "DestinationIp": "169.254.169.254"}}
+]

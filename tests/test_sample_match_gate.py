@@ -235,3 +235,11 @@ detection:
     result = gate.check_rule(rule)
     assert not result.ok
     assert any("expect_match must be a boolean" in item for item in result.sample_results)
+
+
+def test_cidr_treats_a_value_that_is_not_an_address_as_outside_every_range() -> None:
+    # Windows writes "-" into IpAddress when a logon carries no network source.
+    rule = {"detection": {"s": {"IpAddress|cidr": ["10.0.0.0/8"]}, "condition": "s"}}
+
+    assert not gate.rule_fires(rule, {"IpAddress": "-"})
+    assert gate.rule_fires(rule, {"IpAddress": "10.1.2.3"})

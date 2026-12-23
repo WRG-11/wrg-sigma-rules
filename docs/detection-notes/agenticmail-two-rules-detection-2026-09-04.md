@@ -24,8 +24,8 @@ Both bugs are "an authentication check exists somewhere in this system, and a sp
 
 ## The detection signals
 
-- **#1 (proxy logsource):** an unauthenticated (no `Authorization` header) request to the `/mcp` endpoint naming one of the master-key-protected tools (`setup_email_relay`, `setup_email_domain`, `delete_agent`, `cleanup_agents`, `send_test_email`).
-- **#2 (application/agenticmail logsource):** a `resumeBridgeSession`/`bypassPermissions` log event with no corresponding `isOperatorReplySender` check having run first.
+- #1 (webserver logsource): an unauthenticated (no `Authorization` header) request to the `/mcp` endpoint naming one of the master-key-protected tools (`setup_email_relay`, `setup_email_domain`, `delete_agent`, `cleanup_agents`, `send_test_email`).
+- #2 (application/agenticmail logsource): a `resumeBridgeSession`/`bypassPermissions` log event with no corresponding `isOperatorReplySender` check having run first.
 
 ## Known limitations (per rule)
 

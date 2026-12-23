@@ -73,6 +73,7 @@ import ast
 
 import argparse
 from datetime import datetime, timedelta
+from fnmatch import fnmatchcase
 import ipaddress
 import json
 import re
@@ -93,17 +94,51 @@ class EvaluatorError(Exception):
     from 'could not measure'."""
 
 
+def _wildcard_pattern(expected: str) -> str:
+    """Translate a Sigma value into a regex: ``*`` and ``?`` are wildcards
+    unless escaped with a backslash; a backslash before anything else is
+    an ordinary character."""
+    parts: list[str] = []
+    index = 0
+    while index < len(expected):
+        char = expected[index]
+        following = expected[index + 1 : index + 2]
+        if char == "\\" and following in ("*", "?", "\\"):
+            parts.append(re.escape(following))
+            index += 2
+            continue
+        parts.append(".*" if char == "*" else "." if char == "?" else re.escape(char))
+        index += 1
+    return "".join(parts)
+
+
+def _match_string(value: str, expected: str, mods: list[str]) -> bool:
+    """String matching the way Sigma defines it: case-insensitive unless
+    ``|cased``, with wildcards honoured."""
+    pattern = _wildcard_pattern(expected)
+    if "startswith" in mods:
+        pattern = r"\A(?:" + pattern + ")"
+    elif "endswith" in mods:
+        pattern = "(?:" + pattern + r")\Z"
+    elif "contains" not in mods:
+        pattern = r"\A(?:" + pattern + r")\Z"
+    flags = re.DOTALL if "cased" in mods else re.DOTALL | re.IGNORECASE
+    return bool(re.search(pattern, value, flags))
+
+
 def _match_single(value: Any, expected: Any, mods: list[str]) -> bool:
     if "re" in mods:
-        return bool(re.search(str(expected), str(value)))
+        flags = re.IGNORECASE if "i" in mods else 0
+        return bool(re.search(str(expected), str(value), flags))
     if "cidr" in mods:
-        return ipaddress.ip_address(str(value)) in ipaddress.ip_network(str(expected))
-    if "contains" in mods:
-        return str(expected) in str(value)
-    if "endswith" in mods:
-        return str(value).endswith(str(expected))
-    if "startswith" in mods:
-        return str(value).startswith(str(expected))
+        network = ipaddress.ip_network(str(expected))
+        try:
+            address = ipaddress.ip_address(str(value))
+        except ValueError:
+            return False  # "-" or a host name is inside no range; a bad rule CIDR still raises above
+        return address in network
+    if {"contains", "endswith", "startswith"} & set(mods):
+        return _match_string(str(value), str(expected), mods)
     if "gte" in mods:
         return value >= expected
     if "lte" in mods:
@@ -112,7 +147,9 @@ def _match_single(value: Any, expected: Any, mods: list[str]) -> bool:
         return value > expected
     if "lt" in mods:
         return value < expected
-    if not mods:
+    if set(mods) <= {"cased"}:
+        if isinstance(value, str) and isinstance(expected, str):
+            return _match_string(value, expected, mods)
         return value == expected
     raise EvaluatorError(f"unsupported modifier(s) {mods!r} on value {expected!r}")
 
@@ -137,7 +174,7 @@ def _match_selection(selection: dict[str, Any], event: dict[str, Any]) -> bool:
     return True
 
 
-_OF_EXPR_RE = re.compile(r"\b(all|\d+|1)\s+of\s+([A-Za-z0-9_]+)\*")
+_OF_EXPR_RE = re.compile(r"\b(all|\d+)\s+of\s+([A-Za-z0-9_*]*\*[A-Za-z0-9_*]*)")
 
 
 def _expand_of_expressions(condition: str, selection_results: dict[str, bool]) -> str:
@@ -150,10 +187,10 @@ def _expand_of_expressions(condition: str, selection_results: dict[str, bool]) -
     """
 
     def replace(m: re.Match[str]) -> str:
-        count_token, prefix = m.group(1), m.group(2)
-        matching = sorted(name for name in selection_results if name.startswith(prefix))
+        count_token, pattern = m.group(1), m.group(2)
+        matching = sorted(name for name in selection_results if fnmatchcase(name, pattern))
         if not matching:
-            raise EvaluatorError(f"'{count_token} of {prefix}*' matched no selection name")
+            raise EvaluatorError(f"'{count_token} of {pattern}' matched no selection name")
         # ``all`` is Sigma condition grammar (e.g. ``all of selection_*``),
         # not a credential literal.
         if count_token == "all":  # nosec B105
@@ -579,6 +616,7 @@ def check_rule(rule_path: Path) -> RuleCheck:
                     raise EvaluatorError("event must be an object")
                 fired = rule_fires(target, event)
         except EvaluatorError as exc:
+            check.ok = False  # not measured is not a pass
             check.sample_results.append(f"case[{i}]: ERR ({exc})")
             continue
         if fired == bool(expect):

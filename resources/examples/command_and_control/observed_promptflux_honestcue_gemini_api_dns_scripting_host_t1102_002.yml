@@ -54,7 +54,7 @@ falsepositives:
     engagement.
 level: medium
 tags:
-  - attack.command_and_control
+  - attack.command-and-control
   - attack.t1102.002
   - attack.t1071.001
   - wrg.observed

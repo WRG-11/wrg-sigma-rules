@@ -1,0 +1,55 @@
+title: PowerShell with an Encoded Command or Long Base64 Blob
+id: c63c068e-58f0-5920-b556-acd1b4bb4563
+status: test
+description: 'Shared detection for 2 actors with an observed T1027 incident: alphv, apt45. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-12-22 from 2 rules with identical logic (their ids are listed under related).'
+references:
+- https://attack.mitre.org/techniques/T1027/
+- https://attack.mitre.org/software/S1068/
+- https://www.bleepingcomputer.com/news/security/mgm-resorts-ransomware-attack-led-to-100-million-loss-data-theft/
+- https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-353a
+- https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
+- https://attack.mitre.org/techniques/T1190/
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2023-09-10'
+modified: '2026-12-22'
+related:
+- id: c4ec65bc-6e83-589a-932e-8180abb3f7e8
+  type: merged
+- id: eea38eb6-606c-5548-b0b1-36dfaf7b1c5d
+  type: merged
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_encoded_powershell:
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+    CommandLine|contains:
+    - ' -enc '
+    - ' -EncodedCommand '
+    - ' -e '
+  selection_long_base64_blob:
+    CommandLine|re: '[A-Za-z0-9+/]{200,}={0,2}'
+  # FP-fix: legit SCCM / installer / management-context PowerShell uses
+  # the `-NoProfile -EncodedCommand <short payload>` combination for
+  # system-context execution; the selection_* blocks above match on the
+  # bare `-EncodedCommand` substring and fire on this benign pattern.
+  # Tradeoff: adversaries appending `-NoProfile` to bare encoded PS
+  # would evade this filter; a future refinement is to promote
+  # selection_long_base64_blob (200+ char payload) to the primary
+  # signal once real-world payload length distribution is characterised.
+  filter_legit_sccm_installer_encoded_ps:
+    ParentImage|endswith: \CcmExec.exe
+    CommandLine|contains: ' -NoProfile -EncodedCommand '
+  condition: (selection_encoded_powershell or selection_long_base64_blob) and not filter_legit_sccm_installer_encoded_ps
+falsepositives:
+- Commercial installers and licensing wrappers that ship packed or obfuscated payloads
+level: high
+tags:
+- attack.t1027
+- wrg.observed.actor.alphv
+- wrg.observed.actor.apt45
+- wrg.severity.high
+- wrg.observed
+- wrg.tactic.stealth

@@ -1,3 +1,58 @@
+title: PraisonAI Claude workflow -- pull request head fetched by a step script (base)
+name: praisonai_pr_head_fetch_base
+id: 2a7e9c14-5d38-4b6f-9a01-8c4e2f6b1d93
+description: The workflow step fetching a pull request head; not an alert on its own.
+status: experimental
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-08-11'
+modified: '2026-12-22'
+logsource:
+  category: process_creation
+  product: linux
+  definition: Process creation events with ParentProcessGuid and ParentCommandLine from the CI runner that runs the claude.yml workflow.
+detection:
+  selection_fetch_pull_head:
+    Image|endswith: /git
+    ParentCommandLine|contains: /_temp/
+    CommandLine|contains|all:
+    - 'fetch origin pull/'
+    - '/head:'
+  condition: selection_fetch_pull_head
+level: informational
+tags:
+- attack.t1059.004
+---
+title: PraisonAI Claude workflow -- a step script runs a tool other than git (base)
+name: praisonai_step_script_child_base
+id: 3b8f0d25-6e49-4c70-8b12-9d5f3a7c2ea4
+description: A download, shell or file tool run by a step script; not an alert on its own.
+status: experimental
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-08-11'
+modified: '2026-12-22'
+logsource:
+  category: process_creation
+  product: linux
+  definition: Process creation events with ParentProcessGuid and ParentCommandLine from the CI runner that runs the claude.yml workflow.
+detection:
+  selection_step_script_tool:
+    ParentCommandLine|contains: /_temp/
+    Image|endswith:
+    - /curl
+    - /wget
+    - /mkdir
+    - /cp
+    - /chmod
+    - /bash
+    - /sh
+    - /dash
+    - /node
+    - /python3
+  condition: selection_step_script_tool
+level: informational
+tags:
+- attack.t1059.004
+---
 title: PraisonAI Claude GitHub Action -- T1059.004 unquoted PR branch name command injection
 id: 3cd2c2df-3646-4703-acba-41204032dd94
 status: experimental
@@ -34,6 +89,12 @@ description: |
   attack is the shell interpreting the ref string, not a config file being
   trusted.
 
+  Detection logic looks for the same step script that fetched the pull request
+  head then running another tool. The shell splits the branch name at `;`, so
+  the injected commands are separate children of that shell and `git` never
+  receives them. Injected shell built-ins, such as a redirect into
+  `$GITHUB_PATH`, start no process and are not seen.
+
   Aggregated from 1 first-party vendor security advisory (MervinPraison, via
   GHSA and NVD), fixed in 4.6.40.
 references:
@@ -42,35 +103,24 @@ references:
 - https://attack.mitre.org/techniques/T1059/004/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-logsource:
-  category: process_creation
-  product: linux
-detection:
-  selection_git_fetch_pull_ref:
-    CommandLine|contains: 'git fetch origin pull/'
-  selection_shell_metacharacters:
-    CommandLine|contains:
-    - ';'
-    - '${IFS}'
-    - '$GITHUB_PATH'
-    - '$(GITHUB_PATH)'
-  condition: selection_git_fetch_pull_ref and selection_shell_metacharacters
+correlation:
+  type: temporal_ordered
+  rules:
+  - praisonai_pr_head_fetch_base
+  - praisonai_step_script_child_base
+  group-by:
+  - ParentProcessGuid
+  timespan: 1m
 falsepositives:
-- A repository already upgraded to PraisonAI 4.6.40+, where the fix quotes
-  the branch name and/or gates the trigger on `author_association` -- a
-  hit on an up-to-date CI runner reflects a rejected/inert attempt, not
-  successful exploitation
-- A legitimate branch name that happens to contain a semicolon or `$`
-  sequence for unrelated reasons -- rare in practice given git ref naming
-  conventions, but log sources that cannot distinguish a PR-sourced branch
-  name from a maintainer-created one will see this as a coincidental match
-level: critical
+- A workflow step that fetches a pull request head and then runs one of these tools by design
+- A release from 4.6.40, where the branch name is quoted and nothing is injected
+level: high
 tags:
 - attack.t1059.004
 - wrg.observed.cve.cve_2026_48168
 - wrg.observed.source.praisonai_ghsa_xp85_6wwf_r67c
 - wrg.observed.vector.pr_branch_name_command_injection
 - wrg.observed.cluster.github_actions_pr_content_supply_chain
-- wrg.severity.critical
+- wrg.severity.high
 - wrg.observed
 - wrg.tactic.execution

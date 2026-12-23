@@ -34,12 +34,12 @@ Six unrelated vulnerabilities across six projects, each distinct enough to stand
 
 ## The detection signals
 
-- **#1 (application logsource):** the literal log line `Failed to load security policy from` at MCP server startup.
-- **#2 (application logsource):** the Jinja2 sandbox-escape idiom appearing together with `banks.Prompt`/`Prompt(` context.
-- **#3 (application logsource):** a `pip install` command whose extras-group brackets contain a shell metacharacter (`$(`, backtick, `;`, whitespace).
-- **#4 (application logsource):** the literal `import` + block-comment + `(` sequence together with `child_process` reference.
-- **#5 (proxy logsource):** a gateway request whose User-Agent (or other captured header) contains instruction-shaped phrasing aimed at an AI agent.
-- **#6 (file-event logsource):** a symlink created under `.apm/agents/`or `.apm/prompts/` together with a deploy-directory (`.github/`, `.claude/`, `.codex/`) target in the same command-line evidence.
+- #1 (application logsource): the literal log line `Failed to load security policy from` at MCP server startup.
+- #2 (application logsource): the Jinja2 sandbox-escape idiom appearing together with `banks.Prompt`/`Prompt(` context.
+- #3 (application logsource): a `pip install` command whose extras-group brackets contain a shell metacharacter (`$(`, backtick, `;`, whitespace).
+- #4 (application logsource): the literal `import` + block-comment + `(` sequence together with `child_process` reference.
+- #5 (webserver logsource): a gateway request whose User-Agent (or other captured header) contains instruction-shaped phrasing aimed at an AI agent.
+- #6 (file-event logsource): a symlink created under `.apm/agents/`or `.apm/prompts/` together with a deploy-directory (`.github/`, `.claude/`, `.codex/`) target in the same command-line evidence.
 
 ## Known limitations (per rule)
 

@@ -1,4 +1,4 @@
 [
-  {"expect_match": true, "event": {"cs-uri-stem": "/sse", "cs-uri-query": "tool=delete_repository"}},
-  {"expect_match": false, "event": {"cs-uri-stem": "/sse", "cs-uri-query": "tool=delete_repository", "cs(Authorization)": "Bearer pat_abc"}}
+  {"expect_match": true, "event": {"cs-uri-stem": "/sse", "cs-body": "tool=delete_repository"}},
+  {"expect_match": false, "event": {"cs-uri-stem": "/sse", "cs(Authorization)": "Bearer pat_abc", "cs-body": "tool=delete_repository"}}
 ]

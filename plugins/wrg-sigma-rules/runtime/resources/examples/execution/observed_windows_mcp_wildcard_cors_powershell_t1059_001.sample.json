@@ -1,4 +1,5 @@
 [
-  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell -EncodedCommand Y2FsYy5leGU=", "ParentImage": "C:\\tools\\windows-mcp.exe", "ParentCommandLine": "windows_mcp --http"}},
-  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell -Command Get-Process", "ParentImage": "C:\\Windows\\explorer.exe", "ParentCommandLine": "explorer.exe"}}
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -NoProfile -OutputFormat Text -EncodedCommand Y2FsYw==", "ParentImage": "C:\\Python312\\python.exe", "ParentCommandLine": "python.exe -m windows_mcp --transport sse"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell -Command Get-Process", "ParentImage": "C:\\Windows\\explorer.exe", "ParentCommandLine": "explorer.exe"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -NoProfile -EncodedCommand Y2FsYw==", "ParentImage": "C:\\Python312\\python.exe", "ParentCommandLine": "python.exe build.py"}}
 ]

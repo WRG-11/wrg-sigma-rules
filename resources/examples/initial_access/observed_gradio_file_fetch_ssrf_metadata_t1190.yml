@@ -16,11 +16,9 @@ description: |
   (reaching internal/private-range or cloud-metadata addresses to
   retrieve credentials such as EC2 IAM role tokens).
 
-  Detection logic flags a request to this endpoint whose `file=` value
-  targets a private, link-local, or well-known cloud-metadata address --
-  the endpoint's normal use case is fetching a public asset URL, so a
-  target in one of these ranges is the anomaly the vulnerable code failed
-  to reject.
+  Detection logic flags a `/gradio_api/file=` request whose URL, written into
+  the path, points at a loopback, private or link-local host. A host name that
+  resolves to such an address is not matched.
 
   Aggregated from 1 first-party vendor fix (gradio-app/gradio, via the
   merged PR and VulnCheck's corroborating write-up, which quotes the
@@ -35,21 +33,13 @@ references:
 - https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
-  category: proxy
+  category: webserver
 detection:
-  selection_gradio_file_endpoint:
-    cs-uri-stem|contains: /gradio_api/file=
-  selection_metadata_or_private_target:
-    cs-uri-query|contains:
-    - 169.254.169.254
-    - 'file=http://127.'
-    - 'file=http://10.'
-    - 'file=http://192.168.'
-    - 'file=http://169.254.'
-    - 'file=http://[::1]'
-    - 'file=http://[fd'
-  condition: selection_gradio_file_endpoint and selection_metadata_or_private_target
+  selection_file_fetch_of_internal_url:
+    cs-uri-stem|re|i: '/gradio_api/file=https?(:|%3a)(/|%2f){1,2}(127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2[0-9]|3[01])\.|localhost|\[(::1|f[cd]))'
+  condition: selection_file_fetch_of_internal_url
 falsepositives:
 - A deployment already upgraded to 6.20.0+, where the fix resolves and
   validates the target IP is public before proxying -- a matching

@@ -19,10 +19,10 @@ Use these patterns when:
 | # | Pattern | MITRE coverage | Detection type |
 |---|---|---|---|
 | 1 | [Command-line encoded payload](./01-command-line-encoded-payload.md) | T1027, T1059.001 | process_creation |
-| 2 | [Credential access via OS internals](./02-credential-access-os-internals.md) | T1003.001, T1003.002, T1110 | process_creation + authentication |
+| 2 | [Credential access via OS internals](./02-credential-access-os-internals.md) | T1003.001, T1003.002, T1110 | process_access + process_creation + security |
 | 3 | [Living-off-the-land binary abuse](./03-lolbin-abuse.md) | T1218 family, T1059, T1218.011 | process_creation |
-| 4 | [C2 beaconing network signal](./04-c2-beaconing-network-signal.md) | T1071, T1071.001, T1572 | network_connection + dns_query |
-| 5 | [Cross-platform supply chain compromise](./05-supply-chain-compromise.md) | T1195 family, T1583 family | process_creation + file_event |
+| 4 | [C2 beaconing network signal](./04-c2-beaconing-network-signal.md) | T1071, T1071.001, T1572 | network_connection + dns_query + proxy |
+| 5 | [Cross-platform supply chain compromise](./05-supply-chain-compromise.md) | T1195 family, T1583 family | image_load + process_creation |
 
 ## Why 5 patterns
 

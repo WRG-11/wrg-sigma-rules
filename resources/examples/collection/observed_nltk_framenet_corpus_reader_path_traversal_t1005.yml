@@ -38,8 +38,10 @@ references:
 - https://attack.mitre.org/techniques/T1005/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
   category: application
+  definition: Needs the calling application to log the NLTK reader class and the frame name it was given; NLTK logs neither.
 detection:
   selection_framenet_reader_invocation:
     Message|contains: FramenetCorpusReader

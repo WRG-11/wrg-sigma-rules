@@ -53,6 +53,7 @@ date: '2026-05-24'
 logsource:
   category: proxy
   product: zeek
+  definition: 'Needs a proxy log that records dest_port, query, request_host, request_method and socks5_request_host; the standard Sigma proxy fields do not include them.'
 detection:
   selection_dns_null_byte_percent_encoded:
     query|contains:

@@ -14,11 +14,9 @@ description: |
   NVIDIA's own advisory frames the impact as denial of service and
   information disclosure.
 
-  Detection logic flags an MLflow-plugin model-registration/load request
-  whose model-name parameter contains a path-traversal sequence (`../`)
-  or resolves outside the configured model repository -- the specific
-  artifact that turns an ordinary model-name string into a filesystem
-  escape.
+  Detection logic flags an `mlflow deployments` create, update or delete for
+  the `triton` target whose `--name` holds `/` or `..`, the two the upstream
+  fix (NVIDIA/triton-inference-server commit 04af2a624) rejects.
 
   Aggregated from 1 first-party vendor security advisory (NVIDIA, via
   NVIDIA's own product-security bulletin and NVD).
@@ -28,30 +26,27 @@ references:
 - https://attack.mitre.org/techniques/T1005/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
-  category: proxy
+  category: process_creation
+  product: linux
+  definition: "Hosts that deploy models with the MLflow Triton plugin. Deployments made from Python code do not appear here."
 detection:
-  selection_mlflow_model_endpoint:
-    cs-uri-stem|contains: mlflow
-  selection_traversal_in_model_name:
-    cs-uri-query|contains:
-    - '..%2f'
-    - '../'
-    - '..%5c'
-  condition: selection_mlflow_model_endpoint and selection_traversal_in_model_name
+  selection_triton_deployment_command:
+    CommandLine|contains|all:
+    - mlflow
+    - deployments
+    - triton
+  selection_model_writing_verb:
+    CommandLine|contains:
+    - ' create '
+    - ' update '
+    - ' delete '
+  selection_path_in_model_name:
+    CommandLine|re: '--name[= ]+["'']?[^ "'']*(/|\.\.)'
+  condition: all of selection_*
 falsepositives:
-- A deployment already upgraded to a fixed release, where model-name
-  values are confined to the model repository before any filesystem
-  operation -- a matching request on a fixed deployment would be
-  rejected rather than reading/writing outside the repository
-- A legitimate model name that happens to contain a `..` sequence for
-  unrelated reasons (uncommon given typical model-naming conventions,
-  but not impossible) -- narrow in practice
-- Review for environment-specific tuning before
-  deployment; NVIDIA's advisory does not specify the exact fixed version
-  in the summary available at authoring time -- confirm the current
-  patched release against NVIDIA's own bulletin before relying on a
-  version-based negative case
+- A release that contains the fix, where the command fails and nothing is written
 level: medium
 tags:
 - attack.t1005

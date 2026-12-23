@@ -43,5 +43,30 @@
         "TargetUserName": "victim_user"
       }
     ]
+  },
+  {
+    "expect_match": true,
+    "events": [
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "svc_backup"
+      },
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "svc_backup"
+      },
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "svc_backup"
+      },
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "svc_backup"
+      }
+    ]
   }
 ]

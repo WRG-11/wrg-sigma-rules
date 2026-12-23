@@ -7,7 +7,7 @@ Known limitation (application-log dependency) is documented in the "Known limita
 Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
 -->
 
-# Detecting the Flowise CSVAgent Sandbox-Escape RCE (CVE-2026-69264, CVSS 9.9)
+# Detecting the Flowise CSVAgent sandbox-escape RCE (CVE-2026-69264)
 
 Flowise's `CSVAgent` node interpolates an attacker-controlled fragment of a data URI directly into a Python source template, and that template runs inside Pyodide with the default `js` bridge enabled. The bridge is the whole problem: an attacker who can escape the Python string literal gets a `js.eval` call that reaches Node's `globalThis`, and from there dynamic `import('child_process')` is one line away from a shell on the Flowise host. The vendor's own advisory rates it CVSS 9.9 Critical, and at time of writing it is unpatched.
 

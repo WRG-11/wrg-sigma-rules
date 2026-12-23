@@ -66,7 +66,7 @@ detection:
 ## Reference rules from corpus
 
 - `stealth/template_t1027_obfuscated_files_or_information_encoded_payload.yml`
-- `stealth/observed_alphv_t1027_obfuscation.yml`
+- `stealth/observed_shared_t1027_encoded_powershell_or_long_base64_blob.yml`
 - `execution/template_t1059_001_powershell_encoded_command_execution.yml`
 - `execution/observed_alphv_t1059_001.yml`
 

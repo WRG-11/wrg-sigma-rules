@@ -40,18 +40,18 @@ Three of these four are the same meta-lesson from a different angle than this co
 
 ## The detection signals
 
-- **#1 (proxy logsource):** a collection-referencing request whose `collection_name` parameter contains Milvus expression metacharacters (quotes, `and`/`or` adjacent to comparison syntax).
-- **#2 (authentication logsource):** a burst of `/api/v1/auths/signin` requests from one source targeting many distinct emails in a short window — a coarse volume proxy, since Sigma cannot natively express a latency-comparison condition.
-- **#3 (proxy logsource):** a terminal-proxy path parameter containing 9+ literal `%25` sequences (the escaped-`%` signature of a multiply-encoded payload).
-- **#4 (application logsource):** a `/api/v1/auths/signout` event followed by a Socket.IO/terminal-WebSocket connect event — the coarse pairing signal, since correlating a specific revoked `jti` with a subsequent connection needs application-level logging most sources don't capture.
+- #1 (webserver logsource): a POST to `/api/v1/retrieval/query/collection` or `/query/doc` whose body names a collection containing a single quote. The names travel in the JSON body, and the injection needs the quote to leave the Milvus string.
+- #2 (authentication logsource): a burst of `/api/v1/auths/signin` requests from one source targeting many distinct emails in a short window, a coarse volume proxy, since Sigma cannot natively express a latency-comparison condition.
+- #3 (webserver logsource): a terminal-proxy request path holding a dot or slash percent-encoded nine or more times (`%` followed by eight or more `25`).
+- #4 (application logsource): a `/api/v1/auths/signout` event followed by a Socket.IO/terminal-WebSocket connect event, the coarse pairing signal, since correlating a specific revoked `jti` with a subsequent connection needs application-level logging most sources don't capture.
 
 ## Known limitations (per rule)
 
-**#1** only applies to deployments on Milvus with multitenancy mode enabled — irrelevant otherwise, and a legitimate collection name containing "and"/"or" as an ordinary word substring (e.g. "sandbox") can add noise.
+#1 only applies to deployments on Milvus with multitenancy mode enabled, and needs request bodies in the log.
 
 **#2** is a coarse volume-based proxy, not a direct timing measurement — Sigma has no native way to express "response B took longer than response A," so this rule flags request pattern, not the actual side channel. A credential-stuffing DEFENSE tool or bulk-validation feature can also produce this pattern.
 
-**#3** needs infrastructure logging that preserves full request path/query WITH encoding intact — some proxy configurations normalize encoding before logging, which would make this rule blind regardless of the underlying traffic.
+#3 needs the request path as received: a proxy that decodes or normalises it before logging hides the payload.
 
 **#4** flags the coarser "both event classes appeared" signal rather than confirming the SAME `jti` was involved in both — application-level `jti` correlation would be a stronger signal where available. Also inapplicable to deployments with no Redis configured, since per-token revocation isn't supported there at all.
 

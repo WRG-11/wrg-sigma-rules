@@ -32,20 +32,20 @@ All four repeat a lesson this corpus's earlier Open WebUI access-control note al
 
 ## The detection signals
 
-- **#1 (application logsource):** a chat-completions request whose `image_url.url` value matches a bare-identifier shape (not `http(s)://` or `data:image/`) — the specific ambiguity the vulnerable parsing exploited.
-- **#2 (proxy logsource):** a request to `/api/v1/tools/*` — flags the REQUEST side since proxy logs typically can't inspect response body content; correlate with actual response content for confirmation.
-- **#3 (application logsource):** an inline knowledge attachment reference lacking an `authorized: true` marker in application logs (illustrative field name, see limitation).
-- **#4 (proxy logsource):** a `/cache/` request whose path targets a same-prefix sibling directory name or contains a traversal sequence.
+- #1 (application logsource): a chat-completions request whose `image_url.url` value matches a bare-identifier shape (not `http(s)://` or `data:image/`), the specific ambiguity the vulnerable parsing exploited.
+- #2 (webserver logsource): a GET of `/api/v1/tools/`, `/list` or `/id/<id>`. The leaked field is in the response, which these logs do not hold.
+- #3 (application logsource): an inline knowledge attachment reference lacking an `authorized: true` marker in application logs (illustrative field name, see limitation).
+- #4 (webserver logsource): a `/cache/` request path that still contains a `..` segment, plain or percent-encoded.
 
 ## Known limitations (per rule)
 
 **#1** cannot distinguish a legitimate use of `image_url.url` pointing to the caller's OWN file from a foreign-file attempt by request shape alone — both submit a bare file-id-shaped string; correlate the referenced file's actual owner against the requesting user.
 
-**#2** flags every request to the affected endpoints, since these same endpoints also serve legitimate, authorized tool listing — a hit is not itself malicious; response-body correlation is required to confirm actual source-code disclosure.
+#2 lists every read of the affected endpoints, so it is `level: low`; only the response shows whether source was disclosed.
 
 **#3**'s log-field marker is illustrative (approximating what a hardened build's access-check logging might record), not a quote from the advisory — adapt to your actual application logs before relying on it.
 
-**#4**'s matched sibling-directory names are the advisory's own illustrative examples, not exhaustive — adjust to whatever directories actually exist alongside your deployment's `CACHE_DIR`.
+#4 needs the request path as received. Browsers and many proxies normalise `..` before the server sees it, which is also why exploitation needs a raw client.
 
 All four: on a deployment upgraded past its fix, a matching event reflects rejected/inert behavior rather than confirmed exploitation.
 

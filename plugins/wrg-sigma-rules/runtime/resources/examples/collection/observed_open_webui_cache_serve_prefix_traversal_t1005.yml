@@ -17,10 +17,9 @@ description: |
   user can therefore read files from these sibling directories through
   the cache-file endpoint.
 
-  Detection logic flags a cache-file-serving request whose resolved path
-  targets a directory sharing `CACHE_DIR`'s name PREFIX but not equal to
-  it followed by a path separator -- the exact shape the unpatched
-  `startswith` check incorrectly accepts.
+  Detection logic flags a `/cache/` request path that still contains a `..`
+  segment, plain or percent-encoded. The bypass reaches sibling directories
+  whose names start with `cache`.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD, citing the exact function, file, and vulnerable
@@ -31,19 +30,14 @@ references:
 - https://attack.mitre.org/techniques/T1005/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
-  category: proxy
+  category: webserver
+  definition: "Needs the request path as the server received it; clients and proxies that normalise `..` hide the payload."
 detection:
-  selection_cache_endpoint:
-    cs-uri-stem|contains: /cache/
-  selection_sibling_prefix_path:
-    cs-uri-query|contains:
-    - cache_sibling
-    - cache_backup
-    - cached_models
-    - '..%2f'
-    - '../'
-  condition: selection_cache_endpoint and selection_sibling_prefix_path
+  selection_cache_path_with_traversal:
+    cs-uri-stem|re|i: '/cache/.*(\.|%2e){2}(/|%2f|%5c)'
+  condition: selection_cache_path_with_traversal
 falsepositives:
 - A deployment already upgraded to 0.9.6+, where the containment check
   appends the trailing path separator before comparison -- a matching

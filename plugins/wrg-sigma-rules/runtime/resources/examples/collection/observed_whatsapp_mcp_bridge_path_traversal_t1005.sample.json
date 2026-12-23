@@ -1,4 +1,5 @@
 [
-  {"expect_match": true, "event": {"c-uri": "/api/send", "cs-method": "POST", "cs-uri-query": "media_path=/Users/victim/.ssh/id_rsa"}},
-  {"expect_match": false, "event": {"c-uri": "/api/send", "cs-method": "POST", "cs-uri-query": "media_path=photo.jpg"}}
+  {"expect_match": true, "event": {"cs-method": "POST", "cs-uri-stem": "/api/send", "cs-body": "{\"recipient\":\"1@s.whatsapp.net\",\"media_path\":\"/Users/victim/.ssh/id_rsa\"}"}},
+  {"expect_match": false, "event": {"cs-method": "POST", "cs-uri-stem": "/api/send", "cs-body": "{\"recipient\":\"1@s.whatsapp.net\",\"media_path\":\"photo.jpg\"}"}},
+  {"expect_match": false, "event": {"cs-method": "POST", "cs-uri-stem": "/api/send", "cs-body": "{\"recipient\":\"1@s.whatsapp.net\",\"message\":\"see /etc/hosts\"}"}}
 ]

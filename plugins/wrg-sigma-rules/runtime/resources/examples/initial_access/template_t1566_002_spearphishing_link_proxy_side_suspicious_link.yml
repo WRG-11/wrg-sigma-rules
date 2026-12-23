@@ -8,9 +8,9 @@ references:
 - https://attack.mitre.org/techniques/T1566/002/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-22'
 logsource:
   category: email
-  product: windows
 detection:
   selection_phish_link_indicator:
     Subject|contains:
@@ -26,7 +26,7 @@ detection:
     - /secure/
     - /confirm/
     - /update-info/
-    - /auth/login?next=
+    - /auth/login\?next=
   filter_known_safe_workflow:
     Sender|endswith:
     - '@docusign.net'

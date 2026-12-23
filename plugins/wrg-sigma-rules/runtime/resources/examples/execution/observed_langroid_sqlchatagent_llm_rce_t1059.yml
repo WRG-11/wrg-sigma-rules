@@ -39,9 +39,11 @@ references:
 - https://attack.mitre.org/techniques/T1059/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
   category: application
   product: database
+  definition: Needs the database or agent log that records the SQL the chat agent executes.
 detection:
   selection_postgres_copy_from_program:
     Message|contains|all:

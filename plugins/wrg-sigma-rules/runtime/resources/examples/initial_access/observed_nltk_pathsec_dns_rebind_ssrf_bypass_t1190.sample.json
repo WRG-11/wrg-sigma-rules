@@ -1,4 +1,5 @@
 [
-  {"expect_match": true, "event": {"Image": "/usr/bin/python3", "CommandLine": "python3 -c 'nltk.download(\"punkt\")'", "DestinationIp": "169.254.169.254"}},
-  {"expect_match": false, "event": {"Image": "/usr/bin/python3", "CommandLine": "python3 -c 'nltk.download(\"punkt\")'", "DestinationIp": "8.8.8.8"}}
+  {"expect_match": true, "events": [{"ProcessGuid": "guid-1", "Image": "/usr/bin/python3", "CommandLine": "python3 -c 'nltk.download(\"punkt\")'", "timestamp": "2026-09-11T12:00:00+00:00"}, {"ProcessGuid": "guid-1", "Image": "/usr/bin/python3", "DestinationIp": "169.254.169.254", "timestamp": "2026-09-11T12:00:02+00:00"}]},
+  {"expect_match": false, "events": [{"ProcessGuid": "guid-2", "Image": "/usr/bin/python3", "CommandLine": "python3 -c 'nltk.download(\"punkt\")'", "timestamp": "2026-09-11T12:00:00+00:00"}, {"ProcessGuid": "guid-2", "Image": "/usr/bin/python3", "DestinationIp": "8.8.8.8", "timestamp": "2026-09-11T12:00:02+00:00"}]},
+  {"expect_match": false, "events": [{"ProcessGuid": "guid-3", "Image": "/usr/bin/python3", "CommandLine": "python3 -c 'nltk.download(\"punkt\")'", "timestamp": "2026-09-11T12:00:00+00:00"}, {"ProcessGuid": "guid-4", "Image": "/usr/bin/python3", "DestinationIp": "169.254.169.254", "timestamp": "2026-09-11T12:00:02+00:00"}]}
 ]

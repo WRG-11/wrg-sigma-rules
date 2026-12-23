@@ -1,0 +1,6 @@
+[
+  {"expect_match": true, "events": [{"Image": "/usr/local/bin/open-webui", "QueryName": "rebind.example", "QueryResults": "93.184.216.34;", "timestamp": "2026-12-22T12:00:00+00:00"}, {"Image": "/usr/local/bin/open-webui", "QueryName": "rebind.example", "QueryResults": "::ffff:169.254.169.254;", "timestamp": "2026-12-22T12:00:02+00:00"}]},
+  {"expect_match": false, "events": [{"Image": "/usr/local/bin/open-webui", "QueryName": "ollama.internal.example", "QueryResults": "10.0.0.7;", "timestamp": "2026-12-22T12:00:00+00:00"}, {"Image": "/usr/local/bin/open-webui", "QueryName": "ollama.internal.example", "QueryResults": "10.0.0.7;", "timestamp": "2026-12-22T12:00:02+00:00"}]},
+  {"expect_match": false, "events": [{"Image": "/usr/local/bin/open-webui", "QueryName": "a.example", "QueryResults": "93.184.216.34;", "timestamp": "2026-12-22T12:00:00+00:00"}, {"Image": "/usr/local/bin/open-webui", "QueryName": "b.example", "QueryResults": "10.0.0.7;", "timestamp": "2026-12-22T12:00:02+00:00"}]},
+  {"expect_match": false, "events": [{"Image": "/usr/local/bin/open-webui", "QueryName": "cdn.example", "QueryResults": "210.10.1.1;", "timestamp": "2026-12-22T12:00:00+00:00"}, {"Image": "/usr/local/bin/open-webui", "QueryName": "cdn.example", "QueryResults": "110.127.0.1;", "timestamp": "2026-12-22T12:00:02+00:00"}]}
+]

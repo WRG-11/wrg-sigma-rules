@@ -19,11 +19,13 @@ description: |
   body is returned to the caller through a module the project believed
   was SSRF-protected.
 
-  Detection logic flags a Flyto2 `http.get`/`http.request`/`http.batch`
-  module invocation whose target URL is a public host that responds
-  with a 3xx redirect to a private, loopback, or cloud-metadata
-  address -- the exact guard-then-redirect sequence this advisory's
-  proof of concept demonstrates against a live instance.
+  Detection logic flags a connection from a Flyto2 process to a private,
+  loopback or link-local address, which is where a followed redirect lands.
+  Network telemetry carries neither the HTTP status nor the `Location`
+  header, so the rule cannot tell a redirect-driven connection from one the
+  workflow asked for directly. `Image|contains: flyto` assumes the service
+  runs from a path that names it, such as a virtual environment under
+  `/opt/flyto/`.
 
   Aggregated from 1 first-party vendor security advisory (flyto-core, via
   GHSA and NVD, citing the exact source files, line numbers, and a live
@@ -33,27 +35,21 @@ references:
 - https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
   category: network_connection
   product: linux
 detection:
   selection_outbound_http_module_call:
     Image|contains: flyto
-  selection_redirect_response_code:
-    c-status:
-    - 301
-    - 302
-    - 303
-    - 307
-    - 308
   selection_internal_destination:
-    r-dst|cidr:
+    DestinationIp|cidr:
     - '10.0.0.0/8'
     - '172.16.0.0/12'
     - '192.168.0.0/16'
     - '127.0.0.0/8'
     - '169.254.0.0/16'
-  condition: selection_outbound_http_module_call and selection_redirect_response_code and selection_internal_destination
+  condition: selection_outbound_http_module_call and selection_internal_destination
 falsepositives:
 - A deployment already upgraded past the fix, where each hop's
   `Location` header is re-validated through `validate_url_with_env_config`
@@ -67,17 +63,15 @@ falsepositives:
   network segmentation normally prevents a public redirect target from
   resolving to a private address in the first place
 - Review for environment-specific tuning before
-  deployment; this rule requires network telemetry that captures both
-  the redirect response and the subsequent internal connection
-  correlated to the same originating process, which most infrastructure
-  log sources do not provide by default
-level: high
+  deployment; Flyto2 connecting to its own database, cache or other
+  internal service matches this rule, so exclude those addresses first
+level: medium
 tags:
 - attack.t1190
 - wrg.observed.cve.cve_2026_67424
 - wrg.observed.source.flyto_core_ghsa_c9hr_64h3_gxpc
 - wrg.observed.vector.ssrf_guard_initial_url_only
 - wrg.observed.vector.redirect_revalidation_gap
-- wrg.severity.high
+- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.initial_access

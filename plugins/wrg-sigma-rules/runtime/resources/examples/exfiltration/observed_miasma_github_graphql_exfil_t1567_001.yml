@@ -25,15 +25,11 @@ description: |
   convention distinctive enough to key on, not a generic "random repo name"
   claim.
 
-  Detection logic requires BOTH an npm-install-lineage process (so a
-  developer's own unrelated GitHub scripting does not fire this alone) AND
-  one of the two campaign-specific signals (the GraphQL mutation name, or
-  the exfil path/repo-naming pattern) -- the naming-pattern half is
-  inherently weaker evidence than the mutation-name half (a coincidental
-  hit on "cerberus" as a legitimate repo name is plausible on its own),
-  which is why this rule is `level: medium` rather than `high` unlike its
-  two sibling rules in this cluster, and why the process-lineage condition
-  is required rather than optional.
+  Detection logic requires a command started by Node or Bun, directly or
+  through the `cmd /d /s /c` shell that Node uses for package scripts, and one
+  of the two campaign signals: the GraphQL mutation name or the repository
+  naming pattern. A payload that calls the API from inside its own process
+  leaves no command line and is not seen.
 
   Aggregated from 2 independent technical disclosures, 2026-06-03/04
   (StepSecurity, Snyk).
@@ -43,20 +39,17 @@ references:
 - https://attack.mitre.org/techniques/T1567/001/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
   category: process_creation
   product: windows
 detection:
   selection_npm_install_lineage:
     ParentImage|endswith:
-    - \npm.cmd
-    - \npm.exe
-    - \npm-cli.js
-    - \pnpm.cmd
-    - \pnpm.exe
-    - \yarn.cmd
-    - \yarn.exe
+    - \node.exe
     - \bun.exe
+  selection_npm_script_shell:
+    ParentCommandLine|contains: ' /d /s /c '
   selection_graphql_commit_mutation:
     CommandLine|contains:
     - createCommitOnBranch
@@ -68,7 +61,7 @@ detection:
     - fedaykin
     - sardaukar
     - tleilaxu
-  condition: selection_npm_install_lineage and (selection_graphql_commit_mutation or selection_themed_exfil_repo_naming)
+  condition: (selection_npm_install_lineage or selection_npm_script_shell) and (selection_graphql_commit_mutation or selection_themed_exfil_repo_naming)
 falsepositives:
 - A repo or automation script that legitimately uses GitHub's GraphQL API
   and the `createCommitOnBranch` mutation for its own CI/bot purposes --

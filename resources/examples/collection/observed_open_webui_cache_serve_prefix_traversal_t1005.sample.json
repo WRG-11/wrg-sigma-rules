@@ -1,4 +1,5 @@
 [
-  {"expect_match": true, "event": {"cs-uri-stem": "/cache/", "cs-uri-query": "path=../cache_sibling/secret.env"}},
-  {"expect_match": false, "event": {"cs-uri-stem": "/cache/", "cs-uri-query": "path=thumbnail123.png"}}
+  {"expect_match": true, "event": {"cs-uri-stem": "/cache/..%2Fcache_backup%2Fsecret.txt"}},
+  {"expect_match": false, "event": {"cs-uri-stem": "/cache/image/generations/a.png"}},
+  {"expect_match": false, "event": {"cs-uri-stem": "/cache/cached_models/model.bin"}}
 ]

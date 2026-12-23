@@ -33,6 +33,7 @@ references:
 - https://attack.mitre.org/techniques/T1195/002/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
   category: process_creation
   product: linux
@@ -40,9 +41,7 @@ detection:
   selection_vllm_process:
     CommandLine|contains: vllm
   selection_optimized_mode_flag:
-    CommandLine|contains:
-    - '-O'
-    - PYTHONOPTIMIZE=1
+    CommandLine|re: '(\s-O{1,2}(\s|$))|PYTHONOPTIMIZE=[12]'
   condition: selection_vllm_process and selection_optimized_mode_flag
 falsepositives:
 - A deployment already upgraded to 0.22.0+, where the security check no

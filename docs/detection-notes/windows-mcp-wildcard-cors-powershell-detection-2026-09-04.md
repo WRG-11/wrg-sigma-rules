@@ -16,7 +16,7 @@ The SSE and Streamable-HTTP transport modes (the default `stdio` mode is unaffec
 
 ## The detection signal
 
-The corpus rule requires two things together: a `powershell.exe`/`pwsh.exe` process invoked with `-EncodedCommand`, whose parent process is Windows-MCP itself (not an interactive shell or scheduled task). The `-EncodedCommand` flag is specific — it's the artifact of this server's own execution path (base64-encoding the caller's command before invocation), not a generic "PowerShell ran" signal.
+The server is a Python program, so the parent of the shell is the interpreter. The rule flags `powershell.exe`/`pwsh.exe` started with `-NoProfile -EncodedCommand` by a process whose command line names `windows-mcp`, the form the server's PowerShell tool uses.
 
 ## Known limitation
 

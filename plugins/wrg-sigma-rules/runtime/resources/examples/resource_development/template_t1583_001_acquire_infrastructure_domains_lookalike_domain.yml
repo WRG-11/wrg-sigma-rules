@@ -8,16 +8,10 @@ references:
 - https://attack.mitre.org/techniques/T1583/001/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-22'
 logsource:
   category: proxy
-  product: windows
 detection:
-  selection_new_domain_hint:
-    cs-uri-query|contains:
-    - newly_registered
-    - new-domain=true
-    - domain_age_days=
-    - first_seen_domain=
   selection_narrative_lookalike_domain:
     cs-host|re:
     - .*(vodafone|bbc|cnn|reuters|nato|gov)[-.]?(tr|uk|eu|news|media|press)[-.].*
@@ -30,7 +24,23 @@ detection:
     - apnews.com
     - aa.com.tr
     - trthaber.com
-  condition: selection_new_domain_hint and selection_narrative_lookalike_domain and not filter_legitimate_news_outlets
+    - cnn.com
+    - nato.int
+    - vodafone.com
+    - vodafone.com.tr
+  filter_legitimate_news_subdomains:
+    cs-host|endswith:
+    - .bbc.com
+    - .bbc.co.uk
+    - .reuters.com
+    - .apnews.com
+    - .aa.com.tr
+    - .trthaber.com
+    - .cnn.com
+    - .nato.int
+    - .vodafone.com
+    - .vodafone.com.tr
+  condition: selection_narrative_lookalike_domain and not 1 of filter_*
 falsepositives:
 - Legitimate brand variants, regional domains and partner sites that are string-similar by nature
 - Users mistyping a domain and being caught by a benign parked page

@@ -20,11 +20,8 @@ description: |
   reaching upstream paths outside the intended normalized proxy path
   with the connection's forwarded credentials and `X-User-Id` header.
 
-  Detection logic flags a terminal-proxy path parameter carrying 9 or
-  more literal `%25` sequences (the escaped-`%` signature of a
-  multiply-encoded payload surviving into the request) -- the exact
-  over-encoding depth this advisory's fixed 8-round decode cap fails to
-  unwind.
+  Detection logic flags a terminal proxy path holding a dot or slash encoded
+  nine or more times, one layer past the eight the sanitiser decodes.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD, citing the exact function, source file, and a
@@ -37,16 +34,16 @@ references:
 - https://attack.mitre.org/techniques/T1027/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
-  category: proxy
+  category: webserver
+  definition: "Needs the request path as the server received it, before any percent-decoding."
 detection:
   selection_terminal_proxy_path:
     cs-uri-stem|contains: /terminals/
-  selection_repeated_percent_encoding:
-    cs-uri-query|contains|all:
-    - '%2525'
-    - '%252525'
-  condition: selection_terminal_proxy_path and selection_repeated_percent_encoding
+  selection_deeply_encoded_separator:
+    cs-uri-stem|re|i: '%(25){8,}(2e|2f|5c)'
+  condition: selection_terminal_proxy_path and selection_deeply_encoded_separator
 falsepositives:
 - A fixed deployment that decodes until stable with a strict length cap
   and rejects any value still containing encoded separators after that

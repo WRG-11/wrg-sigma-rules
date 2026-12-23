@@ -7,8 +7,8 @@ description: Base event match for the T1110 brute-force burst correlation below 
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
 logsource:
-  category: authentication
   product: windows
+  service: security
 detection:
   selection_failed_logon:
     EventID: 4625
@@ -30,12 +30,13 @@ references:
 - https://attack.mitre.org/techniques/T1110/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-22'
 correlation:
   type: event_count
   rules:
   - t1110_brute_force_failed_logon_base
   group-by:
-  - SourceIP
+  - IpAddress
   timespan: 10m
   condition:
     gt: 10

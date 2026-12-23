@@ -52,10 +52,11 @@ references:
   - https://www.vulncheck.com/advisories/diffusers-path-traversal-via-weight-map-arbitrary-file-read
 author: WinstonRedGuard -- sigma plugin observed rules (derived from public CVE disclosure + fix-commit diff)
 date: '2026-08-06'
+modified: '2026-12-22'
 tags:
   - attack.collection
   - attack.t1005
-  - cve.2026.65920
+  - cve.2026-65920
   - wrg.observed.cve.cve_2026_65920_diffusers_weight_map_traversal
   - wrg.observed.vector.sharded_checkpoint_index_path_escape
   - wrg.observed.source.diffusers_fix_commit_cee298c
@@ -64,9 +65,9 @@ logsource:
   category: file_access
 detection:
   selection_safetensors_read:
-    TargetFilename|endswith: '.safetensors'
+    FileName|endswith: '.safetensors'
   selection_escape:
-    TargetFilename|contains:
+    FileName|contains:
       - '../'
       - '..\'
   condition: selection_safetensors_read and selection_escape

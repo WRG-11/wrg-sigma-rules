@@ -16,11 +16,9 @@ description: |
   arbitrary files reachable by the server process, outside the directory
   the component's configuration was meant to confine them to.
 
-  Detection logic flags a request to a FileExplorer-backed endpoint whose
-  path-segment parameter is either an absolute path or contains a `..`
-  traversal component -- the two shapes the advisory's own fix
-  specifically targets by switching to the already-safe `_safe_join()`
-  helper (the same one the component's `ls()` endpoint already used).
+  Detection logic flags a Gradio call whose body holds `..` as a path segment
+  of its own, or an absolute path into a system directory, the two shapes the
+  fix's tests reject.
 
   Aggregated from 1 first-party vendor fix (gradio-app/gradio, via the
   merged PR and VulnCheck's corroborating write-up), fixed in 6.16.0.
@@ -31,19 +29,20 @@ references:
 - https://attack.mitre.org/techniques/T1005/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
-  category: proxy
+  category: webserver
+  definition: "Apply to Gradio applications that use FileExplorer, with a request log that records cs-body."
 detection:
-  selection_fileexplorer_endpoint:
-    cs-uri-stem|contains: /file
-  selection_absolute_or_traversal_segment:
-    cs-uri-query|contains:
-    - '%2e%2e'
-    - '../'
-    - '..%2f'
-    - 'root=%2f'
-    - '/etc/passwd'
-  condition: selection_fileexplorer_endpoint and selection_absolute_or_traversal_segment
+  selection_gradio_call:
+    cs-method: POST
+    cs-uri-stem|contains:
+    - /queue/join
+    - /run/
+    - /call/
+  selection_parent_segment_or_absolute_system_path:
+    cs-body|re: '"\.\."\s*,|\[\s*"/(etc|proc|root|home|var)/'
+  condition: selection_gradio_call and selection_parent_segment_or_absolute_system_path
 falsepositives:
 - A deployment already upgraded to 6.16.0+, where `_safe_join()` rejects
   absolute paths and `..` segments with an `InvalidPathError` before any
