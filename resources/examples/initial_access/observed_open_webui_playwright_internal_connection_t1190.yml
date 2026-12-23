@@ -1,0 +1,66 @@
+title: Open WebUI Playwright web loader -- T1190 the loader's browser connects to an internal address
+id: 9d4f2c71-3b86-4e0a-8f5d-6a1b7c9e2d48
+status: experimental
+related:
+- id: 5f153643-cb6f-4ca5-843e-8397097e43f2
+  type: merged
+- id: 37dc291a-48e4-4386-8616-6619b021c3d2
+  type: merged
+description: |
+  Two Open WebUI Playwright web loader flaws let a submitted URL reach
+  internal addresses that the initial check would refuse:
+
+  - CVE-2026-54018 (GHSA-jrfp-m64g-pcwv), before 0.9.6: only the first URL was
+    checked, and the browser followed a redirect to an internal address.
+  - CVE-2026-70479 (GHSA-w2rx-84hp-gg95), 0.9.6 until 0.11.0: only the
+    top-level page request was checked, and the page's own sub-resource
+    requests passed.
+
+  Detection logic flags a network connection that a Playwright-managed browser
+  opens to a private, loopback or link-local address. Both flaws end in that
+  connection; web and proxy logs on the way in cannot show it.
+references:
+- https://github.com/open-webui/open-webui/security/advisories/GHSA-jrfp-m64g-pcwv
+- https://attack.mitre.org/techniques/T1190/
+- https://github.com/open-webui/open-webui/security/advisories/GHSA-w2rx-84hp-gg95
+- https://github.com/open-webui/open-webui/commit/bef63a2ae915571d50d2722a635e8bfa753d7877
+- https://github.com/open-webui/open-webui/pull/27526
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-08-11'
+modified: '2026-12-22'
+logsource:
+  category: network_connection
+  product: linux
+  definition: "Network connection events on the host or container that runs the loader's browser. Browsers installed by Playwright live under an `ms-playwright` directory."
+detection:
+  selection_playwright_browser_connects_internal:
+    Image|contains: /ms-playwright
+    Initiated: 'true'
+    DestinationIp|cidr:
+    - 10.0.0.0/8
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+    - 169.254.0.0/16
+    - 127.0.0.0/8
+    - ::1/128
+    - fc00::/7
+    - fe80::/10
+  condition: selection_playwright_browser_connects_internal
+falsepositives:
+- A loader that is meant to read internal pages
+- End-to-end tests that drive a local application with Playwright on the same host
+- A release from 0.11.0, where the browser is not allowed to make these connections
+level: high
+tags:
+- attack.t1190
+- wrg.observed.cve.cve_2026_54018
+- wrg.observed.source.open_webui_ghsa_jrfp_m64g_pcwv
+- wrg.observed.vector.redirect_revalidation_gap
+- wrg.observed.vector.initial_url_only_ssrf_check
+- wrg.severity.high
+- wrg.observed
+- wrg.tactic.initial_access
+- wrg.observed.cve.cve_2026_70479
+- wrg.observed.source.open_webui_ghsa_w2rx_84hp_gg95
+- wrg.observed.vector.subresource_validation_gap
+- wrg.observed.vector.rag_output_internal_data_leak

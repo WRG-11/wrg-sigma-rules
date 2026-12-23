@@ -18,12 +18,10 @@ description: |
   permissions can reach internal services the sandbox's IP-blocklist was
   supposed to make unreachable.
 
-  Detection logic flags the specific syscall pattern this bypass depends
-  on: a `sendto()` invocation carrying the `MSG_FASTOPEN` flag from a
-  process running inside the sandbox's execution context -- ordinary
-  sandboxed code has no legitimate reason to use TCP Fast Open, since the
-  sandbox's own network policy assumes every connection goes through
-  `connect()` first.
+  Detection logic flags a TCP connection from the sandbox account to a loopback
+  or link-local address. The hooked `connect()` refuses blocked addresses, so a
+  connection that succeeds went around it. The `MSG_FASTOPEN` flag itself is not
+  in process or network events.
 
   Aggregated from 1 first-party vendor security advisory (1Panel-dev, via
   GHSA and NVD), fixed in 2.8.0. The advisory's own stated fix direction:
@@ -35,24 +33,24 @@ references:
 - https://attack.mitre.org/techniques/T1685/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
-  category: process_creation
+  category: network_connection
   product: linux
+  definition: 'Network connection events from the MaxKB host. User is the sandbox account the tool code runs as; a host sensor outside the container may record its numeric id. Extend the address list to what SANDBOX_PYTHON_BANNED_HOSTS blocks.'
 detection:
-  selection_sandbox_context:
-    ParentCommandLine|contains: maxkb
-  selection_fastopen_syscall_trace:
-    CommandLine|contains: MSG_FASTOPEN
-  condition: selection_sandbox_context and selection_fastopen_syscall_trace
+  selection_sandbox_connects_to_blocked_address:
+    User: sandbox
+    Initiated: 'true'
+    Protocol: tcp
+    DestinationIp|cidr:
+    - 127.0.0.0/8
+    - 169.254.0.0/16
+    - ::1/128
+  condition: selection_sandbox_connects_to_blocked_address
 falsepositives:
-- A deployment already upgraded to 2.8.0+, where `sendto()`/`sendmsg()`
-  carry the same IP-validation the fix applies -- a matching syscall on a
-  fixed deployment would be rejected rather than reaching a banned host
-- This rule requires syscall-level tracing (e.g. auditd, eBPF) to observe
-  the `MSG_FASTOPEN` flag at all -- ordinary process-creation/command-line
-  logging (Sysmon and equivalents) does not capture socket flags, so most
-  log sources cannot populate this selection; treat this as a template
-  for whatever syscall-audit tooling a given environment actually runs
+- A deployment whose banned-host list does not include these ranges
+- A release from 2.8.0, where `sendto()` is checked and the connection does not happen
 level: medium
 tags:
 - attack.t1685

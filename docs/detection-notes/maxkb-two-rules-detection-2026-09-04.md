@@ -24,23 +24,23 @@ Both bugs are "the enforcement mechanism assumed one specific API surface was th
 
 ## The detection signals
 
-- **#1 (application logsource):** sandboxed output showing the frame-introspection idiom (`_getframe`, `f_code.co_consts`) together with a raw `os.write(1` followed by `sys.exit(0)`.
-- **#2 (process-creation logsource):** a `sendto()` call carrying `MSG_FASTOPEN` from a process in the sandbox's execution context — **requires syscall-level tracing (auditd, eBPF)**; ordinary process-creation/command-line logging does not capture socket flags at all, so most infrastructure cannot populate this selection without dedicated syscall auditing.
+- #1 (application logsource): sandboxed output showing the frame-introspection idiom (`_getframe`, `f_code.co_consts`) together with a raw `os.write(1` followed by `sys.exit(0)`.
+- #2 (network-connection logsource): a TCP connection from the `sandbox` account to a loopback or link-local address. The tool code runs from a file, so `MSG_FASTOPEN` appears in no command line; a connection that reaches a blocked address shows the hooked `connect()` was bypassed.
 
 ## Known limitations (per rule)
 
 **#1** needs application-level logging of the actual code string submitted to the sandbox, and cannot fully rule out unrelated legitimate use of `sys._getframe` combined with separate `os.write`/`sys.exit` calls in the same submission (narrow but not impossible in advanced debugging workloads).
 
-**#2** is effectively undeployable without syscall-level tracing already in place — treat the rule as a template for whatever syscall-audit tooling your environment actually runs, not something Sysmon-equivalent logging can populate as written.
+#2 needs network-connection events from the host, and its address list should be extended to what `SANDBOX_PYTHON_BANNED_HOSTS` blocks. A sensor outside the container may record the account as a numeric id.
 
 Both: on a deployment upgraded to 2.8.0+, the underlying bypass no longer works even if the observable pattern appears.
 
 ## What to do right now
 
-1. **Upgrade to MaxKB 2.8.0 or later** — both fixed in the same release.
-2. If you build any sandbox that identifies its own output via an embedded token, verify the token cannot be recovered via language-level introspection APIs available inside the sandboxed execution context — #1's exact lesson.
-3. If you build any sandbox that enforces network policy via a hooked function, verify your hook covers every platform-level path to the same effect (all relevant syscalls, not just the common one) — #2's exact lesson, and worth checking against `sendmsg()` as well per the advisory's own stated fix direction.
-4. Deploy #1's detection rule against application logging; #2's only if you already run syscall-level tracing.
+1. Upgrade to MaxKB 2.8.0 or later, both fixed in the same release.
+2. If you build any sandbox that identifies its own output via an embedded token, verify the token cannot be recovered via language-level introspection APIs available inside the sandboxed execution context: #1's exact lesson.
+3. If you build any sandbox that enforces network policy via a hooked function, verify your hook covers every platform-level path to the same effect (all relevant syscalls, not just the common one): #2's exact lesson, and worth checking against `sendmsg()` as well per the advisory's own stated fix direction.
+4. Deploy #1's rule on application logs and #2's on network-connection events.
 
 ---
 

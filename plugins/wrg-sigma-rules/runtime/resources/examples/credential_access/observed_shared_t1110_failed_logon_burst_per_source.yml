@@ -7,7 +7,7 @@ description: Base event match for the shared rule 'Burst of Failed Logons from O
   list.
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-05-12'
-modified: '2026-09-30'
+modified: '2026-12-22'
 related:
 - id: 4045af4f-3b49-5c90-a5ee-d792b47c5b53
   type: merged
@@ -31,9 +31,9 @@ tags:
 title: Burst of Failed Logons from One Source
 id: b2c642e6-0bae-5c62-83d7-5ec39bbfabcc
 status: test
-description: 'Shared detection for 2 actors with an observed T1110 incident: shinyhunters, thegentlemen. The logic is a generic pattern, not the documented
+description: 'Shared detection for 3 actors with an observed T1110 incident: lapsus, shinyhunters, thegentlemen. The logic is a generic pattern, not the documented
   tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged
-  on 2026-09-30 from 2 single-actor rules with identical logic (their ids are listed under
+  on 2026-09-30 from 2 single-actor rules with identical logic (LAPSUS$ added 2026-12-22) (their ids are listed under
   related).'
 references:
 - https://attack.mitre.org/techniques/T1110/
@@ -56,20 +56,27 @@ references:
 - https://www.ransomware.live/id/RWRnZXdvb2QgU3VyZ2ljYWwgSG9zcGl0YWxAdGhlZ2VudGxlbWVu
 - https://www.ransomware.live/id/TWljaGlnYW4gU3VyZ2ljYWwgQ2VudGVyQHRoZWdlbnRsZW1lbg==
 - https://www.ransomware.live/id/U29qYSBkZSBQb3J0dWdhbEB0aGVnZW50bGVtZW4=
+- https://attack.mitre.org/groups/G1004/
+- https://www.bleepingcomputer.com/news/security/vodafone-portugal-4g-and-5g-services-down-after-cyberattack/
+- https://securityboulevard.com/2022/03/all-about-lapsus-what-we-know-about-the-extortionist-group/
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-05-12'
-modified: '2026-09-30'
+modified: '2026-12-22'
 related:
 - id: 96a68db8-63c1-5008-b747-08e457f97cc5
   type: merged
 - id: 1ddbad82-a47e-50d4-80c2-19ca7f7ded83
+  type: merged
+- id: 2bd35f5e-b1da-5004-958f-b5f615190092
+  type: merged
+- id: b782545c-7b35-5e55-97fd-4f30d360c765
   type: merged
 correlation:
   type: event_count
   rules:
   - wrg_1498f971de9556be
   group-by:
-  - SourceIP
+  - IpAddress
   timespan: 10m
   condition:
     gte: 11
@@ -83,6 +90,7 @@ tags:
 - attack.credential-access
 - attack.t1110
 - wrg.observed
+- wrg.observed.actor.lapsus
 - wrg.observed.actor.shinyhunters
 - wrg.observed.actor.thegentlemen
 - wrg.severity.high

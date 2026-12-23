@@ -8,9 +8,10 @@ references:
 - https://attack.mitre.org/techniques/T1078/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-22'
 logsource:
-  category: authentication
   product: windows
+  service: security
 detection:
   selection_logon:
     EventID:
@@ -19,27 +20,15 @@ detection:
     LogonType:
     - 3
     - 10
-  filter_service_accounts:
-    TargetUserName|startswith: svc_
-  # Filter added to match observed_lapsus_t1078.
-  # Authorized admin operators routinely access
-  # servers via RDP (LogonType 10) for maintenance; the rule
-  # previously fired on legit_rdp_logon (admin_dave / LogonType 10) in
-  # a prior false-positive review. Filter requires BOTH conditions (Sigma
-  # selection-shape: multi-clause within one filter block = AND).
-  # Tradeoff: this is a single-event precision narrow. T1078 in the
-  # wild is multi-host admin-credential reuse within a short window;
-  # proper detection requires correlation (count() by account across
-  # hosts over time), which a single-event rule cannot express; this
-  # filter is the stop-gap.
-  filter_legit_admin_interactive_rdp:
-    LogonType: 10
-    TargetUserName|startswith: admin_
-  condition: selection_logon and not filter_service_accounts and not filter_legit_admin_interactive_rdp
+  condition: selection_logon
 falsepositives:
+- Service accounts that sign in over the network on a schedule; tune by source address
+  or an exact account list, not by a name prefix
+- Authorized administrators opening RDP sessions (LogonType 10) for maintenance; tune
+  by known jump hosts or source addresses, not by account name
 - Administrators working a planned maintenance window outside business hours
 - Staff in another timezone, or on call, whose normal hours differ from the baseline
-level: medium
+level: low
 tags:
 - attack.t1078
 - wrg.template

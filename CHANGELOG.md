@@ -13,11 +13,140 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-Corpus 294 → 300 rules. Existing rules retain their detection
-logic, `id`, `level`, tags and references; only their false-positive notes change.
+Corpus 294 → 294 rules: the rules added since the last release are offset by
+the ones this review merged or removed.
+
+A review of every rule on 2026-12-22 found rules that could not match real
+telemetry, rules that matched far more than they claimed, and statements their
+sources do not make. Detection logic changes for those rules; merged and
+replaced rules list their old ids under `related`. Check your converted queries
+before upgrading.
+
+### Detection fixes
+
+- The T1078 logon rules excluded RDP sessions by accounts starting with
+  `admin_`, which is what a stolen administrator account looks like. The
+  exclusion is removed; expect hits from planned maintenance.
+- The T1021.001 RDP template carried the same `admin_` exclusion. Removed.
+- The T1078 logon rules also excluded accounts starting with `svc_`. A name
+  prefix is not proof of a service account, so that exclusion is removed too;
+  expect hits from scheduled service logons.
+- Rules selected fields their log source never emits. Moved to the log source
+  that has them: `process_creation` (T1005 and T1027 `file_event` rules, the
+  `email` and `webserver` rules that read `Image`), `process_access` (LSASS
+  access), `dns_query` (resolver rules that read `QueryName`), `image_load`
+  (unsigned module loads).
+- Seven MCP rules looked for the JSON-RPC call in the URL. MCP sends it in the
+  body of a POST, so they now read `cs-body` and say so in
+  `logsource.definition`. The Code Runner rule also requires both `run-code` and
+  `tools/call`; either one was enough before.
+- The GitHub audit log has no `workflow_run` action and no `workflow_ref` field,
+  so the Megalodon and TanStack rules could not match. Both now use
+  `workflows.created_workflow_run`. The TanStack rule cannot tell a fork pull
+  request apart there and is `low`.
+- Internal addresses: `172.` as a prefix covered public space, and a bare `10.`
+  matched inside other numbers. Both are CIDR ranges or anchored expressions.
+- Service installation (7045) reads `ImagePath`; Windows logon-failure
+  correlations group by `IpAddress`.
+- Single-event placeholders became correlations: DNS tunneling matched every
+  event with `EventID: 1`, and credential replay matched every successful
+  sign-in. The Open WebUI DNS-rebind rule now requires a public answer followed
+  by an internal one.
+- The Copilot `fetchPage` rule looked for `file://` in file telemetry, which
+  records paths, not URIs. It is now `medium`.
+- Two masquerading rules matched every start of `explorer.exe` from
+  `C:\Windows`.
+- The GitHub token template also matches the stateless `ghs_` installation token
+  format.
+- The admin-share template named `copy.exe`, which does not exist; it now
+  matches the `cmd.exe` built-in.
+- `*` and `?` are wildcards in Sigma. `"Action":"*"` matched every IAM
+  statement and `/*` matched any path; both are escaped now.
+- The admin-share rules excluded machine accounts through `AccountName`, a
+  field event 5140 does not have. They read `SubjectUserName`.
+- The noPac template watched account creation and user-account changes. The
+  attack renames a computer account, which is event 4781.
+- MFA prompt bombing is T1621 and appears in sign-in logs. The two rules that
+  counted permission changes on objects named "MFA" now count failed MFA
+  requests per account in Entra ID sign-in logs.
+- Windows logon rules declared `category: authentication`, which no Sigma
+  pipeline maps. They declare the `security` service.
+- The revoked-token and sign-in enumeration rules for Open WebUI asked one log
+  line for two events, or for a marker nothing writes. Both are correlations.
+- The pgAdmin rule matched any transaction. It now requires a write after the
+  transaction-ending keyword in the same statement text.
+- The `.mcp.json` rule missed the file at the repository root.
+- Three stable-diffusion.cpp rules looked for a model load in file-creation
+  events and matched any program with `sd` in its path. One process-creation
+  rule replaces them.
+- The T1491 web-root rules listed Linux web roots under `product: windows`.
+- Lookalike-domain rules required query parameters no proxy writes, and their
+  outlet allow-list missed subdomains.
+- Proxy, web server and mail rules no longer declare `product: windows`.
+- Rules looked in the URL query for values the request carries in its body or
+  path, so the attack could not match: WhatsApp bridge, Milvus, NAT64, cache
+  traversal, terminal proxy encoding, F5-TTS, Gradio FileExplorer and file
+  fetch, vLLM audio, Open WebUI tool source, two profile-edit rules.
+- The terminal preview rule looked for a component variable name (`serveUrl`)
+  as a URL. It matches the preview route.
+- The postMessage rule expected a foreign `Referer`; the injected prompt is sent
+  by the application's own page. It correlates a cross-site navigation with the
+  prompt that follows.
+- The Triton MLflow plugin is a command-line client, so its rule reads process
+  creation, not proxy traffic.
+- Two Playwright SSRF rules are one `network_connection` rule on the loader's
+  browser.
+- 31 rules about requests a server receives moved from `proxy` (a client's
+  outbound log) to `webserver`, with the webserver field names.
+- Process rules named `npm.cmd`, `.bat` or `.msi` as process images; a batch
+  file runs inside `cmd.exe` and npm inside `node.exe`.
+- The exclusion for the SCCM installer matched any command line with
+  `-NoProfile -EncodedCommand`. It now also requires the `CcmExec.exe` parent.
+- Linux shell lists include `dash`, the target of `/bin/sh`; Windows web-shell
+  lists name `bash.exe` and `sh.exe`.
+- `-s` and `-O` matched as substrings of longer options.
+- The Windows-MCP rule expected a `windows-mcp.exe` parent; the server runs in
+  the Python interpreter.
+- The PraisonAI rule looked for `;` in the `git` command line, which the shell
+  never passes to `git`. It correlates the fetch with the next tool the same
+  shell runs.
+- The MaxKB rule looked for `MSG_FASTOPEN` in command lines; tool code runs from
+  a file. It flags the sandbox account reaching a blocked address.
+- Proxy and web server field names follow the Sigma spelling; rules that need a
+  field outside the standard set name it in `logsource.definition`.
+- Tactic and CVE tags use the Sigma spelling, two correlations gained a `level`,
+  and the canonical-pattern pages use fields that exist in their log sources.
+
+### Statement fixes
+
+- Every application-log rule now says in `logsource.definition` what the log
+  has to record, and names the markers upstream code does not write.
+- The three T1190 templates no longer call a lab probe a validation of the rule.
+- Removed from two templates what no cited source says: a DNS-exfiltration
+  variant of Megalodon, and a broker-and-replay chain attributed to TeamPCP.
+- The Hudson Rock figure is 331 of 978 GitHub usernames matching
+  infostealer-infected computers, not a share of affected organisations.
+- Corrected the severity score of the Flowise CSVAgent advisory and noted the two
+  scores published for the GitLab MCP server advisory.
+- Replaced advisory and issue links that now return 404 with NVD records.
+- Logon rules that match every remote logon are `low`; the four-in-15-minutes
+  burst is `medium`, not `critical`.
+
+### Removed
+
+- The two newly-registered-domain rules searched domain names for made-up words.
+  Domain age needs an enrichment feed this corpus does not define.
+
+### Tooling
+
+- The sample gate reads values as Sigma does (case-insensitive, wildcards), and
+  a sample it cannot evaluate fails the rule instead of passing it.
 
 ### Changed
 
+- Two T1027 rules with identical logic are one shared rule. The connections to
+  the campaign addresses in the Mini Shai-Hulud and axios DNS rules are now
+  their own `network_connection` rules.
 - Replaced generic false-positive warnings in 64 rules with specific benign
   scenarios and documented authorized administrator RDP maintenance logons
   (`LogonType 10`) in one additional rule.

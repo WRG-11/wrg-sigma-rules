@@ -10,6 +10,7 @@ references:
 - https://www.ransomware.live/group/CRPxO
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-19'
+modified: '2026-12-22'
 logsource:
   category: process_creation
   product: windows
@@ -17,13 +18,29 @@ detection:
   selection_downloaded_file:
     Image|contains:
     - \Downloads\
-    - \Temp\Temporary Internet Files\
+    - \Temporary Internet Files\
+    - \INetCache\
     Image|endswith:
     - .exe
-    - .msi
     - .scr
+  selection_script_host:
+    Image|endswith:
+    - \cmd.exe
+    - \wscript.exe
+    - \cscript.exe
+    - \msiexec.exe
+  selection_downloaded_script:
+    CommandLine|contains:
+    - \Downloads\
+    - \Temporary Internet Files\
+    - \INetCache\
+  selection_script_type:
+    CommandLine|contains:
     - .bat
+    - .cmd
     - .vbs
+    - .js
+    - .msi
   selection_browser_or_mail_parent:
     ParentImage|endswith:
     - \chrome.exe
@@ -31,7 +48,7 @@ detection:
     - \firefox.exe
     - \outlook.exe
     - \explorer.exe
-  condition: selection_downloaded_file and selection_browser_or_mail_parent
+  condition: (selection_downloaded_file or (selection_script_host and selection_downloaded_script and selection_script_type)) and selection_browser_or_mail_parent
 falsepositives:
 - A user opening a legitimate ZIP/LNK attachment or download link sent by IT (e.g.
   a scripted deployment package) that the browser or mail client then executes

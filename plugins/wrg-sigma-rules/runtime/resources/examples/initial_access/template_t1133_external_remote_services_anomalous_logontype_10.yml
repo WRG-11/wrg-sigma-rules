@@ -8,18 +8,23 @@ references:
 - https://attack.mitre.org/techniques/T1133/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-22'
 logsource:
-  category: network_connection
   product: windows
+  service: security
 detection:
   selection_remote_service:
     EventID: 4624
     LogonType: 10
-    IpAddress|startswith:
-    - '10.'
-    - '172.'
-    - 192.168.
-  condition: selection_remote_service
+  filter_internal_range:
+    IpAddress|cidr:
+    - '10.0.0.0/8'
+    - '172.16.0.0/12'
+    - '192.168.0.0/16'
+    - '127.0.0.0/8'
+  filter_no_source_address:
+    IpAddress: '-'
+  condition: selection_remote_service and not 1 of filter_*
 falsepositives:
 - Remote and hybrid staff connecting through the sanctioned remote-access path
 - Vendor support sessions arranged in advance

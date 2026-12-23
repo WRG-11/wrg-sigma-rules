@@ -8,9 +8,9 @@ references:
 - https://x.com/DarkWebInformer/status/2053566951088103805
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-05-10'
+modified: '2026-12-22'
 logsource:
   category: file_event
-  product: windows
 detection:
   selection_web_root_write:
     TargetFilename|contains:
@@ -31,6 +31,9 @@ detection:
     - \w3wp.exe
     - \httpd.exe
     - \nginx.exe
+    - /nginx
+    - /apache2
+    - /httpd
   condition: selection_web_root_write and not filter_legit_webserver_writes
 falsepositives:
 - A legitimate site deployment replacing web-root content during a release window

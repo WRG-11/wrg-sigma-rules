@@ -49,7 +49,6 @@
     "resources/examples/initial_access/observed_open_webui_dns_rebind_toctou_ssrf_t1190.yml",
     "resources/examples/initial_access/observed_open_webui_vega_resource_loader_ssrf_t1190.yml",
     "resources/examples/initial_access/template_t1078_002_domain_account_exploitation_nopac_cve_2021_42278_42287.yml",
-    "resources/examples/initial_access/template_t1078_valid_accounts_anomalous_remote_interactive_logon.yml",
     "resources/examples/initial_access/template_t1133_external_remote_services_anomalous_logontype_10.yml",
     "resources/examples/initial_access/template_t1189_drive_by_compromise_legacy_plugin_ua_payload_fetch.yml",
     "resources/examples/initial_access/template_t1190_exploit_public_facing_app_path_traversal_dot_dot_pattern.yml",

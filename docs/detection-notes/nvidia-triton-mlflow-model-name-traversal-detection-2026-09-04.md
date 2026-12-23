@@ -3,8 +3,6 @@ Companion detection note for the NVIDIA Triton MLflow plugin model-name traversa
 Accuracy source: resources/examples/collection/observed_nvidia_triton_mlflow_model_name_traversal_t1005.yml
 Source: NVIDIA's own security bulletin, fetched directly via
 `gh api repos/NVIDIA/product-security/contents/2026/5860/5860.md`.
-Minor correction: the corpus rule's falsepositives note states "NVIDIA's advisory does not specify the
-exact fixed version" -- the bulletin does specify it (Triton Server r26.03), quoted below.
 Detection/defense only, no exploit/PoC reproduced beyond what the vendor bulletin already published.
 -->
 
@@ -18,17 +16,17 @@ The Triton MLflow plugin accepts a caller-supplied model name that's used to bui
 
 ## The detection signal
 
-The corpus rule flags an MLflow-plugin model endpoint request whose model-name parameter contains a `../` (or URL-encoded equivalent) traversal sequence — the specific artifact that turns an ordinary model-name string into a filesystem escape.
+The plugin is a client of the MLflow deployments command line, not a network service. The rule flags an `mlflow deployments` create, update or delete for the `triton` target whose `--name` holds `/` or `..`, the two the upstream fix (commit `04af2a624`) rejects.
 
 ## Known limitation
 
-A legitimate model name containing a literal `..` sequence for an unrelated reason is uncommon given typical model-naming conventions, but not impossible — narrow in practice. On a deployment already upgraded past the fix, a matching request would be rejected rather than reaching the filesystem.
+Deployments made from Python code leave no such command line. On a release that contains the fix the command fails and nothing is written.
 
 ## What to do right now
 
-1. **Upgrade to Triton Server r26.03 or later.** NVIDIA's bulletin states this explicitly (affected: 0.0–26.02, fixed: 26.03) — the corpus rule's own note that the fixed version isn't specified is a minor inaccuracy; it is.
-2. If you cannot upgrade immediately, restrict which callers can reach the MLflow plugin's model-management interface — this is a separate surface from the core inference API and can often be access-controlled independently.
-3. Deploy the detection rule above against proxy/access logs in front of the Triton MLflow plugin.
+1. Upgrade to Triton Server r26.03 or later. NVIDIA's bulletin lists 0.0-26.02 as affected and 26.03 as fixed.
+2. If you cannot upgrade immediately, restrict who can run deployments with the plugin and against which model repository.
+3. Deploy the rule on process-creation telemetry of the hosts that run these deployments.
 
 ---
 

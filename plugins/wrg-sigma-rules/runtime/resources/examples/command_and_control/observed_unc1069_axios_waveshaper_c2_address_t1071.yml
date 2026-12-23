@@ -1,0 +1,34 @@
+title: UNC1069 WAVESHAPER.V2 -- T1071.001 connection to the reported C2 address
+id: 53558edb-bdaf-5a76-8684-ef899a234f15
+status: experimental
+description: Detects a network connection to 142.11.206.73 port 8000, the address Google Threat Intelligence Group
+  reports sfrclak.com resolving to in the axios npm supply chain attack. The address behind a domain can change;
+  the DNS side of the same activity is in observed_unc1069_axios_waveshaper_t1195_002.
+references:
+- https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
+- https://www.tenable.com/blog/faq-about-the-axios-npm-supply-chain-attack-by-north-korea-nexus-threat-actor-unc1069
+- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1071/001/
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-12-22'
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_c2_address:
+    DestinationIp: 142.11.206.73
+    DestinationPort: 8000
+  condition: selection_c2_address
+falsepositives:
+- Unrelated services later hosted on the same address
+- Threat-intel tooling or a sandbox contacting the indicator during analysis
+level: high
+tags:
+- attack.t1071.001
+- attack.t1195.002
+- wrg.observed.campaign.axios_npm_waveshaper
+- wrg.observed.actor.unc1069
+- wrg.observed.ioc.ip_142_11_206_73
+- wrg.severity.high
+- wrg.observed
+- wrg.tactic.command_and_control

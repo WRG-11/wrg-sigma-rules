@@ -21,11 +21,12 @@ description: |
   attacker-controlled schema endpoint receives file content appended to
   the request as a side effect of normal editor behavior.
 
-  Detection logic flags the disclosure vector this write-up documents:
-  a `fetchPage`-tool-attributed process reading a `file://`-scheme target
-  outside the current workspace root -- since a legitimate web-page fetch
-  never uses this scheme, any `file://` target reaching this specific tool
-  path is itself the anomaly, not merely a sensitive-path heuristic.
+  File access telemetry records the resolved path, not the URI scheme, so
+  this rule cannot see `file://` and cannot tell a `fetchPage` read from
+  any other read by the editor. It flags the VS Code process reading
+  credential files that sit outside a normal workspace, which is the
+  outcome this issue allows. Treat a hit as a lead, not as proof that
+  `fetchPage` was used.
 
   Aggregated from 1 independent technical write-up (blindcyber.com,
   citing the specific `fetchPageTool.ts` source line), corroborated by
@@ -37,47 +38,44 @@ references:
 - https://attack.mitre.org/techniques/T1005/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
   category: file_access
   product: windows
+  definition: 'Needs file access telemetry that also records the reading process (Image).'
 detection:
   selection_copilot_process:
     Image|endswith:
     - \Code.exe
-    - \code.exe
-  selection_file_uri_target:
-    TargetFilename|contains: 'file://'
   selection_sensitive_out_of_workspace_paths:
-    TargetFilename|contains:
+    FileName|contains:
     - /etc/passwd
     - /etc/shadow
     - .ssh/id_
     - .aws/credentials
     - \.ssh\id_
     - \.aws\credentials
-  condition: selection_copilot_process and selection_file_uri_target and selection_sensitive_out_of_workspace_paths
+  condition: selection_copilot_process and selection_sensitive_out_of_workspace_paths
 falsepositives:
 - No specific fixed version is documented in the sources available at
   authoring time, unlike most rules in this corpus that name an exact
   cutoff -- this rule cannot state a version-based negative case and
   should be re-evaluated once an authoritative advisory with a version
   range is published
-- A legitimate VS Code extension or task that intentionally opens a
-  `file://` URI outside the workspace for an unrelated reason -- the
-  process-attribution condition narrows this to Copilot's own `fetchPage`
-  path, but a log source that cannot distinguish which VS Code extension
-  issued the read will alias the two
+- A user who opens one of these files in the editor on purpose
+- Another VS Code extension reading the same files, for example a remote-SSH
+  or cloud extension loading credentials
 - Review for environment-specific tuning before
   deployment; this rule detects the read/access half of the chain, not
   the JSON-schema exfiltration half, since no log-observable signature
   for the schema-fetch step is documented in the source material
-level: high
+level: medium
 tags:
 - attack.t1005
 - wrg.observed.cve.cve_2025_66389
 - wrg.observed.source.blindcyber_writeup
 - wrg.observed.vector.file_uri_tool_scope_bypass
 - wrg.observed.vector.json_schema_exfiltration
-- wrg.severity.high
+- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.collection

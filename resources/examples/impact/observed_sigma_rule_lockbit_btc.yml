@@ -10,6 +10,7 @@ description: 'Wallet interacted with OFAC-sanctioned address
   dated 2024-02-20).
 
   '
+date: '2026-05-21'
 logsource:
   product: blockchain
   category: transaction

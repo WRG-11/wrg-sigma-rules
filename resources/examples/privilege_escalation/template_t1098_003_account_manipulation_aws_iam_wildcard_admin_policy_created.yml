@@ -28,6 +28,7 @@ references:
   - https://github.com/Azure/Azure-Sentinel/blob/master/Solutions/Amazon%20Web%20Services/Analytic%20Rules/AWS_FullAdminPolicyAttachedToRolesUsersGroups.yaml
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-07-17'
+modified: '2026-12-22'
 logsource:
   product: aws
   service: cloudtrail
@@ -40,8 +41,8 @@ detection:
   selection_wildcard_effect:
     requestParameters|contains|all:
       - '"Effect":"Allow"'
-      - '"Action":"*"'
-      - '"Resource":"*"'
+      - '"Action":"\*"'
+      - '"Resource":"\*"'
   condition: selection_policy_create and selection_wildcard_effect
 falsepositives:
   - Legitimate break-glass / emergency-access IAM policy provisioning by authorized cloud admins (should still be reviewed/ticketed)
@@ -49,7 +50,7 @@ falsepositives:
   - requestParameters JSON key/value spacing varies by CloudTrail log-delivery pipeline; tune the contains-literal to match your ingested field format before deployment
 level: high
 tags:
-  - attack.privilege_escalation
+  - attack.privilege-escalation
   - attack.t1098.003
   - wrg.template
   - wrg.tactic.privilege_escalation

@@ -33,9 +33,11 @@ references:
 - https://attack.mitre.org/techniques/T1059/007/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
   category: application
   product: open_webui
+  definition: Needs application logging that records the request body; this is not on by default. The text is in the chat message.
 detection:
   selection_math_block_delimiter:
     Message|contains:

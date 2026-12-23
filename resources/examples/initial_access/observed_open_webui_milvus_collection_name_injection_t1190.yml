@@ -16,12 +16,9 @@ description: |
   closed one path but left this multitenancy-specific injection point
   open.
 
-  Detection logic flags a knowledge/collection-referencing request whose
-  collection-name parameter contains Milvus expression-language
-  metacharacters (quotes, boolean operators like `and`/`or` adjacent to
-  comparison syntax, or expression-breaking punctuation) rather than an
-  ordinary alphanumeric collection identifier -- the specific injection
-  surface this advisory describes.
+  Detection logic flags a retrieval query whose collection name contains a
+  single quote. Collection names the application creates do not contain one,
+  and the injection needs it to leave the quoted Milvus string.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD, citing the prior CVE-2026-44560 this is an incomplete fix
@@ -31,18 +28,19 @@ references:
 - https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
-  category: proxy
+  category: webserver
+  definition: "Needs a request log of the Open WebUI server that records cs-body; the standard Sigma webserver fields do not include it."
 detection:
-  selection_knowledge_collection_endpoint:
-    cs-uri-query|contains: collection_name
-  selection_milvus_expression_metacharacters:
-    cs-uri-query|contains:
-    - '%27'
-    - "'"
-    - ' and '
-    - ' or '
-  condition: selection_knowledge_collection_endpoint and selection_milvus_expression_metacharacters
+  selection_rag_query_endpoints:
+    cs-method: POST
+    cs-uri-stem|contains:
+    - /api/v1/retrieval/query/collection
+    - /api/v1/retrieval/query/doc
+  selection_quote_in_collection_name:
+    cs-body|re: '"collection_names?"\s*:\s*(\[[^\]]*)?"[^",\]]*'''
+  condition: selection_rag_query_endpoints and selection_quote_in_collection_name
 falsepositives:
 - A deployment already upgraded to 0.9.6+, where legacy/ephemeral
   collection names are properly escaped before interpolation into a

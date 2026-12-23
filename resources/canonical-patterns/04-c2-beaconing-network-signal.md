@@ -4,8 +4,7 @@
 (HTTP/HTTPS), T1572 (Protocol Tunneling), T1090 (Proxy), T1567
 (Exfiltration Over Web Service).
 
-**Detection type**: `network_connection` + `dns_query` +
-`webserver` / `proxy` logs.
+Detection type: `network_connection`, `dns_query` and `proxy` logs.
 
 ## What it detects
 
@@ -16,7 +15,11 @@ patterns designed to evade time-window-based correlation.
 
 ## Canonical detection shape
 
+A Sigma rule has exactly one `logsource`, so each log source below is its own
+rule. The documents are separated by `---`.
+
 ```yaml
+# Scripting hosts using web ports -- Sysmon NetworkConnect (event 3, off by default)
 logsource:
   category: network_connection
   product: windows
@@ -34,9 +37,21 @@ detection:
     - '\mshta.exe'
     - '\rundll32.exe'
     - '\regsvr32.exe'
+  condition: selection_c2_http
+---
+# Very long DNS labels -- Sysmon DnsQuery (event 22)
+logsource:
+  category: dns_query
+  product: windows
+detection:
   selection_dns_tunnel:
-    EventID: 22   # Sysmon DnsQuery
-    QueryName|re: '.*\.[a-z0-9]{32,}\.[a-z]{2,5}'   # long subdomain pattern
+    QueryName|re: '(^|\.)[a-z0-9]{32,}\.'
+  condition: selection_dns_tunnel
+---
+# Lookalike brand domains -- web proxy log
+logsource:
+  category: proxy
+detection:
   selection_lookalike_domain:
     cs-host|re: '.*(microsoft|google|amazon|apple|github)-[a-z0-9]{6,}\.[a-z]+'
   filter_known_safe:
@@ -44,27 +59,26 @@ detection:
     - '.windowsupdate.microsoft.com'
     - '.github.com'
     - '.googleapis.com'
-  condition: |
-    (selection_c2_http or selection_dns_tunnel or selection_lookalike_domain)
-    and not filter_known_safe
+  condition: selection_lookalike_domain and not filter_known_safe
 ```
 
 ## Why it works
 
-- **C2 HTTP selection** ties outbound HTTPS to specific high-risk
-  process parents (scripting interpreters + LOLBins). Most legitimate
-  HTTPS traffic comes from browsers + signed apps; these process
-  parents are anomalous.
-- **DNS tunnel selection** uses a regex on QueryName to detect the
+- C2 HTTP selection ties outbound web traffic to specific high-risk
+  processes (scripting interpreters + LOLBins). Most legitimate HTTPS
+  traffic comes from browsers + signed apps; these processes are
+  anomalous.
+- DNS tunnel selection uses a regex on QueryName to detect the
   long-subdomain pattern typical of DNS tunneling
   (`<base64-data>.attacker.tld`). The `>=32 chars` threshold filters
   out legitimate-but-long DNS labels.
-- **Lookalike domain selection** catches typosquatted brand domains
+- Lookalike domain selection catches typosquatted brand domains
   used in phishing + C2 hosting. Combine with parental process
   filter to reduce false positives.
-- **Aggregation** (not shown in the basic shape): add
-  `count() by DestinationHostname > 30 in 30m` to fire only on
-  beacon-like burst patterns rather than single connections.
+- Aggregation (not shown in the basic shape): add an `event_count`
+  correlation grouped by `DestinationHostname`, for example more than 30
+  in 30 minutes, to fire on beacon-like bursts rather than single
+  connections.
 
 ## False positives
 
@@ -82,7 +96,6 @@ detection:
 - `command_and_control/template_t1071_application_layer_protocol_c2_over_http_https.yml`
 - `exfiltration/template_t1567_exfiltration_over_web_service_mega_anonfiles_host.yml`
 - `impact/template_t1657_financial_theft_extortion_crypto_mixer_payout.yml`
-- `resource_development/template_t1583_acquire_infrastructure_newly_registered_domain_query.yml`
 - `resource_development/template_t1583_001_acquire_infrastructure_domains_lookalike_domain.yml`
 
 ## Specialisations

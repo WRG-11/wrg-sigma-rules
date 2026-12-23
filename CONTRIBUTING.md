@@ -70,7 +70,7 @@ Every rule:
 
 - [ ] Filed under `resources/examples/<tactic>/`
 - [ ] `observed_*` prefix for incident-specific rules, `template_*` for
-      canonical pattern templates — the prefix is a claim about provenance,
+      canonical pattern templates: the prefix is a claim about provenance,
       so do not label a generic pattern `observed_`
 - [ ] If the corpus already has a rule with the same `logsource`,
       `detection:` and `correlation:` for another actor, add your actor's
@@ -80,6 +80,12 @@ Every rule:
 - [ ] ATT&CK technique in `tags:` (e.g. `attack.t1071`); the coverage
       resource ignores rules without one
 - [ ] Passes `validate_rule` (pySigma round-trip + linter)
+- [ ] Every selected field exists in the declared log source. A `proxy`,
+      `webserver` or `file_access` rule that needs more names the field in
+      `logsource.definition` (`tests/test_logsource_fields.py`)
+- [ ] Tags use the Sigma spelling (`attack.credential-access`, `cve.2026-1234`)
+      and the last document has a `level`
+      (`tests/test_sigma_spec_conformance.py`)
 - [ ] `python scripts/regenerate_index.py` run so `resources/examples/INDEX.json`
       lists the rule, and `python readme_stamp.py` run so the README counts match
 - [ ] `python scripts/sync_codex_runtime.py` run so the Codex package carries the

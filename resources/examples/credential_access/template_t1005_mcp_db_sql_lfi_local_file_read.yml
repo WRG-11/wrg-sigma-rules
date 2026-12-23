@@ -34,10 +34,11 @@ references:
   - https://attack.mitre.org/techniques/T1552/001/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-06-08'
+modified: '2026-12-22'
 tags:
   - attack.collection
   - attack.t1005
-  - attack.credential_access
+  - attack.credential-access
   - attack.t1552.001
   - owasp.llm06.2025
   - owasp.llm02.2025
@@ -46,6 +47,7 @@ tags:
 logsource:
   category: application
   product: mcp_db_server
+  definition: Needs the database MCP server to log the SQL text it runs, as QueryText.
 detection:
   selection_raw_file_func:
     QueryText|contains:

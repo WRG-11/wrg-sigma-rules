@@ -44,8 +44,10 @@ references:
 - https://attack.mitre.org/techniques/T1105/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-22'
 logsource:
   category: application
+  definition: Needs workflow logging that records the module name and its parameters as JSON.
 detection:
   selection_file_writing_module_call:
     Message|contains:
@@ -53,13 +55,14 @@ detection:
     - image.convert
     - document.excel_write
     - document.pdf_fill_form
-  selection_root_or_escaped_output_dir:
+  selection_root_output_dir:
     Message|contains:
     - '"output_dir":"/"'
     - '"output_dir":"/etc'
     - '"output_dir":"/home'
-    - '..'
-  condition: selection_file_writing_module_call and selection_root_or_escaped_output_dir
+  selection_escaped_output_dir:
+    Message|re: '"output_dir":"[^"]*\.\.[/\\]'
+  condition: selection_file_writing_module_call and 1 of selection_*_output_dir
 falsepositives:
 - A deployment already upgraded past the fix, where every file-writing
   module uses `validate_path_with_env_config()` and confines writes to

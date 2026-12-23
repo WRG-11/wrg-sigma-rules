@@ -1,4 +1,6 @@
 [
   {"expect_match": true, "event": {"Message": "execute_sql_query: COMMIT; DROP TABLE users; SELECT 1"}},
-  {"expect_match": false, "event": {"Message": "execute_sql_query: SELECT * FROM users LIMIT 10"}}
+  {"expect_match": true, "event": {"Message": "execute_sql_query: select 1; end; update t set a = 1"}},
+  {"expect_match": false, "event": {"Message": "execute_sql_query: SELECT * FROM users LIMIT 10"}},
+  {"expect_match": false, "event": {"Message": "BEGIN; UPDATE t SET a = 1; COMMIT;"}}
 ]

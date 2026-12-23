@@ -24,9 +24,11 @@ references:
   - https://attack.mitre.org/techniques/T1027/
 author: WRG-11
 date: '2026-06-27'
+modified: '2026-12-22'
 logsource:
   category: application
   product: llm_gateway
+  definition: Needs an LLM gateway that logs the prompt text.
   service: prompt_log
 detection:
   selection_dataset_card_frame:

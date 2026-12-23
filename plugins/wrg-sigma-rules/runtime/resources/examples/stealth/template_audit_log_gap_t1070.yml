@@ -47,6 +47,7 @@ references:
   - https://attack.mitre.org/techniques/T1565/
 author: WRG-11
 date: '2026-05-25'
+modified: '2026-12-22'
 tags:
   - attack.stealth
   - attack.impact
@@ -57,6 +58,7 @@ tags:
 logsource:
   product: any
   category: host
+  definition: 'Needs a pipeline that joins host disk metrics, service or audit events and a computed audit-log gap into one record; no single log source produces these fields.'
 detection:
   selection_disk_exhaustion:
     # SIEM-specific metric source (Prometheus node_filesystem_avail_bytes,
@@ -67,12 +69,14 @@ detection:
     EventID:
       - 1102  # Windows Security log cleared
       - 7036  # Windows Service state change (stopped)
+  selection_security_tool_message:
+    Message|re:
       - 'audit.*shutdown'  # auditd shutdown message pattern
       - 'auditd:.*max_log_file'  # auditd rotation failure
   selection_audit_gap:
     # Timestamp discontinuity check; SIEM backend computes the delta
     AuditTimestampGapMinutes|gte: 5
-  condition: selection_disk_exhaustion and selection_security_tool_exception and selection_audit_gap
+  condition: selection_disk_exhaustion and 1 of selection_security_tool_* and selection_audit_gap
 falsepositives:
   - Legitimate disk pressure during large data ingest or batch backup operations (signal 1 alone)
   - Planned service maintenance windows (signal 2 alone; correlate with change management)

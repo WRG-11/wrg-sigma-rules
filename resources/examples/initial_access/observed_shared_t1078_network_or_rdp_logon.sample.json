@@ -16,7 +16,7 @@
     }
   },
   {
-    "expect_match": false,
+    "expect_match": true,
     "event": {
       "EventID": 4624,
       "LogonType": 3,
@@ -24,7 +24,7 @@
     }
   },
   {
-    "expect_match": false,
+    "expect_match": true,
     "event": {
       "EventID": 4624,
       "LogonType": 10,
@@ -53,6 +53,14 @@
       "EventID": 4625,
       "LogonType": 10,
       "TargetUserName": "jdoe"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "EventID": 4624,
+      "LogonType": 2,
+      "TargetUserName": "svc_backup"
     }
   }
 ]

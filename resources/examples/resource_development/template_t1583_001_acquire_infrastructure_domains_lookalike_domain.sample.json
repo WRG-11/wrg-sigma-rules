@@ -1,1 +1,5 @@
-[{"expect_match":true,"event":{"cs-uri-query":"new-domain=true","cs-host":"bbc-news-press.example"}},{"expect_match":false,"event":{"cs-uri-query":"new-domain=true","cs-host":"bbc.com"}}]
+[
+  {"expect_match": true, "event": {"cs-host": "bbc-news.press-alert.com"}},
+  {"expect_match": false, "event": {"cs-host": "news.bbc.co.uk"}},
+  {"expect_match": false, "event": {"cs-host": "randomsite.com"}}
+]

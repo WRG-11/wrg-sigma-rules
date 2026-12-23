@@ -5,32 +5,32 @@
       {
         "EventID": 4624,
         "LogonType": 10,
-        "IpAddress": "sample-group"
+        "IpAddress": "203.0.113.25"
       },
       {
         "EventID": 4624,
         "LogonType": 10,
-        "IpAddress": "sample-group"
+        "IpAddress": "203.0.113.25"
       },
       {
         "EventID": 4624,
         "LogonType": 10,
-        "IpAddress": "sample-group"
+        "IpAddress": "203.0.113.25"
       },
       {
         "EventID": 4624,
         "LogonType": 10,
-        "IpAddress": "sample-group"
+        "IpAddress": "203.0.113.25"
       },
       {
         "EventID": 4624,
         "LogonType": 10,
-        "IpAddress": "sample-group"
+        "IpAddress": "203.0.113.25"
       },
       {
         "EventID": 4624,
         "LogonType": 10,
-        "IpAddress": "sample-group"
+        "IpAddress": "203.0.113.25"
       }
     ]
   },
@@ -40,27 +40,27 @@
       {
         "EventID": 4624,
         "LogonType": 10,
-        "IpAddress": "sample-group"
+        "IpAddress": "203.0.113.25"
       },
       {
         "EventID": 4624,
         "LogonType": 10,
-        "IpAddress": "sample-group"
+        "IpAddress": "203.0.113.25"
       },
       {
         "EventID": 4624,
         "LogonType": 10,
-        "IpAddress": "sample-group"
+        "IpAddress": "203.0.113.25"
       },
       {
         "EventID": 4624,
         "LogonType": 10,
-        "IpAddress": "sample-group"
+        "IpAddress": "203.0.113.25"
       },
       {
         "EventID": 4624,
         "LogonType": 10,
-        "IpAddress": "sample-group"
+        "IpAddress": "203.0.113.25"
       }
     ]
   }

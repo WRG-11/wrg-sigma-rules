@@ -1,3 +1,52 @@
+title: NLTK pathsec -- T1190 Python invocation that names NLTK loading (base)
+name: nltk_rebind_python_process_base
+id: a398628a-116c-5e54-898d-2f877d4b3c8a
+status: experimental
+description: Base event match for the NLTK correlation below; not an alert on its own.
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-08-11'
+logsource:
+  category: process_creation
+  product: linux
+  definition: "Sees only NLTK calls written on the command line (python -c); calls inside a script file do not appear."
+detection:
+  selection_python_process:
+    Image|contains: python
+  selection_nltk_command_line_evidence:
+    CommandLine|contains:
+    - 'nltk.download'
+    - 'nltk.data.load'
+    - 'pathsec'
+  condition: selection_python_process and selection_nltk_command_line_evidence
+level: informational
+tags:
+- attack.t1190
+---
+title: NLTK pathsec -- T1190 Python connection to an internal address (base)
+name: nltk_rebind_internal_connection_base
+id: 35bce866-765f-5625-a90f-ea68aafec79f
+status: experimental
+description: Base event match for the NLTK correlation below; not an alert on its own.
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-08-11'
+logsource:
+  category: network_connection
+  product: linux
+detection:
+  selection_python_process:
+    Image|contains: python
+  selection_internal_destination:
+    DestinationIp|cidr:
+    - '10.0.0.0/8'
+    - '172.16.0.0/12'
+    - '192.168.0.0/16'
+    - '127.0.0.0/8'
+    - '169.254.0.0/16'
+  condition: selection_python_process and selection_internal_destination
+level: informational
+tags:
+- attack.t1190
+---
 title: NLTK pathsec urlopen -- T1190 DNS rebinding defeats the documented SSRF filter even under strict ENFORCE mode
 id: 304e059b-eae4-4c07-be62-fee2ab900758
 status: experimental
@@ -23,12 +72,12 @@ description: |
   resolver's docstring claims to mitigate rebinding; it only memoizes
   the validation-side lookup and provides no protection at all.
 
-  Detection logic flags two DNS resolutions for the same hostname
-  within a short window that return DIFFERENT IP address classes (a
-  public/global address followed by a private, loopback, or link-local
-  address) immediately preceding an `nltk.pathsec.urlopen` /
-  `nltk.download` call -- the exact validate-then-rebind sequence this
-  advisory's proof of concept demonstrates against `ENFORCE = True`.
+  Detection logic correlates two events of one Python process: a command
+  line that names `nltk.download`, `nltk.data.load` or `pathsec`, and a
+  connection from that process to a private, loopback or link-local
+  address. It does not observe the two DNS answers themselves, and it sees
+  only invocations whose command line names NLTK (such as `python -c`),
+  not an import inside a script file.
 
   Aggregated from 1 first-party vendor security advisory (nltk, via
   GHSA and NVD, citing the exact function names, the two independent
@@ -39,25 +88,15 @@ references:
 - https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-logsource:
-  category: network_connection
-  product: linux
-detection:
-  selection_python_process:
-    Image|contains: python
-  selection_nltk_command_line_evidence:
-    CommandLine|contains:
-    - 'nltk.download'
-    - 'nltk.data.load'
-    - 'pathsec'
-  selection_internal_destination:
-    DestinationIp|cidr:
-    - '10.0.0.0/8'
-    - '172.16.0.0/12'
-    - '192.168.0.0/16'
-    - '127.0.0.0/8'
-    - '169.254.0.0/16'
-  condition: selection_python_process and selection_nltk_command_line_evidence and selection_internal_destination
+modified: '2026-12-22'
+correlation:
+  type: temporal
+  rules:
+  - nltk_rebind_python_process_base
+  - nltk_rebind_internal_connection_base
+  group-by:
+  - ProcessGuid
+  timespan: 5m
 falsepositives:
 - A deployment already upgraded past the fix, where the connect-time
   address is validated against the same check as the resolution-time
@@ -70,10 +109,8 @@ falsepositives:
   in a private/loopback/link-local range, which a normal multi-IP
   public service does not produce
 - Review for environment-specific tuning before
-  deployment; this rule requires DNS telemetry correlated with the
-  requesting process and its two independent resolutions within one
-  request lifecycle, which most infrastructure log sources do not
-  capture by default
+  deployment; a script that downloads a corpus and also talks to a local
+  service within the window matches this rule
 level: high
 tags:
 - attack.t1190

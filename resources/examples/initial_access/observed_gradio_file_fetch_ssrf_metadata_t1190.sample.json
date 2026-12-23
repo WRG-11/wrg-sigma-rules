@@ -1,4 +1,5 @@
 [
-  {"expect_match": true, "event": {"cs-uri-stem": "/gradio_api/file=", "cs-uri-query": "file=http://169.254.169.254/latest/meta-data/"}},
-  {"expect_match": false, "event": {"cs-uri-stem": "/gradio_api/file=", "cs-uri-query": "file=https://cdn.example.com/audio.wav"}}
+  {"expect_match": true, "event": {"cs-uri-stem": "/gradio_api/file=http://169.254.169.254/latest/meta-data/"}},
+  {"expect_match": false, "event": {"cs-uri-stem": "/gradio_api/file=https://example.org/cat.png"}},
+  {"expect_match": false, "event": {"cs-uri-stem": "/gradio_api/file=/tmp/gradio/cat.png"}}
 ]

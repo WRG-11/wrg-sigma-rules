@@ -8,12 +8,12 @@ references:
 - https://www.sekoia.io/en/blog/interlock-ransomware-evolving-under-the-radar/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-19'
+modified: '2026-12-22'
 logsource:
   category: proxy
-  product: windows
 detection:
   selection_legacy_plugin_ua:
-    cs-user-agent|contains:
+    c-useragent|contains:
     - Java/1.
     - Java/6
     - Java/7

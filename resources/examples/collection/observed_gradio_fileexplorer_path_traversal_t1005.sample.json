@@ -1,4 +1,4 @@
 [
-  {"expect_match": true, "event": {"cs-uri-stem": "/file", "cs-uri-query": "root=%2fetc%2fpasswd"}},
-  {"expect_match": false, "event": {"cs-uri-stem": "/file", "cs-uri-query": "path=readme.md"}}
+  {"expect_match": true, "event": {"cs-method": "POST", "cs-uri-stem": "/gradio_api/queue/join", "cs-body": "{\"data\":[[[\"..\",\"..\",\"etc\",\"passwd\"]]],\"fn_index\":0}"}},
+  {"expect_match": false, "event": {"cs-method": "POST", "cs-uri-stem": "/gradio_api/queue/join", "cs-body": "{\"data\":[[[\"docs\",\"readme.md\"]]],\"fn_index\":0}"}}
 ]

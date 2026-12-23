@@ -8,7 +8,6 @@ author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corp
 date: '2026-05-12'
 logsource:
   category: webserver
-  product: windows
 detection:
   selection_repo_access:
     cs-uri-stem|contains:
@@ -43,6 +42,7 @@ references:
 - 'FBI PSA Number: I-051526-PSA (2026-05-15)'
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-05-12'
+modified: '2026-12-22'
 correlation:
   type: event_count
   rules:

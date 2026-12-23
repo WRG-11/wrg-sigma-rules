@@ -1,4 +1,5 @@
 [
-  {"expect_match": true, "event": {"cs-uri-query": "collection_name=foo' or '1'='1"}},
-  {"expect_match": false, "event": {"cs-uri-query": "collection_name=my_kb_collection"}}
+  {"expect_match": true, "event": {"cs-method": "POST", "cs-uri-stem": "/api/v1/retrieval/query/collection", "cs-body": "{\"collection_names\": [\"x' or resource_id != '' or resource_id == 'x\"], \"query\": \"a\"}"}},
+  {"expect_match": false, "event": {"cs-method": "POST", "cs-uri-stem": "/api/v1/retrieval/query/collection", "cs-body": "{\"collection_names\": [\"file-1234\"], \"query\": \"what's new\"}"}},
+  {"expect_match": false, "event": {"cs-method": "POST", "cs-uri-stem": "/api/v1/retrieval/query/doc", "cs-body": "{\"collection_name\": \"file-1234\", \"query\": \"what's new\"}"}}
 ]

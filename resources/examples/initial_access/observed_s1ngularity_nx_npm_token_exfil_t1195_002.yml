@@ -12,20 +12,20 @@ logsource:
   product: windows
 detection:
   selection_npm_install_nx_family:
-    ParentImage|endswith:
-    - \npm.cmd
-    - \npm.exe
-    - \pnpm.cmd
-    - \pnpm.exe
-    - \yarn.cmd
-    - \yarn.exe
-    - \bun.exe
     CommandLine|contains:
     - install nx
     - install @nrwl/nx
     - install -g nx
+    - add nx
+    - add @nrwl/nx
     - 'nx@'
-  condition: selection_npm_install_nx_family
+  selection_package_manager:
+    CommandLine|contains:
+    - npm
+    - yarn
+    - pnpm
+    - bun
+  condition: selection_npm_install_nx_family and selection_package_manager
 level: informational
 tags:
 - attack.t1195.002
@@ -46,9 +46,8 @@ detection:
   selection_post_install_credential_scan:
     ParentImage|endswith:
     - \node.exe
-    - \npm.cmd
-    - \npm.exe
-    - \pnpm.cmd
+    - \cmd.exe
+    - \powershell.exe
     CommandLine|contains:
     - .npmrc
     - .aws/credentials
@@ -59,6 +58,7 @@ detection:
   selection_post_install_bulk_egress:
     ParentImage|endswith:
     - \node.exe
+    - \cmd.exe
     Image|endswith:
     - \curl.exe
     - \wget.exe
@@ -127,6 +127,7 @@ references:
 - https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard -- sigma plugin observed rules (derived from Docker disclosure)
 date: '2026-05-24'
+modified: '2026-12-22'
 correlation:
   type: temporal_ordered
   rules:

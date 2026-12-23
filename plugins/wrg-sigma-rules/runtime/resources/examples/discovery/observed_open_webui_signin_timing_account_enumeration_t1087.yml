@@ -1,3 +1,23 @@
+title: Open WebUI signin -- request (base)
+name: open_webui_signin_request_base
+id: 5b0e7a92-3c4d-5f18-a6b2-9d1c8e4f7a20
+status: experimental
+description: A sign-in request; not an alert on its own.
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-08-11'
+modified: '2026-12-22'
+logsource:
+  category: authentication
+  product: open_webui
+  definition: Needs one record per sign-in request with the caller address as src_ip and the submitted address as email.
+detection:
+  selection_signin_endpoint:
+    Message|contains: /api/v1/auths/signin
+  condition: selection_signin_endpoint
+level: informational
+tags:
+- attack.t1087
+---
 title: Open WebUI signin -- T1087 bcrypt-only-on-match timing reveals registered email addresses
 id: 39cb81ff-e77b-461e-a182-7b09f4bb18f0
 status: experimental
@@ -32,15 +52,17 @@ references:
 - https://attack.mitre.org/techniques/T1087/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-logsource:
-  category: authentication
-  product: open_webui
-detection:
-  selection_signin_endpoint:
-    Message|contains: /api/v1/auths/signin
-  selection_high_volume_distinct_emails:
-    Message|contains: signin_attempt
-  condition: selection_signin_endpoint and selection_high_volume_distinct_emails
+modified: '2026-12-22'
+correlation:
+  type: value_count
+  rules:
+  - open_webui_signin_request_base
+  group-by:
+  - src_ip
+  timespan: 10m
+  condition:
+    field: email
+    gt: 20
 falsepositives:
 - A deployment already upgraded to 0.10.0+, where a dummy bcrypt
   verification runs regardless of whether the email matches -- response
@@ -53,10 +75,6 @@ falsepositives:
   distinguishing signal (timing variance between hits and misses)
   requires response-latency measurement this rule's log-content-only
   selection cannot directly express
-- Review for environment-specific tuning before
-  deployment; this rule is a coarse volume-based proxy for the actual
-  timing side-channel, since Sigma cannot natively express a
-  latency-comparison condition
 level: low
 tags:
 - attack.t1087

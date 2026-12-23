@@ -47,16 +47,16 @@ Every single one of these six is the same audit failure in a different feature: 
 
 ## The detection signals
 
-- **#1 (application logsource):** a terminal WebSocket connect whose `session_id` contains a percent-encoded query delimiter (`%3F`/`%26`).
-- **#2 (application logsource):** a terminal WebSocket connection correlated with a `pending`-role authenticating account.
-- **#3 (proxy logsource):** a request to an indexed Ollama proxy route (`/ollama/api/{chat,generate,embed,embeddings,show}/<n>`) — flags every such request.
-- **#4 (proxy logsource):** a request to `/api/v1/tasks/*/completions` — flags every such request.
-- **#5 (application logsource):** a chat-completions body with `"image_generation":true` together with `"function_calling":"legacy"`.
-- **#6 (proxy logsource):** a `POST` to `/api/v1/images/edit` — flags every such request.
+- #1 (application logsource): a terminal WebSocket connect whose `session_id` contains a percent-encoded query delimiter (`%3F`/`%26`).
+- #2 (application logsource): a terminal WebSocket connection correlated with a `pending`-role authenticating account.
+- #3 (webserver logsource): a request to an indexed Ollama proxy route (`/ollama/api/{chat,generate,embed,embeddings,show}/<n>`); flags every such request.
+- #4 (webserver logsource): a request to `/api/v1/tasks/*/completions`; flags every such request.
+- #5 (application logsource): a chat-completions body with `"image_generation":true` together with `"function_calling":"legacy"`.
+- #6 (webserver logsource): a `POST` to `/api/v1/images/edit`; flags every such request.
 
 ## Known limitations (shared pattern)
 
-**#3, #4, and #6 flag every request to their endpoint** rather than confirmed unauthorized access — proxy/HTTP logs typically cannot determine the caller's actual permission grants, the arena-resolved submodel, or the target backend's admin-disabled status. Application-level access-control logs are needed to confirm an actual violation.
+#3, #4, and #6 flag every request to their endpoint rather than confirmed unauthorized access: access logs typically cannot determine the caller's actual permission grants, the arena-resolved submodel, or the target backend's admin-disabled status. Application-level access-control logs are needed to confirm an actual violation.
 
 **#2** requires correlating a WebSocket connection event with the authenticating account's role — most infrastructure logging doesn't capture this correlation by default.
 

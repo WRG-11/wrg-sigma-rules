@@ -16,17 +16,17 @@ Roughly ten call sites (`save_settings`, `load_settings`, `create_data_project`,
 
 ## The detection signal
 
-The corpus rule flags a finetune-handler request whose `project_name` value is an absolute path (starts with `/`, `%2F`, or a Windows drive letter) or contains a `..` traversal segment — the two shapes the fix's own `_safe_project_path()` helper specifically rejects.
+Gradio sends a handler's arguments as a positional `data` array in the body of a POST, without parameter names. The affected handlers take the project name first, so the rule flags a Gradio call whose first `data` element is an absolute path or starts with `..`.
 
 ## Known limitation
 
-This rule matches on the URL-encoded query parameter shape; it cannot verify from proxy logs alone that a coincidentally path-like `project_name` was actually malicious rather than an unusual-but-legitimate value — narrow in practice given the specific patterns matched, but application-level correlation (did the request actually create a directory outside the intended base?) would be a stronger signal if your log source captures it.
+The rule needs request bodies and should be applied to the finetune application only. It does not match traversal placed later inside the name, and another handler whose first argument is legitimately a path would match.
 
 ## What to do right now
 
-1. **Upgrade to the version containing PR #1294's fix** (the PR doesn't state a specific release version — verify against the commit `2f53ded68e5f69e248ceb200a51ef4d1dc647936` directly if you need to confirm your installed version).
-2. If you cannot upgrade immediately, restrict who can reach the finetune Gradio interface at all — this endpoint accepts unauthenticated requests by default, and the vulnerability requires no special privilege beyond reaching it.
-3. Deploy the detection rule above against proxy/access logs in front of the F5-TTS finetune interface.
+1. Upgrade to the version containing PR #1294's fix (the PR doesn't state a specific release version: verify against the commit `2f53ded68e5f69e248ceb200a51ef4d1dc647936` directly if you need to confirm your installed version).
+2. If you cannot upgrade immediately, restrict who can reach the finetune Gradio interface at all: this endpoint accepts unauthenticated requests by default, and the vulnerability requires no special privilege beyond reaching it.
+3. Deploy the rule on a request log of the finetune application that records bodies.
 
 ---
 

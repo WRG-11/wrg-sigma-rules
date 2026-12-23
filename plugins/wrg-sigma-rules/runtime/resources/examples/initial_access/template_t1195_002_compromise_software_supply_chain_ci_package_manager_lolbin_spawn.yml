@@ -8,17 +8,17 @@ references:
 - https://attack.mitre.org/techniques/T1195/002/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-22'
 logsource:
   category: process_creation
   product: windows
 detection:
   selection_ci_parent:
     ParentImage|endswith:
-    - \npm.cmd
-    - \npm
-    - \npm-cli.js
-    - \yarn.cmd
     - \node.exe
+    - \bun.exe
+  selection_script_shell:
+    ParentCommandLine|contains: ' /d /s /c '
   selection_lolbin_child:
     Image|endswith:
     - \certutil.exe
@@ -27,7 +27,7 @@ detection:
     - \powershell.exe
     - \wscript.exe
     - \mshta.exe
-  condition: selection_ci_parent and selection_lolbin_child
+  condition: (selection_ci_parent or selection_script_shell) and selection_lolbin_child
 falsepositives:
 - node.exe spawning powershell.exe, which npm lifecycle scripts, node-gyp builds and cross-platform tooling do routinely on Windows
 - curl.exe, which ships with Windows and is a normal way for a postinstall script to fetch a platform-specific binary

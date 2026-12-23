@@ -52,7 +52,7 @@ level: critical
 tags:
 - attack.t1190
 - attack.t1059.001
-- cve.2026.58644
+- cve.2026-58644
 - wrg.observed.campaign.sharepoint_cve_2026_58644
 - wrg.observed.vector.iis_worker_process_shell_spawn
 - wrg.severity.critical
