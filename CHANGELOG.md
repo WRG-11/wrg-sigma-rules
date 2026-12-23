@@ -49,6 +49,8 @@ before upgrading.
 
 ### Detection fixes
 
+- The OpenClaw redirect rule read `cs(Location)`, a request header. `Location`
+  is a response header, so the rule now reads `sc(Location)`.
 - The T1219 remote access template named `ScreenConnect.Client.exe`, a process
   name found in neither LOLRMM nor SigmaHQ. It now matches
   `ScreenConnect.ClientService.exe` and `ScreenConnect.WindowsClient.exe`, and
