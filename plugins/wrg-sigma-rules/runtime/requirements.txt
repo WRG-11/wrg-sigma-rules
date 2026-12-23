@@ -20,7 +20,7 @@ pysigma>=2.5.0,<3
 # upper bound admits only pyparsing versions this suite has run green on; widen
 # it once a newer one passes. The pySigma 2.x floors below are the set this
 # suite was measured against (2026-12-22); the 1.x line is not supported.
-pyparsing>=3.3.2,<3.3.4
+pyparsing>=3.3.2,<3.3.5
 PyYAML>=6.0.4,<7
 
 # Backend integrations are installed by this requirements file and
