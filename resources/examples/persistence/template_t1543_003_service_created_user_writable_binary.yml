@@ -11,7 +11,7 @@ references:
 - https://attack.mitre.org/techniques/T1543/003/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-09-16'
-modified: '2026-12-22'
+modified: '2026-12-23'
 logsource:
   service: system
   product: windows
@@ -23,7 +23,14 @@ detection:
     - '\Users\'
     - '\ProgramData\'
     - '\Windows\Temp\'
-  condition: selection_service_install and selection_user_writable_binary
+  # The path can also be an argument of a program installed elsewhere.
+  filter_program_files_binary:
+    ImagePath|startswith:
+    - 'C:\Program Files\'
+    - 'C:\Program Files (x86)\'
+    - '"C:\Program Files\'
+    - '"C:\Program Files (x86)\'
+  condition: selection_service_install and selection_user_writable_binary and not filter_program_files_binary
 falsepositives:
 - Approved software installers that stage a signed service binary beneath
   ProgramData before moving it to its final location

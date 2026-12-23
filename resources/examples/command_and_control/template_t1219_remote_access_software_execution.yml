@@ -6,8 +6,11 @@ description: >-
   an operator interactive control of a host.
 references:
   - https://attack.mitre.org/techniques/T1219/
+  - https://github.com/magicsword-io/LOLRMM/blob/main/yaml/screenconnect.yaml
+  - https://github.com/SigmaHQ/sigma/pull/4467
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-09-17'
+modified: '2026-12-23'
 logsource:
   category: process_creation
   product: windows
@@ -16,7 +19,9 @@ detection:
     Image|endswith:
       - '\AnyDesk.exe'
       - '\TeamViewer.exe'
-      - '\ScreenConnect.Client.exe'
+      - '\ScreenConnect.ClientService.exe'
+      - '\ScreenConnect.WindowsClient.exe'
+      - '\MeshAgent.exe'
       - '\rustdesk.exe'
   condition: selection_remote_access
 falsepositives:

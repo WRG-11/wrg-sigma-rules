@@ -520,5 +520,255 @@
         "Image": "sample-group"
       }
     ]
+  },
+  {
+    "expect_match": false,
+    "events": [
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1250.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1251.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1252.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1253.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1254.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1255.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1256.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1257.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1258.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1259.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1260.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1261.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1262.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1263.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1264.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1265.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1266.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1267.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1268.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1269.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1270.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1271.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1272.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1273.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1274.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1275.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1276.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1277.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1278.enc"
+      },
+      {
+        "Image": "C:\\Windows\\system32\\msiexec.exe",
+        "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1279.enc"
+      }
+    ]
+  },
+  {
+    "expect_match": true,
+    "events": [
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-00.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-01.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-02.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-03.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-04.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-05.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-06.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-07.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-08.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-09.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-10.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-11.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-12.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-13.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-14.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-15.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-16.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-17.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-18.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-19.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-20.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-21.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-22.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-23.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-24.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-25.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-26.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-27.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-28.docx.enc"
+      },
+      {
+        "Image": "C:\\Temp\\encryptor.exe",
+        "TargetFilename": "C:\\Data\\file-29.docx.enc"
+      }
+    ]
   }
 ]

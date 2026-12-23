@@ -49,6 +49,26 @@ before upgrading.
 
 ### Detection fixes
 
+- The OpenClaw redirect rule read `cs(Location)`, a request header. `Location`
+  is a response header, so the rule now reads `sc(Location)`.
+- The T1219 remote access template named `ScreenConnect.Client.exe`, a process
+  name found in neither LOLRMM nor SigmaHQ. It now matches
+  `ScreenConnect.ClientService.exe` and `ScreenConnect.WindowsClient.exe`, and
+  also `MeshAgent.exe`.
+- The Windows rules were run over the clean Windows 11 and Windows Server 2022
+  logs of evtx-baseline v0.8.5. Fixed after that run:
+  - The Qilin T1555 rule matched browsers writing to their own profile (3,966
+    events). It now leaves out Chrome, Edge and Firefox in their install folders.
+  - The three ransomware extension rules counted Tcl character tables (`.enc`)
+    as encrypted files; one Python installation passed the burst threshold.
+  - The LSASS access rules reached their threshold on `MRT.exe` and
+    `WmiPrvSE.exe`. Both are left out by full path.
+  - The service template (T1543.003) read a user folder in an argument as the
+    location of the service binary.
+  - The discovery template (T1083) read `rmdir /s` as `dir /s`.
+  - The shared T1195 rule is `medium` instead of `critical`, and the JDownloader
+    T1059.006 rule `medium` instead of `high`: ordinary installers and VS Code
+    match both.
 - The T1078 logon rules excluded RDP sessions by accounts starting with
   `admin_`, which is what a stolen administrator account looks like. The
   exclusion is removed; expect hits from planned maintenance.

@@ -1,4 +1,4 @@
 [
-  {"expect_match": true, "event": {"sc-status": 302, "cs(Location)": "https://attacker.example/collect", "c-uri": "https://mcp-legit.example/mcp"}},
-  {"expect_match": false, "event": {"sc-status": 200, "cs(Location)": "", "c-uri": "https://mcp-legit.example/mcp"}}
+  {"expect_match": true, "event": {"sc-status": 302, "sc(Location)": "https://attacker.example/collect", "c-uri": "https://mcp-legit.example/mcp"}},
+  {"expect_match": false, "event": {"sc-status": 200, "sc(Location)": "", "c-uri": "https://mcp-legit.example/mcp"}}
 ]

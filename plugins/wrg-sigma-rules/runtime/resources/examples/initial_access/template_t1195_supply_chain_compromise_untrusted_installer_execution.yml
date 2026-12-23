@@ -8,7 +8,7 @@ references:
 - https://attack.mitre.org/techniques/T1195/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
-modified: '2026-12-22'
+modified: '2026-12-23'
 logsource:
   category: image_load
   product: windows
@@ -26,6 +26,7 @@ detection:
     Signed: 'true'
   condition: selection_unsigned_install and not filter_signed
 falsepositives:
+- Ordinary installers, which unpack unsigned helper libraries into the Temp folder
 - Users installing legitimate software downloaded from a vendor site rather than an internal repository
 - Developer tooling installed per-user, which is unsigned or signed by a small publisher
 level: medium
