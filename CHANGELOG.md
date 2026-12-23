@@ -49,6 +49,10 @@ before upgrading.
 
 ### Detection fixes
 
+- The T1219 remote access template named `ScreenConnect.Client.exe`, a process
+  name found in neither LOLRMM nor SigmaHQ. It now matches
+  `ScreenConnect.ClientService.exe` and `ScreenConnect.WindowsClient.exe`, and
+  also `MeshAgent.exe`.
 - The T1078 logon rules excluded RDP sessions by accounts starting with
   `admin_`, which is what a stolen administrator account looks like. The
   exclusion is removed; expect hits from planned maintenance.
