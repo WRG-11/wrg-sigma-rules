@@ -102,8 +102,8 @@ a list). The difference is visible: only the piped Splunk query carries
 backends (elastic, kibana, wazuh, opensearch) cannot express them and return
 `kind: backend_capability_gap`. That is a backend limit, not a defect in the
 rule -- do not "fix" the rule in response. Use a target the envelope's `hint`
-names (`splunk`, `esql`, `eql`, `opensearch-ppl`; for `temporal_ordered`, only
-`eql`).
+names (`splunk`, `esql`, `eql`, `opensearch-ppl`; for `value_count` and
+`temporal`, not `eql`; for `temporal_ordered`, only `splunk` or `eql`).
 
 **A converted correlation is not automatically the same rule.** Read
 `correlation_semantics` in the result before showing the query, and tell the

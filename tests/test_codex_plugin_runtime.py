@@ -1,7 +1,6 @@
 """The installed Codex plugin must retain every runtime dependency it needs."""
 from __future__ import annotations
 
-import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -9,6 +8,8 @@ import subprocess
 import sys
 
 import pytest
+
+from scripts.sync_codex_runtime import runtime_differences
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,24 +23,13 @@ codex_server = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(codex_server)
 
 
-def _files(root: Path) -> dict[Path, str]:
-    return {
-        path.relative_to(root): hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in root.rglob("*")
-        if path.is_file() and "__pycache__" not in path.parts
-    }
-
-
 def _release_version(version: str) -> str:
     """Drop a package-local suffix without accepting a different release."""
     return version.split("+", 1)[0]
 
 
 def test_codex_plugin_runtime_matches_canonical_server_sources() -> None:
-    for filename in ("server.py", "requirements.txt"):
-        assert (RUNTIME / filename).read_bytes() == (ROOT / filename).read_bytes()
-    for directory in (".claude-plugin", "tools", "resources"):
-        assert _files(RUNTIME / directory) == _files(ROOT / directory)
+    assert runtime_differences(ROOT, RUNTIME) == []
 
 
 def test_codex_plugin_manifest_registers_the_self_contained_runtime() -> None:

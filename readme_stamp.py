@@ -195,10 +195,8 @@ _TEMPORAL_ORDERED_LINE = re.compile(r"^\s+type:\s*temporal_ordered\s*$", re.M)
 def count_temporal_ordered_rules(root: Path) -> int:
     """Rules whose correlation document is ``type: temporal_ordered``.
 
-    splunk and esql reject exactly these (pySigma: "Correlation type
-    'temporal_ordered' is not supported by backend"); eql's ``sequence``
-    expresses them. Derived from text like the counts above; that these are
-    the ONLY splunk/esql failures is pinned against a real conversion by
+    esql rejects exactly these; splunk and eql express them. Derived from text like the counts above; that these are
+    the ONLY esql failures is pinned against a real conversion by
     ``tests/test_correlation_target_claim.py``.
     """
     total = 0
@@ -211,13 +209,21 @@ def count_temporal_ordered_rules(root: Path) -> int:
     return total
 
 
-def count_splunk_esql_convertible(root: Path) -> int:
-    """Rules splunk and esql convert = corpus minus ``temporal_ordered`` rules.
-
-    DEMO.md once said splunk converts "all" rules; it never did. The number
-    is stamped now, and the test above keeps it tied to the backends.
-    """
+def count_esql_convertible(root: Path) -> int:
+    """Rules esql converts = corpus minus ``temporal_ordered`` rules."""
     return count_rules(root) - count_temporal_ordered_rules(root)
+
+
+# The correlation types eql has no form for (measured with pySigma 2.5.0).
+EQL_UNSUPPORTED_TYPE = re.compile(r"^\s+type:\s*(value_count|temporal)\s*$", re.MULTILINE)
+
+
+def count_eql_convertible(root: Path) -> int:
+    """Rules eql converts = corpus minus value_count and unordered temporal."""
+    files: set[Path] = set()
+    for pattern in RULE_GLOBS:
+        files.update(root.glob(pattern))
+    return sum(not EQL_UNSUPPORTED_TYPE.search(p.read_text(encoding="utf-8")) for p in files)
 
 
 # marker name -> resolver(root) -> scalar value. Mirrors a shared metric
@@ -233,7 +239,8 @@ METRICS = {
     "correlation_rule_count": count_correlation_rules,
     "lucene_convert_count": count_lucene_convertible,
     "temporal_ordered_rule_count": count_temporal_ordered_rules,
-    "splunk_esql_convert_count": count_splunk_esql_convertible,
+    "esql_convert_count": count_esql_convertible,
+    "eql_convert_count": count_eql_convertible,
 }
 
 # A shields badge cannot carry the HTML-comment markers above: a Markdown

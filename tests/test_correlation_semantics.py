@@ -1,27 +1,19 @@
 """Correlation conversions report where the query changes the rule's meaning.
 
 A converted correlation query can be valid syntax and still ask a different
-question than the Sigma rule. Measured 2026-09-30 over the 52 corpus
-correlation rules with the pinned backends (pySigma 1.5.1,
-pysigma-backend-elasticsearch 2.1.1, pysigma-backend-opensearch 2.0.3,
-pysigma-backend-splunk 2.1.0):
+question than the Sigma rule. Measured 2026-12-22 with the pinned backends
+(pySigma 2.5.0, pysigma-backend-elasticsearch 2.3.0,
+pysigma-backend-opensearch 2.2.0, pysigma-backend-splunk 3.3.0):
 
-* ``opensearch-ppl`` drops the ``timespan`` of every ``event_count`` and
-  ``value_count`` rule (48 rules): the threshold then applies to the whole
-  search range. For ``temporal`` / ``temporal_ordered`` it tells sub-rules
-  apart by ``dc(EventID)`` and enforces no order; in all 3
-  ``temporal_ordered`` rules both sub-rules read ``process_creation``, so the
-  query cannot reach its own threshold.
-* ``eql`` renders ``value_count`` as a join on the counted field (the same
-  value repeated, the opposite of distinct values), renders ``gt N`` as
-  ``runs=N``, and drops the window of ``temporal`` (``sample``).
-* ``splunk`` and ``esql`` keep the window as fixed buckets; ``eql`` keeps it
-  as a sliding ``maxspan`` and enforces order with ``sequence``.
-
-Every check here is two-directional: it fires on the measured deviation and
-stays silent on a target that keeps the property. If a backend upgrade fixes
-a deviation, the "fires" test turns red -- the prompt is to drop that check,
-not to weaken the test.
+* ``opensearch-ppl`` drops the ``timespan`` of ``event_count`` and
+  ``value_count`` rules: the threshold then applies to the whole search range.
+  For ``temporal`` / ``temporal_ordered`` it tells sub-rules apart by
+  ``dc(EventID)`` and enforces no order; where both sub-rules read
+  ``process_creation`` the query cannot reach its own threshold.
+* ``eql`` refuses ``value_count`` and unordered ``temporal``; it keeps the
+  order and window of ``temporal_ordered`` with a ``sequence``.
+* ``splunk`` keeps the order of ``temporal_ordered`` with a ``where`` clause
+  and buckets the window.
 """
 from __future__ import annotations
 
@@ -91,11 +83,12 @@ def test_eql_keeps_a_sliding_window_for_counts() -> None:
     assert "fixed_window" not in codes
 
 
-def test_eql_temporal_drops_the_window() -> None:
-    """``sample`` matches the sub-rules with no time bound at all."""
-    result = _convert(TEMPORAL, "eql")
-    assert result["query"].lstrip().startswith("sample")
-    assert "window_dropped" in _codes(result)
+def test_eql_refuses_an_unordered_temporal_correlation() -> None:
+    result = convert_rule_body(_rule(TEMPORAL), target="eql")
+    assert result["ok"] is False
+    assert result["kind"] == "backend_capability_gap"
+    assert result["capability"] == "correlation_type:temporal"
+    assert "splunk" in result["hint"]
 
 
 # ---------------------------------------------------------------- order
@@ -104,6 +97,12 @@ def test_eql_enforces_temporal_order_with_a_sequence() -> None:
     assert result["query"].lstrip().startswith("sequence")
     assert "maxspan=5m" in result["query"]
     assert _codes(result) == set()
+
+
+def test_splunk_enforces_temporal_order_with_a_where_clause() -> None:
+    result = _convert(TEMPORAL_ORDERED, "splunk")
+    assert "| where first_" in result["query"]
+    assert "order_not_enforced" not in _codes(result)
 
 
 def test_ppl_temporal_ordered_enforces_no_order() -> None:
@@ -127,29 +126,28 @@ def test_ppl_different_logsource_subrules_are_only_flagged_not_declared_dead() -
 
 
 # ------------------------------------------------------------ value_count
-def test_eql_value_count_joins_on_the_counted_field() -> None:
-    result = _convert(VALUE_COUNT, "eql")
-    assert "] by TargetUserName" in result["query"]
-    assert "value_count_joins_on_field" in _codes(result)
+def test_eql_refuses_a_value_count_correlation() -> None:
+    result = convert_rule_body(_rule(VALUE_COUNT), target="eql")
+    assert result["ok"] is False
+    assert result["capability"] == "correlation_type:value_count"
+    assert "eql" not in result["hint"].split("convert it:")[1]
 
 
 def test_esql_value_count_counts_distinct_values() -> None:
     result = _convert(VALUE_COUNT, "esql")
-    assert "count_distinct(TargetUserName)" in result["query"]
-    assert "value_count_joins_on_field" not in _codes(result)
+    assert "count_distinct(`TargetUserName`)" in result["query"]
 
 
 # -------------------------------------------------------------- threshold
-def test_eql_gt_threshold_is_one_run_short() -> None:
+def test_eql_gt_threshold_is_kept() -> None:
+    """``gt 5`` needs six events; older backends rendered ``runs=5``."""
     result = _convert(EVENT_COUNT, "eql")
-    assert "runs=5" in result["query"]
-    assert "threshold_off_by_one" in _codes(result)
+    assert "runs=6" in result["query"]
 
 
 def test_splunk_gt_threshold_is_kept() -> None:
     result = _convert(EVENT_COUNT, "splunk")
     assert "event_count > 5" in result["query"]
-    assert "threshold_off_by_one" not in _codes(result)
 
 
 # ----------------------------------------------------------------- scope

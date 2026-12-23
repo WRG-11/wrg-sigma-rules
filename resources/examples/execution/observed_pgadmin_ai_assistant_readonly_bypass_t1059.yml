@@ -45,7 +45,7 @@ logsource:
   definition: Needs the SQL the pgAdmin AI assistant submits, one tool call per record.
 detection:
   selection_write_after_transaction_end:
-    Message|re|i: \b(COMMIT|END|ROLLBACK|ABORT)\s*;[\s\S]*\b(INSERT|UPDATE|DELETE|COPY|DROP|ALTER)\b
+    Message|re|i: (^|[^A-Za-z0-9_])(COMMIT|END|ROLLBACK|ABORT)\s*;([\s\S]*[^A-Za-z0-9_])?(INSERT|UPDATE|DELETE|COPY|DROP|ALTER)([^A-Za-z0-9_]|$)
   condition: selection_write_after_transaction_end
 falsepositives:
 - A deployment already upgraded to 9.16+, where the fix rejects any query

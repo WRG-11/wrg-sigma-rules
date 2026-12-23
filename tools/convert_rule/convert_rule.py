@@ -167,16 +167,20 @@ _CORRELATION_CAPABLE_TARGETS: tuple[str, ...] = ("splunk", "esql", "eql", "opens
 
 # General correlation support does not imply every correlation shape. Keep
 # type-specific hints narrower than the general list so a user whose
-# ``temporal_ordered`` conversion failed is not told to retry Splunk, which
-# cannot express that type. opensearch-ppl converts temporal_ordered but
-# enforces no order and tells sub-rules apart by EventID (see
-# ``_correlation_semantics``), so it is not offered here; eql's ``sequence``
-# keeps both the order and the window.
+# conversion failed is not told to retry a target that cannot express that
+# type. Measured 2026-12-22 with pySigma 2.5.0 and its backends: eql converts
+# event_count and temporal_ordered only, esql has no temporal_ordered, and
+# splunk orders temporal_ordered with a ``where`` clause. opensearch-ppl
+# converts temporal_ordered but enforces no order, so it is not offered there.
+# The Lucene-family targets and opensearch now return a search request body for
+# some correlation types; this tool returns query strings, so it refuses them.
 _CORRELATION_TYPE_CAPABLE_TARGETS: dict[str, tuple[str, ...]] = {
-    "temporal_ordered": ("eql",),
+    "value_count": ("splunk", "esql", "opensearch-ppl"),
+    "temporal": ("splunk", "esql", "opensearch-ppl"),
+    "temporal_ordered": ("splunk", "eql"),
 }
 
-# --- Correlation semantics (measured 2026-09-30 with the pinned backends) ---
+# --- Correlation semantics (measured 2026-12-22 with the pinned backends) ---
 # How each target renders a correlation timespan, and whether that window is a
 # fixed (aligned) bucket or a span sliding from the first matching event. Data
 # rather than code, so a backend that changes its rendering is one row; each
@@ -189,7 +193,7 @@ _WINDOW_RENDERING: dict[str, tuple[str, str]] = {
 }
 _ESQL_TIME_UNITS: dict[str, str] = {"s": "seconds", "m": "minutes", "h": "hours", "d": "days"}
 # A construct that makes a temporal_ordered query order-sensitive.
-_ORDER_CONSTRUCTS: dict[str, str] = {"eql": "sequence "}
+_ORDER_CONSTRUCTS: dict[str, str] = {"eql": "sequence ", "splunk": "| where first_"}
 
 
 def _correlation_capability_hint(capable_targets: tuple[str, ...]) -> str:
@@ -593,35 +597,31 @@ def _check_correlation(rule: Any, target: str, text: str) -> list[dict[str, str]
                 ),
             })
 
-    condition = rule.condition
-    fieldref = getattr(condition, "fieldref", None)
-    if target == "eql" and ctype == "value_count" and fieldref and f"] by {fieldref}" in text:
-        findings.append({
-            "code": "value_count_joins_on_field",
-            "detail": (
-                f"the eql query joins events on {fieldref} (the same value "
-                f"repeated) instead of counting distinct {fieldref} values, so it "
-                "looks for the opposite pattern"
-            ),
-        })
-
-    op = getattr(getattr(condition, "op", None), "name", None)
-    count = getattr(condition, "count", None)
-    if (
-        target == "eql"
-        and ctype in ("event_count", "value_count")
-        and op == "GT"
-        and count is not None
-        and f"runs={count}" in text
-    ):
-        findings.append({
-            "code": "threshold_off_by_one",
-            "detail": (
-                f"eql 'runs={count}' completes at {count} events, but the rule's "
-                f"condition is 'gt {count}' ({count + 1} or more)"
-            ),
-        })
     return findings
+
+
+def _has_correlation_rule(collection: Any) -> bool:
+    try:
+        from sigma.correlations import SigmaCorrelationRule
+    except ImportError:
+        return False
+    return any(isinstance(rule, SigmaCorrelationRule) for rule in collection.rules)
+
+
+def _correlation_gap_envelope(
+    target: str, reason: str, capability: str, capable_targets: tuple[str, ...]
+) -> dict[str, Any]:
+    """The rule is valid; this target cannot turn it into a query."""
+    return {
+        "ok": False,
+        "error": _ascii_safe(
+            f"backend '{target}' does not support sigma correlation rules: {reason}"
+        ),
+        "hint": _correlation_capability_hint(capable_targets),
+        "kind": "backend_capability_gap",
+        "target": target.lower(),
+        "capability": capability,
+    }
 
 
 def _correlation_semantics(
@@ -742,6 +742,14 @@ def convert_rule_body(
     if backend_err is not None:
         return backend_err
 
+    if _has_correlation_rule(collection) and target.lower() not in _CORRELATION_CAPABLE_TARGETS:
+        return _correlation_gap_envelope(
+            target,
+            "it has no query-string form for correlation rules",
+            "correlation_rules",
+            _CORRELATION_CAPABLE_TARGETS,
+        )
+
     try:
         queries = backend.convert(collection)
     except Exception as exc:
@@ -760,7 +768,8 @@ def convert_rule_body(
         # and must keep the generic classification.
         lowered_message = message.lower()
         unsupported_type = re.search(
-            r"correlation type '([^']+)' is not supported by backend",
+            r"correlation type '([^']+)' is not supported by backend"
+            r"|(temporal) correlation rules are not supported",
             message,
             re.IGNORECASE,
         )
@@ -771,22 +780,14 @@ def convert_rule_body(
             capability = "correlation_rules"
             capable_targets = _CORRELATION_CAPABLE_TARGETS
             if unsupported_type is not None:
-                correlation_type = unsupported_type.group(1)
+                correlation_type = (
+                    unsupported_type.group(1) or unsupported_type.group(2)
+                ).lower()
                 capability = f"correlation_type:{correlation_type}"
                 capable_targets = _CORRELATION_TYPE_CAPABLE_TARGETS.get(
                     correlation_type, ()
                 )
-            return {
-                "ok": False,
-                "error": _ascii_safe(
-                    f"backend '{target}' does not support sigma correlation "
-                    f"rules: {message}"
-                ),
-                "hint": _correlation_capability_hint(capable_targets),
-                "kind": "backend_capability_gap",
-                "target": target.lower(),
-                "capability": capability,
-            }
+            return _correlation_gap_envelope(target, message, capability, capable_targets)
         return {
             "ok": False,
             "error": _safe_text(

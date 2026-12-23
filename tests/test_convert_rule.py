@@ -148,7 +148,7 @@ def test_convert_correlation_rule_elastic_fails_gracefully() -> None:
 
 
 def test_convert_temporal_ordered_correlation_reports_type_capability_gap() -> None:
-    """Splunk supports event-count correlations but not temporal ordering.
+    """ES|QL supports event-count correlations but not temporal ordering.
 
     That distinction changes the operator's next action: changing backend or
     redesigning the correlation is appropriate; treating it as malformed YAML
@@ -162,13 +162,14 @@ def test_convert_temporal_ordered_correlation_reports_type_capability_gap() -> N
         / "observed_clawhavoc_claude_skills_t1195_002.yml"
     )
 
-    result = convert_rule_body(rule.read_text(encoding="utf-8"), target="splunk")
+    result = convert_rule_body(rule.read_text(encoding="utf-8"), target="esql")
 
     assert result["ok"] is False
     assert result["kind"] == "backend_capability_gap"
     assert result["capability"] == "correlation_type:temporal_ordered"
     assert "eql" in result["hint"]
-    assert "splunk" not in result["hint"]
+    assert "splunk" in result["hint"]
+    assert "esql" not in result["hint"].split("convert it:")[1]
     # opensearch-ppl converts this type but enforces no order and, here,
     # cannot reach its own threshold (tests/test_correlation_semantics.py).
     assert "opensearch-ppl" not in result["hint"]
@@ -535,7 +536,7 @@ def test_type_specific_correlation_hints_are_narrower_than_general_hints() -> No
     """Do not recommend a backend that rejects the failed correlation type."""
     from tools.convert_rule.convert_rule import _CORRELATION_TYPE_CAPABLE_TARGETS
 
-    assert _CORRELATION_TYPE_CAPABLE_TARGETS["temporal_ordered"] == ("eql",)
+    assert _CORRELATION_TYPE_CAPABLE_TARGETS["temporal_ordered"] == ("splunk", "eql")
 
 
 def test_temporal_ordered_capable_target_really_converts() -> None:
@@ -563,7 +564,9 @@ def test_temporal_ordered_capable_target_really_converts() -> None:
         )
         assert result["target"] == target
         assert result["query"]
-        assert result["correlation_semantics"] == [], result["correlation_semantics"]
+        codes = {item["code"] for item in result["correlation_semantics"]}
+        # splunk buckets the window; neither target may lose the order.
+        assert codes <= {"fixed_window"}, result["correlation_semantics"]
 
 
 def test_unmeasured_correlation_type_does_not_receive_a_guessing_hint() -> None:

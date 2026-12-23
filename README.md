@@ -49,7 +49,7 @@ contributions require the sourcing bar in `CONTRIBUTING.md`.
 
 ## Conversion
 
-Conversion runs on pySigma 1.x and targets Splunk SPL, Elastic and Kibana Lucene,
+Conversion runs on pySigma 2.x and targets Splunk SPL, Elastic and Kibana Lucene,
 Elastic ES|QL and EQL, OpenSearch Lucene and PPL, plus a `wazuh` target that
 reuses the Elasticsearch Lucene backend and says so in its warnings. The
 Lucene-family targets cannot express Sigma correlation rules, so `convert_rule`
@@ -60,10 +60,10 @@ can convert them (`esql` and `eql` are the Elastic route).
 
 Correlation conversions say where the query stops meaning the rule. Valid syntax
 is not the same rule: measured on the pinned backends, `opensearch-ppl` drops the
-time window of every count correlation, and `eql` turns a distinct-value count
-into a join on one repeated value. Each correlation result carries
+time window of every count correlation, and `eql` has no form for `value_count`
+or unordered `temporal` correlations. Each correlation result carries
 `correlation_semantics`, the deviations the converter checks for (dropped or
-fixed window, unenforced order, threshold one short); see
+fixed window, unenforced order); see
 [Demo 5](DEMO.md#demo-5----correlation-rules-and-where-they-cannot-go).
 
 ## Quick example
@@ -131,9 +131,9 @@ starting point to bind to your own logsource and tune; each rule's
 
 ## Quality and testing
 
-- <!-- METRIC:test_module_count -->41<!-- /METRIC:test_module_count --> Python test
+- <!-- METRIC:test_module_count -->42<!-- /METRIC:test_module_count --> Python test
   modules cover rule validation and tool-integration smoke tests.
-- pySigma 1.x compatibility is verified against the Splunk, Elasticsearch and
+- pySigma 2.x compatibility is verified against the Splunk, Elasticsearch and
   OpenSearch backend packages.
 - CI runs the full suite on Ubuntu, Windows and macOS runners on every push to
   `main` and every pull request against it.

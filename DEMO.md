@@ -7,7 +7,7 @@ and the coverage resource, using rules from the plugin's published corpus
 `observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml`); demos 4-6 use the
 rules named in each section.
 
-Captured with pySigma 1.x (+ `pysigma-backend-splunk`,
+Captured with pySigma 2.x (+ `pysigma-backend-splunk`,
 `pysigma-backend-elasticsearch`, `pysigma-backend-opensearch` and the sysmon
 pipeline). All outputs are real tool invocations, not hand-edited.
 
@@ -22,9 +22,8 @@ status: experimental
 description: 'Campaign-bound sigma detection for Mini Shai-Hulud npm supply chain
   attack (Microsoft Threat Intelligence, 2026-05-20). Detects outbound C2 communication
   to the m-kosche.com domain family (apex + wildcard subdomains; published IOC
-  t.m-kosche.com) or to 185.95.159.32. That address is not an IOC in the cited
-  sources: it is what t.m-kosche.com resolved to when checked on 2026-09-30, and
-  the address behind a domain can change. Initial infection vector:
+  t.m-kosche.com). The address that domain resolved to is covered by the separate
+  rule observed_mini_shai_hulud_c2_address_t1071. Initial infection vector:
   compromised npm packages (antv family confirmed; Bun preinstall hook activation
   + SLSA provenance forge) -- post-install egress to credential-theft + worm
   propagation C2 endpoint. The rule adds a SIEM-side detection layer for log
@@ -46,8 +45,9 @@ references:
 - https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-05-22'
+modified: '2026-12-22'
 logsource:
-  category: dns
+  category: dns_query
   product: windows
 detection:
   selection_dns_query_apex:
@@ -56,19 +56,7 @@ detection:
     - m-kosche.com
   selection_dns_query_t_subdomain:
     QueryName: t.m-kosche.com
-  selection_network_ip_c2:
-    DestinationIp: 185.95.159.32
-  selection_npm_process_parent:
-    ParentImage|endswith:
-    - \node.exe
-    - \npm.cmd
-    - \npm.exe
-    - \bun.exe
-    - \yarn.cmd
-    - \yarn.exe
-    - \pnpm.cmd
-    - \pnpm.exe
-  condition: 1 of selection_dns_* or selection_network_ip_c2 or (selection_npm_process_parent and 1 of selection_dns_*)
+  condition: 1 of selection_dns_*
 falsepositives:
 - Threat-intel enrichment tooling or a sandbox resolving the indicator domain during analysis
 - The security team's own verification lookups after this rule fires
@@ -134,22 +122,22 @@ extraction. Deterministic; no LLM call at tool layer.
 
 ## Demo 2 -- `convert_rule(yaml_content, target="splunk")`
 
-Sigma YAML -> Splunk SPL query, via pySigma 1.X +
-`pysigma-backend-splunk` 2.X.
+Sigma YAML -> Splunk SPL query, via pySigma 2.X +
+`pysigma-backend-splunk` 3.X.
 
 **Output**:
 
 ```json
 {
   "ok": true,
-  "query": "QueryName IN (\"*.m-kosche.com\", \"*m-kosche.com\") OR QueryName=\"t.m-kosche.com\" OR DestinationIp=\"185.95.159.32\" OR (ParentImage IN (\"*\\\\node.exe\", \"*\\\\npm.cmd\", \"*\\\\npm.exe\", \"*\\\\bun.exe\", \"*\\\\yarn.cmd\", \"*\\\\yarn.exe\", \"*\\\\pnpm.cmd\", \"*\\\\pnpm.exe\") QueryName IN (\"*.m-kosche.com\", \"*m-kosche.com\") OR QueryName=\"t.m-kosche.com\")",
+  "query": "QueryName IN (\"*.m-kosche.com\", \"*m-kosche.com\") OR QueryName=\"t.m-kosche.com\"",
   "target": "splunk",
   "warnings": [],
   "metadata": {
     "title": "Mini Shai-Hulud -- T1071 npm supply chain C2 egress to m-kosche.com IOC",
     "id": "6d9183d6-562c-5445-987a-1df5f450f9af",
     "level": "high",
-    "logsource": "SigmaLogSource(category='dns', product='windows')"
+    "logsource": "SigmaLogSource(category='dns_query', product='windows', service=None, definition=None, source=None, custom_attributes=None)"
   }
 }
 ```
@@ -159,16 +147,13 @@ Sigma YAML -> Splunk SPL query, via pySigma 1.X +
 ```spl
 QueryName IN ("*.m-kosche.com", "*m-kosche.com")
   OR QueryName="t.m-kosche.com"
-  OR DestinationIp="185.95.159.32"
-  OR (ParentImage IN ("*\\node.exe", "*\\npm.cmd", "*\\npm.exe", "*\\bun.exe", "*\\yarn.cmd", "*\\yarn.exe", "*\\pnpm.cmd", "*\\pnpm.exe")
-      QueryName IN ("*.m-kosche.com", "*m-kosche.com") OR QueryName="t.m-kosche.com")
 ```
 
 ---
 
 ## Demo 3 -- `convert_rule(yaml_content, target="elasticsearch")`
 
-Sigma YAML -> Elasticsearch Lucene query, via pySigma 1.X +
+Sigma YAML -> Elasticsearch Lucene query, via pySigma 2.X +
 `pysigma-backend-elasticsearch` 2.X.
 
 **Output**:
@@ -176,14 +161,14 @@ Sigma YAML -> Elasticsearch Lucene query, via pySigma 1.X +
 ```json
 {
   "ok": true,
-  "query": "((QueryName:(*.m\\-kosche.com OR *m\\-kosche.com)) OR QueryName:t.m\\-kosche.com) OR DestinationIp:185.95.159.32 OR ((ParentImage:(*\\\\node.exe OR *\\\\npm.cmd OR *\\\\npm.exe OR *\\\\bun.exe OR *\\\\yarn.cmd OR *\\\\yarn.exe OR *\\\\pnpm.cmd OR *\\\\pnpm.exe)) AND ((QueryName:(*.m\\-kosche.com OR *m\\-kosche.com)) OR QueryName:t.m\\-kosche.com))",
+  "query": "(QueryName:(*.m\\-kosche.com OR *m\\-kosche.com)) OR QueryName:t.m\\-kosche.com",
   "target": "elasticsearch",
   "warnings": [],
   "metadata": {
     "title": "Mini Shai-Hulud -- T1071 npm supply chain C2 egress to m-kosche.com IOC",
     "id": "6d9183d6-562c-5445-987a-1df5f450f9af",
     "level": "high",
-    "logsource": "SigmaLogSource(category='dns', product='windows')"
+    "logsource": "SigmaLogSource(category='dns_query', product='windows', service=None, definition=None, source=None, custom_attributes=None)"
   }
 }
 ```
@@ -191,10 +176,8 @@ Sigma YAML -> Elasticsearch Lucene query, via pySigma 1.X +
 **Elasticsearch Lucene (rendered, query field)**:
 
 ```text
-((QueryName:(*.m\-kosche.com OR *m\-kosche.com)) OR QueryName:t.m\-kosche.com)
-  OR DestinationIp:185.95.159.32
-  OR ((ParentImage:(*\\node.exe OR *\\npm.cmd OR *\\npm.exe OR *\\bun.exe OR *\\yarn.cmd OR *\\yarn.exe OR *\\pnpm.cmd OR *\\pnpm.exe))
-      AND ((QueryName:(*.m\-kosche.com OR *m\-kosche.com)) OR QueryName:t.m\-kosche.com))
+(QueryName:(*.m\-kosche.com OR *m\-kosche.com))
+  OR QueryName:t.m\-kosche.com
 ```
 
 ---
@@ -213,7 +196,7 @@ Without a pipeline:
 ```json
 {
   "ok": true,
-  "query": "Image=\"*\\\\powershell.exe\" CommandLine IN (\"* -enc *\", \"* -EncodedCommand *\", \"* -e *\") NOT CommandLine=\"* -NoProfile -EncodedCommand *\"",
+  "query": "Image=\"*\\\\powershell.exe\" (CommandLine IN (\"* -enc *\", \"* -EncodedCommand *\", \"* -e *\")) NOT (ParentImage=\"*\\\\CcmExec.exe\" CommandLine=\"* -NoProfile -EncodedCommand *\")",
   "pipelines_applied": []
 }
 ```
@@ -223,7 +206,7 @@ With `config={"pipeline": "sysmon"}`:
 ```json
 {
   "ok": true,
-  "query": "EventID=1 Image=\"*\\\\powershell.exe\" CommandLine IN (\"* -enc *\", \"* -EncodedCommand *\", \"* -e *\") NOT CommandLine=\"* -NoProfile -EncodedCommand *\"",
+  "query": "EventID=1 Image=\"*\\\\powershell.exe\" (CommandLine IN (\"* -enc *\", \"* -EncodedCommand *\", \"* -e *\")) NOT (ParentImage=\"*\\\\CcmExec.exe\" CommandLine=\"* -NoProfile -EncodedCommand *\")",
   "pipelines_applied": ["sysmon"]
 }
 ```
@@ -245,7 +228,7 @@ Rule: `resources/examples/credential_access/template_t1110_brute_force_high_volu
 ```json
 {
   "ok": true,
-  "query": "EventID=4625 LogonType IN (2, 3, 10)\n\n| bin _time span=10m\n| stats count as event_count by _time SourceIP\n\n| search event_count > 10"
+  "query": "EventID=4625 (LogonType IN (2, 3, 10))\n\n| bin _time span=10m\n| stats count as event_count by _time IpAddress\n\n| search event_count > 10"
 }
 ```
 
@@ -254,7 +237,7 @@ Rule: `resources/examples/credential_access/template_t1110_brute_force_high_volu
 ```json
 {
   "ok": false,
-  "error": "backend 'elastic' does not support sigma correlation rules: Backend does not support correlation rules.",
+  "error": "backend 'elastic' does not support sigma correlation rules: it has no query-string form for correlation rules",
   "hint": "the rule is valid -- this backend cannot express this correlation shape. Targets in this plugin that can convert it: splunk, esql, eql, opensearch-ppl. A successful conversion lists in 'correlation_semantics' where the query changes the rule's window, order or threshold",
   "kind": "backend_capability_gap",
   "capability": "correlation_rules"
@@ -268,9 +251,11 @@ share it: measured across the corpus, they convert <!-- METRIC:lucene_convert_co
 <!-- METRIC:sigma_rule_count -->294<!-- /METRIC:sigma_rule_count --> rules, and all four fail on exactly the same set: the
 <!-- METRIC:correlation_rule_count -->34<!-- /METRIC:correlation_rule_count --> correlation rules, and on nothing else. For Elastic, the
 correlation route is `esql` or `eql` from the same backend package.
-`splunk` and `esql` convert <!-- METRIC:splunk_esql_convert_count -->287<!-- /METRIC:splunk_esql_convert_count -->: every rule except the
-<!-- METRIC:temporal_ordered_rule_count -->7<!-- /METRIC:temporal_ordered_rule_count --> `temporal_ordered` correlations, which neither backend can
-express. `eql` and `opensearch-ppl` convert all <!-- METRIC:sigma_rule_count -->294<!-- /METRIC:sigma_rule_count -->.
+`splunk` and `opensearch-ppl` convert all <!-- METRIC:sigma_rule_count -->294<!-- /METRIC:sigma_rule_count -->.
+`esql` converts <!-- METRIC:esql_convert_count -->287<!-- /METRIC:esql_convert_count -->: every rule except the
+<!-- METRIC:temporal_ordered_rule_count -->7<!-- /METRIC:temporal_ordered_rule_count --> `temporal_ordered` correlations.
+`eql` converts <!-- METRIC:eql_convert_count -->288<!-- /METRIC:eql_convert_count -->: it has no form for `value_count` or for
+unordered `temporal` correlations.
 
 Converting is not the same as keeping the rule. The same rule on
 `opensearch-ppl`:
@@ -278,7 +263,7 @@ Converting is not the same as keeping the rule. The same rule on
 ```json
 {
   "ok": true,
-  "query": "| search source=windows-authentication-* | where EventID=4625 AND (LogonType in (2, 3, 10)) | stats count() as event_count by SourceIP | where event_count > 10",
+  "query": "| search source=windows-security-* | where EventID=4625 AND (LogonType in (2, 3, 10)) | stats count() as event_count by IpAddress | where event_count > 10",
   "correlation_semantics": [
     {
       "code": "window_dropped",
@@ -295,16 +280,14 @@ pinned backends:
 
 | Code | Meaning | Seen on |
 |---|---|---|
-| `window_dropped` | the timespan is not in the query at all | `opensearch-ppl` (`event_count`, `value_count`), `eql` (`temporal`) |
+| `window_dropped` | the timespan is not in the query at all | `opensearch-ppl` (`event_count`, `value_count`) |
 | `fixed_window` | the window is a fixed bucket, not a sliding span | `splunk`, `esql`, `opensearch-ppl` |
 | `order_not_enforced` | a `temporal_ordered` query matches in any order | `opensearch-ppl` |
 | `subrule_identity_by_eventid` | sub-rules are told apart by distinct EventID | `opensearch-ppl` |
-| `cannot_fire_same_logsource` | ...and every sub-rule reads the same log type, so the query cannot reach its threshold | `opensearch-ppl` (all 3 corpus `temporal_ordered` rules) |
-| `value_count_joins_on_field` | a distinct-value count became a join on one repeated value | `eql` |
-| `threshold_off_by_one` | `gt N` became `runs=N`, one event short | `eql` |
+| `cannot_fire_same_logsource` | ...and every sub-rule reads the same log type, so the query cannot reach its threshold | `opensearch-ppl` (every corpus `temporal_ordered` rule) |
 
-`eql`'s `sequence` is the one route that keeps a `temporal_ordered` rule's
-order and window. An empty list means none of these was found -- not that the
+`eql`'s `sequence` keeps a `temporal_ordered` rule's order and window;
+`splunk` keeps the order and buckets the window. An empty list means none of these was found -- not that the
 query behaves like the rule in your SIEM. `python scripts/correlation_conversion_audit.py`
 prints the per-target counts for the whole corpus.
 

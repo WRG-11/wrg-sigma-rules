@@ -16,6 +16,15 @@ ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / "plugins" / "wrg-sigma-rules" / "runtime"
 FILES = ("server.py", "requirements.txt")
 DIRECTORIES = (".claude-plugin", "tools", "resources")
+TEXT_SUFFIXES = frozenset({".py", ".txt", ".json", ".md", ".yaml", ".yml", ".cfg", ".toml"})
+
+
+def _content_hash(path: Path) -> str:
+    """Compare committed content, independent of a checkout's line endings."""
+    data = path.read_bytes()
+    if path.suffix in TEXT_SUFFIXES:
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def _tree_hashes(root: Path) -> dict[Path, str]:
@@ -23,7 +32,7 @@ def _tree_hashes(root: Path) -> dict[Path, str]:
     if not root.is_dir():
         return {}
     return {
-        path.relative_to(root): hashlib.sha256(path.read_bytes()).hexdigest()
+        path.relative_to(root): _content_hash(path)
         for path in root.rglob("*")
         if path.is_file() and "__pycache__" not in path.parts
     }
@@ -37,7 +46,7 @@ def runtime_differences(root: Path = ROOT, runtime: Path = RUNTIME) -> list[str]
         copied = runtime / name
         if not copied.is_file():
             differences.append(f"missing runtime file: {name}")
-        elif source.read_bytes() != copied.read_bytes():
+        elif _content_hash(source) != _content_hash(copied):
             differences.append(f"content differs: {name}")
     for name in DIRECTORIES:
         source_hashes = _tree_hashes(root / name)

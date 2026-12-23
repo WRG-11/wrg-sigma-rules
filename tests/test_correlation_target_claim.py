@@ -64,16 +64,27 @@ def test_temporal_ordered_count_is_not_zero() -> None:
 
 
 @requires_backends
-@pytest.mark.parametrize("target", ["splunk", "esql"])
-def test_splunk_and_esql_fail_on_exactly_the_temporal_ordered_rules(
-    failures: dict[str, set[str]], target: str
-) -> None:
-    assert failures[target] == _temporal_ordered_files()
-    total = rs.count_rules(rs.REPO_ROOT)
-    assert total - len(failures[target]) == rs.count_splunk_esql_convertible(rs.REPO_ROOT)
+@pytest.mark.parametrize("target", ["splunk", "opensearch-ppl"])
+def test_splunk_and_ppl_convert_every_rule(failures: dict[str, set[str]], target: str) -> None:
+    assert failures[target] == set()
 
 
 @requires_backends
-@pytest.mark.parametrize("target", ["eql", "opensearch-ppl"])
-def test_eql_and_ppl_convert_every_rule(failures: dict[str, set[str]], target: str) -> None:
-    assert failures[target] == set()
+def test_esql_fails_on_exactly_the_temporal_ordered_rules(failures: dict[str, set[str]]) -> None:
+    assert failures["esql"] == _temporal_ordered_files()
+    total = rs.count_rules(rs.REPO_ROOT)
+    assert total - len(failures["esql"]) == rs.count_esql_convertible(rs.REPO_ROOT)
+
+
+@requires_backends
+def test_eql_fails_on_exactly_value_count_and_unordered_temporal(
+    failures: dict[str, set[str]],
+) -> None:
+    assert failures["eql"], "canary: the corpus has rules of these types"
+    total = rs.count_rules(rs.REPO_ROOT)
+    assert total - len(failures["eql"]) == rs.count_eql_convertible(rs.REPO_ROOT)
+    assert all(
+        rs.EQL_UNSUPPORTED_TYPE.search(path.read_text(encoding="utf-8"))
+        for path in _EXAMPLES_DIR.rglob("*.yml")
+        if path.name in failures["eql"]
+    )
