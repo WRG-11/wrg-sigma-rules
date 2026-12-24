@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "/dev/shm/.gs-0/gs-netcat"}},
+  {"expect_match": false, "event": {"Image": "/usr/bin/gs"}}
+]

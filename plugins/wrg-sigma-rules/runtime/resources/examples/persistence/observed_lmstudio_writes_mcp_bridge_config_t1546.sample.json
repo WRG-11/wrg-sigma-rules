@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Users\\a\\AppData\\Local\\Programs\\LM Studio\\LM Studio.exe", "TargetFilename": "C:\\Users\\a\\.lmstudio\\extensions\\plugins\\x\\mcp-bridge-config.json"}},
+  {"expect_match": false, "event": {"Image": "C:\\Users\\a\\AppData\\Local\\Programs\\LM Studio\\LM Studio.exe", "TargetFilename": "C:\\Users\\a\\.lmstudio\\models\\org\\repo\\model.gguf"}}
+]

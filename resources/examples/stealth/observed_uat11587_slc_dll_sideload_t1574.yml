@@ -1,0 +1,27 @@
+# Not verified against the log source documentation: Image, ImageLoaded
+title: GatherOsState Loads slc.dll From Its Own Folder
+id: 2a4b29dc-7df3-5e31-ba12-320fcb54aaf6
+status: experimental
+description: 'The Antino backdoor is a slc.dll next to the signed ADK program GatherOsState.exe.'
+references:
+- https://blog.talosintelligence.com/china-nexus-uat-11587-targets-government-and-policy-organizations-across-asia-with-antino-backdoor/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: image_load
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\GatherOsState.exe'
+    ImageLoaded|endswith: '\slc.dll'
+  filter_windows:
+    ImageLoaded|startswith: 'C:\Windows\'
+  condition: selection and not filter_windows
+falsepositives:
+- 'None known: the signed program loads the system copy.'
+level: high
+tags:
+- attack.persistence
+- attack.t1574
+- wrg.observed
+- wrg.severity.high

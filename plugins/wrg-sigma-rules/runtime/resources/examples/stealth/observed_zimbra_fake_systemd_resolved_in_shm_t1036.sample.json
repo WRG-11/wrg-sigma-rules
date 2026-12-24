@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "/dev/shm/systemd-resolved"}},
+  {"expect_match": false, "event": {"Image": "/usr/lib/systemd/systemd-resolved"}}
+]

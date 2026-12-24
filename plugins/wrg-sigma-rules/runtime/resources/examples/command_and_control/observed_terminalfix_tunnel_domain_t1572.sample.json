@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"QueryName": "gitnow.dev"}},
+  {"expect_match": false, "event": {"QueryName": "github.com"}}
+]

@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"TargetFilename": "/usr/lib/python3/site-packages/cook.pth"}},
+  {"expect_match": false, "event": {"TargetFilename": "/usr/lib/python3/site-packages/distutils-precedence.pth"}}
+]

@@ -1,0 +1,24 @@
+# Not verified against the log source documentation: TargetObject
+title: Run Value SystemHelper Set
+id: b22efa0c-9a55-5d21-b7d9-cc83e1958992
+status: experimental
+description: 'The Neural Override RAT persists through a Run value named SystemHelper.'
+references:
+- https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|endswith: '\CurrentVersion\Run\SystemHelper'
+  condition: selection
+falsepositives:
+- 'Software that names its autostart value this way.'
+level: high
+tags:
+- attack.persistence
+- attack.t1547.001
+- wrg.observed
+- wrg.severity.high

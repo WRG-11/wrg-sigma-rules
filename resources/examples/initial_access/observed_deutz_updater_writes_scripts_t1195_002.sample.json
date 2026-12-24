@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Program Files (x86)\\Sontheim\\DeutzUpdateTool\\DeutzUpdateTool.exe", "TargetFilename": "C:\\ProgramData\\x\\zz9911v12.vbs"}},
+  {"expect_match": false, "event": {"Image": "C:\\Program Files (x86)\\Sontheim\\DeutzUpdateTool\\DeutzUpdateTool.exe", "TargetFilename": "C:\\ProgramData\\x\\database.bin"}}
+]

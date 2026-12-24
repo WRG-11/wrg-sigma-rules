@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"c-uri": "https://x.example/config/ab12/hta"}},
+  {"expect_match": false, "event": {"c-uri": "https://x.example/config/theme/dark"}}
+]

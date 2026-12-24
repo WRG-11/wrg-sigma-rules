@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "/usr/bin/curl", "CommandLine": "curl -kfsSL http://staging.example/curl/9f3ac41be07d2a55"}},
+  {"expect_match": false, "event": {"Image": "/usr/bin/curl", "CommandLine": "curl -fsSL https://raw.example/install/curl/install.sh"}}
+]

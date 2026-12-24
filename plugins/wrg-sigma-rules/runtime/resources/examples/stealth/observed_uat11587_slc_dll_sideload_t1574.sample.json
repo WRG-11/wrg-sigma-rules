@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\ProgramData\\x\\GatherOsState.exe", "ImageLoaded": "C:\\ProgramData\\x\\slc.dll"}},
+  {"expect_match": false, "event": {"Image": "C:\\ProgramData\\x\\GatherOsState.exe", "ImageLoaded": "C:\\Windows\\System32\\slc.dll"}}
+]

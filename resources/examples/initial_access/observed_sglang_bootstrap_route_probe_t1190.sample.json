@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"cs-uri-stem": "/route", "cs-uri-query": "prefill_dp_rank=-1&prefill_cp_rank=-1"}},
+  {"expect_match": false, "event": {"cs-uri-stem": "/route", "cs-uri-query": "from=ankara&to=izmir"}}
+]

@@ -1,0 +1,27 @@
+title: The Com Help Desk Look-Alike Domain
+id: 8ef2a84e-20c5-56b6-b963-42e4b4b5f30c
+status: experimental
+description: 'The IT help desk look-alike domain of the identity extortion operation.'
+references:
+- https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - 'itkeyhelp.com'
+  selection_sub:
+    QueryName|endswith:
+    - '.itkeyhelp.com'
+  condition: 1 of selection_*
+falsepositives:
+- 'Analysis tools resolving the indicators.'
+level: high
+tags:
+- attack.initial-access
+- attack.t1566.002
+- wrg.observed
+- wrg.severity.high

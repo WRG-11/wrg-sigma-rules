@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"QueryName": "ai104xrppc.smartrelease.jp"}},
+  {"expect_match": false, "event": {"QueryName": "www.smartrelease.jp"}}
+]

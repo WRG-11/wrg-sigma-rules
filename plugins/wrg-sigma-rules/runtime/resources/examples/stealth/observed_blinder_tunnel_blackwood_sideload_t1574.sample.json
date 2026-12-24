@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\x\\vshost32.exe", "ImageLoaded": "C:\\x\\Blackwood.dll"}},
+  {"expect_match": false, "event": {"Image": "C:\\x\\vshost32.exe", "ImageLoaded": "C:\\Windows\\System32\\mscoree.dll"}}
+]

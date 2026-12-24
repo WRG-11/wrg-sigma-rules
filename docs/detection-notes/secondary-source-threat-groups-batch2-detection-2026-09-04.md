@@ -51,4 +51,4 @@ Four more Sigma rules attributed to named actors/groups, continuing this corpus'
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Generic-technique detections associated with named threat actors via secondary/aggregator sourcing. References: [ransomware.live: Stormous](https://www.ransomware.live/id/U0EyMDAwLkNPTUBzdG9ybW91cw==), [ransomware.live: AuditTeam](https://www.ransomware.live/group/AuditTeam), [galaxywarden: Blackwater/Shenzhen Gongjin breach](https://www.galaxywarden.com/blog/breach/shenzhen-gongjin-electronics-blackwater-2026-04), [halcyon.ai: KillSec](https://www.halcyon.ai/threat-group/killsec).*
+*Detection content from WinstonRedGuard (WRG-11). Generic-technique detections associated with named threat actors via secondary/aggregator sourcing. References: [ransomware.live: Stormous](https://www.ransomware.live/group/stormous), [ransomware.live: AuditTeam](https://www.ransomware.live/group/AuditTeam), [galaxywarden: Blackwater/Shenzhen Gongjin breach](https://www.galaxywarden.com/blog/breach/shenzhen-gongjin-electronics-blackwater-2026-04), [halcyon.ai: KillSec](https://www.halcyon.ai/threat-group/killsec).*

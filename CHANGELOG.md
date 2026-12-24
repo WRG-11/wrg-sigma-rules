@@ -13,6 +13,22 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added: rules from recent incident reports
+
+- 60 experimental rules, each checked against the vendor report or advisory it
+  cites. They cover, among others, attacks on AI gateways and model servers
+  (LiteLLM, vLLM, SGLang, Ollama, LM Studio), fake installer and ClickFix
+  campaigns, malicious editor extensions, DLL sideloading, and command and
+  control over tunnels and dynamic DNS. Every rule ships with a matching and a
+  non-matching sample event. None has been run against production telemetry,
+  and rules that list domains or addresses lose value as those are retired.
+
+### Removed: links to single leak-site records
+
+- 31 references in nine rules and one in a detection note pointed at a
+  leak-site record whose address contains the victim's name. They are gone; the
+  note now links to the group page. A test keeps such links out.
+
 ### Changed: pySigma 2
 
 - The converter now needs pySigma 2.5 and the matching backends (Splunk 3.3,
@@ -38,8 +54,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `\x` escapes so that the Lucene-family targets can translate it. It now
   ignores control characters and DEL.
 
-Corpus 294 → 294 rules: the rules added since the last release are offset by
-the ones this review merged or removed.
+Corpus 294 → 354 rules: 60 rules from recent incident reports were added; the
+other rules added since the last release are offset by the ones this review
+merged or removed.
 
 A review of every rule on 2026-12-22 found rules that could not match real
 telemetry, rules that matched far more than they claimed, and statements their

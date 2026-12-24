@@ -1,0 +1,29 @@
+title: SCKit Dynamic DNS Names
+id: 5a59d1cc-2527-5bb8-a121-5c561aa02ba4
+status: experimental
+description: 'Dynamic DNS names of the SCKit campaign infrastructure.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/11/13/sckit-abuses-screenconnect-deploy-remote-access-target-technician-sessions/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - 'newnewnew.gotdns.org'
+    - 'soxnewwork.homedns.org'
+  selection_sub:
+    QueryName|endswith:
+    - '.newnewnew.gotdns.org'
+    - '.soxnewwork.homedns.org'
+  condition: 1 of selection_*
+falsepositives:
+- 'Analysis tools resolving the indicators.'
+level: high
+tags:
+- attack.command-and-control
+- attack.t1071.004
+- wrg.observed
+- wrg.severity.high

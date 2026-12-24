@@ -1,0 +1,23 @@
+title: Random-Named Program Under A Random Public Folder
+id: baa525b1-068d-5727-b5b0-5ccf72299c2a
+status: experimental
+description: 'Counterfeit software installers staged the first stage as C:\Users\Public\<random>\<random>.exe; Microsoft advises pivoting on this shape because names and hashes change on every download.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/09/01/counterfeit-installers-system-compromise-tracking-deceptive-software-download-campaign/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|re: '(?i)\\Users\\Public\\[a-z0-9]{6}\\[a-z0-9]{6,8}\.exe$'
+  condition: selection
+falsepositives:
+- 'A vendor updater that unpacks into a randomly named folder under Public.'
+level: medium
+tags:
+- attack.execution
+- attack.t1204.002
+- wrg.observed
+- wrg.severity.medium

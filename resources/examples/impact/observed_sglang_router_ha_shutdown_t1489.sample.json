@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"cs-method": "POST", "cs-uri-stem": "/ha/shutdown"}},
+  {"expect_match": false, "event": {"cs-method": "GET", "cs-uri-stem": "/ha/status"}}
+]

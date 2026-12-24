@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "/tmp/python3", "CommandLine": "/tmp/python3 /etc/supervisord.conf"}},
+  {"expect_match": false, "event": {"Image": "/usr/bin/python3", "CommandLine": "/usr/bin/python3 /usr/bin/supervisord"}}
+]

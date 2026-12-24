@@ -1,0 +1,29 @@
+# Not verified against the log source documentation: Image, TargetFilename
+title: Ollama Server Writes A File Into Its Own Library Directory
+id: bfe92a02-69b0-5756-bd7b-ded80ea2f86a
+status: experimental
+description: The Ollama process creates a file under /usr/lib/ollama. A layer digest with a path traversal
+  in /api/pull lets an unauthenticated caller place a binary there, which the server loads on the next
+  start.
+references:
+- https://nvd.nist.gov/vuln/detail/CVE-2026-103663
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection:
+    Image|endswith: /ollama
+    TargetFilename|startswith: /usr/lib/ollama/
+  condition: selection
+falsepositives:
+- An Ollama build that unpacks its own libraries at run time; installers and package managers use another
+  process.
+level: high
+tags:
+- attack.initial-access
+- attack.t1190
+- cve.2026-103663
+- wrg.observed
+- wrg.severity.high

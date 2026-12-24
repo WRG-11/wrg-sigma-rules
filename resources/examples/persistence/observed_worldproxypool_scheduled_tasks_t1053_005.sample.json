@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\schtasks.exe", "CommandLine": "schtasks /create /tn WorldProxyPoolAgent /ru SYSTEM"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\schtasks.exe", "CommandLine": "schtasks /create /tn Backup /ru SYSTEM"}}
+]

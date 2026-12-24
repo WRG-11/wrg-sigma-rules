@@ -1,0 +1,27 @@
+# Not verified against the log source documentation: Image, ImageLoaded
+title: LockScreenContentServer Loads dui70.dll Outside Windows
+id: 92797e29-fa9d-5c24-9b14-5f510b73ce4e
+status: experimental
+description: 'The TerminalFix campaign drops the signed LockScreenContentServer.exe into ProgramData with its own dui70.dll, which the program loads instead of the Windows one.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: image_load
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\LockScreenContentServer.exe'
+    ImageLoaded|endswith: '\dui70.dll'
+  filter_windows:
+    ImageLoaded|startswith: 'C:\Windows\'
+  condition: selection and not filter_windows
+falsepositives:
+- 'None known: the Windows program loads the system copy.'
+level: high
+tags:
+- attack.persistence
+- attack.t1574
+- wrg.observed
+- wrg.severity.high

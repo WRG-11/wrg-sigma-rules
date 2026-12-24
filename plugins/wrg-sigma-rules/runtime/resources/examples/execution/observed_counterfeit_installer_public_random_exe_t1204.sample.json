@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Users\\Public\\yZ6A88\\9bEELI.exe"}},
+  {"expect_match": false, "event": {"Image": "C:\\Users\\Public\\Downloads\\setup.exe"}}
+]

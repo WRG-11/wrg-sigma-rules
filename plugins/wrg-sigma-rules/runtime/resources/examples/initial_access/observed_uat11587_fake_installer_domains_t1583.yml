@@ -1,0 +1,31 @@
+title: UAT-11587 Delivery Domains
+id: a6bbf0f5-8254-5fba-b413-6f6fb0d613f7
+status: experimental
+description: 'Sender and fake installer domains of UAT-11587.'
+references:
+- https://blog.talosintelligence.com/china-nexus-uat-11587-targets-government-and-policy-organizations-across-asia-with-antino-backdoor/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - 'osc-cdn.com'
+    - 'microsoft-flash.com'
+    - 'wps-cn.com'
+  selection_sub:
+    QueryName|endswith:
+    - '.osc-cdn.com'
+    - '.microsoft-flash.com'
+    - '.wps-cn.com'
+  condition: 1 of selection_*
+falsepositives:
+- 'Analysis tools resolving the indicators.'
+level: high
+tags:
+- attack.initial-access
+- attack.t1189
+- wrg.observed
+- wrg.severity.high

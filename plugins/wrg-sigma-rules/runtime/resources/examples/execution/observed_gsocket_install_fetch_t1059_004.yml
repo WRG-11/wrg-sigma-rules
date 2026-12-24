@@ -1,0 +1,30 @@
+# Not verified against the log source documentation: CommandLine, Image
+title: curl Or wget Fetches The GSocket Installer
+id: a124a3e4-fd0c-5b6f-9e3a-4d487c31032e
+status: experimental
+description: 'The same intrusions downloaded the GSocket install script and binaries from the project''s hosts.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/11/11/global-socket-how-threat-actors-weaponizing-gsocket-stealthy-c2/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - '/curl'
+    - '/wget'
+    CommandLine|contains:
+    - 'gsocket.io/y'
+    - 'gsocket.io/install.sh'
+    - 'gsgg.b-cdn.net/bin/'
+  condition: selection
+falsepositives:
+- 'Deliberate installation of GSocket.'
+level: high
+tags:
+- attack.execution
+- attack.t1059.004
+- wrg.observed
+- wrg.severity.high

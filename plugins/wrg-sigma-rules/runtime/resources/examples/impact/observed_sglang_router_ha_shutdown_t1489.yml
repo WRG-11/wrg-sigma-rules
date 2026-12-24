@@ -1,0 +1,27 @@
+# Not verified against the log source documentation: cs-method, cs-uri-stem
+title: SGLang Router HA Mesh Shutdown Requested
+id: 002b0420-2d38-5a67-a205-9b7c23b6a5fd
+status: experimental
+description: A POST to /ha/shutdown on sgl-model-gateway. The /ha/ routes skip the control-plane admin
+  check, so a data-plane API key can dissolve high availability coordination without an error on the client
+  side.
+references:
+- https://nvd.nist.gov/vuln/detail/CVE-2026-112268
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-method: POST
+    cs-uri-stem|endswith: /ha/shutdown
+  condition: selection
+falsepositives:
+- Planned maintenance that drains a router node.
+level: medium
+tags:
+- attack.impact
+- attack.t1489
+- cve.2026-112268
+- wrg.observed
+- wrg.severity.medium

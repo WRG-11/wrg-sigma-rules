@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"ParentCommandLine": "/usr/bin/python3 /usr/local/bin/vllm serve llava", "Image": "/usr/bin/gs"}},
+  {"expect_match": false, "event": {"ParentCommandLine": "/usr/bin/python3 /usr/local/bin/vllm serve llava", "Image": "/usr/bin/nvidia-smi"}}
+]

@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"SourceIp": "154.44.31.4"}},
+  {"expect_match": false, "event": {"SourceIp": "192.0.2.10"}}
+]

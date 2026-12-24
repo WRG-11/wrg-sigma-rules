@@ -1,0 +1,31 @@
+title: TerminalFix Tunnel And Payload Domains
+id: befb864d-02da-5ed3-8d5e-e637a0db711d
+status: experimental
+description: 'The reverse tunnel server and the image hosts of the TerminalFix campaign.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - 'gitnow.dev'
+    - 'bestsocialmedianewspapper.com'
+    - 'offlineupdater.com'
+  selection_sub:
+    QueryName|endswith:
+    - '.gitnow.dev'
+    - '.bestsocialmedianewspapper.com'
+    - '.offlineupdater.com'
+  condition: 1 of selection_*
+falsepositives:
+- 'Analysis tools resolving the indicators.'
+level: high
+tags:
+- attack.command-and-control
+- attack.t1572
+- wrg.observed
+- wrg.severity.high

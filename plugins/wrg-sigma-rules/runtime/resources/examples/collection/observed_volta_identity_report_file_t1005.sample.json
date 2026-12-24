@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"TargetFilename": "C:\\Users\\a\\AppData\\Local\\Temp\\Identity_Report.txt"}},
+  {"expect_match": false, "event": {"TargetFilename": "C:\\Users\\a\\Documents\\report.txt"}}
+]

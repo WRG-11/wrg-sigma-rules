@@ -1,0 +1,41 @@
+# Not verified against the log source documentation: CommandLine, Image, ParentImage
+title: Linux Web Server Shell Runs Reconnaissance Or A Download
+id: 5199f47e-9ac5-5c68-bf59-7e1e96546254
+status: experimental
+description: 'A Linux web server or PHP process starts a shell that identifies the host or fetches a file. Unit 42 hunts this after the PHP vulnerabilities and Microsoft after ARTEX intrusions. The older web shell rules name only Windows paths.'
+references:
+- https://unit42.paloaltonetworks.com/cve-2026-109618-cve-2026-109619/
+- https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_parent:
+    ParentImage|endswith:
+    - '/apache2'
+    - '/httpd'
+    - '/nginx'
+    - '/php-cgi'
+  selection_fpm:
+    ParentImage|contains: '/php-fpm'
+  selection_shell:
+    Image|endswith:
+    - '/sh'
+    - '/bash'
+    - '/dash'
+    CommandLine|contains:
+    - 'whoami'
+    - '/etc/passwd'
+    - 'curl '
+    - 'wget '
+  condition: (selection_parent or selection_fpm) and selection_shell
+falsepositives:
+- 'A web application that shells out to curl or wget on purpose; list its command lines and filter them.'
+level: medium
+tags:
+- attack.persistence
+- attack.t1505.003
+- wrg.observed
+- wrg.severity.medium
