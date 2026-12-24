@@ -1,0 +1,25 @@
+# Not verified against the log source documentation: Image, ImageLoaded
+title: vshost32 Loads Blackwood.dll
+id: 8cf38e9e-5bb9-5cc1-9ba8-7809b26110e1
+status: experimental
+description: 'The Blinder Tunnel campaign side-loads its tunnelling library Blackwood.dll into the signed vshost32.exe.'
+references:
+- https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: image_load
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\vshost32.exe'
+    ImageLoaded|endswith: '\Blackwood.dll'
+  condition: selection
+falsepositives:
+- 'None known.'
+level: high
+tags:
+- attack.persistence
+- attack.t1574
+- wrg.observed
+- wrg.severity.high

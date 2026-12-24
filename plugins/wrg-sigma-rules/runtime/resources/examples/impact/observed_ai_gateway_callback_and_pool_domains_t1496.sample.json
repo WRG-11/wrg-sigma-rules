@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"QueryName": "abc123.yosemite.jp"}},
+  {"expect_match": false, "event": {"QueryName": "pypi.org"}}
+]

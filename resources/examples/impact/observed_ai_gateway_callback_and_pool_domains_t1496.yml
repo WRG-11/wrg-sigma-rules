@@ -1,0 +1,28 @@
+# Not verified against the log source documentation: QueryName
+title: AI Gateway Intrusion Callback And Mining Pool Names
+id: 5b5d6d81-31de-5f70-b08b-3f133c58b76d
+status: experimental
+description: 'The exfiltration host and the mining pool that Microsoft names in the AI gateway intrusions.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/08/26/when-ai-infrastructure-becomes-target-securing-gateways-control-points/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: dns_query
+  product: linux
+detection:
+  selection_exact:
+    QueryName:
+    - 'yosemite.jp'
+    - 'auto.c3pool.org'
+  selection_sub:
+    QueryName|endswith: '.yosemite.jp'
+  condition: 1 of selection_*
+falsepositives:
+- 'A host that mines on purpose, or a security test using the callback service.'
+level: high
+tags:
+- attack.impact
+- attack.t1496
+- wrg.observed
+- wrg.severity.high

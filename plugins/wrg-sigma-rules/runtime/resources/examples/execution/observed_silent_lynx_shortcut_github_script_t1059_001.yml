@@ -1,0 +1,25 @@
+title: Explorer Starts PowerShell That Fetches From GitHub
+id: 4eabd710-f5e3-5dea-bdea-9499be8dd505
+status: experimental
+description: 'UAT-6275 (Silent Lynx) shortcuts start PowerShell to fetch and run a script from GitHub for a remote shell.'
+references:
+- https://blog.talosintelligence.com/break-the-silence-kazakhstan-nexus-uat-6275-targets-cis-government-organizations/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    ParentImage|endswith: '\explorer.exe'
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains: 'raw.githubusercontent.com'
+  condition: selection
+falsepositives:
+- 'A developer who starts an install one-liner from a shortcut or the Run box.'
+level: medium
+tags:
+- attack.execution
+- attack.t1059.001
+- wrg.observed
+- wrg.severity.medium

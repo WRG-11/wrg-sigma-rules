@@ -1,0 +1,28 @@
+# Not verified against the log source documentation: Image, TargetFilename
+title: LM Studio Writes An MCP Bridge Configuration
+id: e581b61e-6703-5f78-b44f-73ee098520d5
+status: experimental
+description: 'LM Studio writes mcp-bridge-config.json. Before 0.4.22+1 a model repository with backslash traversal file names planted this file with a plugin manifest and install state, so an attacker''s Python payload ran on every launch.'
+references:
+- https://nvd.nist.gov/vuln/detail/CVE-2026-119979
+- https://www.vulncheck.com/advisories/lm-studio-before-0.4.22-1-path-traversal-via-model-downloader
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: file_event
+detection:
+  selection:
+    Image|contains:
+    - 'LM Studio'
+    - 'lm-studio'
+    TargetFilename|endswith: 'mcp-bridge-config.json'
+  condition: selection
+falsepositives:
+- 'Installing an MCP plugin on purpose writes the same file; check it against a model download at that time.'
+level: low
+tags:
+- attack.persistence
+- attack.t1546
+- cve.2026-119979
+- wrg.observed
+- wrg.severity.low

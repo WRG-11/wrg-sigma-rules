@@ -1,0 +1,25 @@
+# Not verified against the log source documentation: TargetFilename
+title: cook.pth Written Into A Python Library Directory
+id: f060a5bb-b311-52d2-bd7c-5de13ea35426
+status: experimental
+description: 'The compromised LiteLLM 1.107.0 wheel placed cook.pth in site-packages, so its collector ran at every Python start.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection:
+    TargetFilename|contains: '-packages/'
+    TargetFilename|endswith: '/cook.pth'
+  condition: selection
+falsepositives:
+- 'A package that ships a file of this name.'
+level: high
+tags:
+- attack.persistence
+- attack.t1546
+- wrg.observed
+- wrg.severity.high

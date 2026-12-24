@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"CommandLine": "schtasks /create /tn PDFViewerMaintenance /sc hourly"}},
+  {"expect_match": false, "event": {"CommandLine": "schtasks /query"}}
+]

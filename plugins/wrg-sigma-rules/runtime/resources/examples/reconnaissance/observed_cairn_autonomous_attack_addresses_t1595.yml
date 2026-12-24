@@ -1,0 +1,25 @@
+# Not verified against the log source documentation: SourceIp
+title: Autonomous AI Attack Server Addresses
+id: 000afb01-630c-5fe1-8a68-5c4e5be97262
+status: experimental
+description: 'The hosting and staging servers of the autonomous attack campaign Unit 42 describes.'
+references:
+- https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: firewall
+detection:
+  selection:
+    SourceIp:
+    - '154.44.31.4'
+    - '82.29.129.54'
+  condition: selection
+falsepositives:
+- 'The addresses are rented and get reused; check the date of the report first.'
+level: medium
+tags:
+- attack.reconnaissance
+- attack.t1595
+- wrg.observed
+- wrg.severity.medium

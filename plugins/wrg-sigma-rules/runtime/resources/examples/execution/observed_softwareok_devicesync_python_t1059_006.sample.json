@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\ProgramData\\Microsoft\\DeviceSync\\b2\\pythonw.exe"}},
+  {"expect_match": false, "event": {"Image": "C:\\Program Files\\Python312\\python.exe"}}
+]

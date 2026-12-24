@@ -7,14 +7,6 @@ references:
 - https://www.bleepingcomputer.com/news/security/qilin-ransomware-gang-linked-to-attack-on-london-hospitals/
 - https://attack.mitre.org/software/S1133/
 - https://www.synnovis.co.uk/about-us/cyber-incident
-- https://www.ransomware.live/id/QXZjb24gSmV0QHFpbGlu
-- https://www.ransomware.live/id/Q2VudHJhbCBGbG9yaWRhIENvc21ldGljICYgRmFtaWx5IERlbnRpc3RyeUBxaWxpbg==
-- https://www.ransomware.live/id/Q2xpbmljYSBNYWl0ZW5lc0BxaWxpbg==
-- https://www.ransomware.live/id/SU5URVJTUEEgQmV0cmllYnN2ZXJ3YWx0dW5nc2dlc2VsbHNjaGFmdEBxaWxpbg==
-- https://www.ransomware.live/id/SmF5J3MgQ2F0ZXJpbmdAcWlsaW4=
-- https://www.ransomware.live/id/T250YXJpbyBIb21lIEJ1aWxkZXJzJyBBc3NvY2lhdGlvbkBxaWxpbg==
-- https://www.ransomware.live/id/U3dpbS1Nb3IgUG9vbHNAcWlsaW4=
-- https://www.ransomware.live/id/VHJpY2FuQHFpbGlu
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-06-05'
 modified: '2026-12-23'

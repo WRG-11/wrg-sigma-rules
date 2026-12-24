@@ -1,0 +1,23 @@
+title: msaRAT Cloudflare Workers Relay Name
+id: 909134dd-0f08-5de0-a6c7-568cedba8025
+status: experimental
+description: 'msaRAT asks this Workers host for the relay configuration of its browser-driven C2 channel.'
+references:
+- https://blog.talosintelligence.com/chaos-msarat-living-off-the-browser-to-build-covert-c2-channel/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection:
+    QueryName: 'is-01-ast.ols-img-12.workers.dev'
+  condition: selection
+falsepositives:
+- 'Analysis tools resolving the indicator.'
+level: high
+tags:
+- attack.command-and-control
+- attack.t1102
+- wrg.observed
+- wrg.severity.high

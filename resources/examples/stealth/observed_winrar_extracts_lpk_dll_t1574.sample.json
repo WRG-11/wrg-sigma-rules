@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Program Files\\WinRAR\\WinRAR.exe", "TargetFilename": "C:\\Users\\a\\Downloads\\docs\\lpk.dll"}},
+  {"expect_match": false, "event": {"Image": "C:\\Program Files\\WinRAR\\WinRAR.exe", "TargetFilename": "C:\\Users\\a\\Downloads\\docs\\report.pdf"}}
+]

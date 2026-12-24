@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"QueryName": "baidu-pan.com.cn"}},
+  {"expect_match": false, "event": {"QueryName": "www.example.org"}}
+]

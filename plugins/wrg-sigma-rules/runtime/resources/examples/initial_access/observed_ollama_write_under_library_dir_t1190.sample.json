@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "/usr/local/bin/ollama", "TargetFilename": "/usr/lib/ollama/libggml-cpu.so"}},
+  {"expect_match": false, "event": {"Image": "/usr/local/bin/ollama", "TargetFilename": "/root/.ollama/models/blobs/sha256-0a1b"}}
+]

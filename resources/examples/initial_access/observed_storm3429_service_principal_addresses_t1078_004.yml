@@ -1,0 +1,48 @@
+# Not verified against the log source documentation: IPAddress
+title: Storm-3429 Service Principal Sign-In Addresses
+id: 45e7a541-71d2-55b3-b8af-5ce1a4e0de8d
+status: experimental
+description: 'Service principal sign-ins to Ivanti integrations from the addresses Microsoft lists for Storm-3429.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  product: azure
+  service: aadserviceprincipalsigninlogs
+detection:
+  selection:
+    IPAddress:
+    - '43.162.217.241'
+    - '43.162.133.89'
+    - '119.28.10.96'
+    - '101.32.76.2'
+    - '43.132.115.221'
+    - '43.132.131.52'
+    - '43.162.132.81'
+    - '101.32.72.225'
+    - '43.132.193.105'
+    - '43.154.207.124'
+    - '129.226.120.225'
+    - '43.135.41.35'
+    - '43.135.19.148'
+    - '43.129.162.44'
+    - '43.135.87.132'
+    - '43.135.15.21'
+    - '43.132.198.185'
+    - '43.132.192.10'
+    - '101.32.202.214'
+    - '124.156.107.54'
+    - '43.159.193.195'
+    - '150.109.104.46'
+    - '101.32.207.229'
+    - '129.226.67.248'
+  condition: selection
+falsepositives:
+- 'The addresses are rented and get reused; check the date of the report first.'
+level: high
+tags:
+- attack.initial-access
+- attack.t1078.004
+- wrg.observed
+- wrg.severity.high

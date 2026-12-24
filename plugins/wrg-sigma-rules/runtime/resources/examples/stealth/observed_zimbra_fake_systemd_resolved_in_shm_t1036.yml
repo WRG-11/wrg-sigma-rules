@@ -1,0 +1,24 @@
+# Not verified against the log source documentation: Image
+title: systemd-resolved Runs From Shared Memory
+id: cd126c63-c85e-520d-864a-e31c2da2cc7c
+status: experimental
+description: 'The same intrusions ran a payload from /dev/shm under the name of systemd-resolved.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/09/30/unauthenticated-command-injection-on-internet-facing-mail-servers-tracking-cve-2026-73570/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image: '/dev/shm/systemd-resolved'
+  condition: selection
+falsepositives:
+- 'None known.'
+level: high
+tags:
+- attack.stealth
+- attack.t1036.005
+- wrg.observed
+- wrg.severity.high

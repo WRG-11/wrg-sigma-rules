@@ -1,0 +1,25 @@
+title: Script Host Starts Node.js From LocalAppData
+id: c48d5db1-d155-5fba-8b67-bf238ad1ac50
+status: experimental
+description: 'After a fake IT support session an MSI installs a portable Node.js under LocalAppData and starts it through WScript to run an encrypted implant.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/09/02/impersonating-it-support-threat-actors-turn-remote-session-into-enterprise-wide-access/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    ParentImage|endswith: '\wscript.exe'
+    Image|endswith: '\node.exe'
+    Image|contains: '\AppData\Local\'
+  condition: selection
+falsepositives:
+- 'An application that ships its own Node.js and starts it from a script.'
+level: high
+tags:
+- attack.execution
+- attack.t1059.007
+- wrg.observed
+- wrg.severity.high

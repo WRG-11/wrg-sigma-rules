@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"eventSource": "iam.amazonaws.com", "eventName": "AttachUserPolicy", "requestParameters.policyArn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV3"}},
+  {"expect_match": false, "event": {"eventSource": "iam.amazonaws.com", "eventName": "AttachUserPolicy", "requestParameters.policyArn": "arn:aws:iam::aws:policy/ReadOnlyAccess"}}
+]

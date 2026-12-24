@@ -1,0 +1,24 @@
+title: MpCmdRun Downloads A File
+id: 5d1a4500-2ea9-53d7-850f-c8521e4acbcd
+status: experimental
+description: 'A UAT-12643 shortcut posing as a PDF uses MpCmdRun.exe -DownloadFile to fetch the payload.'
+references:
+- https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\MpCmdRun.exe'
+    CommandLine|contains: '-DownloadFile'
+  condition: selection
+falsepositives:
+- 'An administrator testing Defender''s download function.'
+level: high
+tags:
+- attack.command-and-control
+- attack.t1105
+- wrg.observed
+- wrg.severity.high

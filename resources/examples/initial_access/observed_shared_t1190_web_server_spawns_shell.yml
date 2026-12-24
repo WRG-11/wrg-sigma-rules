@@ -26,8 +26,6 @@ references:
 - https://www.bleepingcomputer.com/news/security/fbi-play-ransomware-breached-300-victims-including-critical-orgs/
 - https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001857154&type=8-K
 - https://www.bleepingcomputer.com/news/security/krispy-kreme-cyberattack-impacts-online-orders-and-operations/
-- https://www.ransomware.live/id/Q29ybGV5IE1GR0BwbGF5
-- https://www.ransomware.live/id/VXJzY2hlbCBMYWJvcmF0b3JpZXNAcGxheQ==
 - https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-319a
 - https://www.cisa.gov/sites/default/files/2025-04/aa23-319a-stopransomware-rhysida-ransomware_2.pdf
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)

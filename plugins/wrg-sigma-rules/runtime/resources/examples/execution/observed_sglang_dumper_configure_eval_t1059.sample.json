@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"cs-method": "POST", "cs-uri-stem": "/dumper/configure"}},
+  {"expect_match": false, "event": {"cs-method": "POST", "cs-uri-stem": "/generate"}}
+]

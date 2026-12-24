@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"IPAddress": "43.162.217.241"}},
+  {"expect_match": false, "event": {"IPAddress": "192.0.2.10"}}
+]

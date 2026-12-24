@@ -1,0 +1,26 @@
+# Not verified against the log source documentation: cs-method, cs-uri-stem
+title: SGLang Dumper Configure Endpoint Called
+id: 3495f9ea-013d-5fcd-88c8-556258b22bc6
+status: experimental
+description: A POST to the SGLang dumper's /dumper/configure endpoint. It is unauthenticated, and the
+  filter expression it takes reaches eval() in the scheduler process.
+references:
+- https://nvd.nist.gov/vuln/detail/CVE-2026-111391
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-method: POST
+    cs-uri-stem|endswith: /dumper/configure
+  condition: selection
+falsepositives:
+- An engineer configuring the tensor dumper from a trusted host while debugging.
+level: high
+tags:
+- attack.execution
+- attack.t1059.006
+- cve.2026-111391
+- wrg.observed
+- wrg.severity.high

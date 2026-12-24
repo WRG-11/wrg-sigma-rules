@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"ParentImage": "/usr/sbin/php-fpm8.3", "Image": "/usr/bin/dash", "CommandLine": "sh -c whoami"}},
+  {"expect_match": false, "event": {"ParentImage": "/usr/sbin/apache2", "Image": "/usr/bin/dash", "CommandLine": "sh -c convert in.png out.jpg"}}
+]

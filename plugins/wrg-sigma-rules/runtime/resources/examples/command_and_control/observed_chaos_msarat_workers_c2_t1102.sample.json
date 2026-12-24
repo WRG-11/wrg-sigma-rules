@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"QueryName": "is-01-ast.ols-img-12.workers.dev"}},
+  {"expect_match": false, "event": {"QueryName": "docs.workers.dev"}}
+]

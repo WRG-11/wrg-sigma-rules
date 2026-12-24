@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"QueryName": "itkeyhelp.com"}},
+  {"expect_match": false, "event": {"QueryName": "www.example.org"}}
+]

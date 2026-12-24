@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"QueryName": "meetonline.cam"}},
+  {"expect_match": false, "event": {"QueryName": "www.example.org"}}
+]

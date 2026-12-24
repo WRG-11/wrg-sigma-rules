@@ -44,8 +44,6 @@ references:
 - https://www.bleepingcomputer.com/news/security/mands-says-customer-data-stolen-in-cyberattack-forces-password-resets/
 - https://www.theregister.com/2025/05/13/ms_confirms_customer_data_stolen/
 - https://www.computerweekly.com/news/366623685/Chaos-spreads-at-Co-op-MS-following-DragonForce-attacks
-- https://www.ransomware.live/id/Q29wYW1leEBkcmFnb25mb3JjZQ==
-- https://www.ransomware.live/id/UkVIQS1BQ1RJVkBkcmFnb25mb3JjZQ==
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-06-05'
 modified: '2026-12-23'

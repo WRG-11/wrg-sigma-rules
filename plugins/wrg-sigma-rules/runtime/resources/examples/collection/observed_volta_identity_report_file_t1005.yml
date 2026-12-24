@@ -1,0 +1,23 @@
+title: Identity_Report.txt Written
+id: faa59268-f910-5e27-ad61-f3686b5100fd
+status: experimental
+description: 'The VOLTA stealer assembles its collection in Identity_Report.txt before sending it to a language model service.'
+references:
+- https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    TargetFilename|endswith: '\Identity_Report.txt'
+  condition: selection
+falsepositives:
+- 'Identity software that writes a report of this name.'
+level: low
+tags:
+- attack.collection
+- attack.t1005
+- wrg.observed
+- wrg.severity.low

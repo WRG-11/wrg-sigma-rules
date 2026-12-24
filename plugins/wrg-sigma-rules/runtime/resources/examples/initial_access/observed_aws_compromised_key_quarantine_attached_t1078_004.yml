@@ -1,0 +1,26 @@
+# Not verified against the log source documentation: eventName, eventSource, requestParameters.policyArn
+title: AWS Attaches The Compromised Key Quarantine Policy
+id: 9fdb44cc-f710-54df-a61d-94010625b9d8
+status: experimental
+description: 'AWS attaches AWSCompromisedKeyQuarantine to a user whose access key it found exposed. The event means a long-term key is public.'
+references:
+- https://unit42.paloaltonetworks.com/detecting-exposed-aws-iam-credentials/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: 'iam.amazonaws.com'
+    eventName: 'AttachUserPolicy'
+    requestParameters.policyArn|contains: 'AWSCompromisedKeyQuarantine'
+  condition: selection
+falsepositives:
+- 'A test that attaches the managed policy on purpose.'
+level: high
+tags:
+- attack.initial-access
+- attack.t1078.004
+- wrg.observed
+- wrg.severity.high

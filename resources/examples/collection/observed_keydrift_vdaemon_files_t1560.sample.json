@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"TargetFilename": "/var/tmp/vdaemon.bin"}},
+  {"expect_match": false, "event": {"TargetFilename": "/var/log/vdaemon.log"}}
+]

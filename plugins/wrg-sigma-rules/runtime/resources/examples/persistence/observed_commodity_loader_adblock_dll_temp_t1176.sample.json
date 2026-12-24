@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"TargetFilename": "C:\\Users\\a\\AppData\\Local\\Temp\\Adblock.dll"}},
+  {"expect_match": false, "event": {"TargetFilename": "C:\\Program Files\\Blocker\\Adblock.dll"}}
+]

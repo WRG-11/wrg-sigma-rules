@@ -1,0 +1,27 @@
+# Not verified against the log source documentation: Image, ParentCommandLine
+title: vLLM Process Starts Ghostscript
+id: 9d338325-e1c2-5d90-82f6-53a126884d77
+status: experimental
+description: 'A vLLM process starts Ghostscript. Before 0.32.0 an EPS payload sent as an image reached Ghostscript through Pillow format detection; on a host with a vulnerable Ghostscript this runs commands as the vLLM user.'
+references:
+- https://nvd.nist.gov/vuln/detail/CVE-2026-115915
+- https://github.com/vllm-project/vllm/security/advisories/GHSA-h3rc-j82p-2c3h
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    ParentCommandLine|contains: 'vllm'
+    Image|endswith: '/gs'
+  condition: selection
+falsepositives:
+- 'A pipeline that deliberately converts PostScript inside the vLLM process.'
+level: high
+tags:
+- attack.initial-access
+- attack.t1190
+- cve.2026-115915
+- wrg.observed
+- wrg.severity.high

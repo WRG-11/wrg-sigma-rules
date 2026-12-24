@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"QueryName": "vault88x.secure-efficient2.su"}},
+  {"expect_match": false, "event": {"QueryName": "open-vsx.org"}}
+]

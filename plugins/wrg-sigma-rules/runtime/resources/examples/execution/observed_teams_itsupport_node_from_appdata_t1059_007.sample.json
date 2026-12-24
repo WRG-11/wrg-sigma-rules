@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"ParentImage": "C:\\Windows\\System32\\wscript.exe", "Image": "C:\\Users\\a\\AppData\\Local\\x\\node.exe"}},
+  {"expect_match": false, "event": {"ParentImage": "C:\\Windows\\System32\\wscript.exe", "Image": "C:\\Program Files\\nodejs\\node.exe"}}
+]
