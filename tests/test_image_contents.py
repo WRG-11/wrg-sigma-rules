@@ -221,7 +221,7 @@ def test_ci_keeps_both_declared_mcp_sdk_compatibility_legs() -> None:
 
 def test_runtime_dependency_installs_run_pip_check() -> None:
     """Clean CI and image builds must reject inconsistent dependency graphs."""
-    assert "RUN pip install --no-cache-dir -r requirements.txt && pip check" in (
+    assert "RUN pip install --no-cache-dir --require-hashes -r requirements-lock.txt && pip check" in (
         DOCKERFILE.read_text(encoding="utf-8")
     )
     workflow = TESTS_WORKFLOW.read_text(encoding="utf-8")

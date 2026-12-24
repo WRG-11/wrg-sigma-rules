@@ -13,6 +13,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added: supply-chain checks and guard tests
+
+- The container image installs exact, hashed versions from
+  `requirements-lock.txt` (`pip install --require-hashes`).
+- CI audits those versions with `pip-audit`.
+- Tests now fail if the lock drifts from `requirements.txt`, if `.mcp.json`
+  gains a machine path or a literal `env` value, or if two actor-labelled rules
+  share the same logic.
+- The coverage floor is 92% (was 85%).
+- CONTRIBUTING says that victim organisations are not named.
+
 ### Added: rules from recent incident reports
 
 - 60 experimental rules, each checked against the vendor report or advisory it

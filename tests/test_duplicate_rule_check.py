@@ -233,3 +233,19 @@ def test_cli_default_report_offers_a_versioned_json_envelope(tmp_path: Path) -> 
 def test_cli_refuses_a_missing_examples_directory(tmp_path: Path, capsys) -> None:
     assert duplicate_rule_check.main(["--examples-dir", str(tmp_path / "missing")]) == 2
     assert "examples directory unavailable" in capsys.readouterr().err
+
+
+def test_published_corpus_has_no_exact_actor_logic_duplicates() -> None:
+    """The one gate on the corpus: two actor-labelled rules must not share logic.
+
+    Threshold variants and shared samples stay review queues, not failures.
+    """
+    examples = duplicate_rule_check.EXAMPLES_DIR
+    assert any(
+        "wrg.observed.actor." in path.read_text(encoding="utf-8")
+        for path in examples.rglob("*.yml")
+    ), "no actor-labelled rule found, so an empty result would prove nothing"
+
+    groups = duplicate_rule_check.find_exact_actor_logic_groups(examples)
+
+    assert [[rule["path"] for rule in group["rules"]] for group in groups] == []

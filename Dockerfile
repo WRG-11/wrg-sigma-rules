@@ -2,7 +2,7 @@
 #
 # Glama runs automated safety/quality checks against the stdio MCP server
 # this image exposes. The image is self-contained — all runtime deps come
-# from PyPI via requirements.txt plus the `mcp` SDK installed inline below.
+# from PyPI, at the exact hashed versions in requirements-lock.txt.
 #
 # Build:
 #   docker build -t wrg-sigma-rules-mcp .
@@ -25,9 +25,9 @@ RUN groupadd --system mcp && useradd --system --gid mcp --create-home mcp
 WORKDIR /app
 
 # Install plugin runtime deps (cache layer; rebuild only when reqs change).
-# `mcp` SDK is pinned in requirements.txt like every other runtime dep.
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt && pip check
+# requirements.txt holds the ranges; the lock is what the image installs.
+COPY requirements-lock.txt .
+RUN pip install --no-cache-dir --require-hashes -r requirements-lock.txt && pip check
 
 # Copy server entrypoint + tool source. Skills/tests/scripts stay out via
 # .dockerignore — Glama runs the MCP server, not the Claude Code plugin
