@@ -16,7 +16,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added: rules from recent incident reports
 
 - 60 experimental rules, each checked against the vendor report or advisory it
-  cites. Most cover attacks on AI gateways and model servers, or fake installer
+  cites. Many cover attacks on AI gateways and model servers, or fake installer
   and ClickFix campaigns. Every rule ships with a matching and a non-matching
   sample event. None has been run against production telemetry, and rules that
   list domains or addresses lose value as those are retired.
