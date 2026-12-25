@@ -256,6 +256,9 @@ before upgrading.
 - `scripts/sample_match_gate.py` applies the time window to `event_count` and
   `value_count` samples whose events have timestamps. Events spread beyond
   `timespan` used to count as one burst.
+- The macOS test legs run weekly and on manual dispatch, no longer on every push
+  and pull request. GitHub often had no free macOS runner, and the legs were
+  cancelled before running a test.
 
 ## [2.1.0] - 2026-09-30
 
