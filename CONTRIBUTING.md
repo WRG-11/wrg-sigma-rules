@@ -37,7 +37,7 @@ neither "it is probably true" nor "the technique is well known" substitutes
 for any of them.
 
 **1. Attribution.** Does the source attribute *this activity* to *this
-actor or campaign*? A report that discusses an actor and separately
+actor or campaign*, or, for an advisory, to *this flaw in this product*? A report that discusses an actor and separately
 discusses a malware family does not thereby connect them. Quote the sentence
 that makes the link. If you are quoting two sentences and inferring the
 link between them, you are inferring, not citing.
@@ -59,7 +59,8 @@ Rules that make claims about the world:
 
 - [ ] Cited source is a specific document, linked in `references:` — not a
       vendor blog summarising another blog
-- [ ] Attribution match established (quote the sentence)
+- [ ] Attribution match established (quote the sentence); for an advisory, the
+      product and the flaw
 - [ ] Platform match established (`logsource` matches the documented platform)
 - [ ] Manifestation match established (the telemetry claim is in the source)
 - [ ] Detection logic developed against a real capture, not a synthetic log
@@ -69,9 +70,12 @@ Rules that make claims about the world:
 Every rule:
 
 - [ ] Filed under `resources/examples/<tactic>/`
-- [ ] `observed_*` prefix for incident-specific rules, `template_*` for
-      canonical pattern templates: the prefix is a claim about provenance,
-      so do not label a generic pattern `observed_`
+- [ ] `observed_*` prefix for rules built from a specific, cited source,
+      `template_*` for canonical pattern templates: the prefix is a claim
+      about provenance, so do not label a generic pattern `observed_`
+- [ ] The description of an `observed_*` rule says whether the source is an
+      incident or campaign report or a vulnerability advisory. Do not imply
+      that a flaw was exploited when the source does not say so
 - [ ] If the corpus already has a rule with the same `logsource`,
       `detection:` and `correlation:` for another actor, add your actor's
       `wrg.observed.actor.*` tag and references to that rule instead of
@@ -95,7 +99,7 @@ Every rule:
 ## Rules that do not claim to be observed
 
 A `template_*` rule describes a canonical detection shape rather than a
-specific incident, so the three matches do not apply to it in the same way.
+specific source, so the three matches do not apply to it in the same way.
 The corresponding honesty requirement is the label itself: if a rule was
 built from a generic technique description, it is a template, and calling it
 `observed_` misrepresents where it came from. Three rules in this corpus were

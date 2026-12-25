@@ -17,5 +17,5 @@ Do not claim a technique is covered solely because a file exists: the rule
 must parse and carry a relevant ATT&CK tag. Do not generate a new rule unless
 the user explicitly selects a candidate to address. For a WRG public-corpus
 contribution, never invent an `observed_*` rule from a coverage count: require
-a cited incident with attribution, platform, and telemetry-manifestation
+a cited incident report or vulnerability advisory with attribution, platform, and telemetry-manifestation
 evidence as specified by `CONTRIBUTING.md`.

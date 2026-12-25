@@ -13,6 +13,30 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed: what `observed_*` means
+
+- `observed_*` now means "derived from a specific, cited source": an incident or
+  campaign report, or a published vulnerability advisory. The earlier definition
+  named incidents only, but 126 of the 253 rules with this prefix rest on an
+  advisory or another vulnerability disclosure. None of them was renamed.
+- The author line of 115 of these rules said "derived from breach corpus". It now
+  says "derived from a published vulnerability advisory".
+- 13 rules did not say what they are based on. Their descriptions now do, and say
+  that the sources read report no attacks.
+- The coverage resource prints "Rules from a cited source" instead of "Incident
+  rules".
+- Five code review rules look for a general pattern that their reference does not
+  describe, so they are templates now. Rule ids are unchanged. Paths are under
+  `resources/examples/code_review/`:
+
+  | Old name | New name |
+  |---|---|
+  | `observed_ai_fingerprint_ai_prose.yml` | `template_ai_fingerprint_ai_prose.yml` |
+  | `observed_ai_fingerprint_ai_provenance.yml` | `template_ai_fingerprint_ai_provenance.yml` |
+  | `observed_ai_fingerprint_hallucinated_import.yml` | `template_ai_fingerprint_hallucinated_import.yml` |
+  | `observed_ai_fingerprint_prompt_artifacts.yml` | `template_ai_fingerprint_prompt_artifacts.yml` |
+  | `observed_ai_fingerprint_unicode_watermark.yml` | `template_ai_fingerprint_unicode_watermark.yml` |
+
 ### Fixed: rules that missed logged requests or described more than they check
 
 - nginx logs a quote as `\x22` and a header that was not sent as `-`. Thirteen

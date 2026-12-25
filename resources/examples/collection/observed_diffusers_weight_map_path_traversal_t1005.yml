@@ -43,7 +43,7 @@ description: 'Detects exploitation of CVE-2026-65920 -- an out-of-directory
   "secret/x" and erasing the traversal marker. Where normalisation is in
   effect, key on the absolute-path variant instead -- a .safetensors read
   from outside the HuggingFace cache root -- which needs a
-  deployment-specific allow-path and is why it is not modelled here.'
+  deployment-specific allow-path and is why it is not modelled here. Based on a published vulnerability advisory; the cited sources report no attacks that use this flaw.'
 references:
   - https://attack.mitre.org/techniques/T1005/
   - https://github.com/huggingface/diffusers/commit/cee298c1f37c439a9a408396b8283a921238a1c6
@@ -52,7 +52,7 @@ references:
   - https://www.vulncheck.com/advisories/diffusers-path-traversal-via-weight-map-arbitrary-file-read
 author: WinstonRedGuard -- sigma plugin observed rules (derived from public CVE disclosure + fix-commit diff)
 date: '2026-08-06'
-modified: '2026-12-22'
+modified: '2026-12-25'
 tags:
   - attack.collection
   - attack.t1005

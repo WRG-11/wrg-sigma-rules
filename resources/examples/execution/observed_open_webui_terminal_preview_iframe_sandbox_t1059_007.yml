@@ -29,7 +29,7 @@ references:
 - https://github.com/open-webui/open-webui/commit/65a5fad7b97db99d490d81f4e0860282c3a4543c
 - https://github.com/open-webui/open-webui/pull/26907
 - https://attack.mitre.org/techniques/T1059/007/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
 modified: '2026-12-22'
 logsource:

@@ -27,12 +27,14 @@ description: |
   exists -- operators should place this server behind an authenticating
   reverse proxy or restrict network reachability until upstream ships a
   fix, per the source's own recommendation.
+
+  Based on a published vulnerability advisory; the cited sources report no attacks that use this flaw.
 references:
 - https://cert.pl/en/posts/2026/05/CVE-2026-5029
 - https://attack.mitre.org/techniques/T1059/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-24'
+modified: '2026-12-25'
 logsource:
   category: webserver
   definition: 'MCP sends JSON-RPC in the body of an HTTP POST, so this needs a web server or reverse proxy log that records cs-body and cs(Authorization); the standard Sigma webserver fields do not include them. Do not use this rule if the header is not logged: an authorized call would match too.'

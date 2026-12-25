@@ -6,14 +6,12 @@ description: 'Detects linguistic AI-prose tells in code comments, docstrings, an
   multi-word boilerplate phrases (at its core, it is worth noting, ...), rule-of-three structural patterns, and inline-bold-list
   items. Fires only on dense co-occurrence (2+ distinct tell kinds) to suppress single-signal false positives. Weight
   0.20 / max-confidence 0.80 -- linguistic tells are inherently low-certainty and are best interpreted together with
-  structural detector signals.
-
-
-  Aggregated from 2 fingerprint hit(s) across 1 file(s). Sample paths: apps/foo/bar.py.'
+  structural detector signals.'
 references:
 - https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
-author: WinstonRedGuard -- sigma plugin ai-fingerprint observed rules
+author: WinstonRedGuard -- sigma plugin ai-fingerprint templates
 date: '2026-06-22'
+modified: '2026-12-25'
 logsource:
   category: code_review
   product: wrg_ai_fingerprint
@@ -34,5 +32,5 @@ tags:
 - wrg.ai_fingerprint
 - wrg.detector.ai_prose
 - wrg.severity.low
-- wrg.observed
+- wrg.template
 - wrg.tactic.code_review

@@ -4,11 +4,12 @@ id: 002b0420-2d38-5a67-a205-9b7c23b6a5fd
 status: experimental
 description: A POST to /ha/shutdown on sgl-model-gateway. The /ha/ routes skip the control-plane admin
   check, so a data-plane API key can dissolve high availability coordination without an error on the client
-  side.
+  side. Based on a published vulnerability advisory; the cited sources report no attacks that use this flaw.
 references:
 - https://nvd.nist.gov/vuln/detail/CVE-2026-112268
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-12-23'
+modified: '2026-12-25'
 logsource:
   category: webserver
 detection:

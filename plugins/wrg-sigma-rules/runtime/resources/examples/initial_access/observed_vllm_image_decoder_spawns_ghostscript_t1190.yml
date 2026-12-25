@@ -2,12 +2,13 @@
 title: vLLM Process Starts Ghostscript
 id: 9d338325-e1c2-5d90-82f6-53a126884d77
 status: experimental
-description: 'A vLLM process starts Ghostscript. Before 0.32.0 an EPS payload sent as an image reached Ghostscript through Pillow format detection; on a host with a vulnerable Ghostscript this runs commands as the vLLM user.'
+description: 'A vLLM process starts Ghostscript. Before 0.32.0 an EPS payload sent as an image reached Ghostscript through Pillow format detection; on a host with a vulnerable Ghostscript this runs commands as the vLLM user. Based on a published vulnerability advisory; the cited sources report no attacks that use this flaw.'
 references:
 - https://nvd.nist.gov/vuln/detail/CVE-2026-115915
 - https://github.com/vllm-project/vllm/security/advisories/GHSA-h3rc-j82p-2c3h
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-12-23'
+modified: '2026-12-25'
 logsource:
   category: process_creation
   product: linux

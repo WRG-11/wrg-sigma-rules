@@ -302,8 +302,8 @@ stale against the rules. Reading it returns markdown beginning:
 ## Summary
 
 - Rules: 354
-- Incident rules (observed_*): 253
-- Pattern rules (template_*): 101
+- Rules from a cited source (observed_*): 248
+- Pattern rules (template_*): 106
 - Distinct ATT&CK techniques covered: 124
 - Tactic groupings: 16
 ```

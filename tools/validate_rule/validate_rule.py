@@ -78,7 +78,7 @@ _PLACEHOLDER_FALSEPOSITIVE_RES: tuple[re.Pattern[str], ...] = (
     # `none` is not in that group. A bare "None" is a placeholder, but
     # "None expected for X, because Y" is a scenario: it tells the analyst
     # what not to expect and when that stops holding. Matching `none` greedily
-    # flagged observed_ai_fingerprint_hallucinated_import, whose entry names
+    # flagged template_ai_fingerprint_hallucinated_import, whose entry names
     # the exact condition under which the absence ends -- the opposite of an
     # unfilled block. Only the bare denial is a placeholder.
     re.compile(r"^\s*none(\s+expected)?\.?\s*$", re.IGNORECASE),

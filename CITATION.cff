@@ -6,8 +6,9 @@ abstract: >-
   vulnerabilities disclosed in AI/LLM applications and MCP servers, with
   multi-backend conversion (Splunk, Elastic/Kibana, OpenSearch; Wazuh through
   the Elastic Lucene backend) and an MCP server.
-  observed_* rules are derived from a
-  specific, cited incident; template_* rules are canonical technique shapes to
+  observed_* rules are derived from a specific, cited source (an incident or
+  campaign report, or a published vulnerability advisory); template_* rules are
+  canonical technique shapes to
   adapt to your own environment.
 type: software
 authors:

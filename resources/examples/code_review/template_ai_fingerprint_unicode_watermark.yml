@@ -4,14 +4,12 @@ status: experimental
 description: 'Detects zero-width characters (U+200B/200C/200D, or a mid-file U+FEFF), a curated set of Cyrillic/Greek characters
   substituted inside an otherwise-Latin identifier (homoglyph/IDN-homograph pattern), or curly/smart quotes (a Python
   SyntaxError as a string delimiter, so any occurrence sits inside a string literal''s content or a comment). Mechanical,
-  high-precision signals typical of text copy-pasted from a chat UI or a deliberate steganographic watermark.
-
-
-  Aggregated from 1 fingerprint hit(s) across 1 file(s). Sample paths: apps/foo/bar.py.'
+  high-precision signals typical of text copy-pasted from a chat UI or a deliberate steganographic watermark.'
 references:
 - https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
-author: WinstonRedGuard -- sigma plugin ai-fingerprint observed rules
+author: WinstonRedGuard -- sigma plugin ai-fingerprint templates
 date: '2026-08-04'
+modified: '2026-12-25'
 logsource:
   category: code_review
   product: wrg_ai_fingerprint
@@ -32,5 +30,5 @@ tags:
 - wrg.ai_fingerprint
 - wrg.detector.unicode_watermark
 - wrg.severity.medium
-- wrg.observed
+- wrg.template
 - wrg.tactic.code_review

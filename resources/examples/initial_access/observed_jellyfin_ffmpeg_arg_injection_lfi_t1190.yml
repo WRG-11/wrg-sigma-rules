@@ -34,13 +34,14 @@ description: 'Detects exploitation of CVE-2026-35033 -- an unauthenticated
   Secondary telemetry (not modelled here -- different logsource): the
   reverse-proxy / Jellyfin access log will show a /Videos/*/stream request
   whose query string carries a codec/level parameter with URL-encoded
-  spaces and "drawtext"/"textfile=" markers.'
+  spaces and "drawtext"/"textfile=" markers. Based on the Jellyfin security advisory, which reports no attacks that use this flaw.'
 references:
   - https://attack.mitre.org/techniques/T1190/
   - https://github.com/jellyfin/jellyfin/security/advisories/GHSA-jh22-fw8w-2v9x
   - https://www.sentinelone.com/vulnerability-database/cve-2026-35033/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from public CVE disclosure + source diff)
 date: '2026-06-07'
+modified: '2026-12-25'
 tags:
   - attack.initial-access
   - attack.t1190

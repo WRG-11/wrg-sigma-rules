@@ -15,7 +15,7 @@ body:
     id: prefix
     attributes:
       label: Rule prefix
-      description: "`observed_*` for an incident-specific rule, `template_*` for a canonical pattern. The prefix is a claim about provenance — pick the one that is honestly true."
+      description: "`observed_*` for a rule built from a specific incident report, campaign report or vulnerability advisory, `template_*` for a canonical pattern. The prefix is a claim about provenance — pick the one that is honestly true."
       placeholder: observed_ or template_
     validations:
       required: true
@@ -41,7 +41,7 @@ body:
     attributes:
       label: The three matches (only for observed_* rules — see CONTRIBUTING.md)
       options:
-        - label: "Attribution: the source attributes this activity to this actor/campaign (I can quote the sentence)"
+        - label: "Attribution: the source attributes this activity to this actor/campaign, or to this flaw in this product (I can quote the sentence)"
         - label: "Platform: the documented activity runs on the platform this rule's logsource targets"
         - label: "Manifestation: the source documents how this appears in the telemetry the rule matches on"
 

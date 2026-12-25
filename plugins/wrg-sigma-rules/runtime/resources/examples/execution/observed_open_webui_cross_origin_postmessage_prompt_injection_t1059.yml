@@ -3,7 +3,7 @@ name: open_webui_cross_site_navigation_base
 id: 5b0c7d2a-9e14-4f3b-a8d6-1c2e3f4a5b60
 description: A page on another site opened Open WebUI; not an alert on its own.
 status: experimental
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
 modified: '2026-12-22'
 logsource:
@@ -24,7 +24,7 @@ name: open_webui_chat_completion_base
 id: 6c1d8e3b-0f25-4a4c-b9e7-2d3f4a5b6c71
 description: A prompt was submitted; not an alert on its own.
 status: experimental
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
 modified: '2026-12-22'
 logsource:
@@ -71,7 +71,7 @@ description: |
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-3vv5-8xxp-4f55
 - https://attack.mitre.org/techniques/T1059/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
 correlation:
   type: temporal_ordered
