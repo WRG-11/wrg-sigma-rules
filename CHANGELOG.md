@@ -15,11 +15,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added: reviewed rules and actor attributions
 
-Corpus 294 → 389 rules since 2.1.0, the batch below included.
+Corpus 294 → 404 rules since 2.1.0, the batches below included.
 
 - 28 rules from incident reports and seven Entra audit templates, each with a
   matching and a non-matching sample event. None has been run against production
   telemetry.
+- 15 rules for nine extortion groups that had no rule here: AoQin, BAVACAI, Booba
+  Project, Brain Cipher, HYFLOCK, m3rx, MetaEncryptor, Silent Ransom Group and
+  2027 Dataleaks. The last one shares a Quick Assist rule with Silent Ransom
+  Group. The behavior in each rule is written in the cited report.
 - 32 actor tags on 12 existing rules, each with a source that ties that actor to
   the technique.
 - Three more command-and-control domains in the keyv npm worm DNS rule.

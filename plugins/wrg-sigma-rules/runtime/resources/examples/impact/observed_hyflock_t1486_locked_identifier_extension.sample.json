@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "event": {"TargetFilename": "C:\\Shares\\finance\\ledger.xlsx.locked_0a1b2c3d4e5f"}},
+  {"expect_match": false, "event": {"TargetFilename": "C:\\Shares\\finance\\ledger.xlsx.locked"}},
+  {"expect_match": false, "event": {"TargetFilename": "C:\\Shares\\finance\\ledger.locked_2026.xlsx"}}
+]

@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "event": {"TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WINEVT\\Channels\\Microsoft-Windows-Windows Defender/Operational\\Enabled", "Details": "DWORD (0x00000000)"}},
+  {"expect_match": false, "event": {"TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WINEVT\\Channels\\Microsoft-Windows-Windows Defender/Operational\\Enabled", "Details": "DWORD (0x00000001)"}},
+  {"expect_match": false, "event": {"TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WINEVT\\Channels\\Microsoft-Windows-Windows Defender/Operational\\Type", "Details": "DWORD (0x00000000)"}}
+]

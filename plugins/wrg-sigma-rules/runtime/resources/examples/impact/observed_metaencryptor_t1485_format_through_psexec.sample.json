@@ -1,0 +1,8 @@
+[
+  {"expect_match": true, "event": {"ParentImage": "C:\\Windows\\PSEXESVC.exe", "Image": "C:\\Windows\\System32\\format.com", "CommandLine": "format D: /q /y"}},
+  {"expect_match": true, "event": {"ParentImage": "C:\\Windows\\PSEXESVC.exe", "Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd /c format D: /q /y"}},
+  {"expect_match": true, "event": {"ParentImage": "C:\\Windows\\System32\\cmd.exe", "Image": "C:\\Tools\\PsExec64.exe", "CommandLine": "PsExec64.exe \\\\srv01 -s format D: /q /y"}},
+  {"expect_match": false, "event": {"ParentImage": "C:\\Windows\\System32\\cmd.exe", "Image": "C:\\Windows\\System32\\format.com", "CommandLine": "format E: /q"}},
+  {"expect_match": false, "event": {"ParentImage": "C:\\Windows\\PSEXESVC.exe", "Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd /c wmic os get name /format list"}},
+  {"expect_match": false, "event": {"ParentImage": "C:\\Windows\\System32\\cmd.exe", "Image": "C:\\Tools\\PsExec64.exe", "CommandLine": "PsExec64.exe \\\\srv01 -s ipconfig"}}
+]

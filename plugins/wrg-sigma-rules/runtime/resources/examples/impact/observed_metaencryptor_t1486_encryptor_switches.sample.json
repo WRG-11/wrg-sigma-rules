@@ -1,0 +1,6 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Users\\Public\\a.exe", "CommandLine": "a.exe --paths D:\\ --shred-at-end"}},
+  {"expect_match": true, "event": {"Image": "C:\\Users\\Public\\a.exe", "CommandLine": "a.exe --shred-now"}},
+  {"expect_match": true, "event": {"Image": "C:\\Users\\Public\\a.exe", "CommandLine": "a.exe --wait-mm 30"}},
+  {"expect_match": false, "event": {"Image": "C:\\Tools\\a.exe", "CommandLine": "a.exe --paths D:\\ --threads 4"}}
+]

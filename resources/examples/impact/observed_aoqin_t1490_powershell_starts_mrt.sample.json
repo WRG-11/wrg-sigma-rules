@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "event": {"ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "Image": "C:\\Windows\\System32\\MRT.exe", "CommandLine": "mrt.exe"}},
+  {"expect_match": false, "event": {"ParentImage": "C:\\Windows\\System32\\svchost.exe", "Image": "C:\\Windows\\System32\\MRT.exe", "CommandLine": "MRT.exe /EHB /Q"}},
+  {"expect_match": false, "event": {"ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "Image": "C:\\Windows\\System32\\whoami.exe", "CommandLine": "whoami.exe"}}
+]

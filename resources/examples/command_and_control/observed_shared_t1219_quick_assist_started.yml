@@ -1,0 +1,32 @@
+title: Quick Assist Started
+id: 6a1852a0-b198-55a7-84e5-564052f5558e
+status: experimental
+description: >-
+  Shared detection for 2 actors with an observed T1219 incident: 2027_dataleaks,
+  silent_ransom_group. Quick Assist is started. In both sources a caller who claims to be IT
+  support asks for remote access. The logic is a generic pattern, so a hit does not say which
+  actor, if any, is responsible. Ask the user who called.
+references:
+- https://www.ic3.gov/CSA/2026/260526.pdf
+- https://www.cynet.com/blog/from-teams-vishing-to-sharepoint-data-theft-investigating-potential-microsoft-365-copilot-abuse/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-25'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_quick_assist:
+    Image|endswith: '\quickassist.exe'
+  condition: selection_quick_assist
+falsepositives:
+- >-
+  Help desks that use Quick Assist. Where it is not used at all, a hit deserves a call to the
+  user.
+level: low
+tags:
+- attack.t1219
+- attack.command-and-control
+- wrg.observed
+- wrg.observed.actor.2027_dataleaks
+- wrg.observed.actor.silent_ransom_group
+- wrg.severity.low

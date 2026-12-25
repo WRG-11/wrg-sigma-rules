@@ -1,0 +1,6 @@
+[
+  {"expect_match": true, "event": {"TargetFilename": "C:\\Shares\\finance\\ledger.xlsx.booba"}},
+  {"expect_match": true, "event": {"TargetFilename": "C:\\Shares\\finance\\booba.txt"}},
+  {"expect_match": false, "event": {"TargetFilename": "C:\\Shares\\finance\\ledger.xlsx"}},
+  {"expect_match": false, "event": {"TargetFilename": "C:\\Shares\\finance\\notes-booba.txt"}}
+]
