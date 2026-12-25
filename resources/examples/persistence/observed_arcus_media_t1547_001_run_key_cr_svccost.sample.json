@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"TargetObject": "HKU\\S-1-5-21\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\cr", "Details": "\u3a43\u505c\u6f72\u7267\u6d61\u6144\u6174\u735c\u6376\u6f63\u7473\u652e\u6578"}},
+  {"expect_match": false, "event": {"TargetObject": "HKU\\S-1-5-21\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\OneDrive", "Details": "C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe"}}
+]

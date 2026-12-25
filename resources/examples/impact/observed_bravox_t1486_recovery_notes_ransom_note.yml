@@ -1,0 +1,28 @@
+title: BravoX -- 00_Recovery_Notes.txt Ransom Note Written
+id: 05ff4ba8-c353-58b0-ade6-391b287d2e86
+status: experimental
+description: Detects the ransom note file the BravoX encryptor leaves. InfoGuard Labs' incident write-up
+  of a BravoX intrusion lists the ransom note as 00_Recovery_Notes.txt, dropped by the encryptor win.exe
+  while it encrypted a network share. The note marks an impact stage already under way.
+references:
+- https://labs.infoguard.ch/posts/bravox/bravox/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-11-06'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_ransom_note:
+    TargetFilename|endswith: \00_Recovery_Notes.txt
+  condition: selection_ransom_note
+falsepositives:
+- An incident responder or malware analyst copying a recovered BravoX ransom note onto an analysis host
+  under its original file name
+level: high
+tags:
+- attack.impact
+- attack.t1486
+- wrg.observed
+- wrg.observed.actor.bravox
+- wrg.severity.high
+- wrg.tactic.impact

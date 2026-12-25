@@ -1,0 +1,31 @@
+title: Chaos -- Encryptor Started With /lkey and /encrypt_step Arguments
+id: e27b5409-d69c-50d4-bf00-ecdf7dd5ac6d
+status: experimental
+description: 'Detects the command-line shape Cisco Talos documents for the Chaos RaaS encryptor: Enc.exe
+  /lkey:"<32-byte key>" /encrypt_step:40 /work_mode:local_network, also launched remotely through wmic
+  /node process call create. The argument pair is specific to this encryptor and appears at launch, before
+  files are renamed to .chaos.'
+references:
+- https://blog.talosintelligence.com/new-chaos-ransomware/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-11-06'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_lkey:
+    CommandLine|contains: '/lkey:'
+  selection_encrypt_step:
+    CommandLine|contains: '/encrypt_step:'
+  condition: selection_lkey and selection_encrypt_step
+falsepositives:
+- A detection-engineering or red-team exercise replaying the Chaos encryptor command line with a benign
+  binary on a lab host
+level: critical
+tags:
+- attack.impact
+- attack.t1486
+- wrg.observed
+- wrg.observed.actor.chaos
+- wrg.severity.critical
+- wrg.tactic.impact

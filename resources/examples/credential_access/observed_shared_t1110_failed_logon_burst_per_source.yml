@@ -7,7 +7,7 @@ description: Base event match for the shared rule 'Burst of Failed Logons from O
   list.
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-05-12'
-modified: '2026-12-22'
+modified: '2026-12-25'
 related:
 - id: 4045af4f-3b49-5c90-a5ee-d792b47c5b53
   type: merged
@@ -31,10 +31,11 @@ tags:
 title: Burst of Failed Logons from One Source
 id: b2c642e6-0bae-5c62-83d7-5ec39bbfabcc
 status: test
-description: 'Shared detection for 3 actors with an observed T1110 incident: lapsus, shinyhunters, thegentlemen. The logic is a generic pattern, not the documented
-  tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged
-  on 2026-09-30 from 2 single-actor rules with identical logic (LAPSUS$ added 2026-12-22) (their ids are listed under
-  related).'
+description: 'Shared detection for 4 actors with an observed T1110 incident: lapsus, safepay,
+  shinyhunters, thegentlemen. The logic is a generic pattern, not the documented tradecraft
+  of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30
+  from 2 single-actor rules with identical logic (LAPSUS$ added 2026-12-22) (their ids are
+  listed under related).'
 references:
 - https://attack.mitre.org/techniques/T1110/
 - https://www.justice.gov/usao-wdwa/pr/seattle-area-man-charged-cyberattacks-multiple-companies-and-individuals-and
@@ -56,9 +57,10 @@ references:
 - https://attack.mitre.org/groups/G1004/
 - https://www.bleepingcomputer.com/news/security/vodafone-portugal-4g-and-5g-services-down-after-cyberattack/
 - https://securityboulevard.com/2022/03/all-about-lapsus-what-we-know-about-the-extortionist-group/
+- https://www.bitdefender.com/en-us/blog/businessinsights/safepay-ransomware-attacks-ttps
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-05-12'
-modified: '2026-12-22'
+modified: '2026-12-25'
 related:
 - id: 96a68db8-63c1-5008-b747-08e457f97cc5
   type: merged
@@ -88,6 +90,7 @@ tags:
 - attack.t1110
 - wrg.observed
 - wrg.observed.actor.lapsus
+- wrg.observed.actor.safepay
 - wrg.observed.actor.shinyhunters
 - wrg.observed.actor.thegentlemen
 - wrg.severity.high

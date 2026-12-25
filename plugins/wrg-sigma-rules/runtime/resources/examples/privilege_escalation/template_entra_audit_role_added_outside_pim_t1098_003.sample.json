@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"ActivityDisplayName": "Add member to role outside of PIM (permanent)", "Result": "success"}},
+  {"expect_match": false, "event": {"ActivityDisplayName": "Add member to role in PIM completed (permanent)", "Result": "success"}}
+]

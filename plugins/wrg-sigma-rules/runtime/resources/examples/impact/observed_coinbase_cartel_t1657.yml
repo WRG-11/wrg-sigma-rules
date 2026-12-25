@@ -41,6 +41,7 @@ level: high
 tags:
 - attack.t1657
 - wrg.observed.actor.coinbase_cartel
+- wrg.observed.actor.shinyhunters
 - wrg.severity.high
 - wrg.observed
 - wrg.tactic.impact

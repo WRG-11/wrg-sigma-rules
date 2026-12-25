@@ -140,6 +140,7 @@ def test_relative_paths_are_not_anchored_on_a_leading_separator() -> None:
 # Field names from the Microsoft audit-event reference for each event.
 _LOGON = {"TargetUserName", "LogonType", "IpAddress", "WorkstationName", "AuthenticationPackageName"}
 _SECURITY_EVENT_FIELDS = {
+    1102: {"SubjectUserName"},
     4624: _LOGON,
     4625: _LOGON,
     4670: {"ObjectName", "SubjectUserName"},

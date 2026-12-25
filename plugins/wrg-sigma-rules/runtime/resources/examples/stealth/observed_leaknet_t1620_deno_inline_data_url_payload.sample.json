@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Users\\alice\\deno.exe", "CommandLine": "deno.exe run data:application/javascript;base64,AAAA"}},
+  {"expect_match": false, "event": {"Image": "C:\\Users\\alice\\deno.exe", "CommandLine": "deno.exe run main.ts"}}
+]

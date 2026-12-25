@@ -13,6 +13,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added: reviewed rules and actor attributions
+
+Corpus 294 → 389 rules since 2.1.0, the batch below included.
+
+- 28 rules from incident reports and seven Entra audit templates, each with a
+  matching and a non-matching sample event. None has been run against production
+  telemetry.
+- 32 actor tags on 12 existing rules, each with a source that ties that actor to
+  the technique.
+- Three more command-and-control domains in the keyv npm worm DNS rule.
+
 ### Changed: what `observed_*` means
 
 - `observed_*` now means "derived from a specific, cited source": an incident or

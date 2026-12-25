@@ -1,0 +1,29 @@
+title: Falcon - Passkey Help Desk Phishing Domain Resolved
+id: d82d4797-8738-578f-bd8a-d5f10fa2c84c
+status: experimental
+description: A name under passkeyhelpdesk.com, which Google reports as a victim-subdomain phishing root used
+  for an organisation extorted under the Falcon brand (and others). Calls often go to personal
+  phones, which this log does not see.
+references:
+- https://cloud.google.com/blog/topics/threat-intelligence/unc6671-targets-financial-services-and-enterprise-cloud-environments
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_subdomain:
+    QueryName|endswith: .passkeyhelpdesk.com
+  selection_root:
+    QueryName: passkeyhelpdesk.com
+  condition: selection_subdomain or selection_root
+falsepositives:
+- Security tools or analysts resolving the published indicator.
+level: high
+tags:
+- attack.t1557
+- wrg.observed
+- wrg.observed.actor.falcon
+- wrg.severity.high
+- attack.credential-access
+- attack.collection

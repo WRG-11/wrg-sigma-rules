@@ -1,0 +1,24 @@
+title: Azure Auditlogs PIM Role Setting Updated
+id: e9591e5b-06da-474f-8e4c-3db2a41d7ce5
+status: experimental
+description: Detects a successful change to a Privileged Identity Management role setting. These settings define activation requirements such as MFA, approval and maximum duration, so weakening them lets a later role activation pass without friction.
+references:
+- https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+- https://attack.mitre.org/techniques/T1098/003/
+author: Detection Engineering
+date: '2026-12-09'
+modified: '2026-12-25'
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    ActivityDisplayName:
+    - Update role setting in PIM
+    Result: success
+  condition: selection
+falsepositives:
+- Access governance teams tune activation duration and approval rules during periodic reviews; compare the initiator and the changed settings with the approved policy change.
+level: medium
+tags:
+- attack.t1098.003

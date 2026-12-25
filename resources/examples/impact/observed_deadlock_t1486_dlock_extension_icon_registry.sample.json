@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"TargetObject": "HKLM\\SOFTWARE\\Classes\\.dlock\\DefaultIcon"}},
+  {"expect_match": false, "event": {"TargetObject": "HKLM\\SOFTWARE\\Classes\\.txt\\DefaultIcon"}}
+]

@@ -1,0 +1,34 @@
+# Not verified against the log source documentation: EventID
+title: Microsoft Defender Protection Disabled
+id: 35e8e218-ca43-5aaf-bf06-bae50fd51198
+status: test
+description: 'Shared detection for 2 actors with an observed T1685 incident: aurora, pear.
+  The logic is a generic pattern, not the documented tradecraft of these actors, so a hit
+  does not say which actor, if any, is responsible.'
+references:
+- https://thehackernews.com/2026/08/aurora-ransomware-operators-use-cursor.html
+- https://www.halcyon.ai/threat-group/pear
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-24'
+logsource:
+  product: windows
+  service: windefend
+detection:
+  selection_defender_disabled:
+    EventID:
+    - 5001
+    - 5010
+    - 5012
+  condition: selection_defender_disabled
+falsepositives:
+- A third-party antivirus install that turns Defender off. Covers Microsoft Defender
+  only, not other endpoint products.
+level: medium
+tags:
+- attack.t1685
+- wrg.observed
+- wrg.observed.actor.aurora
+- wrg.observed.actor.pear
+- wrg.severity.medium
+- attack.defense-impairment
+modified: '2026-12-25'

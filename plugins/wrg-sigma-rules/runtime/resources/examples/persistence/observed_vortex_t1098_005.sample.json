@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"TargetResources": "[{displayName: StrongAuthenticationPhoneAppDetail, newValue: Pixel 10a}]"}},
+  {"expect_match": false, "event": {"TargetResources": "[{displayName: StrongAuthenticationPhoneAppDetail, newValue: iPhone 16}]"}}
+]

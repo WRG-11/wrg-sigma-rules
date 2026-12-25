@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\explorer.exe", "TargetFilename": "C:\\Data\\RECOVER_payload.txt"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\explorer.exe", "TargetFilename": "C:\\Data\\RECOVER.txt"}}
+]

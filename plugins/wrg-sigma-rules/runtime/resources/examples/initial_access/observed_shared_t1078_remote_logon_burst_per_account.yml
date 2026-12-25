@@ -44,10 +44,11 @@ tags:
 title: Burst of Network or RDP Logons for One Account
 id: 7f5c87e2-ae14-56fd-b6f9-dd0c449f9a45
 status: test
-description: 'Shared detection for 3 actors with an observed T1078 incident: shinyhunters, teampcp_unc6780, unknown_supply_chain_2025_03. The logic is a generic
-  pattern, not the documented tradecraft of these actors, so a hit does not say which actor,
-  if any, is responsible. Merged on 2026-09-30 from 3 single-actor rules with identical logic
-  (their ids are listed under related). A burst from a stolen computer account is missed.'
+description: 'Shared detection for 8 actors with an observed T1078 incident: akira, dragonforce, medusa, pear, shinyhunters, teampcp_unc6780, thegentlemen,
+  unknown_supply_chain_2025_03. The logic is a generic pattern, not the documented tradecraft
+  of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30
+  from 3 single-actor rules with identical logic (their ids are listed under related). A burst
+  from a stolen computer account is missed.'
 references:
 - https://attack.mitre.org/techniques/T1078/
 - https://www.justice.gov/usao-wdwa/pr/seattle-area-man-charged-cyberattacks-multiple-companies-and-individuals-and
@@ -85,6 +86,8 @@ references:
 - https://www.stepsecurity.io/blog/harden-runner-detection-tj-actions-changed-files-action-is-compromised
 - https://github.com/advisories/ghsa-mrrh-fwg8-r2c3
 - https://github.com/advisories/GHSA-qmg3-hpqr-gqvc
+- https://www.trendmicro.com/vinfo/us/security/news/ransomware-spotlight/ransomware-spotlight-dragonforce
+- https://www.halcyon.ai/threat-group/pear
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2025-03-14'
 modified: '2026-12-25'
@@ -119,8 +122,13 @@ tags:
 - attack.stealth
 - attack.t1078
 - wrg.observed
+- wrg.observed.actor.akira
+- wrg.observed.actor.dragonforce
+- wrg.observed.actor.medusa
+- wrg.observed.actor.pear
 - wrg.observed.actor.shinyhunters
 - wrg.observed.actor.teampcp_unc6780
+- wrg.observed.actor.thegentlemen
 - wrg.observed.actor.unknown_supply_chain_2025_03
 - wrg.severity.critical
 - wrg.correlation

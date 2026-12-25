@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\ProgramData\\rd.exe", "Description": "WinZip Remote Desktop"}},
+  {"expect_match": false, "event": {"Image": "C:\\Program Files\\WinZip\\winzip64.exe", "Description": "WinZip"}}
+]

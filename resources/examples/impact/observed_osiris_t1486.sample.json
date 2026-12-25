@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\explorer.exe", "TargetFilename": "C:\\Data\\report.docx.Osiris"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\explorer.exe", "TargetFilename": "C:\\Data\\osiris-report.docx"}}
+]

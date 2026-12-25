@@ -1,0 +1,32 @@
+title: PsExec Service Runs Or Starts A Process
+id: 0b043573-42a0-53cc-8839-5ec0cb6f1618
+status: test
+description: PSEXESVC.exe, the service side of Sysinternals PsExec, runs or starts another
+  process. The Crypto24 ransomware operators use PsExec, and so do administrators, so a hit
+  does not say who is behind it.
+references:
+- https://www.trendmicro.com/en_us/research/25/h/crypto24-ransomware-stealth-attacks.html
+- https://www.picussecurity.com/resource/blog/crypto24-ransomware-uncovered-stealth-persistence-and-enterprise-scale-impact
+- https://industrialcyber.co/threats-attacks/crypto24-ransomware-blends-legitimate-tools-with-custom-malware-to-strike-manufacturing-other-sectors/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-24'
+modified: '2026-12-25'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_service_binary:
+    Image|endswith: \PSEXESVC.exe
+  selection_service_child:
+    ParentImage|endswith: \PSEXESVC.exe
+  condition: selection_service_binary or selection_service_child
+falsepositives:
+- Administrators using Sysinternals PsExec for remote maintenance. A service renamed
+  with the -r switch is not matched.
+level: medium
+tags:
+- attack.t1569.002
+- wrg.observed
+- wrg.observed.actor.crypto24
+- wrg.severity.medium
+- attack.execution

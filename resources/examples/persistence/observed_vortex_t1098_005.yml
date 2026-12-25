@@ -1,0 +1,30 @@
+# Not verified against the log source documentation: TargetResources (contents)
+title: Vortex - Authenticator Registered Under the Device Name Pixel 10a
+id: 0a9afc01-6132-54c4-a508-b56ba4f475b4
+status: experimental
+description: An account's authenticator app details change to a device named 'Pixel 10a'. Unit 42 reports
+  that the group enrols its own MFA device within minutes and reuses that name across accounts; the same
+  name on several accounts is far stronger than one match.
+references:
+- https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection_property:
+    TargetResources|contains: StrongAuthenticationPhoneAppDetail
+  selection_device:
+    TargetResources|contains: Pixel 10a
+  condition: selection_property and selection_device
+falsepositives:
+- A real Pixel 10a phone being enrolled. Check with the account owner; one owner per device.
+level: medium
+tags:
+- attack.t1098.005
+- wrg.observed
+- wrg.observed.actor.vortex
+- wrg.severity.medium
+- attack.persistence
+- attack.privilege-escalation

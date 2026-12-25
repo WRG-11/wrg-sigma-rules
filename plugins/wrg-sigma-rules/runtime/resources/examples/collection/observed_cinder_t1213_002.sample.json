@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "event": {"UserAgent": "python-requests/2.34.2", "RequestUri": "https://graph.microsoft.com/v1.0/sites/root/drives"}},
+  {"expect_match": false, "event": {"UserAgent": "Microsoft-Graph-Python-SDK", "RequestUri": "https://graph.microsoft.com/v1.0/sites/root/drives"}},
+  {"expect_match": false, "event": {"UserAgent": "python-requests/2.34.2", "RequestUri": "https://graph.microsoft.com/v1.0/me"}}
+]

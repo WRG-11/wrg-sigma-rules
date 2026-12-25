@@ -1,0 +1,34 @@
+title: Payouts King -- SYSTEM Scheduled Task Under the Mozilla Folder Name Used by the Encryptor
+id: 60f336bd-b031-528e-a0bd-f55d07e3d58c
+status: experimental
+description: Detects schtasks.exe creating, running or deleting the two tasks the Payouts King encryptor
+  uses. Zscaler ThreatLabz reports a persistence task \Mozilla\UpdateTask and an elevation task \Mozilla\ElevateTask,
+  both created by schtasks.exe as SYSTEM with an ONSTART trigger, and the elevation task is run and deleted
+  right after. The elevated instance performs the encryption, so the task fires shortly before impact.
+references:
+- https://www.zscaler.com/blogs/security-research/payouts-king-takes-aim-ransomware-throne
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-11-06'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_schtasks:
+    Image|endswith: \schtasks.exe
+  selection_task_name:
+    CommandLine|contains:
+    - \Mozilla\UpdateTask
+    - \Mozilla\ElevateTask
+  condition: selection_schtasks and selection_task_name
+falsepositives:
+- A Firefox or Thunderbird deployment script that registers its own task under the \Mozilla\ folder with
+  exactly the name UpdateTask or ElevateTask; Mozilla's own installers name their tasks differently, so
+  confirm the task action path
+level: high
+tags:
+- attack.persistence
+- attack.t1053.005
+- wrg.observed
+- wrg.observed.actor.payoutsking
+- wrg.severity.high
+- wrg.tactic.persistence

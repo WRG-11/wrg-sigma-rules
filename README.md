@@ -3,7 +3,7 @@
 [![tests](https://github.com/WRG-11/wrg-sigma-rules/actions/workflows/tests.yml/badge.svg)](https://github.com/WRG-11/wrg-sigma-rules/actions/workflows/tests.yml)
 [![release](https://img.shields.io/github/v/release/WRG-11/wrg-sigma-rules)](https://github.com/WRG-11/wrg-sigma-rules/releases)
 [![last commit](https://img.shields.io/github/last-commit/WRG-11/wrg-sigma-rules)](https://github.com/WRG-11/wrg-sigma-rules/commits/main)
-[![sigma rules](https://img.shields.io/badge/sigma__rules-354-1f6feb)](resources/examples/INDEX.json)
+[![sigma rules](https://img.shields.io/badge/sigma__rules-389-1f6feb)](resources/examples/INDEX.json)
 [![license](https://img.shields.io/github/license/WRG-11/wrg-sigma-rules)](LICENSE)
 [![python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](requirements.txt)
 
@@ -15,7 +15,7 @@ It runs under Claude Code, Codex, Cursor and any MCP-capable client.
 - `validate_rule` checks a rule against pySigma plus a best-practice linter.
 - `convert_rule` compiles a rule to a Splunk, Elastic, OpenSearch or Kibana query.
 
-The corpus holds <!-- METRIC:sigma_rule_count -->354<!-- /METRIC:sigma_rule_count -->
+The corpus holds <!-- METRIC:sigma_rule_count -->389<!-- /METRIC:sigma_rule_count -->
 rules in <!-- METRIC:tactic_category_count -->16<!-- /METRIC:tactic_category_count -->
 categories. It covers ransomware and threat-actor activity as well as vulnerabilities
 disclosed in AI/LLM applications and MCP servers.
@@ -113,8 +113,8 @@ This corpus uses Sigma's `status:` field literally rather than aspirationally:
 
 | `status:` | Count | Meaning here |
 |---|---|---|
-| `test` | <!-- METRIC:status_test_count -->41<!-- /METRIC:status_test_count --> | Mostly `observed_*` rules; CI requires a sidecar sample for every one, with no exceptions |
-| `experimental` | <!-- METRIC:status_experimental_count -->313<!-- /METRIC:status_experimental_count --> | Both `template_*` and `observed_*` rules; new ones need a sidecar sample, older ones may sit in a tracked exception baseline |
+| `test` | <!-- METRIC:status_test_count -->44<!-- /METRIC:status_test_count --> | Mostly `observed_*` rules; CI requires a sidecar sample for every one, with no exceptions |
+| `experimental` | <!-- METRIC:status_experimental_count -->345<!-- /METRIC:status_experimental_count --> | Both `template_*` and `observed_*` rules; new ones need a sidecar sample, older ones may sit in a tracked exception baseline |
 | `stable` | <!-- METRIC:status_stable_count -->0<!-- /METRIC:status_stable_count --> | Unused, deliberately |
 
 `stable` in the Sigma specification means a rule runs in production and is well

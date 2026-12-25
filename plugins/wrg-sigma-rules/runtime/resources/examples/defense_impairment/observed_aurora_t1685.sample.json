@@ -1,0 +1,6 @@
+[
+  {"expect_match": true, "event": {"EventID": 5001}},
+  {"expect_match": true, "event": {"EventID": 5010}},
+  {"expect_match": false, "event": {"EventID": 5000}},
+  {"expect_match": false, "event": {"EventID": 1116}}
+]

@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"ActivityDisplayName": "Invite external user", "Result": "success"}},
+  {"expect_match": false, "event": {"ActivityDisplayName": "Add user", "Result": "success"}}
+]

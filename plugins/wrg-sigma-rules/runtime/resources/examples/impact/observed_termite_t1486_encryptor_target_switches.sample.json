@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Users\\Public\\t.exe", "CommandLine": "t.exe --onefile=C:/x --shares=all"}},
+  {"expect_match": false, "event": {"Image": "C:\\Program Files\\tool\\tool.exe", "CommandLine": "tool.exe --share-mode=list"}}
+]

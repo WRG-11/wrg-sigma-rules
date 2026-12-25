@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Users\\Public\\enc.exe", "CommandLine": "enc.exe /lkey:abcd /encrypt_step:40"}},
+  {"expect_match": false, "event": {"Image": "C:\\Users\\Public\\enc.exe", "CommandLine": "enc.exe /encrypt_step:40"}}
+]

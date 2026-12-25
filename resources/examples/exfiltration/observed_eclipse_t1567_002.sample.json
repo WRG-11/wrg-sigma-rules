@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Program Files\\Amazon\\AWSCLIV2\\aws.exe", "QueryName": "s3.eu-central-1.wasabisys.com"}},
+  {"expect_match": false, "event": {"Image": "C:\\Program Files\\Amazon\\AWSCLIV2\\aws.exe", "QueryName": "s3.amazonaws.com"}},
+  {"expect_match": false, "event": {"Image": "C:\\Program Files\\Mozilla Firefox\\firefox.exe", "QueryName": "console.wasabisys.com"}}
+]

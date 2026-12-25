@@ -1,0 +1,29 @@
+title: DeadLock -- DefaultIcon Registered for the .dlock Extension
+id: 1dd9e98e-2326-50b4-b83e-37515b038b98
+status: experimental
+description: Detects the file-type icon association DeadLock writes for its encrypted files. Microsoft
+  Threat Intelligence reports that the encryptor renames files to <filename>.<UID>.dlock, writes an embedded
+  icon to C:\ProgramData\<UID>.ico and associates it through HKLM\SOFTWARE\Classes\.dlock\DefaultIcon.
+  The key is written during the encryption stage.
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/08/10/deadlock-ransomware-breaking-down-a-rust-based-encryptor-with-decentralized-recovery-infrastructure/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-11-06'
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_dlock_icon:
+    TargetObject|contains: \SOFTWARE\Classes\.dlock\DefaultIcon
+  condition: selection_dlock_icon
+falsepositives:
+- An application that legitimately registers its own .dlock document type and icon; no common software
+  is known to use this extension, so verify the installing process
+level: high
+tags:
+- attack.impact
+- attack.t1486
+- wrg.observed
+- wrg.observed.actor.deadlock
+- wrg.severity.high
+- wrg.tactic.impact

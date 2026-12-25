@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"ActivityDisplayName": "Update role setting in PIM", "Result": "success"}},
+  {"expect_match": false, "event": {"ActivityDisplayName": "Update role", "Result": "success"}}
+]
