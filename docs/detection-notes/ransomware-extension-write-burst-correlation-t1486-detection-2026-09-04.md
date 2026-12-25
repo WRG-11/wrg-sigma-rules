@@ -16,7 +16,7 @@ Same pattern as the T1567 exfil-host note: this corpus used to ship this signatu
 
 ## The shared detection logic
 
-Base rule (`file_event` logsource): a single file write whose `TargetFilename` ends with one of eight known ransomware-appended extensions - `.encrypted`, `.locked`, `.enc`, `.crypto`, `.lockbit`, `.alphv`, `.akira`, `.clop`. One such write, alone, is not the alert (encryption tooling, archival software, and other legitimate processes can produce a single file with one of these extensions).
+Base rule (`file_event` logsource): a single file write whose `TargetFilename` ends with one of eight known ransomware-appended extensions - `.encrypted`, `.locked`, `.enc`, `.crypto`, `.lockbit`, `.alphv`, `.akira`, `.clop`. One such write, alone, is not the alert (encryption tooling, archival software and other legitimate processes can produce a single file with one of these extensions).
 
 Correlation rule: the alert fires only when the SAME `Image` (the process doing the writing) produces this pattern at least 21 times (`gte: 21`) within a 5-minute window. LockBit's file wrote the threshold as `gt: 20`; for an integer event count that selects exactly the same groups, so it merged into the same rule. A high bar deliberately - mass, rapid, same-process file renaming at this volume is what actual ransomware encryption looks like; a handful of files is not.
 
