@@ -37,9 +37,9 @@ neither "it is probably true" nor "the technique is well known" substitutes
 for any of them.
 
 **1. Attribution.** Does the source attribute *this activity* to *this
-actor or campaign*, or, for an advisory, to *this flaw in this product*? A report that discusses an actor and separately
-discusses a malware family does not thereby connect them. Quote the sentence
-that makes the link. If you are quoting two sentences and inferring the
+actor or campaign*, or, for an advisory, to *this flaw in this product*? A
+report that discusses an actor and separately discusses a malware family does
+not thereby connect them. Quote the sentence that makes the link. If you are quoting two sentences and inferring the
 link between them, you are inferring, not citing.
 
 **2. Platform.** Does the documented activity run on the platform your

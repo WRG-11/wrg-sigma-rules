@@ -18,6 +18,7 @@ rule only when the user names a destination path.
 
 For a WRG public-corpus contribution, a generated scaffold is not source
 evidence. Do not invent or label an `observed_*` rule without the cited
-source (an incident or campaign report, or a vulnerability advisory), attribution, platform, and telemetry-manifestation evidence required
+source (an incident or campaign report, or a vulnerability advisory),
+attribution, platform, and telemetry-manifestation evidence required
 by `CONTRIBUTING.md`; otherwise keep it a user-local draft or an explicitly
 generic template candidate.

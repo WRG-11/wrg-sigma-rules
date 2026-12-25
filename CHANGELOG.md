@@ -21,8 +21,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   advisory or another vulnerability disclosure. None of them was renamed.
 - The author line of 115 of these rules said "derived from breach corpus". It now
   says "derived from a published vulnerability advisory".
-- 13 rules did not say what they are based on. Their descriptions now do, and say
-  that the sources read report no attacks.
+- 13 rules did not say what they are based on. Their descriptions now do. For 12
+  of them the source reports no attacks. The Gogs flaw was used in a cryptojacking
+  campaign after its disclosure; that rule now says so and names the CVE and the
+  fixed version.
 - The coverage resource prints "Rules from a cited source" instead of "Incident
   rules".
 - Five code review rules look for a general pattern that their reference does not

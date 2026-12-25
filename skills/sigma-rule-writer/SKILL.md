@@ -129,7 +129,8 @@ For a public corpus contribution, do not save a generated scaffold as an
 `observed_*` rule. That label requires the cited source to establish
 attribution, platform, and telemetry manifestation as defined in
 `CONTRIBUTING.md`. The source is an incident or campaign report or a published
-vulnerability advisory, and the description says which. Without those three matches, keep the artifact user-local
+vulnerability advisory, and the description says which. Without those three
+matches, keep the artifact user-local
 or label it a generic template candidate; do not invent a source, incident,
 or telemetry claim to make it publishable.
 
