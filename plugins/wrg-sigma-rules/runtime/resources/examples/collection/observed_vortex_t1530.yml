@@ -1,0 +1,31 @@
+title: Vortex - SharePoint or OneDrive Files Read by python-httpx
+id: fc0a4037-8e28-5227-8e9d-fa07d3e02d81
+status: experimental
+description: 'Files opened or downloaded from SharePoint or OneDrive by a client that identifies as python-httpx,
+  the scripted collection Unit 42 describes. Volume per account is the signal to review: the source describes
+  bulk access.'
+references:
+- https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  product: m365
+  service: audit
+detection:
+  selection_agent:
+    UserAgent|startswith: python-httpx
+  selection_read:
+    Operation:
+    - FileDownloaded
+    - FileAccessed
+  condition: selection_agent and selection_read
+falsepositives:
+- Backup, migration or indexing jobs written with httpx; allow-list their service accounts.
+level: medium
+tags:
+- attack.t1530
+- attack.t1213.002
+- wrg.observed
+- wrg.observed.actor.vortex
+- wrg.severity.medium
+- attack.collection

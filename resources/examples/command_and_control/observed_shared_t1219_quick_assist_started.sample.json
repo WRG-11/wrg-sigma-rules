@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\quickassist.exe", "CommandLine": "quickassist.exe"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\msra.exe", "CommandLine": "msra.exe"}}
+]

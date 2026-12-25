@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "event": {"ActivityDisplayName": "Update security defaults", "Result": "success"}},
+  {"expect_match": false, "event": {"ActivityDisplayName": "Update security defaults", "Result": "failure"}},
+  {"expect_match": false, "event": {"ActivityDisplayName": "Update authorization policy", "Result": "success"}}
+]

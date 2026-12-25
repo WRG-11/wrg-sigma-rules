@@ -1,0 +1,6 @@
+[
+  {"expect_match": true, "event": {"TargetObject": "HKLM\\System\\CurrentControlSet\\Services\\WinDefend\\DeleteFlag", "Details": "DWORD (0x00000001)", "Image": "C:\\Windows\\System32\\services.exe"}},
+  {"expect_match": true, "event": {"TargetObject": "HKLM\\System\\CurrentControlSet\\Services\\VSS\\DeleteFlag", "Details": "DWORD (0x00000001)", "Image": "C:\\Windows\\System32\\services.exe"}},
+  {"expect_match": false, "event": {"TargetObject": "HKLM\\System\\CurrentControlSet\\Services\\ExampleUpdater\\DeleteFlag", "Details": "DWORD (0x00000001)", "Image": "C:\\Windows\\System32\\services.exe"}},
+  {"expect_match": false, "event": {"TargetObject": "HKLM\\System\\CurrentControlSet\\Services\\WinDefend\\Start", "Details": "DWORD (0x00000002)", "Image": "C:\\Windows\\System32\\services.exe"}}
+]

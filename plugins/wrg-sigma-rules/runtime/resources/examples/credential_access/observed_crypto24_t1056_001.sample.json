@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "CommandLine": "sc create WinMainSvc type= share start= auto"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "CommandLine": "sc create WinDefendExt start= auto"}}
+]

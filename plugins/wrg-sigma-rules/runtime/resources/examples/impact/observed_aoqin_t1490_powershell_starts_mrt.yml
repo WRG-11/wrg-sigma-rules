@@ -1,0 +1,32 @@
+title: AoQin - PowerShell Starts the Malicious Software Removal Tool
+id: 8a207bab-18ad-5277-87bb-9dec3c052d30
+status: experimental
+description: >-
+  PowerShell starts mrt.exe. The AoQin encryptor does this once for each restore point, in a loop
+  that was meant to delete them and has no effect. The published analysis calls the signal
+  specific, because legitimate software has no reason to do it.
+references:
+- https://malspark.com/blog/aoqin-ransomware-dataguard
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-25'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_child:
+    Image|endswith: '\mrt.exe'
+    ParentImage|endswith:
+    - '\powershell.exe'
+    - '\pwsh.exe'
+  condition: selection_child
+falsepositives:
+- >-
+  An administrator who starts a scan with mrt.exe from a PowerShell script; that is one start, not
+  a series.
+level: medium
+tags:
+- attack.t1490
+- attack.impact
+- wrg.observed
+- wrg.observed.actor.aoqin
+- wrg.severity.medium

@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "event": {"ActivityDisplayName": "Add named location", "Result": "success"}},
+  {"expect_match": false, "event": {"ActivityDisplayName": "Add named location", "Result": "failure"}},
+  {"expect_match": false, "event": {"ActivityDisplayName": "Update policy", "Result": "success"}}
+]

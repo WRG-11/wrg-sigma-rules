@@ -1,0 +1,24 @@
+title: Azure Auditlogs External User Invited
+id: ca509501-01fb-411f-a2ea-80c515efabbf
+status: experimental
+description: Detects a successful invitation of an external user into the tenant. A guest account created by an attacker controlled identity is a low noise persistence path that survives password resets of the compromised internal account.
+references:
+- https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+- https://attack.mitre.org/techniques/T1136/003/
+author: Detection Engineering
+date: '2026-12-09'
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    ActivityDisplayName:
+    - Invite external user
+    - Invite external user with reset invitation status
+    Result: success
+  condition: selection
+falsepositives:
+- Collaboration with vendors and customers invites guests daily; compare the inviter, the invited domain and the target group with the sponsoring project, and weight a first time domain or a privileged inviter higher.
+level: low
+tags:
+- attack.t1136.003

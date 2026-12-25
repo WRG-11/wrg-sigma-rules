@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\explorer.exe", "TargetFilename": "C:\\Data\\plan.xlsx.threeamtime"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\explorer.exe", "TargetFilename": "C:\\Data\\plan.xlsx.3am"}}
+]

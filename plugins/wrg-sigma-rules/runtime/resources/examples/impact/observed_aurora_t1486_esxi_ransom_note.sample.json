@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"TargetFilename": "/vmfs/volumes/datastore1/!!!README!!!DO_NOT_DELETE.txt"}},
+  {"expect_match": false, "event": {"TargetFilename": "/vmfs/volumes/datastore1/README.txt"}}
+]

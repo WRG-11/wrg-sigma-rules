@@ -13,6 +13,21 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added: reviewed rules and actor attributions
+
+Corpus 294 → 404 rules since 2.1.0, the batches below included.
+
+- 28 rules from incident reports and seven Entra audit templates, each with a
+  matching and a non-matching sample event. None has been run against production
+  telemetry.
+- 15 rules for nine extortion groups that had no rule here: AoQin, BAVACAI, Booba
+  Project, Brain Cipher, HYFLOCK, m3rx, MetaEncryptor, Silent Ransom Group and
+  2027 Dataleaks. The last one shares a Quick Assist rule with Silent Ransom
+  Group. The behavior in each rule is written in the cited report.
+- 32 actor tags on 12 existing rules, each with a source that ties that actor to
+  the technique.
+- Three more command-and-control domains in the keyv npm worm DNS rule.
+
 ### Changed: what `observed_*` means
 
 - `observed_*` now means "derived from a specific, cited source": an incident or
@@ -27,6 +42,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   fixed version.
 - The coverage resource prints "Rules from a cited source" instead of "Incident
   rules".
+- The four `observed_ai_fingerprint_*` rules no longer carry a scan summary with
+  placeholder paths. Their shared detection note now says which pattern the
+  cited report describes for each of them.
 - Five code review rules look for a general pattern that their reference does not
   describe, so they are templates now. Rule ids are unchanged. Paths are under
   `resources/examples/code_review/`:
@@ -69,6 +87,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - 36 rules, most of them for Flowise, Open WebUI and SGLang, described checks
   they do not make, such as comparing the caller with the owner of a record.
   Their descriptions now say what is matched and what the log cannot show.
+
+### Changed: the README says who the corpus is for
+
+- The first screen names the reader, says that no rule is marked stable yet, and shows
+  one rule with its Splunk and Elasticsearch queries. A test converts that rule and
+  compares.
+- A help line says where questions and vulnerability reports go, and the sibling
+  project list is complete.
 
 ### Changed: severity levels
 

@@ -1,0 +1,36 @@
+title: Gunra -- WMIC Deletes a Volume Shadow Copy Selected by ID
+id: 02b4c5b4-1468-502c-827b-af82f583fce0
+status: experimental
+description: 'Detects WMIC deleting a shadow copy through a where clause, the form the joint #StopRansomware
+  advisory AA26-222A (FBI, CISA, DC3, NSA, USSS, KNPA) gives for Gunra: Gunra actors used WMI to delete
+  volume shadow copies prior to encryption, for example cmd.exe /c C:\Windows\System32\wbem\WMIC.exe shadowcopy
+  where "ID=''{guid of shadowcopy}''" delete. The usual ''shadowcopy delete'' rules do not match this
+  ordering of the verb.'
+references:
+- https://www.ic3.gov/CSA/2026/260810.pdf
+- https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-222a
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-11-06'
+modified: '2026-12-25'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_wmic:
+    Image|endswith: \WMIC.exe
+  selection_shadowcopy_where:
+    CommandLine|contains: shadowcopy where
+  selection_delete_verb:
+    CommandLine|endswith: ' delete'
+  condition: selection_wmic and selection_shadowcopy_where and selection_delete_verb
+falsepositives:
+- A backup or storage administrator removing one specific shadow copy by ID with WMIC during snapshot
+  housekeeping; check the parent process and whether encryption activity follows
+level: medium
+tags:
+- attack.impact
+- attack.t1490
+- wrg.observed
+- wrg.observed.actor.gunra
+- wrg.severity.medium
+- wrg.tactic.impact

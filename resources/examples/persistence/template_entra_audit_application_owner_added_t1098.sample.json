@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "event": {"ActivityDisplayName": "Add owner to application", "Result": "success"}},
+  {"expect_match": false, "event": {"ActivityDisplayName": "Add owner to group", "Result": "success"}},
+  {"expect_match": false, "event": {"ActivityDisplayName": "Add owner to application", "Result": "failure"}}
+]

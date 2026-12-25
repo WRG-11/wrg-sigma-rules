@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"TargetObject": "HKLM\\SOFTWARE\\PAIDMEMES\\PRIVATE", "Details": "Binary Data"}},
+  {"expect_match": false, "event": {"TargetObject": "HKLM\\SOFTWARE\\ExampleVendor\\PRIVATE", "Details": "Binary Data"}}
+]

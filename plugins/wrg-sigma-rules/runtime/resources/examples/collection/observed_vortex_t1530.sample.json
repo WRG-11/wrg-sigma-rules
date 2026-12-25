@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "event": {"UserAgent": "python-httpx/0.28.1", "Operation": "FileDownloaded"}},
+  {"expect_match": false, "event": {"UserAgent": "Mozilla/5.0", "Operation": "FileDownloaded"}},
+  {"expect_match": false, "event": {"UserAgent": "python-httpx/0.28.1", "Operation": "FileUploaded"}}
+]

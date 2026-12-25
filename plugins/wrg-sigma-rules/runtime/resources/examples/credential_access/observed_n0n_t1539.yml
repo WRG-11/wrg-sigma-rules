@@ -1,0 +1,31 @@
+title: n0n - Chrome Driven Over Remote Debugging With a Chosen Profile Directory
+id: c472e8a9-425e-5d8c-9627-d9357b51c494
+status: experimental
+description: Chrome started with a remote debugging port or pipe and an explicit user data directory.
+  SOCRadar reports that the group copies live administrator profiles and drives them over DevTools; the
+  rule matters most on administrator hosts.
+references:
+- https://socradar.io/research/n0n-ransomware-ai-assisted-extortion/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: \chrome.exe
+  selection_debug:
+    CommandLine|contains: --remote-debugging-
+  selection_profile:
+    CommandLine|contains: --user-data-dir
+  condition: selection_image and selection_debug and selection_profile
+falsepositives:
+- Browser test automation (Selenium, Playwright, Puppeteer) and web debugging from an IDE use the same
+  switches; expected on developer and test machines, not on admin hosts.
+level: medium
+tags:
+- attack.t1539
+- wrg.observed
+- wrg.observed.actor.n0n
+- wrg.severity.medium
+- attack.credential-access

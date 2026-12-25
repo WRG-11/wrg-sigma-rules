@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "CommandLine": "chrome.exe --remote-debugging-port=9222 --user-data-dir=C:/Users/Public/copy"}},
+  {"expect_match": false, "event": {"Image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "CommandLine": "chrome.exe --profile-directory=Default"}}
+]

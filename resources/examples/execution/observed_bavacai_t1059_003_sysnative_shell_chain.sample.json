@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\SysWOW64\\cmd.exe", "CommandLine": "C:\\Windows\\SysWOW64\\cmd.exe /c %windir%\\sysnative\\cmd.exe /c vssadmin.exe Delete Shadows /All /Quiet"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd.exe /c dir"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\SysWOW64\\cmd.exe", "CommandLine": "cmd.exe /c dir"}}
+]

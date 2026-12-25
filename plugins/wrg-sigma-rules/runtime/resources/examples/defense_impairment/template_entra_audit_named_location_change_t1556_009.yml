@@ -1,0 +1,26 @@
+title: Azure Auditlogs Named Location Changed
+id: 84c05498-6a80-4b7c-aafa-27cbcb67b4fc
+status: experimental
+description: Detects a successful addition, update or deletion of a named location. Conditional Access policies trust named locations, so adding an attacker egress range as a trusted location can exempt sign-ins from MFA or location blocks.
+references:
+- https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+- https://attack.mitre.org/techniques/T1556/009/
+author: Detection Engineering
+date: '2026-12-09'
+modified: '2026-12-25'
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    ActivityDisplayName:
+    - Add named location
+    - Update named location
+    - Delete named location
+    Result: success
+  condition: selection
+falsepositives:
+- Network teams edit named locations when office egress ranges or VPN gateways change; compare the initiator and the changed ranges with the network change record.
+level: medium
+tags:
+- attack.t1556.009

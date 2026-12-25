@@ -40,6 +40,7 @@ references:
 - https://www.ic3.gov/CSA/2025/250312.pdf
 - https://www.bleepingcomputer.com/news/security/toyota-confirms-breach-after-medusa-ransomware-threatens-to-leak-data/
 - https://www.toyota-fs.de/ueber-uns/aktuelle-informationen
+- https://www.halcyon.ai/threat-group/pear
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2023-11-28'
 correlation:
@@ -58,6 +59,7 @@ level: medium
 tags:
 - attack.t1005
 - wrg.observed.actor.medusa
+- wrg.observed.actor.pear
 - wrg.severity.medium
 - wrg.correlation
 - wrg.observed

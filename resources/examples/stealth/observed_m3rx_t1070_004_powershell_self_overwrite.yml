@@ -1,0 +1,37 @@
+title: m3rx - PowerShell Overwrites a File With Random Bytes Until It Can Be Deleted
+id: aaa441cc-ae56-5b9e-8fa7-d1fb7f0f03e9
+status: experimental
+description: >-
+  PowerShell fills a file with random bytes and removes it, again and again while the file still
+  exists. RansomLook reports that the m3rx encryptor deletes itself with this command.
+references:
+- https://www.ransomlook.io/group/m3rx/analysis/v1
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-25'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_shell:
+    Image|endswith:
+    - '\powershell.exe'
+    - '\pwsh.exe'
+  selection_loop:
+    CommandLine|contains|all:
+    - 'while(Test-Path'
+    - '.NextBytes('
+    - '::WriteAllBytes('
+    - 'Remove-Item'
+  condition: selection_shell and selection_loop
+falsepositives:
+- >-
+  A home-made secure delete script written as one line.
+level: high
+tags:
+- attack.t1070.004
+- attack.t1059.001
+- attack.stealth
+- attack.execution
+- wrg.observed
+- wrg.observed.actor.m3rx
+- wrg.severity.high

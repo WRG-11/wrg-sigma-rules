@@ -1,0 +1,28 @@
+title: Eclipse - AWS CLI Resolving a Wasabi Storage Host
+id: 803ca846-d4f7-5d42-9ed6-24e4d511e152
+status: experimental
+description: aws.exe resolving a wasabisys.com name. The source reports data copied with aws s3 sync to
+  per-victim Wasabi buckets; the endpoint can sit in a profile, so the command line may not show it.
+references:
+- https://ransom-isac.org/blog/eclipse-ransomware-an-affiliates-directory/
+- https://www.atos.ai/en/news-insights/blog/TRC-eclipse-ransomware-tradecraft-exposed-through-leaked-c2-server
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_tool:
+    Image|endswith: \aws.exe
+  selection_store:
+    QueryName|endswith: .wasabisys.com
+  condition: selection_tool and selection_store
+falsepositives:
+- Backups an organisation itself keeps in Wasabi with the AWS CLI; list those hosts.
+level: medium
+tags:
+- attack.t1567.002
+- wrg.observed
+- wrg.observed.actor.eclipse
+- wrg.severity.medium
+- attack.exfiltration

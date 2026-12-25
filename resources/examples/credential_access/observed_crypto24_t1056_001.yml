@@ -1,0 +1,28 @@
+title: Crypto24 - Keylogger Service WinMainSvc
+id: f242705b-4366-502e-b27c-3d2235555d30
+status: experimental
+description: A command line that names the WinMainSvc service, which Trend Micro reports as the
+  keylogger of the Crypto24 ransomware operators. Creating, hosting and querying it all match.
+  This is one actor's service name, not a general keylogging signature.
+references:
+- https://www.trendmicro.com/en_us/research/25/h/crypto24-ransomware-stealth-attacks.html
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+modified: '2026-12-25'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_service:
+    CommandLine|contains: WinMainSvc
+  condition: selection_service
+falsepositives:
+- A product that registers a service or service group under the same name; none is named in the source.
+level: high
+tags:
+- attack.t1056.001
+- wrg.observed
+- wrg.observed.actor.crypto24
+- wrg.severity.high
+- attack.collection
+- attack.credential-access

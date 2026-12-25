@@ -14,8 +14,10 @@ these -- there is no vulnerability being detected, only a behavioral/stylistic s
 - resources/examples/code_review/template_ai_fingerprint_prompt_artifacts.yml
 - resources/examples/code_review/template_ai_fingerprint_unicode_watermark.yml
 Source: https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
-(background context for the WHY -- AI-assisted vulnerability research and exploitation -- not a
-per-rule citation; each detector's actual evidence comes from WRG's own fingerprinting methodology).
+The report describes the pattern behind the four observed_ rules: docstring_density,
+hallucinated_cvss and ansi_color_class in an exploit script written with an AI model, and decoy_block
+in the CANFAIL and LONGSTREAM malware. For the five template_ rules it is background reading only;
+those patterns come from WRG's own fingerprinting method.
 No exploit/PoC involved -- this note explains detector purpose and false-positive shape, not an attack.
 -->
 

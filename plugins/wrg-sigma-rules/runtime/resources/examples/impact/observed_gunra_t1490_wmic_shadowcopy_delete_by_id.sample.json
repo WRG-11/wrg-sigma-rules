@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\wbem\\WMIC.exe", "CommandLine": "WMIC.exe shadowcopy where \"ID='{0000}'\" delete"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\wbem\\WMIC.exe", "CommandLine": "WMIC.exe shadowcopy list brief"}}
+]

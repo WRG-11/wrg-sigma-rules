@@ -1,0 +1,31 @@
+title: AoQin - Ransom Note or .AOQIN Extension Written
+id: 2a264132-6e30-5848-9cd5-0a73fc966ebf
+status: experimental
+description: >-
+  A file named HELP-SUPPORT.txt or a file with the .AOQIN extension is written, as the AoQin
+  encryptor does. The note goes into every folder it processes. The build tool can change the
+  extension.
+references:
+- https://malspark.com/blog/aoqin-ransomware-dataguard
+- https://www.pcrisk.com/removal-guides/36158-aoqin-ransomware
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-25'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_artifact:
+    TargetFilename|endswith:
+    - '.AOQIN'
+    - '\HELP-SUPPORT.txt'
+  condition: selection_artifact
+falsepositives:
+- >-
+  A product that ships its own HELP-SUPPORT.txt; one file is weak, one in every folder is not.
+level: high
+tags:
+- attack.t1486
+- attack.impact
+- wrg.observed
+- wrg.observed.actor.aoqin
+- wrg.severity.high

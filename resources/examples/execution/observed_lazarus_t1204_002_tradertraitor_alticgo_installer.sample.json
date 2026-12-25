@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Users\\alice\\AppData\\Local\\Programs\\AlticGO\\AlticGO.exe"}},
+  {"expect_match": false, "event": {"Image": "C:\\Program Files\\AlticApp\\altic.exe"}}
+]

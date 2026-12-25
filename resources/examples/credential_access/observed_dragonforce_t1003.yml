@@ -44,6 +44,7 @@ references:
 - https://www.bleepingcomputer.com/news/security/mands-says-customer-data-stolen-in-cyberattack-forces-password-resets/
 - https://www.theregister.com/2025/05/13/ms_confirms_customer_data_stolen/
 - https://www.computerweekly.com/news/366623685/Chaos-spreads-at-Co-op-MS-following-DragonForce-attacks
+- https://www.ic3.gov/CSA/2023/231218.pdf
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-06-05'
 modified: '2026-12-25'
@@ -63,6 +64,7 @@ level: medium
 tags:
 - attack.t1003
 - wrg.observed.actor.dragonforce
+- wrg.observed.actor.play
 - wrg.severity.high
 - wrg.correlation
 - wrg.observed

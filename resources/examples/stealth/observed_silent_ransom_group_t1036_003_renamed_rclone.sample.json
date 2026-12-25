@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Users\\Public\\svchelper.exe", "OriginalFileName": "rclone.exe", "CommandLine": "svchelper.exe copy C:\\Shares remote:data"}},
+  {"expect_match": false, "event": {"Image": "C:\\Tools\\rclone.exe", "OriginalFileName": "rclone.exe", "CommandLine": "rclone.exe version"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\svchost.exe", "OriginalFileName": "svchost.exe", "CommandLine": "svchost.exe -k netsvcs"}}
+]

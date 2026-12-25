@@ -1,0 +1,6 @@
+[
+  {"expect_match": true, "event": {"TargetFilename": "C:\\Shares\\finance\\ledger.xlsx.AOQIN"}},
+  {"expect_match": true, "event": {"TargetFilename": "C:\\Shares\\finance\\HELP-SUPPORT.txt"}},
+  {"expect_match": false, "event": {"TargetFilename": "C:\\Shares\\finance\\ledger.xlsx"}},
+  {"expect_match": false, "event": {"TargetFilename": "C:\\Shares\\finance\\support.txt"}}
+]

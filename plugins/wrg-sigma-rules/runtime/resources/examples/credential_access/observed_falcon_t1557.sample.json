@@ -1,0 +1,6 @@
+[
+  {"expect_match": true, "event": {"QueryName": "sso.passkeyhelpdesk.com"}},
+  {"expect_match": true, "event": {"QueryName": "passkeyhelpdesk.com"}},
+  {"expect_match": false, "event": {"QueryName": "helpdesk.example.com"}},
+  {"expect_match": false, "event": {"QueryName": "passkeyhelpdesk.com.example.org"}}
+]

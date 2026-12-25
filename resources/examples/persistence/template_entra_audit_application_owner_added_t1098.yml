@@ -1,0 +1,24 @@
+title: Azure Auditlogs Owner Added To Application Or Service Principal
+id: 13242501-fdc8-423d-905a-4f5743143e04
+status: experimental
+description: Detects a successful owner assignment on an application registration or service principal. An owner can add credentials and change permissions of the object, so a new owner gives persistent control of an identity that may hold tenant privileges.
+references:
+- https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+- https://attack.mitre.org/techniques/T1098/
+author: Detection Engineering
+date: '2026-12-09'
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    ActivityDisplayName:
+    - Add owner to application
+    - Add owner to service principal
+    Result: success
+  condition: selection
+falsepositives:
+- Application onboarding and team handovers add owners routinely; compare the initiator and the new owner with the application's registered engineering team.
+level: medium
+tags:
+- attack.t1098

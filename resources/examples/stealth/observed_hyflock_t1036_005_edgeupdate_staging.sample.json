@@ -1,0 +1,7 @@
+[
+  {"expect_match": true, "event": {"TargetFilename": "C:\\ProgramData\\EdgeUpdate_1a2b3c\\eu.exe"}},
+  {"expect_match": true, "event": {"TargetFilename": "C:\\ProgramData\\EdgeUpdate_1a2b3c\\eu.cfg"}},
+  {"expect_match": false, "event": {"TargetFilename": "C:\\Program Files (x86)\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate.exe"}},
+  {"expect_match": false, "event": {"TargetFilename": "C:\\ProgramData\\EdgeUpdate_1a2b3c\\readme.txt"}},
+  {"expect_match": false, "event": {"TargetFilename": "C:\\Tools\\eu.exe"}}
+]

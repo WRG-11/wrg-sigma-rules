@@ -3,7 +3,7 @@
 [![tests](https://github.com/WRG-11/wrg-sigma-rules/actions/workflows/tests.yml/badge.svg)](https://github.com/WRG-11/wrg-sigma-rules/actions/workflows/tests.yml)
 [![release](https://img.shields.io/github/v/release/WRG-11/wrg-sigma-rules)](https://github.com/WRG-11/wrg-sigma-rules/releases)
 [![last commit](https://img.shields.io/github/last-commit/WRG-11/wrg-sigma-rules)](https://github.com/WRG-11/wrg-sigma-rules/commits/main)
-[![sigma rules](https://img.shields.io/badge/sigma__rules-354-1f6feb)](resources/examples/INDEX.json)
+[![sigma rules](https://img.shields.io/badge/sigma__rules-404-1f6feb)](resources/examples/INDEX.json)
 [![license](https://img.shields.io/github/license/WRG-11/wrg-sigma-rules)](LICENSE)
 [![python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](requirements.txt)
 
@@ -11,14 +11,37 @@ Sigma detection-rule authoring, validation and multi-backend conversion,
 delivered as a Model Context Protocol (MCP) server with a published rule corpus.
 It runs under Claude Code, Codex, Cursor and any MCP-capable client.
 
+For detection engineers who write or adapt Sigma rules and want to check and convert them
+from an MCP client.
+
 - `draft_rule` turns a natural-language description into a Sigma YAML scaffold.
 - `validate_rule` checks a rule against pySigma plus a best-practice linter.
 - `convert_rule` compiles a rule to a Splunk, Elastic, OpenSearch or Kibana query.
 
-The corpus holds <!-- METRIC:sigma_rule_count -->354<!-- /METRIC:sigma_rule_count -->
+The corpus holds <!-- METRIC:sigma_rule_count -->404<!-- /METRIC:sigma_rule_count -->
 rules in <!-- METRIC:tactic_category_count -->16<!-- /METRIC:tactic_category_count -->
 categories. It covers ransomware and threat-actor activity as well as vulnerabilities
-disclosed in AI/LLM applications and MCP servers.
+disclosed in AI/LLM applications and MCP servers. Rules are starting points to tune; none
+is marked stable yet.
+
+One of them looks for a
+[renamed copy of Rclone](resources/examples/stealth/observed_silent_ransom_group_t1036_003_renamed_rclone.yml):
+
+```yaml
+detection:
+  selection_original_name:
+    OriginalFileName: 'rclone.exe'
+  filter_expected_name:
+    Image|endswith: '\rclone.exe'
+  condition: selection_original_name and not filter_expected_name
+```
+
+`convert_rule` turns it into this for Splunk, and then for Elasticsearch:
+
+```
+OriginalFileName="rclone.exe" NOT Image="*\\rclone.exe"
+OriginalFileName:rclone.exe AND (NOT Image:*\\rclone.exe)
+```
 
 ## Install
 
@@ -113,8 +136,8 @@ This corpus uses Sigma's `status:` field literally rather than aspirationally:
 
 | `status:` | Count | Meaning here |
 |---|---|---|
-| `test` | <!-- METRIC:status_test_count -->41<!-- /METRIC:status_test_count --> | Mostly `observed_*` rules; CI requires a sidecar sample for every one, with no exceptions |
-| `experimental` | <!-- METRIC:status_experimental_count -->313<!-- /METRIC:status_experimental_count --> | Both `template_*` and `observed_*` rules; new ones need a sidecar sample, older ones may sit in a tracked exception baseline |
+| `test` | <!-- METRIC:status_test_count -->44<!-- /METRIC:status_test_count --> | Mostly `observed_*` rules; CI requires a sidecar sample for every one, with no exceptions |
+| `experimental` | <!-- METRIC:status_experimental_count -->360<!-- /METRIC:status_experimental_count --> | Both `template_*` and `observed_*` rules; new ones need a sidecar sample, older ones may sit in a tracked exception baseline |
 | `stable` | <!-- METRIC:status_stable_count -->0<!-- /METRIC:status_stable_count --> | Unused, deliberately |
 
 `stable` in the Sigma specification means a rule runs in production and is well
@@ -157,7 +180,11 @@ reading the cited source.
 commands and describes each report, its `--json` output and what its numbers
 do and do not establish.
 
-## Contributing
+## Help and contributing
+
+Questions, false positives and rule ideas go to the
+[issue tracker](https://github.com/WRG-11/wrg-sigma-rules/issues). Report a vulnerability
+privately, as [`SECURITY.md`](SECURITY.md) describes.
 
 Contributions are welcome. Add YAML under `resources/examples/<tactic>/` with an
 ATT&CK mapping in `tags:` (for example `attack.t1071`), the `observed_*` or
@@ -196,11 +223,15 @@ alongside MIT, BSD and Apache ones. Importing an LGPL library does not make this
 repo's own code LGPL. The `dependency-licenses` CI job carries the re-derivable
 list.
 
-## Part of the WRG-11 ecosystem
+## Related projects
 
-- [mcp-objauthz-lab](https://github.com/WRG-11/mcp-objauthz-lab): a
-  vulnerable-by-design MCP server for learning BOLA and IDOR.
-- [osint-trust-envelope](https://github.com/WRG-11/osint-trust-envelope): trust
-  envelopes for OSINT results.
-
-Full index at [github.com/WRG-11](https://github.com/WRG-11).
+- [mcp-objauthz-lab](https://github.com/WRG-11/mcp-objauthz-lab): a vulnerable-by-design MCP
+  server for practising object-level authorization bugs, with Semgrep rules that look for them
+- [osint-trust-envelope](https://github.com/WRG-11/osint-trust-envelope): a Python library that limits
+  how confident an OSINT result is allowed to look, by source type
+- [devguard-scan](https://github.com/WRG-11/devguard-scan): a secret scanner for the browser, the
+  command line and CI
+- [ai-security-toolkit](https://github.com/WRG-11/ai-security-toolkit): a prompt injection detector, an
+  LLM scanner and an LLM firewall in standard-library Python, with two vulnerable labs
+- [desktop-automation-mcp](https://github.com/WRG-11/desktop-automation-mcp): an MCP server that
+  operates only the Windows application windows named in a policy file
