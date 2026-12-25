@@ -88,6 +88,14 @@ Corpus 294 → 404 rules since 2.1.0, the batches below included.
   they do not make, such as comparing the caller with the owner of a record.
   Their descriptions now say what is matched and what the log cannot show.
 
+### Changed: the README says who the corpus is for
+
+- The first screen names the reader, says that no rule is marked stable yet, and shows
+  one rule with its Splunk and Elasticsearch queries. A test converts that rule and
+  compares.
+- A help line says where questions and vulnerability reports go, and the sibling
+  project list is complete.
+
 ### Changed: severity levels
 
 - `level` now says what a match proves, not how severe the flaw is. 40

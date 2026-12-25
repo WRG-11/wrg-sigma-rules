@@ -9,6 +9,7 @@ Design-discipline coverage:
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -36,6 +37,19 @@ def test_convert_splunk_happy_path() -> None:
     assert "REPLACE_ME" in result["query"]
     assert result["target"] == "splunk"
     assert result["metadata"]["title"]
+
+
+def test_readme_sample_is_the_rule_and_its_converted_queries() -> None:
+    readme = (_PLUGIN_ROOT / "README.md").read_text(encoding="utf-8")
+    opening = readme.split("## Install", 1)[0]
+    link = re.search(r"\]\((resources/examples/[^)]+\.yml)\)", opening)
+    assert link, "the README's first screen no longer links the rule it converts"
+    rule = (_PLUGIN_ROOT / link[1]).read_text(encoding="utf-8")
+    detection, queries = re.findall(r"^```(?:yaml)?\n(.*?)^```", opening, re.S | re.M)
+    assert detection in rule
+    assert queries.splitlines() == [
+        convert_rule_body(rule, target=target)["query"] for target in ("splunk", "elasticsearch")
+    ]
 
 
 def test_convert_elastic_happy_path() -> None:

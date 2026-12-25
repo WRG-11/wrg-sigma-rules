@@ -11,6 +11,9 @@ Sigma detection-rule authoring, validation and multi-backend conversion,
 delivered as a Model Context Protocol (MCP) server with a published rule corpus.
 It runs under Claude Code, Codex, Cursor and any MCP-capable client.
 
+For detection engineers who write or adapt Sigma rules and want to check and convert them
+from an MCP client.
+
 - `draft_rule` turns a natural-language description into a Sigma YAML scaffold.
 - `validate_rule` checks a rule against pySigma plus a best-practice linter.
 - `convert_rule` compiles a rule to a Splunk, Elastic, OpenSearch or Kibana query.
@@ -18,7 +21,27 @@ It runs under Claude Code, Codex, Cursor and any MCP-capable client.
 The corpus holds <!-- METRIC:sigma_rule_count -->404<!-- /METRIC:sigma_rule_count -->
 rules in <!-- METRIC:tactic_category_count -->16<!-- /METRIC:tactic_category_count -->
 categories. It covers ransomware and threat-actor activity as well as vulnerabilities
-disclosed in AI/LLM applications and MCP servers.
+disclosed in AI/LLM applications and MCP servers. Rules are starting points to tune; none
+is marked stable yet.
+
+One of them looks for a
+[renamed copy of Rclone](resources/examples/stealth/observed_silent_ransom_group_t1036_003_renamed_rclone.yml):
+
+```yaml
+detection:
+  selection_original_name:
+    OriginalFileName: 'rclone.exe'
+  filter_expected_name:
+    Image|endswith: '\rclone.exe'
+  condition: selection_original_name and not filter_expected_name
+```
+
+`convert_rule` turns it into this for Splunk, and then for Elasticsearch:
+
+```
+OriginalFileName="rclone.exe" NOT Image="*\\rclone.exe"
+OriginalFileName:rclone.exe AND (NOT Image:*\\rclone.exe)
+```
 
 ## Install
 
@@ -157,7 +180,11 @@ reading the cited source.
 commands and describes each report, its `--json` output and what its numbers
 do and do not establish.
 
-## Contributing
+## Help and contributing
+
+Questions, false positives and rule ideas go to the
+[issue tracker](https://github.com/WRG-11/wrg-sigma-rules/issues). Report a vulnerability
+privately, as [`SECURITY.md`](SECURITY.md) describes.
 
 Contributions are welcome. Add YAML under `resources/examples/<tactic>/` with an
 ATT&CK mapping in `tags:` (for example `attack.t1071`), the `observed_*` or
@@ -196,11 +223,15 @@ alongside MIT, BSD and Apache ones. Importing an LGPL library does not make this
 repo's own code LGPL. The `dependency-licenses` CI job carries the re-derivable
 list.
 
-## Part of the WRG-11 ecosystem
+## Related projects
 
-- [mcp-objauthz-lab](https://github.com/WRG-11/mcp-objauthz-lab): a
-  vulnerable-by-design MCP server for learning BOLA and IDOR.
-- [osint-trust-envelope](https://github.com/WRG-11/osint-trust-envelope): trust
-  envelopes for OSINT results.
-
-Full index at [github.com/WRG-11](https://github.com/WRG-11).
+- [mcp-objauthz-lab](https://github.com/WRG-11/mcp-objauthz-lab): a vulnerable-by-design MCP
+  server for practising object-level authorization bugs, with Semgrep rules that look for them
+- [osint-trust-envelope](https://github.com/WRG-11/osint-trust-envelope): a Python library that limits
+  how confident an OSINT result is allowed to look, by source type
+- [devguard-scan](https://github.com/WRG-11/devguard-scan): a secret scanner for the browser, the
+  command line and CI
+- [ai-security-toolkit](https://github.com/WRG-11/ai-security-toolkit): a prompt injection detector, an
+  LLM scanner and an LLM firewall in standard-library Python, with two vulnerable labs
+- [desktop-automation-mcp](https://github.com/WRG-11/desktop-automation-mcp): an MCP server that
+  operates only the Windows application windows named in a policy file
