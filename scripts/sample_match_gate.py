@@ -26,6 +26,9 @@ examples). Two kinds of entries are meaningful:
 For a correlation, use the same shape with an ``events`` list instead of
 ``event``. ``event_count`` samples prove their ``gt``/``gte`` threshold.
 ``value_count`` samples prove the number of distinct field values in a group.
+Both count inside the rule's ``timespan`` when the events carry ``timestamp``
+values; events without them count as simultaneous, which proves the threshold
+but not the window.
 ``temporal`` and ``temporal_ordered`` samples provide source-order events with
 ISO-8601 ``timestamp`` values, so the gate can prove the configured time
 window (and named-rule ordering for the latter). An unsupported correlation is
@@ -343,6 +346,25 @@ def _correlation_fires(docs: list[dict[str, Any]], events: list[dict[str, Any]])
     raise EvaluatorError(f"unsupported correlation type {correlation_type!r}")
 
 
+def _time_windows(events: list[dict[str, Any]], correlation: dict[str, Any]) -> list[list[dict[str, Any]]]:
+    """Return the groups of *events* that fit in one ``timespan``.
+
+    One window starts at each event. Without timestamps, all events form a
+    single window.
+    """
+    timed = ["timestamp" in event for event in events]
+    if not any(timed):
+        return [events]
+    if not all(timed):
+        raise EvaluatorError("count samples need a 'timestamp' on all matching events or none")
+    timespan = _parse_timespan(correlation.get("timespan"))
+    stamped = [(_event_timestamp(event), event) for event in events]
+    return [
+        [event for time, event in stamped if start <= time <= start + timespan]
+        for start, _ in stamped
+    ]
+
+
 def _event_count_correlation_fires(
     docs: list[dict[str, Any]], correlation: dict[str, Any], events: list[dict[str, Any]]
 ) -> bool:
@@ -356,13 +378,16 @@ def _event_count_correlation_fires(
     group_by = correlation.get("group-by", [])
     if not isinstance(group_by, list) or not all(isinstance(field, str) for field in group_by):
         raise EvaluatorError("correlation group-by must be a list of field names")
-    counts: dict[tuple[Any, ...], int] = {}
+    grouped: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
     for event in events:
         if not isinstance(event, dict):
             raise EvaluatorError("correlation sample events must be objects")
         if rule_fires(base_rule, event):
             key = tuple(event.get(field) for field in group_by)
-            counts[key] = counts.get(key, 0) + 1
+            grouped.setdefault(key, []).append(event)
+    counts = [
+        len(window) for matched in grouped.values() for window in _time_windows(matched, correlation)
+    ]
     condition = correlation.get("condition")
     if not isinstance(condition, dict) or len(condition) != 1:
         raise EvaluatorError("event_count correlation must have one threshold condition")
@@ -370,9 +395,9 @@ def _event_count_correlation_fires(
     if not isinstance(threshold, int):
         raise EvaluatorError("event_count threshold must be an integer")
     if operator == "gt":
-        return any(count > threshold for count in counts.values())
+        return any(count > threshold for count in counts)
     if operator == "gte":
-        return any(count >= threshold for count in counts.values())
+        return any(count >= threshold for count in counts)
     raise EvaluatorError(f"unsupported event_count threshold {operator!r}")
 
 
@@ -383,7 +408,7 @@ def _base_rule(docs: list[dict[str, Any]], name: str) -> dict[str, Any]:
     return base_rule
 
 
-def _threshold_fires(values: dict[tuple[Any, ...], set[Any]], condition: dict[str, Any]) -> bool:
+def _threshold_fires(values: list[set[Any]], condition: dict[str, Any]) -> bool:
     if len(condition) != 2 or not isinstance(condition.get("field"), str):
         raise EvaluatorError("value_count condition needs one field and one threshold")
     threshold_items = [(operator, threshold) for operator, threshold in condition.items() if operator != "field"]
@@ -391,9 +416,9 @@ def _threshold_fires(values: dict[tuple[Any, ...], set[Any]], condition: dict[st
     if not isinstance(threshold, int):
         raise EvaluatorError("value_count threshold must be an integer")
     if operator == "gt":
-        return any(len(group_values) > threshold for group_values in values.values())
+        return any(len(window_values) > threshold for window_values in values)
     if operator == "gte":
-        return any(len(group_values) >= threshold for group_values in values.values())
+        return any(len(window_values) >= threshold for window_values in values)
     raise EvaluatorError(f"unsupported value_count threshold {operator!r}")
 
 
@@ -414,13 +439,18 @@ def _value_count_correlation_fires(
     field = condition.get("field")
     if not isinstance(field, str):
         raise EvaluatorError("value_count condition field must be a string")
-    values: dict[tuple[Any, ...], set[Any]] = {}
+    grouped: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
     for event in events:
         if not isinstance(event, dict):
             raise EvaluatorError("correlation sample events must be objects")
         if rule_fires(base_rule, event) and event.get(field) is not None:
             key = tuple(event.get(group_field) for group_field in group_by)
-            values.setdefault(key, set()).add(event[field])
+            grouped.setdefault(key, []).append(event)
+    values = [
+        {event[field] for event in window}
+        for matched in grouped.values()
+        for window in _time_windows(matched, correlation)
+    ]
     return _threshold_fires(values, condition)
 
 
@@ -438,13 +468,13 @@ def _parse_timespan(value: Any) -> timedelta:
 def _event_timestamp(event: dict[str, Any]) -> datetime:
     value = event.get("timestamp")
     if not isinstance(value, str):
-        raise EvaluatorError("temporal_ordered sample events require an ISO-8601 'timestamp'")
+        raise EvaluatorError("sample events require an ISO-8601 'timestamp'")
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError as exc:
-        raise EvaluatorError(f"invalid temporal_ordered event timestamp {value!r}") from exc
+        raise EvaluatorError(f"invalid event timestamp {value!r}") from exc
     if parsed.tzinfo is None:
-        raise EvaluatorError("temporal_ordered event timestamps must include a timezone")
+        raise EvaluatorError("event timestamps must include a timezone")
     return parsed
 
 

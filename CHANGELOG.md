@@ -243,6 +243,23 @@ before upgrading.
   a page directly under `docs/` points at a missing file or at a heading that
   is not there.
 
+### Added: supply-chain checks and guard tests
+
+- The container image installs exact, hashed versions from
+  `requirements-lock.txt` (`pip install --require-hashes`).
+- CI audits those versions with `pip-audit`.
+- Tests now fail if the lock drifts from `requirements.txt`, if `.mcp.json`
+  gains a machine path or a literal `env` value, or if two actor-labelled rules
+  share the same logic.
+- The coverage floor is 92% (was 85%).
+- CONTRIBUTING says that victim organisations are not named.
+- `scripts/sample_match_gate.py` applies the time window to `event_count` and
+  `value_count` samples whose events have timestamps. Events spread beyond
+  `timespan` used to count as one burst.
+- The macOS test legs run weekly and on manual dispatch, no longer on every push
+  and pull request. GitHub often had no free macOS runner, and the legs were
+  cancelled before running a test.
+
 ## [2.1.0] - 2026-09-30
 
 Repository-content release. Corpus 294 → 294 rules (unchanged); no rule's

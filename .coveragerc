@@ -60,7 +60,9 @@ skip_covered = False
 # fail the build, but close enough that a real regression does. Ratchet
 # upward as coverage improves; do not lower it to accommodate new untested
 # code.
-fail_under = 85
+#
+# Raised to 92 on 2026-12-24: CI measured 93% (1185 statements, 88 missed).
+fail_under = 92
 exclude_lines =
     pragma: no cover
     if __name__ == .__main__.:

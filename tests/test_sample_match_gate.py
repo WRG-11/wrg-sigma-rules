@@ -50,6 +50,72 @@ def test_event_count_correlation_requires_threshold_per_group() -> None:
             {"EventID": 4625, "SourceIP": "198.51.100.12"},
         ],
     )
+
+
+def _count_docs(kind: str, operator: str = "gte", threshold: int = 3) -> list[dict]:
+    condition: dict = {operator: threshold}
+    if kind == "value_count":
+        condition["field"] = "User"
+    return [
+        {"name": "base", "detection": {"selection": {"EventID": 4625}, "condition": "selection"}},
+        {
+            "correlation": {
+                "type": kind, "rules": ["base"], "group-by": ["Ip"],
+                "timespan": "5m", "condition": condition,
+            }
+        },
+    ]
+
+
+def _logons(*times: str | None, ip: str = "198.51.100.10") -> list[dict]:
+    events = []
+    for index, time in enumerate(times):
+        event = {"EventID": 4625, "Ip": ip, "User": f"user{index}"}
+        if time is not None:
+            event["timestamp"] = f"2026-09-11T{time}+00:00"
+        events.append(event)
+    return events
+
+
+@pytest.mark.parametrize("kind", ["event_count", "value_count"])
+@pytest.mark.parametrize(
+    ("times", "expected"),
+    [
+        (("12:00:00", "12:02:00", "12:05:00"), True),
+        (("12:00:00", "12:02:00", "12:05:01"), False),
+        (("12:05:00", "12:00:00", "12:02:00"), True),
+        # An early event must not hide the burst that follows it.
+        (("11:00:00", "12:00:00", "12:01:00", "12:02:00"), True),
+        # Every step is short, but no single window holds three events.
+        (("12:00:00", "12:04:00", "12:08:00", "12:12:00"), False),
+    ],
+)
+def test_count_correlations_only_count_inside_the_time_window(
+    kind: str, times: tuple[str, ...], expected: bool
+) -> None:
+    assert gate._correlation_fires(_count_docs(kind), _logons(*times)) is expected
+    strict = _count_docs(kind, "gt", 2)
+    assert gate._correlation_fires(strict, _logons(*times)) is expected
+
+
+@pytest.mark.parametrize("kind", ["event_count", "value_count"])
+def test_count_correlations_keep_groups_apart_inside_one_window(kind: str) -> None:
+    events = _logons("12:00:00", "12:01:00") + _logons("12:02:00", ip="198.51.100.11")
+    assert gate._correlation_fires(_count_docs(kind), events) is False
+
+
+@pytest.mark.parametrize("kind", ["event_count", "value_count"])
+def test_count_events_without_timestamps_count_as_simultaneous(kind: str) -> None:
+    assert gate._correlation_fires(_count_docs(kind), _logons(None, None, None)) is True
+    assert gate._correlation_fires(_count_docs(kind), _logons(None, None)) is False
+
+
+@pytest.mark.parametrize("kind", ["event_count", "value_count"])
+def test_count_events_must_all_have_timestamps_or_none(kind: str) -> None:
+    with pytest.raises(gate.EvaluatorError, match="all matching events or none"):
+        gate._correlation_fires(_count_docs(kind), _logons("12:00:00", None, "12:01:00"))
+
+
 def test_temporal_ordered_correlation_requires_order_group_and_timespan() -> None:
     docs = [
         {"name": "first", "detection": {"selection": {"EventID": 1}, "condition": "selection"}},

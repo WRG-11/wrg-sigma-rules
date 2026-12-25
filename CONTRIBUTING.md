@@ -101,6 +101,26 @@ built from a generic technique description, it is a template, and calling it
 `observed_` misrepresents where it came from. Three rules in this corpus were
 relabelled `template_` for exactly that reason.
 
+## Victim organisations are not named
+
+Rules, detection notes, samples and pull request text do not name an
+organisation that was the victim of an incident, unless that organisation is
+also the vendor of the affected product and the name is needed to say what the
+rule detects. Cite the report; leave out who was hit. A leak-site record link
+carries the victim's name inside the address, so it is not allowed either
+(`tests/test_no_victim_record_links.py` checks that one). The rest is checked
+in review.
+
+## Updating a dependency
+
+`requirements.txt` holds the supported ranges. The container image installs the
+exact hashed versions in `requirements-lock.txt`, so after changing a range
+(or to pick up a fix) regenerate the lock and commit both:
+
+```
+uv pip compile requirements.txt --universal --python-version 3.13 --generate-hashes --no-annotate -o requirements-lock.txt
+```
+
 ## Keeping the Codex package in sync
 
 `plugins/wrg-sigma-rules/runtime/` is a copy of `server.py`, `requirements.txt`,

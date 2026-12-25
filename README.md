@@ -131,12 +131,12 @@ starting point to bind to your own logsource and tune; each rule's
 
 ## Quality and testing
 
-- <!-- METRIC:test_module_count -->43<!-- /METRIC:test_module_count --> Python test
+- <!-- METRIC:test_module_count -->45<!-- /METRIC:test_module_count --> Python test
   modules cover rule validation and tool-integration smoke tests.
 - pySigma 2.x compatibility is verified against the Splunk, Elasticsearch and
   OpenSearch backend packages.
-- CI runs the full suite on Ubuntu, Windows and macOS runners on every push to
-  `main` and every pull request against it.
+- CI runs the full suite on Ubuntu and Windows on every push to `main` and every
+  pull request against it, and on macOS once a week.
 - The Docker CI smoke exchange compares the container coverage resource's
   corpus fingerprint with the checked-out corpus, so an otherwise healthy
   image cannot silently serve stale rule data.

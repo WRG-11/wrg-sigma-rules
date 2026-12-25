@@ -56,9 +56,16 @@ jobs:
         # Ubuntu as manually-checked, once, by a person -- not CI. Running
         # the real matrix here turns that into a claim CI proves on every
         # push instead of one that ages the moment nobody re-checks by hand.
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        #
+        # macOS runs weekly and on manual dispatch only. GitHub often has no
+        # free macOS runner, so on pull requests those legs waited 15 minutes
+        # and were cancelled as red without running a single test.
+        os: >-
+          ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+          && '["ubuntu-latest", "windows-latest", "macos-latest"]'
+          || '["ubuntu-latest", "windows-latest"]') }}
         python-version: ["3.12"]
-        # The README badge says "python 3.12+". The six legs above cannot
+        # The README badge says "python 3.12+". The legs above cannot
         # prove the "+" -- they all pin 3.12, and there is no requires-python
         # anywhere in the repo to check against either. One extra leg on the
         # newest interpreter is what turns that badge into a measured claim;
@@ -178,6 +185,27 @@ jobs:
           python scripts/sample_match_gate.py --require-samples
           --require-correlation-samples --require-new-experimental-samples
           --experimental-baseline resources/examples/EXPERIMENTAL_SAMPLE_EXCEPTION_BASELINE.json
+
+  dependency-audit:
+    # The lock is what the published image installs, so it is what gets audited
+    # for known advisories. The weekly run catches one published after the last
+    # push.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Install pip-audit
+        run: python -m pip install pip-audit==2.10.0
+
+      - name: Audit the locked versions (fails on a known advisory)
+        run: python -m pip_audit --require-hashes --disable-pip -r requirements-lock.txt
 
   dependency-licenses:
     # Advisory, not a gate: a transitive dependency's license can change on a
