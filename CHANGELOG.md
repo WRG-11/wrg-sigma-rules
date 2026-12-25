@@ -52,6 +52,9 @@ automated reading; those tags are removed on the sources that could be read.
 - T1491, page file written under a web root: Nullsec Nigeria. The post relays a
   claimed website hack and data leak and does not mention defacement. The rule has
   a general title now.
+- T1189, payload download by a browser with an outdated plugin: Interlock. The
+  article describes fake verification pages, which this rule does not detect. The
+  rule has a general title now.
 
 ### Fixed: wrong ATT&CK pages on eight rules
 

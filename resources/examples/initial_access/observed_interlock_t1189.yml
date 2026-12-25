@@ -1,14 +1,13 @@
-title: Interlock -- T1189
+title: Payload download by a browser with an outdated plugin -- T1189
 id: 44b6e8fa-bc49-59bd-aa51-8ec53c31cfaa
 status: test
-description: Breach intel signature for actor interlock, MITRE technique T1189. Derived from observed incident reporting; see references.
+description: Generic detection for MITRE technique T1189, a proxy request with an old Java, Flash or Silverlight User-Agent that fetches a script or program. The cited report describes fake verification pages that make the visitor run a PowerShell command. This rule does not detect that, so it names no actor.
 references:
 - https://attack.mitre.org/techniques/T1189/
 - https://www.bleepingcomputer.com/news/security/interlock-ransomware-gang-pushes-fake-it-tools-in-clickfix-attacks/
-- https://www.sekoia.io/en/blog/interlock-ransomware-evolving-under-the-radar/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-19'
-modified: '2026-12-22'
+modified: '2026-12-25'
 logsource:
   category: proxy
 detection:
@@ -34,7 +33,6 @@ falsepositives:
 level: medium
 tags:
 - attack.t1189
-- wrg.observed.actor.interlock
 - wrg.severity.medium
 - wrg.observed
 - wrg.tactic.initial_access
