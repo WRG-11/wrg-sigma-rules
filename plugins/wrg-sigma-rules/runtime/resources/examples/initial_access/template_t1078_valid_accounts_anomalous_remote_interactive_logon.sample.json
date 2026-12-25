@@ -38,5 +38,50 @@
       "LogonType": 3,
       "TargetUserName": "jsmith"
     }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "EventID": 4624,
+      "LogonType": 3,
+      "TargetUserName": "WS01$",
+      "IpAddress": "192.0.2.7"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "EventID": 4624,
+      "LogonType": 3,
+      "TargetUserName": "svc_sync$",
+      "IpAddress": "-"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "EventID": 4624,
+      "LogonType": 3,
+      "TargetUserName": "ANONYMOUS LOGON",
+      "IpAddress": "-"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "EventID": 4624,
+      "LogonType": 3,
+      "TargetUserName": "ANONYMOUS LOGON",
+      "IpAddress": "192.0.2.7"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "EventID": 4624,
+      "LogonType": 3,
+      "TargetUserName": "jsmith",
+      "IpAddress": "-"
+    }
   }
 ]

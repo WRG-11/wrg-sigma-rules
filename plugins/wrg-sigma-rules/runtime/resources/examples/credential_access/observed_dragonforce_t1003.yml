@@ -6,7 +6,7 @@ description: Base event match for the DragonForce T1003 LSASS-access burst corre
   below -- a single LSASS memory read, on its own, is not the alert.
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-06-05'
-modified: '2026-12-23'
+modified: '2026-12-25'
 logsource:
   category: process_access
   product: windows
@@ -32,7 +32,7 @@ title: DragonForce -- T1003
 id: c7efeb37-611a-537b-8f59-6475d2f8e472
 status: test
 description: Breach intel signature for actor dragonforce, MITRE technique T1003.
-  Derived from observed incident reporting; see references.
+  Derived from observed incident reporting; see references. It needs more than five matching opens from one process within five minutes, so a tool that opens lsass.exe once is missed.
 references:
 - https://attack.mitre.org/techniques/T1003/
 - https://blog.barracuda.com/2025/06/09/dragonforce-ransomware-cartel-vs--everybody
@@ -46,7 +46,7 @@ references:
 - https://www.computerweekly.com/news/366623685/Chaos-spreads-at-Co-op-MS-following-DragonForce-attacks
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-06-05'
-modified: '2026-12-23'
+modified: '2026-12-25'
 correlation:
   type: event_count
   rules:
@@ -59,7 +59,7 @@ correlation:
 falsepositives:
 - EDR/AV agents and admin-run credential-management tooling (e.g. authorized ProcDump/Windows
   Error Reporting) performing legitimate LSASS memory reads
-level: high
+level: medium
 tags:
 - attack.t1003
 - wrg.observed.actor.dragonforce

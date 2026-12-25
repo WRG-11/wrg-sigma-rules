@@ -3,7 +3,7 @@ id: b9b55a5e-e741-5685-bd8e-bdd6f28611f4
 status: test
 description: 'Shared detection for 3 actors with an observed T1078 incident: auditteam, lapsus, ransomhouse. The logic is a generic pattern, not the documented tradecraft
   of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30
-  from 2 single-actor rules with identical logic (LAPSUS$ added 2026-12-22) (their ids are listed under related).'
+  from 2 single-actor rules with identical logic (LAPSUS$ added 2026-12-22) (their ids are listed under related). A logon with a stolen computer account is missed.'
 references:
 - https://attack.mitre.org/techniques/T1078/
 - https://www.ransomware.live/group/AuditTeam
@@ -16,7 +16,7 @@ references:
 - https://securityboulevard.com/2022/03/all-about-lapsus-what-we-know-about-the-extortionist-group/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-19'
-modified: '2026-12-22'
+modified: '2026-12-25'
 related:
 - id: abe6b6cc-8877-549d-88cc-9f055175b318
   type: merged
@@ -35,7 +35,17 @@ detection:
     LogonType:
     - 3
     - 10
-  condition: selection_logon
+  # Computers log on to each other all the time. A computer logon without a
+  # source address stays in, because it cannot be told from a service account.
+  filter_computer_account:
+    TargetUserName|endswith: $
+  no_source_address:
+    IpAddress: '-'
+  # Windows logs this on its own host at start-up.
+  filter_local_anonymous:
+    TargetUserName: ANONYMOUS LOGON
+    IpAddress: '-'
+  condition: selection_logon and not (filter_computer_account and not no_source_address) and not filter_local_anonymous
 falsepositives:
 - Service accounts that sign in over the network on a schedule; tune by source address
   or an exact account list, not by a name prefix

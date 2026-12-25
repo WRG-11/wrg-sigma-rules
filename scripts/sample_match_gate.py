@@ -130,6 +130,11 @@ def _match_string(value: str, expected: str, mods: list[str]) -> bool:
 
 
 def _match_single(value: Any, expected: Any, mods: list[str]) -> bool:
+    if value is None:
+        # An absent field matches only an explicit null. Without this a numeric
+        # modifier raises TypeError and a text or regex modifier
+        # searches the word "None".
+        return expected is None
     if "re" in mods:
         flags = re.IGNORECASE if "i" in mods else 0
         return bool(re.search(str(expected), str(value), flags))

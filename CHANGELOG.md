@@ -13,6 +13,50 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed: rules that missed logged requests or described more than they check
+
+- nginx logs a quote as `\x22` and a header that was not sent as `-`. Thirteen
+  webserver rules did not allow for one or both and gave wrong results on such
+  logs. They now accept both spellings.
+- Four rules now follow the published advisory. The Network-AI rule looks for a
+  missing `Authorization` header instead of a `secret` field that clients never
+  send. The MCP Pinot rule also covers the read tools and servers behind a
+  proxy. The Microsoft APM rule no longer needs a deploy directory in the `ln`
+  command. The Flowise IPv4-mapped rule ignores mapped public addresses and
+  recognizes the hexadecimal and uncompressed forms.
+- The MCP Toolbox rule needs `admin` in the tool name, not anywhere in the body.
+- Four templates no longer match these benign events found in clean Windows logs:
+  NSIS installer plug-ins, files written by `msiexec`, and long tokens on the
+  command line of programs that do not run scripts.
+- Eight rules no longer match these benign events found in clean Windows logs:
+  NSIS, Inno Setup and 7-Zip installer files, Chrome's setup program, Defender's scan
+  driver, public root certificate bundles, four scheduled service starts and
+  long tokens on browser command lines. Each description names what the filter
+  misses.
+- The two T1199 rules and three T1078 logon rules ignore logons of computer
+  accounts. The T1078 rules also ignore the anonymous logon Windows records on
+  its own host at start-up. The T1199 rules lost a filter on workstation names
+  starting with `INT-`: Kerberos logons rarely carry that name.
+- The two T1585 account-burst rules count created accounts only. Creating one
+  account also logs an enable and a change event, so six events could mean two
+  accounts; setting up a Windows machine was enough to raise the alert.
+- 36 rules, most of them for Flowise, Open WebUI and SGLang, described checks
+  they do not make, such as comparing the caller with the owner of a record.
+  Their descriptions now say what is matched and what the log cannot show.
+
+### Changed: severity levels
+
+- `level` now says what a match proves, not how severe the flaw is. 40
+  rules that also match ordinary or administrative activity moved to `low` or
+  `medium`, five Entra ID audit rules among them. 26 were `high` or `critical`,
+  so alerts limited to those levels no longer include them.
+
+### Changed: sample checker
+
+- `scripts/sample_match_gate.py` treats an absent field as matching only an
+  explicit null. A numeric modifier used to raise an error, and a text or regex
+  modifier searched the word `None`.
+
 ### Added: rules from recent incident reports
 
 - 60 experimental rules, each checked against the vendor report or advisory it

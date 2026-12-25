@@ -8,6 +8,7 @@ references:
 - https://attack.mitre.org/techniques/T1059/006/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-25'
 logsource:
   category: process_creation
   product: windows
@@ -28,7 +29,7 @@ falsepositives:
 - CI runners and build scripts invoking Python from a shell step
 - Developer and data-science workstations, where this is the normal working pattern
 - Vendor tooling that ships an embedded Python interpreter and drives it from a wrapper
-level: medium
+level: low
 tags:
 - attack.t1059.006
 - wrg.template

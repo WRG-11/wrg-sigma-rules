@@ -8,7 +8,7 @@ references:
 - https://attack.mitre.org/techniques/T1027/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
-modified: '2026-12-23'
+modified: '2026-12-24'
 logsource:
   category: process_creation
   product: windows
@@ -22,6 +22,17 @@ detection:
     - ' -EncodedCommand '
     - ' -e '
   selection_long_base64_blob:
+    Image|endswith:
+    - '\powershell.exe'
+    - '\pwsh.exe'
+    - '\cmd.exe'
+    - '\wscript.exe'
+    - '\cscript.exe'
+    - '\mshta.exe'
+    - '\certutil.exe'
+    - '\rundll32.exe'
+    - '\regsvr32.exe'
+    - '\python.exe'
     CommandLine|re: '[A-Za-z0-9+/]{200,}={0,2}'
   # Filter added to match observed_shared_t1027_encoded_powershell_or_long_base64_blob.
   # Legit SCCM / installer / management-context

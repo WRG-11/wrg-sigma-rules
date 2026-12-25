@@ -25,9 +25,14 @@ description: |
   MISSING check on an otherwise-scoped API; this one exploits a working
   auth toggle that is simply OFF by default, combined with a non-loopback
   bind -- the server was never confused about auth existing, it just never
-  required it. Detection logic therefore keys on the specific mutation-tool
-  names reaching the wire without an Authorization header, rather than a
-  generic "MCP endpoint hit".
+  required it.
+
+  Detection logic flags a `tools/call` request without an Authorization
+  header that names one of the server's tools, read tools included. Names
+  only this server uses match on any host, so a reverse proxy in front does
+  not hide them. Names other MCP servers use as well (`read_query`,
+  `list_tables`, `create_schema` and similar) also need the default port
+  8080 in the Host header; behind a proxy on another port those are missed.
 
   Aggregated from 1 first-party vendor security advisory (startreedata, via
   GHSA and NVD), fixed in 3.1.0 (binds to `127.0.0.1` and rejects
@@ -38,32 +43,51 @@ references:
 - https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-25'
 logsource:
   category: webserver
-  definition: 'MCP sends JSON-RPC in the body of an HTTP POST, so this needs a web server or reverse proxy log that records cs-body and cs(Authorization); the standard Sigma webserver fields do not include them.'
+  definition: 'MCP sends JSON-RPC in the body of an HTTP POST, so this needs a web server or reverse proxy log that records cs-body and cs(Authorization); the standard Sigma webserver fields do not include them. Do not use this rule if the header is not logged: an authorized call would match too.'
 detection:
-  selection_port_8080:
-    cs-host|contains: ':8080'
-  selection_mutation_tool_names:
+  selection_tool_call:
+    # Without the quotes: a log may write them as \x22.
+    cs-body|contains: tools/call
+  selection_own_tool_names:
     cs-body|contains:
-    - create_schema
-    - update_schema
+    - table_details
+    - segment_list
+    - segment_metadata_details
+    - tableconfig_schema_details
+    - index_column_details
+    - get_table_config
     - create_table_config
     - update_table_config
+    - reload_table_filters
+  selection_default_port:
+    cs-host|contains: ':8080'
+  selection_shared_tool_names:
+    cs-body|contains:
+    - read_query
+    - list_tables
+    - get_schema
+    - create_schema
+    - update_schema
+    - test_connection
   selection_no_auth_header:
-    cs(Authorization): null
-  condition: selection_port_8080 and selection_mutation_tool_names and selection_no_auth_header
+    # nginx writes '-' for a header that was not sent.
+    cs(Authorization):
+    - null
+    - '-'
+  condition: selection_tool_call and selection_no_auth_header and (selection_own_tool_names or (selection_default_port and selection_shared_tool_names))
 falsepositives:
 - A deployment already upgraded to 3.1.0+, where the fix binds to
   `127.0.0.1` and rejects non-loopback access without OAuth -- a matching
   request on a fixed deployment would already have been refused at the
   network layer before reaching this log point
-- Legitimate localhost/loopback administrative use where the log source
-  reports the client as :8080 for unrelated reasons -- correlate with
+- Legitimate localhost/loopback administrative use, or another MCP server on
+  port 8080 with a tool of the same name -- correlate with
   source-IP scope (non-loopback origin) to reduce false positives, since
   loopback access on an unfixed version is the expected operator workflow
-level: critical
+level: medium
 tags:
 - attack.t1190
 - wrg.observed.cve.cve_2026_49257

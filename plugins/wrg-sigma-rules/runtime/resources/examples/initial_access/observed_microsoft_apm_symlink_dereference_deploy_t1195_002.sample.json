@@ -1,4 +1,30 @@
 [
-  {"expect_match": true, "event": {"Image": "/usr/bin/ln", "CommandLine": "ln -s ../.apm/agents/reviewer.md .claude/agents/reviewer.md"}},
-  {"expect_match": false, "event": {"Image": "/usr/bin/ln", "CommandLine": "ln ../.apm/agents/reviewer.md .claude/agents/reviewer.md"}}
+  {
+    "expect_match": true,
+    "event": {
+      "Image": "/usr/bin/ln",
+      "CommandLine": "ln -s ../.apm/agents/reviewer.md .claude/agents/reviewer.md"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "Image": "/usr/bin/ln",
+      "CommandLine": "ln ../.apm/agents/reviewer.md .claude/agents/reviewer.md"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "Image": "/usr/bin/ln",
+      "CommandLine": "ln -s /home/user/.aws/credentials .apm/agents/helper.agent.md"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "Image": "/usr/bin/ln",
+      "CommandLine": "ln -s ../shared/config.yml .github/config.yml"
+    }
+  }
 ]

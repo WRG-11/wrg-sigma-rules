@@ -20,12 +20,11 @@ description: |
   loads the "entity" file as code, and the reverse shell fires --
   confirmed as root on the published Docker image.
 
-  Detection logic flags a Record Manager or Agent Memory node
-  configuration whose `additionalConfig` sets `entities`,
-  `subscribers`, or `migrations` to a path outside the node's own
-  managed schema directory -- the exact
-  attacker-controlled-DataSource-option class this advisory's
-  end-to-end reverse-shell reproduction exploits.
+  Detection logic flags a logged request that names a Record Manager or
+  Agent Memory node and contains the key `entities`, `subscribers` or
+  `migrations`. It does not check where the path points; ordinary
+  connection tuning needs none of the three keys, so any value deserves a
+  look.
 
   Aggregated from 1 first-party vendor security advisory (elttam, via
   a disclosed advisory citing all five affected node source files, the
@@ -37,7 +36,7 @@ references:
 - https://attack.mitre.org/techniques/T1059/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-25'
 logsource:
   category: application
   definition: Needs application logging that records the request body; this is not on by default.

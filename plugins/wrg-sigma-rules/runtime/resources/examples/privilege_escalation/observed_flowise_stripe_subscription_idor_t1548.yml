@@ -17,13 +17,11 @@ description: |
   downgrade its plan, change its seat quantity, or otherwise trigger
   billing operations against a tenant they have no relationship to.
 
-  Detection logic flags a `POST /api/v1/organization/update-subscription-plan`
-  or `POST /api/v1/organization/update-additional-seats` request whose
-  `subscriptionId` in the body does not match the caller's own
-  organization's subscription -- the exact ownership-unchecked pattern
-  this advisory's proof of concept demonstrates end-to-end (leak a
-  victim `subscriptionId`, then downgrade or zero its seats from an
-  unrelated account).
+  Detection logic flags every POST to
+  `/api/v1/organization/update-subscription-plan` or
+  `/api/v1/organization/update-additional-seats`. It does not compare the
+  `subscriptionId` with the caller's own organization, so an administrator
+  changing their own plan matches too.
 
   Aggregated from 1 first-party vendor security advisory (FlowiseAI, via
   GHSA, citing the exact controller functions, source files, and a full
@@ -33,6 +31,7 @@ references:
 - https://attack.mitre.org/techniques/T1548/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-25'
 logsource:
   category: webserver
 detection:
@@ -54,7 +53,7 @@ falsepositives:
   body's `subscriptionId` or the caller's own organization to compare
   against; correlate with application-level authorization logs to
   confirm a cross-tenant identifier was actually used
-level: high
+level: medium
 tags:
 - attack.t1548
 - wrg.observed.cve.cve_2026_70476

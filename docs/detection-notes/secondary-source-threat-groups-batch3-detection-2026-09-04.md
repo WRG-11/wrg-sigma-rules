@@ -25,7 +25,7 @@ The last four rules in this corpus's secondary-source actor cluster (see batch 1
 
 ## The detection signals
 
-- #1 (windows/security): `EventID` 4624 or 4625 with `LogonType` 3 or 10, for every account.
+- #1 (windows/security): `EventID` 4624 or 4625 with `LogonType` 3 or 10, for every account except computer accounts with a source address and the local anonymous logon.
 - #2, #3 (process_creation): identical; `ParentImage` ending in a webserver worker binary, `Image` ending in a shell binary.
 - #4 (process_creation): `Image` under a Temp/Downloads/Installers path, ending in `.exe`/`.msi`/`.dll`, excluding anything with `Signed: true`.
 

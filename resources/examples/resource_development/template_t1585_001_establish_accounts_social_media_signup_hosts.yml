@@ -8,9 +8,10 @@ references:
 - https://attack.mitre.org/techniques/T1585/001/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
-modified: '2026-12-22'
+modified: '2026-12-24'
 logsource:
   category: proxy
+  definition: "Needs a proxy log that records c-useragent; without it the tool filter never applies and approved tools match."
 detection:
   selection_social_media_signup:
     cs-host|contains:

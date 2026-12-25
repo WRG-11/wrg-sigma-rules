@@ -16,10 +16,10 @@ description: |
   API access) can induce the crash and take down the service for every
   other user.
 
-  Detection logic flags a `/v1/completions` request carrying a
-  prompt-embeds payload with no accompanying text prompt (the "pure"
-  shape the advisory specifies) directed at a model configured for
-  M-RoPE -- the exact combination that reaches the unguarded assertion.
+  Detection logic flags a `/v1/completions` request whose body carries
+  `prompt_embeds` and no text prompt (the "pure" shape the advisory
+  specifies). It does not check which model serves the request: the same
+  request to a model without M-RoPE is supported use and matches too.
 
   Aggregated from 1 first-party vendor security advisory (vllm-project,
   via GHSA and NVD, citing the exact fix commit, PR, and release),
@@ -31,6 +31,7 @@ references:
 - https://attack.mitre.org/techniques/T1499/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-25'
 logsource:
   category: webserver
   definition: 'Needs a webserver log that records cs-body; the standard Sigma webserver fields do not include it.'
@@ -40,7 +41,12 @@ detection:
   selection_prompt_embeds_no_prompt:
     cs-body|contains: prompt_embeds
   filter_has_text_prompt:
-    cs-body|contains: '"prompt":"'
+    # nginx writes a quote as \x22, so each pattern is given in both spellings.
+    cs-body|contains:
+    - '"prompt":"'
+    - '"prompt": "'
+    - '\x22prompt\x22:\x22'
+    - '\x22prompt\x22: \x22'
   condition: selection_completions_endpoint and selection_prompt_embeds_no_prompt and not filter_has_text_prompt
 falsepositives:
 - A deployment already upgraded to 0.24.0+, where this request shape is

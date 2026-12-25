@@ -1,0 +1,63 @@
+[
+  {
+    "expect_match": true,
+    "event": {
+      "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\version.dll",
+      "Signed": "false"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\nsa1F2.tmp\\System.dll",
+      "Signed": "false"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\version.dll",
+      "Signed": "true"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "Image": "C:\\Users\\user\\Downloads\\setup.exe",
+      "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\2\\nsa1F2.tmp\\System.dll",
+      "Signed": "false"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "Image": "C:\\Users\\user\\AppData\\Local\\Temp\\7zS037D65BC\\setup.exe",
+      "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\7zS037D65BC\\core.dll",
+      "Signed": "false"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "Image": "C:\\Users\\user\\AppData\\Local\\Temp\\is-AB12C.tmp\\setup.tmp",
+      "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\is-9Q8RT.tmp\\_isetup\\_iscrypt.dll",
+      "Signed": "false"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "Image": "C:\\Windows\\System32\\rundll32.exe",
+      "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\nsa1F2.tmp\\System.dll",
+      "Signed": "false"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "Image": "C:\\Users\\user\\AppData\\Local\\Temp\\nsa1F2.tmp\\viewer.exe",
+      "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\nsa1F2.tmp\\version.dll",
+      "Signed": "false"
+    }
+  }
+]

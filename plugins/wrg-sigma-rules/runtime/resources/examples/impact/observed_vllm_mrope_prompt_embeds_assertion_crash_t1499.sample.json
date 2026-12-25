@@ -1,4 +1,30 @@
 [
-  {"expect_match": true, "event": {"cs-uri-stem": "/v1/completions", "cs-body": "{\"prompt_embeds\":\"base64...\"}"}},
-  {"expect_match": false, "event": {"cs-uri-stem": "/v1/completions", "cs-body": "{\"prompt\":\"hello world\"}"}}
+  {
+    "expect_match": true,
+    "event": {
+      "cs-uri-stem": "/v1/completions",
+      "cs-body": "{\"prompt_embeds\":\"base64...\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-uri-stem": "/v1/completions",
+      "cs-body": "{\"prompt\":\"hello world\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-uri-stem": "/v1/completions",
+      "cs-body": "{\"prompt\": \"hello\", \"prompt_embeds\": \"AAAA\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-uri-stem": "/v1/completions",
+      "cs-body": "{\\x22prompt\\x22: \\x22hello\\x22, \\x22prompt_embeds\\x22: \\x22AAAA\\x22}"
+    }
+  }
 ]

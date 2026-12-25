@@ -27,7 +27,7 @@ Four more Sigma rules attributed to named actors/groups, continuing this corpus'
 ## The detection signals
 
 - **#1 (process_creation):** identical to Dire Wolf's — `vssadmin.exe`/`wmic.exe`/`wbadmin.exe` with a command line containing `delete shadows`/`shadowcopy delete`/`delete catalog`.
-- #2 (windows/security): `EventID` 4624 or 4625 with `LogonType` 3 or 10, for every account.
+- #2 (windows/security): `EventID` 4624 or 4625 with `LogonType` 3 or 10, for every account except computer accounts with a source address and the local anonymous logon.
 - **#3 (windows/security):** `EventID` 4624 with `LogonType` 10, excluding source IPs starting with `10.`, `172.`, `192.168.`, or `-` (no logged IP).
 - **#4 (process_creation):** `ParentImage` ending in `w3wp.exe`/`httpd.exe`/`nginx.exe`, `Image` ending in `cmd.exe`/`powershell.exe`/`bash`/`sh`.
 

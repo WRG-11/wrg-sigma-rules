@@ -1,5 +1,42 @@
 [
-  {"expect_match": true, "event": {"cs-method": "POST", "cs-uri-stem": "/api/v1/retrieval/query/collection", "cs-body": "{\"collection_names\": [\"x' or resource_id != '' or resource_id == 'x\"], \"query\": \"a\"}"}},
-  {"expect_match": false, "event": {"cs-method": "POST", "cs-uri-stem": "/api/v1/retrieval/query/collection", "cs-body": "{\"collection_names\": [\"file-1234\"], \"query\": \"what's new\"}"}},
-  {"expect_match": false, "event": {"cs-method": "POST", "cs-uri-stem": "/api/v1/retrieval/query/doc", "cs-body": "{\"collection_name\": \"file-1234\", \"query\": \"what's new\"}"}}
+  {
+    "expect_match": true,
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/retrieval/query/collection",
+      "cs-body": "{\"collection_names\": [\"x' or resource_id != '' or resource_id == 'x\"], \"query\": \"a\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/retrieval/query/collection",
+      "cs-body": "{\"collection_names\": [\"file-1234\"], \"query\": \"what's new\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/retrieval/query/doc",
+      "cs-body": "{\"collection_name\": \"file-1234\", \"query\": \"what's new\"}"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/retrieval/query/collection",
+      "cs-body": "{\\x22collection_names\\x22: [\\x22x' or resource_id != ''\\x22], \\x22query\\x22: \\x22a\\x22}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/retrieval/query/collection",
+      "cs-body": "{\\x22collection_names\\x22: [\\x22file-1234\\x22], \\x22query\\x22: \\x22what's new\\x22}"
+    }
+  }
 ]

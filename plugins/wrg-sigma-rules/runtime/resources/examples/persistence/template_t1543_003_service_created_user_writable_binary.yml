@@ -6,12 +6,13 @@ description: >-
   Modify System Process: Windows Service). Detects service-install events whose
   executable path is a common user-writable location. Synthetic exemplar from
   the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind
-  to your environment before deployment.
+  to your environment before deployment. A driver that replaces Defender's own
+  scan driver under the same path and name is missed.
 references:
 - https://attack.mitre.org/techniques/T1543/003/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-09-16'
-modified: '2026-12-23'
+modified: '2026-12-25'
 logsource:
   service: system
   product: windows
@@ -30,7 +31,10 @@ detection:
     - 'C:\Program Files (x86)\'
     - '"C:\Program Files\'
     - '"C:\Program Files (x86)\'
-  condition: selection_service_install and selection_user_writable_binary and not filter_program_files_binary
+  # Defender installs its scan driver again with each definition update.
+  filter_defender_scan_driver:
+    ImagePath|re|i: '^C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\(?:Default|\{[0-9a-f-]{36}\})\\MpKsl(?:Drv|[0-9a-f]{8})\.sys$'
+  condition: selection_service_install and selection_user_writable_binary and not 1 of filter_*
 falsepositives:
 - Approved software installers that stage a signed service binary beneath
   ProgramData before moving it to its final location

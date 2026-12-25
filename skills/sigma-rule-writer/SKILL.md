@@ -42,6 +42,9 @@ form on the user.
 - **MITRE ATT&CK TTP** -- technique ID if known (e.g. T1059.001 PowerShell);
   ask only if the user has not already cited one
 - **Severity** -- low / medium / high / critical (default: medium if absent)
+  -- the level says what a match proves, not how severe the flaw is: high or
+  critical for a trace that normal use does not leave, medium for a rare or
+  administrative action, low when an ordinary user action matches too
 - **References** -- CVE ID, blog post URL, incident report, prior rule (if
   any). Used in the rule's `references:` block.
 

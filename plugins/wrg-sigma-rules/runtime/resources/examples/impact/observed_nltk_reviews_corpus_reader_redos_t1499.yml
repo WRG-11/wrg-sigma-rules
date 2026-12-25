@@ -20,12 +20,10 @@ description: |
   required beyond the ability to supply a reviews corpus the reader
   will load.
 
-  Detection logic flags a corpus line reachable through
-  `ReviewsCorpusReader` that exceeds a long word-count threshold with
-  no `[+N]`/`[-N]` bracketed annotation anywhere in it -- the exact
-  bracket-less-long-line shape this advisory's proof of concept
-  measures at O(n²) growth (a 100,000-word line consumes CPU for tens
-  of seconds to minutes).
+  Detection logic flags a log message that contains both
+  `ReviewsCorpusReader` and `timeout`. It sees the stall, not its cause:
+  it does not read the corpus line, its length or its brackets, and it
+  stays silent when the application sets no timeout.
 
   Aggregated from 1 first-party vendor security advisory (nltk, via
   GHSA and NVD, citing the exact regex, source file and line numbers,
@@ -36,7 +34,7 @@ references:
 - https://attack.mitre.org/techniques/T1499/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-25'
 logsource:
   category: application
   definition: Needs the calling application to log the NLTK reader class together with its own timeout errors.

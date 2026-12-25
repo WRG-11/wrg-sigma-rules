@@ -26,10 +26,11 @@ description: |
   by default.
 
   Detection logic flags an `ln -s` command that names a path under
-  `.apm/agents/` or `.apm/prompts/` together with a deploy directory
-  (`.github/`, `.claude/`, `.codex/`) -- an ordinary APM package install
-  never needs such a symlink, since legitimate prompt/agent files are plain
-  text. It sees only a symlink made with `ln` on the monitored host: one
+  `.apm/agents/` or `.apm/prompts/`, the shape of both commands in the
+  advisory -- an ordinary APM package install never needs such a symlink,
+  since legitimate prompt/agent files are plain text. The deploy directory
+  is not part of the command: APM writes there later, during integration.
+  The rule sees only a symlink made with `ln` on the monitored host: one
   that arrives inside a package through `git clone` or `apm install` is
   created by that program and is not matched.
 
@@ -42,7 +43,7 @@ references:
 - https://attack.mitre.org/techniques/T1195/002/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-25'
 logsource:
   category: process_creation
   product: linux
@@ -54,12 +55,7 @@ detection:
     - .apm/prompts/
   selection_symlink_flag:
     CommandLine|re: '\s(-[a-zA-Z]*s[a-zA-Z]*|--symbolic)(\s|$)'
-  selection_deploy_dir_target:
-    CommandLine|contains:
-    - .github/
-    - .claude/
-    - .codex/
-  condition: selection_symlink_source and selection_symlink_flag and selection_deploy_dir_target
+  condition: selection_symlink_source and selection_symlink_flag
 falsepositives:
 - A deployment already upgraded to 0.13.0+, where every finder routes
   through `find_files_by_glob()`'s symlink/hardlink check before reading

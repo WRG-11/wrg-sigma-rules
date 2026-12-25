@@ -309,3 +309,25 @@ def test_cidr_treats_a_value_that_is_not_an_address_as_outside_every_range() -> 
 
     assert not gate.rule_fires(rule, {"IpAddress": "-"})
     assert gate.rule_fires(rule, {"IpAddress": "10.1.2.3"})
+
+
+@pytest.mark.parametrize(
+    ("spec", "expected"),
+    [
+        ("Size|gt", 5), ("Size|gte", 5), ("Size|lt", 5), ("Size|lte", 5),
+        ("Ip|cidr", "10.0.0.0/8"),
+        ("Text|contains", "on"), ("Text|startswith", "No"), ("Text|endswith", "ne"),
+        ("Text|re", "."),
+        ("Text", "None"),
+    ],
+)
+def test_an_absent_field_does_not_match(spec: str, expected: object) -> None:
+    rule = {"detection": {"selection": {spec: expected}, "condition": "selection"}}
+    assert gate.rule_fires(rule, {"Other": "x"}) is False
+
+
+def test_an_absent_field_still_matches_null_in_a_list() -> None:
+    rule = {"detection": {"selection": {"Header": [None, "-"]}, "condition": "selection"}}
+    assert gate.rule_fires(rule, {"Other": "x"}) is True
+    assert gate.rule_fires(rule, {"Header": "-"}) is True
+    assert gate.rule_fires(rule, {"Header": "Bearer x"}) is False

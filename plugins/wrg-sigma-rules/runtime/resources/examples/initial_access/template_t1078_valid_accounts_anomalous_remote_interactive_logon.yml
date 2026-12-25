@@ -3,12 +3,12 @@ id: fc76de4b-2390-51e2-9139-9de3120d8e1e
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1078 (Valid Accounts (anomalous remote interactive logon)).
   Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
-  before deployment.
+  before deployment. A logon with a stolen computer account is missed.
 references:
 - https://attack.mitre.org/techniques/T1078/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
-modified: '2026-12-22'
+modified: '2026-12-25'
 logsource:
   product: windows
   service: security
@@ -20,7 +20,17 @@ detection:
     LogonType:
     - 3
     - 10
-  condition: selection_logon
+  # Computers log on to each other all the time. A computer logon without a
+  # source address stays in, because it cannot be told from a service account.
+  filter_computer_account:
+    TargetUserName|endswith: $
+  no_source_address:
+    IpAddress: '-'
+  # Windows logs this on its own host at start-up.
+  filter_local_anonymous:
+    TargetUserName: ANONYMOUS LOGON
+    IpAddress: '-'
+  condition: selection_logon and not (filter_computer_account and not no_source_address) and not filter_local_anonymous
 falsepositives:
 - Service accounts that sign in over the network on a schedule; tune by source address
   or an exact account list, not by a name prefix

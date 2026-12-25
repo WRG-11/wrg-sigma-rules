@@ -15,14 +15,16 @@ description: |
   `metadata.knowledge_id` -- reaching the same effective outcome as the
   write-gated endpoint while going around its gate entirely.
 
-  Detection logic flags a file-upload request whose
-  `metadata.knowledge_id` field references a knowledge base the caller
-  holds only read (not write) access to -- the exact permission-level
-  mismatch this advisory describes, distinguishable from the
-  legitimately-gated `/file/add` endpoint's own correct behavior.
+  Detection logic flags every request to the file API whose body contains
+  `knowledge_id`. The log does not show whether the caller holds read or
+  write access to that knowledge base, so an upload by a user with write
+  access matches too.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD, citing the exact fix commit and PR), fixed in 0.10.0.
+
+  A match is not an alert on its own: read it together with the
+  installed version and the source of the request.
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-7r7x-gjvr-448g
 - https://github.com/open-webui/open-webui/commit/b7626f05fb92b24ab923ad81a037071ebd5623d1
@@ -30,7 +32,7 @@ references:
 - https://attack.mitre.org/techniques/T1005/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-25'
 logsource:
   category: webserver
   definition: 'Needs a web server or reverse proxy log that records cs-body; the standard Sigma webserver fields do not include it.'
@@ -51,7 +53,7 @@ falsepositives:
   cannot determine the caller's actual permission level; correlate
   against application-level access-control logs to confirm a read-only
   user performed the write
-level: medium
+level: low
 tags:
 - attack.t1005
 - wrg.observed.cve.cve_2026_59217

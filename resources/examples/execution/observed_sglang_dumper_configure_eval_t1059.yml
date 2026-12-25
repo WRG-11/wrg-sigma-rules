@@ -3,11 +3,13 @@ title: SGLang Dumper Configure Endpoint Called
 id: 3495f9ea-013d-5fcd-88c8-556258b22bc6
 status: experimental
 description: A POST to the SGLang dumper's /dumper/configure endpoint. It is unauthenticated, and the
-  filter expression it takes reaches eval() in the scheduler process.
+  filter expression it takes reaches eval() in the scheduler process. The rule does not read the
+  body, so an engineer's own configuration call matches too.
 references:
 - https://nvd.nist.gov/vuln/detail/CVE-2026-111391
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-12-23'
+modified: '2026-12-25'
 logsource:
   category: webserver
 detection:
@@ -17,7 +19,7 @@ detection:
   condition: selection
 falsepositives:
 - An engineer configuring the tensor dumper from a trusted host while debugging.
-level: high
+level: medium
 tags:
 - attack.execution
 - attack.t1059.006

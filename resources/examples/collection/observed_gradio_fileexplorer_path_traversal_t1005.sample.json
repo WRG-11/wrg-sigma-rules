@@ -1,4 +1,34 @@
 [
-  {"expect_match": true, "event": {"cs-method": "POST", "cs-uri-stem": "/gradio_api/queue/join", "cs-body": "{\"data\":[[[\"..\",\"..\",\"etc\",\"passwd\"]]],\"fn_index\":0}"}},
-  {"expect_match": false, "event": {"cs-method": "POST", "cs-uri-stem": "/gradio_api/queue/join", "cs-body": "{\"data\":[[[\"docs\",\"readme.md\"]]],\"fn_index\":0}"}}
+  {
+    "expect_match": true,
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/gradio_api/queue/join",
+      "cs-body": "{\"data\":[[[\"..\",\"..\",\"etc\",\"passwd\"]]],\"fn_index\":0}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/gradio_api/queue/join",
+      "cs-body": "{\"data\":[[[\"docs\",\"readme.md\"]]],\"fn_index\":0}"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/gradio_api/queue/join",
+      "cs-body": "{\\x22data\\x22:[[[\\x22..\\x22,\\x22..\\x22,\\x22etc\\x22,\\x22passwd\\x22]]],\\x22fn_index\\x22:0}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/gradio_api/queue/join",
+      "cs-body": "{\\x22data\\x22:[[[\\x22docs\\x22,\\x22readme.md\\x22]]],\\x22fn_index\\x22:0}"
+    }
+  }
 ]

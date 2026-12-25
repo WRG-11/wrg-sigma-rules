@@ -16,22 +16,23 @@ description: |
   intended RBAC separation between the two resource types does not
   actually bind to the type being acted on.
 
-  Detection logic flags a `DELETE /api/v1/chatflows/:id` request
-  authenticated with an API key or role whose granted permissions do
-  not include `chatflows:delete` -- the exact
-  permission-domain-crosses-resource-type gap this advisory's
-  reproduction confirms with a 200 OK deletion using an
-  `agentflows:delete`-only key.
+  Detection logic flags every `DELETE /api/v1/chatflows/:id` request. The
+  log shows neither the permissions of the key nor the type of the deleted
+  flow, so an ordinary deletion matches too.
 
   Aggregated from 1 first-party vendor security advisory (FlowiseAI, via
   GHSA, citing the exact permission check, the missing type-binding
   logic, and a step-by-step reproduction with the actual API key
   permission set and observed 200 OK response), fixed in Flowise 3.1.3 (verified via live GHSA lookup, 2026-09-04 -- the rule's original authoring predates the vendor's patch release; this note corrects a stale claim, not the detection logic itself).
+
+  A match is not an alert on its own: read it together with the
+  installed version and the source of the request.
 references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-p5w8-m249-4r4v
 - https://attack.mitre.org/techniques/T1485/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-25'
 logsource:
   category: webserver
 detection:
@@ -51,7 +52,7 @@ falsepositives:
   the caller's granted permission set or the resolved resource's type;
   correlate with the API key's actual permission grant and the
   deleted resource's type to confirm a cross-type deletion occurred
-level: medium
+level: low
 tags:
 - attack.t1485
 - wrg.observed.cve.cve_2026_69262

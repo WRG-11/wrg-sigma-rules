@@ -6,5 +6,7 @@
   {"expect_match": false, "event": {"Image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "TargetFilename": "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data-journal"}},
   {"expect_match": false, "event": {"Image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe", "TargetFilename": "C:\\Users\\analyst\\AppData\\Local\\Microsoft\\Edge\\User Data\\Local State~RF12cf10.TMP"}},
   {"expect_match": false, "event": {"Image": "C:\\Program Files\\Mozilla Firefox\\firefox.exe", "TargetFilename": "C:\\Users\\analyst\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\abc123.default\\prefs-1.js"}},
-  {"expect_match": true, "event": {"Image": "C:\\Users\\analyst\\AppData\\Local\\Temp\\chrome.exe", "TargetFilename": "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data"}}
+  {"expect_match": true, "event": {"Image": "C:\\Users\\analyst\\AppData\\Local\\Temp\\chrome.exe", "TargetFilename": "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data"}},
+  {"expect_match": false, "event": {"Image": "C:\\Program Files\\Google\\Chrome\\Application\\98.0.4758.80\\Installer\\chrmstp.exe", "TargetFilename": "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Preferences"}},
+  {"expect_match": true, "event": {"Image": "C:\\Users\\Public\\Google\\Chrome\\Application\\98.0.4758.80\\Installer\\chrmstp.exe", "TargetFilename": "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data"}}
 ]

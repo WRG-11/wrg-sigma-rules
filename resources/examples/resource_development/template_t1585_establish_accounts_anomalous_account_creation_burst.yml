@@ -13,8 +13,6 @@ detection:
   selection_anomalous_account_creation_burst:
     EventID:
     - 4720
-    - 4722
-    - 4738
   condition: selection_anomalous_account_creation_burst
 level: informational
 tags:
@@ -30,7 +28,7 @@ references:
 - https://attack.mitre.org/techniques/T1585/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
-modified: '2026-12-22'
+modified: '2026-12-25'
 correlation:
   type: event_count
   rules:

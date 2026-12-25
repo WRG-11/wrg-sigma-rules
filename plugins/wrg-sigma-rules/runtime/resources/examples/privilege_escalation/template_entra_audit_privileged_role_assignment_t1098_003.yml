@@ -7,6 +7,7 @@ references:
 - https://attack.mitre.org/techniques/T1098/003/
 author: Detection Engineering
 date: '2026-11-06'
+modified: '2026-12-25'
 logsource:
   product: azure
   service: auditlogs
@@ -20,6 +21,6 @@ detection:
   condition: selection
 falsepositives:
 - Approved privileged identity management activation or access review remediation can create eligible or scoped assignments; compare role identifier, principal and approval record.
-level: high
+level: medium
 tags:
 - attack.t1098.003

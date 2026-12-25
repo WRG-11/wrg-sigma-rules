@@ -3,12 +3,12 @@ id: 002bd902-f6ee-54dc-9693-235badec6aaf
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1195 (Supply Chain Compromise (untrusted installer execution)).
   Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
-  before deployment.
+  before deployment. Files in installer unpack folders under Temp are skipped unless a Windows program loads them, so an attacker who starts their own program from a folder with such a name is missed.
 references:
 - https://attack.mitre.org/techniques/T1195/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
-modified: '2026-12-23'
+modified: '2026-12-25'
 logsource:
   category: image_load
   product: windows
@@ -24,12 +24,21 @@ detection:
     - .dll
   filter_signed:
     Signed: 'true'
-  condition: selection_unsigned_install and not filter_signed
+  # NSIS, Inno Setup and 7-Zip self-extractors unpack helpers into folders with
+  # these names. The names are easy to copy, so the exemption does not apply to
+  # a Windows program or to a program started from the NSIS plug-in folder.
+  filter_installer_folder:
+    ImageLoaded|re|i: '\\AppData\\Local\\Temp\\(?:\d+\\)?(?:ns[a-z0-9]+\.tmp\\.+\.dll$|is-[a-z0-9]+\.tmp\\|7zS[0-9a-f]+\\)'
+  loader_windows:
+    Image|startswith: 'C:\Windows\'
+  loader_in_nsis_folder:
+    Image|re|i: '\\AppData\\Local\\Temp\\(?:\d+\\)?ns[a-z0-9]+\.tmp\\'
+  condition: selection_unsigned_install and not filter_signed and not (filter_installer_folder and not 1 of loader_*)
 falsepositives:
 - Ordinary installers, which unpack unsigned helper libraries into the Temp folder
 - Users installing legitimate software downloaded from a vendor site rather than an internal repository
 - Developer tooling installed per-user, which is unsigned or signed by a small publisher
-level: medium
+level: low
 tags:
 - attack.t1195
 - wrg.template

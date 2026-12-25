@@ -20,14 +20,17 @@ description: |
   restricted model behind it, purely by using the task endpoint instead
   of the normal chat route.
 
-  Detection logic flags a request to a task-completion endpoint
-  (`/api/v1/tasks/*/completions`) whose resolved model, after arena
-  fallback, is one the requesting user has NO direct access grant for --
-  the exact submodel-access-check skip this advisory describes.
+  Detection logic flags every request to a task-completion endpoint
+  (`/api/v1/tasks/*/completions`). The log shows neither the model the
+  arena picked nor the caller's access to it, and the web interface uses
+  these endpoints in ordinary chats, so ordinary use matches too.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD, citing the exact function and the `bypass_filter=True`
   mechanism by name), fixed in 0.10.0.
+
+  A match is not an alert on its own: read it together with the
+  installed version and the source of the request.
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-m3qf-58wf-w979
 - https://github.com/open-webui/open-webui/commit/dc4924b66e655b315e3be4430a3e51b7d5c20acc
@@ -35,7 +38,7 @@ references:
 - https://attack.mitre.org/techniques/T1548/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-25'
 logsource:
   category: webserver
 detection:
@@ -54,7 +57,7 @@ falsepositives:
   submodel or the caller's actual permission set; correlate with
   application-level access-control logs to confirm an unauthorized
   submodel was reached
-level: medium
+level: low
 tags:
 - attack.t1548
 - wrg.observed.cve.cve_2026_59225
