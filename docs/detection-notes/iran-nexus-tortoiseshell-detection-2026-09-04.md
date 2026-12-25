@@ -1,6 +1,6 @@
 <!--
 Companion detection note covering SEVEN sibling Sigma rules for a single actor cluster (Iran-nexus
-Tortoiseshell / Imperial Kitten / TA456, MITRE group G0107), each covering one stage of the same
+Tortoiseshell / Imperial Kitten / TA456), each covering one stage of the same
 recruitment-deception attack chain:
 - resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1583_001.yml
 - resources/examples/stealth/observed_iran_nexus_tortoiseshell_t1684_001.yml
@@ -21,7 +21,7 @@ from the two cited sources, not copied from the rules' own description text.
 
 # Detecting Tortoiseshell/TA456's Recruitment-Deception Chain: Fake Personas, Lookalike Domains, and Social-Platform Phishing
 
-Seven Sigma rules covering seven stages/signals of a single social-engineering-led espionage campaign run by Tortoiseshell (also tracked as Imperial Kitten, TA456, MITRE group G0107), an Iran-nexus threat actor. Unlike this corpus's vulnerability-driven rules, this cluster detects TRADECRAFT: the actor's own pattern of building fake personas and lookalike infrastructure to manipulate a target into running something. Both Meta's 2021 takedown disclosure and Proofpoint's TA456 report describe the same core pattern: a long-running, patient social-engineering operation against defense-adjacent targets, using fabricated identities across several social platforms.
+Seven Sigma rules covering seven stages/signals of a single social-engineering-led espionage campaign run by Tortoiseshell (also tracked as Imperial Kitten, TA456), an Iran-nexus threat actor. Unlike this corpus's vulnerability-driven rules, this cluster detects TRADECRAFT: the actor's own pattern of building fake personas and lookalike infrastructure to manipulate a target into running something. Both Meta's 2021 takedown disclosure and Proofpoint's TA456 report describe the same core pattern: a long-running, patient social-engineering operation against defense-adjacent targets, using fabricated identities across several social platforms.
 
 Three of the eight (T1656.002, T1585, T1585.001) are a structurally different rule shape worth calling out up front: each ships as a Sigma **correlation** pair — a `status: test` base rule doing a single-event match, referenced by a second `type: event_count` correlation document that only alerts once the base rule's pattern repeats past a threshold within a time window. This is notable because it is the CORRECT way to express "this single event is unremarkable on its own, but N of them in a short window is the actual signal" — exactly the shape this corpus's `sample_match_gate.py` tool cannot mechanically verify (a correlation rule has no single-event `condition:` string for the evaluator to check), and exactly the shape three OTHER rules found and flagged as defects earlier in this same detection-note effort (`observed_miasma_binding_gyp_command_substitution_t1195_002`, `observed_s1ngularity_nx_npm_token_exfil_t1195_002`, `observed_clawhavoc_claude_skills_t1195_002` — see `rule-defects-found-by-sample-match-gate-2026-09-04.md`) SHOULD have used but instead expressed as a same-event `and` that can never fire on the actual multi-step attack chain they describe. These three Tortoiseshell rules are the corpus's own working reference implementation of the fix those three defective rules need.
 
@@ -81,4 +81,4 @@ All seven rules are dated 2021-07-08 (the disclosure date). The four non-correla
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of a documented Iran-nexus espionage campaign. References: [Meta: Taking Action Against Hackers in Iran (2021-07-08)](https://about.fb.com/news/2021/07/taking-action-against-hackers-in-iran/), [Proofpoint: I Knew You Were Trouble — TA456 Targets Defense Contractor with Alluring Social Media Persona](https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media), [MITRE ATT&CK: Tortoiseshell (G0107)](https://attack.mitre.org/groups/G0107/).*
+*Detection content from WinstonRedGuard (WRG-11). Defensive detection of a documented Iran-nexus espionage campaign. References: [Meta: Taking Action Against Hackers in Iran (2021-07-08)](https://about.fb.com/news/2021/07/taking-action-against-hackers-in-iran/), [Proofpoint: I Knew You Were Trouble — TA456 Targets Defense Contractor with Alluring Social Media Persona](https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media).*

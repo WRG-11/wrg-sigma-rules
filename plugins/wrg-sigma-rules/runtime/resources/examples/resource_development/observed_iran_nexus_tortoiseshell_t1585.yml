@@ -28,7 +28,6 @@ description: Breach intel signature for actor iran_nexus_tortoiseshell, MITRE te
   T1585. Derived from observed incident reporting; see references.
 references:
 - https://attack.mitre.org/techniques/T1585/
-- https://attack.mitre.org/groups/G0107/
 - https://about.fb.com/news/2021/07/taking-action-against-hackers-in-iran/
 - https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media
 author: WinstonRedGuard -- sigma plugin observed rules

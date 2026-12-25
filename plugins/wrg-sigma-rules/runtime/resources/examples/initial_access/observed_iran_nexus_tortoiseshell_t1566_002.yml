@@ -6,12 +6,11 @@ description: Breach intel signature for actor iran_nexus_tortoiseshell, MITRE te
   T1566.002. Derived from observed incident reporting; see references.
 references:
 - https://attack.mitre.org/techniques/T1566/002/
-- https://attack.mitre.org/groups/G0107/
 - https://about.fb.com/news/2021/07/taking-action-against-hackers-in-iran/
 - https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2021-07-08'
-modified: '2026-12-22'
+modified: '2026-12-25'
 logsource:
   category: email
 detection:

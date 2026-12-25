@@ -50,9 +50,12 @@ automated reading; those tags are removed on the sources that could be read.
 - T1071, script host with repeated web connections: ShadowByt3. The sources
   describe no web-protocol command and control.
 
-### Fixed: wrong source on the Qilin T1555 rule
+### Fixed: wrong ATT&CK pages on eight rules
 
-The rule cited ATT&CK S1133, which is Apostle, unrelated malware. Qilin is S1242.
+- The Qilin T1555 rule cited S1133, which is Apostle, unrelated malware. Qilin is
+  S1242.
+- Seven Tortoiseshell rules cited group G0107, which is Whitefly, another group.
+  The link is gone; the Meta and Proofpoint reports stay.
 
 ### Changed: three technique templates match more forms of the same action
 
