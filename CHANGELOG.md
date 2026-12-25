@@ -49,6 +49,9 @@ automated reading; those tags are removed on the sources that could be read.
   do not mention RDP.
 - T1071, script host with repeated web connections: ShadowByt3. The sources
   describe no web-protocol command and control.
+- T1491, page file written under a web root: Nullsec Nigeria. The post relays a
+  claimed website hack and data leak and does not mention defacement. The rule has
+  a general title now.
 
 ### Fixed: wrong ATT&CK pages on eight rules
 
@@ -56,6 +59,11 @@ automated reading; those tags are removed on the sources that could be read.
   S1242.
 - Seven Tortoiseshell rules cited group G0107, which is Whitefly, another group.
   The link is gone; the Meta and Proofpoint reports stay.
+
+### Fixed: detection notes that said more than their sources
+
+- The Interlock note said its sources describe outdated Java, Flash and Silverlight
+  browsers. The article does not. The unread second source is no longer cited there.
 
 ### Changed: three technique templates match more forms of the same action
 
