@@ -42,6 +42,9 @@ Corpus 294 → 404 rules since 2.1.0, the batches below included.
   fixed version.
 - The coverage resource prints "Rules from a cited source" instead of "Incident
   rules".
+- The four `observed_ai_fingerprint_*` rules no longer carry a scan summary with
+  placeholder paths. Their shared detection note now says which pattern the
+  cited report describes for each of them.
 - Five code review rules look for a general pattern that their reference does not
   describe, so they are templates now. Rule ids are unchanged. Paths are under
   `resources/examples/code_review/`:
