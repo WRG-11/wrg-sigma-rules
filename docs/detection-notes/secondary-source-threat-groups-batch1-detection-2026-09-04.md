@@ -13,7 +13,7 @@ Detection/defense only, no exploit/PoC involved -- these are generic technique d
 associated with named actors via breach-catalog attribution, not actor-specific TTP research.
 -->
 
-# Three Named-Actor Signatures and One Generic Rule: CRPxO's Malvertised Downloads, Coinbase Cartel's Mixer Egress, Dire Wolf's Shadow-Copy Wipe, and a Web-Root Write Rule
+# Three named-actor signatures and one generic rule: CRPxO's malvertised downloads, Coinbase Cartel's mixer egress, Dire Wolf's shadow-copy wipe, and a web-root write rule
 
 Four Sigma rules, three of them attributed to a named threat actor or group, but worth reading with a different expectation than this corpus's CVE-based notes: none of these detect an actor-SPECIFIC exploitation chain the way the vendor-disclosure rules do. Each detects a GENERIC technique (a downloaded-and-executed file, egress to known mixer infrastructure, shadow-copy deletion, web-root file writes); for the first three, the actor attribution comes from a breach-catalog association, not a unique behavioral fingerprint only this actor produces. That distinction matters for how much confidence a hit should carry.
 
@@ -23,9 +23,9 @@ Four Sigma rules, three of them attributed to a named threat actor or group, but
 
 **2. Coinbase Cartel — network egress to known cryptocurrency mixer/exchange infrastructure (T1657).** Coinbase Cartel is documented (Bitdefender, Fortiguard, socradar, Infostealers.com) as an extortion group whose initial access chain runs through infostealer-harvested credentials, with a claimed 100+-company spree. The rule's actual detection logic is a static domain allowlist of known mixer/no-KYC-exchange infrastructure (Tornado Cash, Blender.io, ChipMixer, Wasabi Wallet, and others) — this is the same "known-bad infrastructure" detection shape as this corpus's OFAC-sanctioned-address rules, generalized from a single address to a domain list, and is not specific to Coinbase Cartel's own operations at all; any actor or legitimate researcher reaching the same infrastructure fires identically.
 
-**3. Dire Wolf — Volume Shadow Copy deletion via the standard three tools (T1490).** Dire Wolf is a newer ransomware group (CSOonline reports a Singapore government alert naming it as targeting global tech/manufacturing firms specifically). The detection logic is the textbook `vssadmin`/`wmic`/`wbadmin` shadow-copy-deletion command pattern used by essentially every ransomware family for at least a decade — this is a near-universal ransomware-impact signature, not evidence specific to Dire Wolf. Since 2026-09-30 it is part of a shared rule (`observed_shared_t1490_shadow_copy_or_catalog_deletion.yml`).
+**3. Dire Wolf: Volume Shadow Copy deletion via the standard three tools (T1490).** Dire Wolf is a newer ransomware group (CSOonline reports a Singapore government alert naming it as targeting global tech/manufacturing firms specifically). The detection logic is the textbook `vssadmin`/`wmic`/`wbadmin` shadow-copy-deletion command pattern used by essentially every ransomware family for at least a decade. This is a near-universal ransomware-impact signature, not evidence specific to Dire Wolf. Since 2026-09-30 it is part of a shared rule (`observed_shared_t1490_shadow_copy_or_catalog_deletion.yml`).
 
-**4. Web-root file writes outside the legitimate webserver process (T1491, defacement).** This rule's SOLE incident source is a single X.com/Twitter post from a dark-web-monitoring account — the weakest sourcing basis of the four rules in this note. The detection logic (a write to a common web-root path ending in a server-executable extension, excluding writes attributed to the webserver process itself) is a reasonable generic defacement-detection pattern, but the post reports a claimed website hack and data leak by Nullsec Nigeria and does not mention defacement. The rule therefore carries no actor tag.
+**4. Web-root file writes outside the legitimate webserver process (T1491, defacement).** This rule's SOLE incident source is a single X.com/Twitter post from a dark-web-monitoring account, the weakest sourcing basis of the four rules in this note. The detection logic (a write to a common web-root path ending in a server-executable extension, excluding writes attributed to the webserver process itself) is a reasonable generic defacement-detection pattern, but the post reports a claimed website hack and data leak by Nullsec Nigeria and does not mention defacement. The rule therefore carries no actor tag.
 
 ## The detection signals
 
@@ -36,7 +36,7 @@ Four Sigma rules, three of them attributed to a named threat actor or group, but
 
 ## Known limitations (per rule — read together, they share one root cause)
 
-All four rules share the same structural limitation: **the detection pattern is generic, the attribution is not.** A hit on any of these rules is evidence that the GENERIC technique occurred — it is not, by itself, evidence that CRPxO/Coinbase Cartel/Dire Wolf specifically is responsible. Dozens of unrelated actors (and, in #3's case, essentially every modern ransomware family) produce the identical observable pattern. Treat a hit as "this generic technique fired," and use the corpus's own actor tagging as a hypothesis to investigate, not a conclusion the rule itself proves.
+All four rules share the same structural limitation: **the detection pattern is generic, the attribution is not.** A hit on any of these rules is evidence that the GENERIC technique occurred. It is not, by itself, evidence that CRPxO/Coinbase Cartel/Dire Wolf specifically is responsible. Dozens of unrelated actors (and, in #3's case, essentially every modern ransomware family) produce the identical observable pattern. Treat a hit as "this generic technique fired," and use the corpus's own actor tagging as a hypothesis to investigate, not a conclusion the rule itself proves.
 
 **#1** cannot distinguish a legitimate downloaded-and-run installer (a real IT-sanctioned package, a user's own software purchase) from a malicious one — the false-positive rate on this pattern alone, without file-hash/reputation enrichment, is expected to be high in any environment where users routinely install software.
 
@@ -44,15 +44,15 @@ All four rules share the same structural limitation: **the detection pattern is 
 
 **#3** is a well-known, heavily-documented pattern; legitimate backup/DR software and IT admins performing scheduled shadow-copy cleanup are a real and common source of noise. Correlate with other impact-stage indicators (mass file rename/encryption, ransom-note drops) before escalating on this alone.
 
-**#4** rests on a single social-media post as its entire evidentiary basis — this is the weakest-sourced rule in this batch. A hit does not point to any actor; the detection logic is generic.
+**#4** rests on a single social-media post as its entire evidentiary basis. This is the weakest-sourced rule in this batch. A hit does not point to any actor; the detection logic is generic.
 
 ## What to do with a hit
 
-1. Do not treat actor attribution from the first three rules as confirmed — each detects a generic technique associated with a named group via secondary reporting, not a unique fingerprint.
+1. Do not treat actor attribution from the first three rules as confirmed: each detects a generic technique associated with a named group via secondary reporting, not a unique fingerprint.
 2. **#1**: enrich with file hash/reputation before escalating; a bare "downloaded file executed by browser" hit is expected background noise in most environments.
 3. **#2**: cross-check the destination against your own compliance/research-tooling inventory before treating as an incident.
 4. **#3**: correlate with other ransomware-impact-stage signals; do not escalate on shadow-copy deletion alone without corroborating activity.
-5. **#4**: given the single-source basis, treat a hit primarily as "unexpected web-root write outside the webserver process" — a real signal worth investigating on its own technical merits.
+5. **#4**: given the single-source basis, treat a hit primarily as "unexpected web-root write outside the webserver process", a real signal worth investigating on its own technical merits.
 6. Deploy all four detection rules against the log sources each requires; expect a higher baseline false-positive rate than this corpus's CVE-based rules, since none of these key on a vendor-confirmed, patch-verifiable indicator.
 
 ---

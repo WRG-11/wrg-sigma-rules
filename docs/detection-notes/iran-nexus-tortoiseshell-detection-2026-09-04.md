@@ -81,4 +81,4 @@ All seven rules are dated 2021-07-08 (the disclosure date). The four non-correla
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of a documented Iran-nexus espionage campaign. References: [Meta: Taking Action Against Hackers in Iran (2021-07-08)](https://about.fb.com/news/2021/07/taking-action-against-hackers-in-iran/), [Proofpoint: I Knew You Were Trouble — TA456 Targets Defense Contractor with Alluring Social Media Persona](https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media).*
+*Detection content from WinstonRedGuard (WRG-11). Defensive detection of a documented Iran-nexus espionage campaign. References: [Meta: Taking Action Against Hackers in Iran (2021-07-08)](https://about.fb.com/news/2021/07/taking-action-against-hackers-in-iran/), [Proofpoint: I Knew You Were Trouble: TA456 Targets Defense Contractor with Alluring Social Media Persona](https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media).*
