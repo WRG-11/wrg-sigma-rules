@@ -28,6 +28,20 @@ Corpus 294 → 404 rules since 2.1.0, the batches below included.
   the technique.
 - Three more command-and-control domains in the keyv npm worm DNS rule.
 
+### Removed: actor tags that their sources do not support
+
+The sources cited for these tags do not describe the technique for that actor, so
+the tags and their references are gone. No rule was removed and no detection logic
+changed.
+
+- T1567, repeated connections to one file-sharing host: Barracuda, Blackwater,
+  Emperador, Genesis, KryBit, MS13-089, Panzer and WorldLeaks. The sources report
+  stolen data or a leak-site listing, not an upload to a web service.
+- T1486, burst of file writes with ransomware extensions: Panzer. The sources
+  repeat a leak-site listing and do not mention encrypted files.
+- T1490, shadow copy or backup catalog deletion: Stormous. The rule cited a
+  search page, which describes no technique.
+
 ### Changed: three technique templates match more forms of the same action
 
 - `template_t1090_netsh_portproxy_configuration` also matches the short form

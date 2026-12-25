@@ -1,5 +1,5 @@
 <!--
-Companion detection note for ONE shared Sigma rule that carries seven actor tags:
+Companion detection note for ONE shared Sigma rule, merged from seven single-actor rules:
 - resources/examples/impact/observed_shared_t1486_ransom_extension_write_burst.yml (shared rule; merged 2026-09-30 from single-actor files)
 Until 2026-09-30 the same logic lived in seven single-actor files (observed_blackwater_t1486,
 observed_crpxo_t1486, observed_genesis_t1486, observed_global_secret_group_t1486,
@@ -24,12 +24,15 @@ Same pattern as the T1567 exfil-host note: this corpus used to ship this signatu
 
 Only the actor name, `date`/`references`, and `level` (ranged `informational` through `high`) varied — same shape as the T1567 note: severity reflected each actor's own documented track record, not this detection's strength. The shared rule keeps every actor's references and the highest member level (`high`).
 
+## Actor tag removed on 2026-12-25
+
+The shared rule no longer carries the Panzer tag. Both cited sources repeat a leak-site listing and do not say that files were encrypted. The counts and actor names elsewhere in this note describe the merge of 2026-09-30.
+
 ## Per-actor attribution
 
-- **Genesis** — same actor as this note's T1567 sibling; 9 claimed breaches, 2 observed incidents in this corpus.
+- **Genesis** — 9 claimed breaches, 2 observed incidents in this corpus.
 - **Global Secret Group** — Macofin Hellas S.A. breach (2026-08).
 - **LockBit** — the corpus's oldest entry in this cluster (dated 2023-02-23, predating the templated authoring of the other files), citing the **Royal Mail** breach (BBC, BleepingComputer) and MITRE's own LockBit software profile (S1202). Its extension list covered OTHER actors' extensions too (`.alphv`, `.akira`, `.clop` alongside `.lockbit`) — the rule never fired only on LockBit's own extension, it fires on any of the eight.
-- **Panzer** — Minor Food Group breach (2026-08).
 - **Securotrop** — Structural Component Systems breach; sourced partly from a direct interview with the group (suspectfile.com).
 - **Blackwater** (added 2026-09-04) — Shenzhen Gongjin Electronics breach (2026-04), via galaxywarden.com + SOCRadar + ransomware.live.
 - **CRPxO** (added 2026-09-04) — Hyundai Turkey breach claim, via SOCRadar + cyberpress.org + SC Media (notable for an "OnlyFans lure" social-engineering angle reported alongside the ransomware campaign) + ransomware.live.

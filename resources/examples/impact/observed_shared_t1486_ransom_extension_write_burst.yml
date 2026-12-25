@@ -49,11 +49,11 @@ tags:
 title: Burst of File Writes with Ransomware Extensions
 id: 16a5ebac-7159-5d15-bfe6-a4eb736ac53b
 status: test
-description: 'Shared detection for 16 actors with an observed T1486 incident: akira, anubis_ransomware, blackwater, crpxo, dragonforce, genesis, global_secret_group,
-  inc_ransom, lockbit, medusa, panzer, play, qilin, safepay,
-  securotrop, thegentlemen.   The logic is a generic pattern, not the documented tradecraft of these actors, so a hit
-  does not say which actor, if any, is responsible. Merged on 2026-09-30 from 7 single-actor
-  rules with identical logic (their ids are listed under related).'
+description: 'Shared detection for 15 actors with an observed T1486 incident: akira, anubis_ransomware,
+  blackwater, crpxo, dragonforce, genesis, global_secret_group, inc_ransom, lockbit, medusa, play,
+  qilin, safepay, securotrop, thegentlemen. The logic is a generic pattern, not the documented tradecraft
+  of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30
+  from 7 single-actor rules with identical logic (their ids are listed under related).'
 references:
 - https://attack.mitre.org/techniques/T1486/
 - https://www.galaxywarden.com/blog/breach/shenzhen-gongjin-electronics-blackwater-2026-04
@@ -72,8 +72,6 @@ references:
 - https://attack.mitre.org/software/S1202/
 - https://techcrunch.com/2023/02/07/lockbit-ransomware-royal-mail/
 - https://www.bleepingcomputer.com/news/security/royal-mail-cyberattack-linked-to-lockbit-ransomware-operation/
-- https://www.ransomlook.io/group/panzer
-- https://www.hookphish.com/blog/ransomware-group-panzer-hits-the-minor-food-group/
 - https://www.suspectfile.com/a-young-ransomware-group-an-ancient-risk-securotrop-the-interview/
 - https://www.hookphish.com/blog/ransomware-group-securotrop-hits-structural-component-systems/
 - https://www.ransomware.live/group/securotrop
@@ -128,7 +126,6 @@ tags:
 - wrg.observed.actor.inc_ransom
 - wrg.observed.actor.lockbit
 - wrg.observed.actor.medusa
-- wrg.observed.actor.panzer
 - wrg.observed.actor.play
 - wrg.observed.actor.qilin
 - wrg.observed.actor.safepay
