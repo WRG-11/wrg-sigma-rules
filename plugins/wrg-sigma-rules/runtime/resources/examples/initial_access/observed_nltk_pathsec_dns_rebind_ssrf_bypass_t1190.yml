@@ -3,7 +3,7 @@ name: nltk_rebind_python_process_base
 id: a398628a-116c-5e54-898d-2f877d4b3c8a
 status: experimental
 description: Base event match for the NLTK correlation below; not an alert on its own.
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
 logsource:
   category: process_creation
@@ -27,7 +27,7 @@ name: nltk_rebind_internal_connection_base
 id: 35bce866-765f-5625-a90f-ea68aafec79f
 status: experimental
 description: Base event match for the NLTK correlation below; not an alert on its own.
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
 logsource:
   category: network_connection
@@ -86,7 +86,7 @@ description: |
 references:
 - https://github.com/nltk/nltk/security/advisories/GHSA-qvv7-cg9c-w4x3
 - https://attack.mitre.org/techniques/T1190/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
 modified: '2026-12-22'
 correlation:

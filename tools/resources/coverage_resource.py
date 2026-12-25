@@ -158,7 +158,7 @@ def coverage_matrix_body() -> str:
     template = sum(t["template"] for t in tactics.values())
     other = sum(t["other"] for t in tactics.values())
     lines.append(f"- Rules: {data['total_rules']}")
-    lines.append(f"- Incident rules (observed_*): {observed}")
+    lines.append(f"- Rules from a cited source (observed_*): {observed}")
     lines.append(f"- Pattern rules (template_*): {template}")
     if other:
         lines.append(f"- Unprefixed rules: {other}")

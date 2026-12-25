@@ -35,7 +35,7 @@ references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-8x5v-cpv7-8jjp
 - https://github.com/open-webui/open-webui/commit/1717b493d83c86afa82aa8bc50139250852dd2f3
 - https://attack.mitre.org/techniques/T1190/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
 modified: '2026-12-22'
 logsource:

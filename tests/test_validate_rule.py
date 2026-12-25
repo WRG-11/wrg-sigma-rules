@@ -599,7 +599,7 @@ def test_none_expected_with_a_reason_is_a_scenario_not_a_placeholder() -> None:
     when that stops being true, which is the opposite of an unfilled block.
 
     The regex used to match `none` greedily to end-of-line, so this entry --
-    taken verbatim from observed_ai_fingerprint_hallucinated_import -- was
+    taken verbatim from template_ai_fingerprint_hallucinated_import -- was
     reported as a placeholder while being one of the more specific
     falsepositives entries in the corpus.
     """

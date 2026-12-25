@@ -41,7 +41,7 @@ description: |
 references:
 - https://github.com/microsoft/apm/security/advisories/GHSA-q5pp-gvjg-h7v4
 - https://attack.mitre.org/techniques/T1195/002/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
 modified: '2026-12-25'
 logsource:

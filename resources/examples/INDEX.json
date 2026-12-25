@@ -4,15 +4,15 @@
   "total_rules": 354,
   "categories": {
     "code_review": [
-      "code_review/observed_ai_fingerprint_ai_prose.yml",
-      "code_review/observed_ai_fingerprint_ai_provenance.yml",
       "code_review/observed_ai_fingerprint_ansi_color_class.yml",
       "code_review/observed_ai_fingerprint_decoy_block.yml",
       "code_review/observed_ai_fingerprint_docstring_density.yml",
       "code_review/observed_ai_fingerprint_hallucinated_cvss.yml",
-      "code_review/observed_ai_fingerprint_hallucinated_import.yml",
-      "code_review/observed_ai_fingerprint_prompt_artifacts.yml",
-      "code_review/observed_ai_fingerprint_unicode_watermark.yml"
+      "code_review/template_ai_fingerprint_ai_prose.yml",
+      "code_review/template_ai_fingerprint_ai_provenance.yml",
+      "code_review/template_ai_fingerprint_hallucinated_import.yml",
+      "code_review/template_ai_fingerprint_prompt_artifacts.yml",
+      "code_review/template_ai_fingerprint_unicode_watermark.yml"
     ],
     "collection": [
       "collection/observed_diffusers_weight_map_path_traversal_t1005.yml",
@@ -455,15 +455,15 @@
       "initial_access/template_t1078_004_aws_root_console_login_without_mfa.yml"
     ],
     "code_review": [
-      "code_review/observed_ai_fingerprint_ai_prose.yml",
-      "code_review/observed_ai_fingerprint_ai_provenance.yml",
       "code_review/observed_ai_fingerprint_ansi_color_class.yml",
       "code_review/observed_ai_fingerprint_decoy_block.yml",
       "code_review/observed_ai_fingerprint_docstring_density.yml",
       "code_review/observed_ai_fingerprint_hallucinated_cvss.yml",
-      "code_review/observed_ai_fingerprint_hallucinated_import.yml",
-      "code_review/observed_ai_fingerprint_prompt_artifacts.yml",
-      "code_review/observed_ai_fingerprint_unicode_watermark.yml"
+      "code_review/template_ai_fingerprint_ai_prose.yml",
+      "code_review/template_ai_fingerprint_ai_provenance.yml",
+      "code_review/template_ai_fingerprint_hallucinated_import.yml",
+      "code_review/template_ai_fingerprint_prompt_artifacts.yml",
+      "code_review/template_ai_fingerprint_unicode_watermark.yml"
     ],
     "create_remote_thread": [
       "stealth/template_t1055_user_writable_process_injection_lsass.yml"
@@ -1181,15 +1181,15 @@
       "stealth/template_t1684_001_impersonation_persona_generation_tooling_on_host.yml"
     ],
     "wrg_ai_fingerprint": [
-      "code_review/observed_ai_fingerprint_ai_prose.yml",
-      "code_review/observed_ai_fingerprint_ai_provenance.yml",
       "code_review/observed_ai_fingerprint_ansi_color_class.yml",
       "code_review/observed_ai_fingerprint_decoy_block.yml",
       "code_review/observed_ai_fingerprint_docstring_density.yml",
       "code_review/observed_ai_fingerprint_hallucinated_cvss.yml",
-      "code_review/observed_ai_fingerprint_hallucinated_import.yml",
-      "code_review/observed_ai_fingerprint_prompt_artifacts.yml",
-      "code_review/observed_ai_fingerprint_unicode_watermark.yml"
+      "code_review/template_ai_fingerprint_ai_prose.yml",
+      "code_review/template_ai_fingerprint_ai_provenance.yml",
+      "code_review/template_ai_fingerprint_hallucinated_import.yml",
+      "code_review/template_ai_fingerprint_prompt_artifacts.yml",
+      "code_review/template_ai_fingerprint_unicode_watermark.yml"
     ],
     "zeek": [
       "exfiltration/observed_socks5_null_byte_egress_t1041.yml",

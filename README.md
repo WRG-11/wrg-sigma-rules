@@ -97,8 +97,10 @@ Enterprise tactic (v19 names) plus `code_review` for source-code review rules. E
 is one of two kinds:
 
 - `template_*`: a canonical detection shape to adapt to your own environment.
-- `observed_*`: derived from a specific, cited incident. `CONTRIBUTING.md` sets
-  the bar these must clear.
+- `observed_*`: derived from a specific, cited source: an incident or campaign
+  report, or a published vulnerability advisory. A rule based on an advisory does
+  not mean the flaw was seen exploited; its description says which one it is.
+  `CONTRIBUTING.md` sets the bar these must clear.
 
 [`resources/examples/INDEX.json`](resources/examples/INDEX.json) enumerates every
 rule, and the `wrg-sigma://coverage/mitre-attack-matrix` resource computes the
@@ -131,7 +133,7 @@ starting point to bind to your own logsource and tune; each rule's
 
 ## Quality and testing
 
-- <!-- METRIC:test_module_count -->45<!-- /METRIC:test_module_count --> Python test
+- <!-- METRIC:test_module_count -->46<!-- /METRIC:test_module_count --> Python test
   modules cover rule validation and tool-integration smoke tests.
 - pySigma 2.x compatibility is verified against the Splunk, Elasticsearch and
   OpenSearch backend packages.

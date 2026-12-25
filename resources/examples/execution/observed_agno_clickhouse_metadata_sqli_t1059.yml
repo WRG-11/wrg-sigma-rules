@@ -36,7 +36,7 @@ references:
 - https://github.com/agno-agi/agno/pull/7883
 - https://www.vulncheck.com/advisories/agno-sql-injection-via-clickhouse-delete-by-metadata
 - https://attack.mitre.org/techniques/T1059/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
 modified: '2026-12-22'
 logsource:

@@ -29,7 +29,7 @@ references:
 - https://github.com/vllm-project/vllm/commit/470229c37efaf69c86e8bc97482b0b1ff7551c65
 - https://github.com/vllm-project/vllm/pull/45252
 - https://attack.mitre.org/techniques/T1499/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
 modified: '2026-12-25'
 logsource:

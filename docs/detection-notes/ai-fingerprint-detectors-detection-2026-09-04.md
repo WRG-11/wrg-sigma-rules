@@ -4,15 +4,15 @@ note in this corpus's docs/detection-notes/. These are not vendor-disclosed CVE 
 Sigma-rule form of WRG's own AI-fingerprint detectors (a code-review tool identifying AI-generated
 content, maintained upstream and published here as Sigma). No GHSA/CVE exists for any of
 these -- there is no vulnerability being detected, only a behavioral/stylistic signature.
-- resources/examples/code_review/observed_ai_fingerprint_ai_prose.yml
-- resources/examples/code_review/observed_ai_fingerprint_ai_provenance.yml
+- resources/examples/code_review/template_ai_fingerprint_ai_prose.yml
+- resources/examples/code_review/template_ai_fingerprint_ai_provenance.yml
 - resources/examples/code_review/observed_ai_fingerprint_ansi_color_class.yml
 - resources/examples/code_review/observed_ai_fingerprint_decoy_block.yml
 - resources/examples/code_review/observed_ai_fingerprint_docstring_density.yml
 - resources/examples/code_review/observed_ai_fingerprint_hallucinated_cvss.yml
-- resources/examples/code_review/observed_ai_fingerprint_hallucinated_import.yml
-- resources/examples/code_review/observed_ai_fingerprint_prompt_artifacts.yml
-- resources/examples/code_review/observed_ai_fingerprint_unicode_watermark.yml
+- resources/examples/code_review/template_ai_fingerprint_hallucinated_import.yml
+- resources/examples/code_review/template_ai_fingerprint_prompt_artifacts.yml
+- resources/examples/code_review/template_ai_fingerprint_unicode_watermark.yml
 Source: https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
 (background context for the WHY -- AI-assisted vulnerability research and exploitation -- not a
 per-rule citation; each detector's actual evidence comes from WRG's own fingerprinting methodology).

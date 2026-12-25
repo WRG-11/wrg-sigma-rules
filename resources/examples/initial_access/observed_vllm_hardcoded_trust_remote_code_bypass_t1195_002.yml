@@ -33,7 +33,7 @@ description: |
 references:
 - https://huntr.com/bounties/97f706f7-a852-49b2-a4eb-76811e611daf
 - https://attack.mitre.org/techniques/T1195/002/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
 modified: '2026-12-25'
 logsource:
