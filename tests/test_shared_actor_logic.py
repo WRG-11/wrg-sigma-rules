@@ -12,6 +12,9 @@ tag and list the merged ids under `related`.
 A new actor seen matching an existing rule's logic is added to that rule
 (tag + references); a second file with the same logic fails here, including
 one that only rewrites the threshold.
+
+A rule written for several actors from the start replaced nothing: it is named
+in `WRITTEN_AS_SHARED` and has no `related` entry.
 """
 from __future__ import annotations
 
@@ -32,6 +35,12 @@ from duplicate_rule_check import (  # noqa: E402
 
 EXAMPLES = ROOT / "resources" / "examples"
 ACTOR = "wrg.observed.actor."
+WRITTEN_AS_SHARED = frozenset(
+    {
+        "observed_shared_t1219_quick_assist_started.yml",
+        "observed_shared_t1490_boot_failures_ignored.yml",
+    }
+)
 
 
 def _gte_form(docs: list[dict]) -> list[dict]:
@@ -95,9 +104,16 @@ def test_shared_rules_name_every_actor_they_tag() -> None:
             assert actor in alert["description"], (path.name, actor)
 
 
+def test_every_rule_written_as_shared_exists() -> None:
+    assert sorted(WRITTEN_AS_SHARED - {path.name for path in _shared_rules()}) == []
+
+
 def test_shared_rules_relate_to_the_ids_they_replaced() -> None:
     for path in _shared_rules():
         for doc in _docs(path):
+            if path.name in WRITTEN_AS_SHARED:
+                assert "related" not in doc, (path.name, doc["title"])
+                continue
             related = doc.get("related") or []
             assert related, (path.name, doc["title"])
             assert {entry["type"] for entry in related} == {"merged"}, path.name
