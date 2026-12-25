@@ -253,6 +253,9 @@ before upgrading.
   share the same logic.
 - The coverage floor is 92% (was 85%).
 - CONTRIBUTING says that victim organisations are not named.
+- `scripts/sample_match_gate.py` applies the time window to `event_count` and
+  `value_count` samples whose events have timestamps. Events spread beyond
+  `timespan` used to count as one burst.
 
 ## [2.1.0] - 2026-09-30
 
