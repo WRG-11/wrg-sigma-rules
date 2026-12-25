@@ -8,6 +8,7 @@ references:
 - https://attack.mitre.org/techniques/T1485/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-25'
 logsource:
   category: process_creation
   product: windows
@@ -16,6 +17,9 @@ detection:
     Image|endswith:
     - \sdelete.exe
     - \sdelete64.exe
+  selection_free_space_wipe:
+    Image|endswith: \cipher.exe
+    CommandLine|contains: '/w:'
   selection_mass_delete_command:
     CommandLine|contains:
     - del /f /s /q
@@ -26,6 +30,7 @@ falsepositives:
 - sdelete used for decommissioning and compliance-driven media sanitisation, which is what the Sysinternals tool exists for
 - del /f /s /q in build clean-up scripts, CI workspace resets and uninstall routines
 - Disk-preparation and reimaging workflows, where a format command is the expected step rather than the incident
+- cipher /w run by an administrator before a disk is handed over
 level: medium
 tags:
 - attack.t1485

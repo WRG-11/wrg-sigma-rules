@@ -8,6 +8,7 @@ references:
   - https://attack.mitre.org/techniques/T1090/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-09-17'
+modified: '2026-12-25'
 logsource:
   category: process_creation
   product: windows
@@ -16,7 +17,7 @@ detection:
     Image|endswith: '\netsh.exe'
   selection_portproxy_add:
     CommandLine|contains|all:
-      - interface portproxy
+      - portproxy
       - ' add '
   condition: selection_netsh and selection_portproxy_add
 falsepositives:

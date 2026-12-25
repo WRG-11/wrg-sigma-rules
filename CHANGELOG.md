@@ -28,6 +28,17 @@ Corpus 294 → 404 rules since 2.1.0, the batches below included.
   the technique.
 - Three more command-and-control domains in the keyv npm worm DNS rule.
 
+### Changed: three technique templates match more forms of the same action
+
+- `template_t1090_netsh_portproxy_configuration` also matches the short form
+  `netsh int portproxy add`.
+- `template_t1485_data_destruction_secure_wipe_tooling_mass_deletion` also matches
+  `cipher /w:`, which overwrites deleted data in free disk space.
+- `template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete` also matches
+  `reg add` turning System Restore off by policy, in any letter case and with the
+  value before or after its name.
+- Each has matching and non-matching sample events; two of them had none.
+
 ### Changed: what `observed_*` means
 
 - `observed_*` now means "derived from a specific, cited source": an incident or

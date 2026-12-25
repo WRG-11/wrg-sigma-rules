@@ -36,8 +36,6 @@
     "resources/examples/impact/observed_flowise_chatflow_delete_resource_type_confusion_t1485.yml",
     "resources/examples/impact/observed_flowise_files_endpoint_missing_permission_check_t1485.yml",
     "resources/examples/impact/observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001.yml",
-    "resources/examples/impact/template_t1485_data_destruction_secure_wipe_tooling_mass_deletion.yml",
-    "resources/examples/impact/template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete.yml",
     "resources/examples/impact/template_t1491_defacement_web_root_content_modification.yml",
     "resources/examples/impact/template_t1565_mcp_db_sql_readonly_write_bypass.yml",
     "resources/examples/impact/template_t1657_financial_theft_extortion_crypto_mixer_payout.yml",
