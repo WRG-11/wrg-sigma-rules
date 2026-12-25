@@ -15,8 +15,6 @@ detection:
   selection_anomalous_account_creation_burst:
     EventID:
     - 4720
-    - 4722
-    - 4738
   condition: selection_anomalous_account_creation_burst
 level: informational
 tags:
@@ -35,6 +33,7 @@ references:
 - https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2021-07-08'
+modified: '2026-12-25'
 correlation:
   type: event_count
   rules:

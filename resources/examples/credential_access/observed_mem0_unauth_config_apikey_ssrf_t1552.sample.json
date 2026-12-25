@@ -13,5 +13,29 @@
       "cs-method": "GET",
       "cs(Authorization)": "Bearer sk-live-abc123"
     }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "cs-method": "GET",
+      "cs-uri-stem": "/api/v1/config/",
+      "cs(Authorization)": "-"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "cs-method": "PUT",
+      "cs-uri-stem": "/api/v1/config/mem0/llm",
+      "cs-body": "{\\x22provider\\x22:\\x22ollama\\x22,\\x22config\\x22:{\\x22ollama_base_url\\x22:\\x22http://10.0.0.5:11434\\x22}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-method": "PUT",
+      "cs-uri-stem": "/api/v1/config/mem0/llm",
+      "cs-body": "{\"provider\":\"ollama\",\"config\":{\"ollama_base_url\":\"https://ollama.example.com\"}}"
+    }
   }
 ]

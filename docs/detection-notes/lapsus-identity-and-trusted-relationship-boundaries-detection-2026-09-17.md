@@ -28,11 +28,12 @@ source. An earlier T1556 version counted permission changes on objects named
 "MFA", which a prompt burst does not produce.
 
 **`observed_lapsus_t1199.yml`** matches a successful Kerberos Windows logon
-(4624, type 3 or 10) except a workstation beginning `INT-`. This is a generic
+(4624, type 3 or 10) except one by a computer account with a source address. This is a generic
 remote-logon heuristic. The source documents supplier and partner access as one
 possible route, but it does not show that the resulting sign-in is Kerberos,
 appears as this Windows event, or can be distinguished from ordinary employee
-and vendor access using the supplied `INT-` filter.
+and vendor access. Its level is `low`: add your partner accounts or addresses
+before alerting on it.
 
 ## What the source supports — and what it does not
 

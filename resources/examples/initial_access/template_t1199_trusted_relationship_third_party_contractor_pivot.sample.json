@@ -1,0 +1,44 @@
+[
+  {
+    "expect_match": true,
+    "event": {
+      "EventID": 4624,
+      "LogonType": 3,
+      "AuthenticationPackageName": "Kerberos"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {}
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "EventID": 4624,
+      "LogonType": 3,
+      "AuthenticationPackageName": "Kerberos",
+      "TargetUserName": "partner_admin",
+      "IpAddress": "192.0.2.7"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "EventID": 4624,
+      "LogonType": 3,
+      "AuthenticationPackageName": "Kerberos",
+      "TargetUserName": "WS01$",
+      "IpAddress": "192.0.2.7"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "EventID": 4624,
+      "LogonType": 3,
+      "AuthenticationPackageName": "Kerberos",
+      "TargetUserName": "svc_sync$",
+      "IpAddress": "-"
+    }
+  }
+]

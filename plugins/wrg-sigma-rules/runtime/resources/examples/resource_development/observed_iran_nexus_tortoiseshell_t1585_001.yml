@@ -7,8 +7,10 @@ description: Base event match for Breach intel signature for actor iran_nexus_to
   MITRE technique T1585.001. Derived from observed incident reporting (see references); the correlation document carries the alert threshold.
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2021-07-08'
+modified: '2026-12-24'
 logsource:
   category: proxy
+  definition: "Needs a proxy log that records c-useragent; without it the tool filter never applies and approved tools match."
 detection:
   selection_social_media_signup:
     cs-host|contains:

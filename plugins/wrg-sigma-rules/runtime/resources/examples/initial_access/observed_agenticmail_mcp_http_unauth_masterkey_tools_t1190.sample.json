@@ -1,4 +1,25 @@
 [
-  {"expect_match": true, "event": {"cs-uri-stem": "/mcp", "cs-body": "tool=delete_agent"}},
-  {"expect_match": false, "event": {"cs-uri-stem": "/mcp", "cs(Authorization)": "Bearer op-token", "cs-body": "tool=delete_agent"}}
+  {
+    "expect_match": true,
+    "event": {
+      "cs-uri-stem": "/mcp",
+      "cs-body": "tool=delete_agent"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-uri-stem": "/mcp",
+      "cs(Authorization)": "Bearer op-token",
+      "cs-body": "tool=delete_agent"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "cs-uri-stem": "/mcp",
+      "cs(Authorization)": "-",
+      "cs-body": "{\\x22jsonrpc\\x22:\\x222.0\\x22,\\x22id\\x22:1,\\x22method\\x22:\\x22tools/call\\x22,\\x22params\\x22:{\\x22name\\x22:\\x22delete_agent\\x22,\\x22arguments\\x22:{}}}"
+    }
+  }
 ]

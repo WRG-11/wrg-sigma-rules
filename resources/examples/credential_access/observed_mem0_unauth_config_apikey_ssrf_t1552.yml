@@ -46,25 +46,33 @@ references:
 - https://attack.mitre.org/techniques/T1552/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-24'
 logsource:
   category: webserver
-  definition: 'Needs a web server or reverse proxy log that records cs(Authorization) and cs-body; the standard Sigma webserver fields do not include them.'
+  definition: 'Needs a web server or reverse proxy log that records cs(Authorization) and cs-body; the standard Sigma webserver fields do not include them. Do not use this rule if the header is not logged: every request to the config path would match. Log only whether the header was sent, not its value.'
 detection:
   selection_config_disclosure:
     cs-uri-stem: /api/v1/config/
     cs-method: GET
-    cs(Authorization): null
-  selection_ssrf_via_ollama_url:
+    # nginx writes '-' for a header that was not sent.
+    cs(Authorization):
+    - null
+    - '-'
+  selection_ssrf_request:
     cs-uri-stem: /api/v1/config/mem0/llm
     cs-method: PUT
+  selection_ssrf_metadata:
+    cs-body|contains: 169.254.169.254
+  selection_ssrf_ollama_url:
+    # Apart from the address: a log may write the quotes between them as \x22.
+    cs-body|contains: ollama_base_url
+  selection_ssrf_internal_address:
     cs-body|contains:
-    - 169.254.169.254
-    - 'ollama_base_url":"http://127.'
-    - 'ollama_base_url":"http://10.'
-    - 'ollama_base_url":"http://192.168.'
-    - 'ollama_base_url":"http://169.254.'
-  condition: selection_config_disclosure or selection_ssrf_via_ollama_url
+    - 'http://127.'
+    - 'http://10.'
+    - 'http://192.168.'
+    - 'http://169.254.'
+  condition: selection_config_disclosure or (selection_ssrf_request and (selection_ssrf_metadata or (selection_ssrf_ollama_url and selection_ssrf_internal_address)))
 falsepositives:
 - 'There is no patched-version negative case for this rule -- the
   vulnerable OpenMemory component was discontinued (WONTFIX-by-

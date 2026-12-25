@@ -1,7 +1,7 @@
 title: PowerShell with an Encoded Command or Long Base64 Blob
 id: c63c068e-58f0-5920-b556-acd1b4bb4563
 status: test
-description: 'Shared detection for 2 actors with an observed T1027 incident: alphv, apt45. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-12-22 from 2 rules with identical logic (their ids are listed under related).'
+description: 'Shared detection for 2 actors with an observed T1027 incident: alphv, apt45. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-12-22 from 2 rules with identical logic (their ids are listed under related). A long base64 value is checked only for the listed script and decoding programs, so a renamed copy of one is missed.'
 references:
 - https://attack.mitre.org/techniques/T1027/
 - https://attack.mitre.org/software/S1068/
@@ -11,7 +11,7 @@ references:
 - https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2023-09-10'
-modified: '2026-12-23'
+modified: '2026-12-25'
 related:
 - id: c4ec65bc-6e83-589a-932e-8180abb3f7e8
   type: merged
@@ -29,7 +29,20 @@ detection:
     - ' -enc '
     - ' -EncodedCommand '
     - ' -e '
+  # Browsers and updaters pass long tokens to themselves, so only programs that
+  # run scripts or decode data are checked. A renamed copy of one is missed.
   selection_long_base64_blob:
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+    - \cmd.exe
+    - \wscript.exe
+    - \cscript.exe
+    - \mshta.exe
+    - \certutil.exe
+    - \rundll32.exe
+    - \regsvr32.exe
+    - \python.exe
     CommandLine|re: '[A-Za-z0-9+/]{200,}={0,2}'
   # FP-fix: legit SCCM / installer / management-context PowerShell uses
   # the `-NoProfile -EncodedCommand <short payload>` combination for
@@ -44,7 +57,7 @@ detection:
     CommandLine|contains: ' -NoProfile -EncodedCommand '
   condition: (selection_encoded_powershell or selection_long_base64_blob) and not filter_legit_sccm_installer_encoded_ps
 falsepositives:
-- Chromium-based applications and software updaters, which pass long base64 values in their own arguments
+- Deployment tools that start PowerShell or cmd.exe with a long base64 argument
 - Commercial installers and licensing wrappers that ship packed or obfuscated payloads
 level: high
 tags:

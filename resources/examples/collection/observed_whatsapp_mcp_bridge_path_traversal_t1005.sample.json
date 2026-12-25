@@ -1,5 +1,42 @@
 [
-  {"expect_match": true, "event": {"cs-method": "POST", "cs-uri-stem": "/api/send", "cs-body": "{\"recipient\":\"1@s.whatsapp.net\",\"media_path\":\"/Users/victim/.ssh/id_rsa\"}"}},
-  {"expect_match": false, "event": {"cs-method": "POST", "cs-uri-stem": "/api/send", "cs-body": "{\"recipient\":\"1@s.whatsapp.net\",\"media_path\":\"photo.jpg\"}"}},
-  {"expect_match": false, "event": {"cs-method": "POST", "cs-uri-stem": "/api/send", "cs-body": "{\"recipient\":\"1@s.whatsapp.net\",\"message\":\"see /etc/hosts\"}"}}
+  {
+    "expect_match": true,
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/send",
+      "cs-body": "{\"recipient\":\"1@s.whatsapp.net\",\"media_path\":\"/Users/victim/.ssh/id_rsa\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/send",
+      "cs-body": "{\"recipient\":\"1@s.whatsapp.net\",\"media_path\":\"photo.jpg\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/send",
+      "cs-body": "{\"recipient\":\"1@s.whatsapp.net\",\"message\":\"see /etc/hosts\"}"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/send",
+      "cs-body": "{\\x22recipient\\x22:\\x221@s.whatsapp.net\\x22,\\x22media_path\\x22:\\x22/Users/victim/.ssh/id_rsa\\x22}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/send",
+      "cs-body": "{\\x22recipient\\x22:\\x221@s.whatsapp.net\\x22,\\x22media_path\\x22:\\x22photo.jpg\\x22}"
+    }
+  }
 ]

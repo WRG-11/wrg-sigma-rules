@@ -19,13 +19,13 @@ description: |
   authenticated throughout, only the SCOPE they should be limited to is
   what the older handlers forgot to verify.
 
-  Detection logic flags an authenticated MCP request whose
-  `MCP-Protocol-Version` header is either absent or set to one of the three
-  vulnerable legacy values, invoking a tool name that matches this
-  deployment's own configured admin/high-privilege tool set -- the
-  header value plus tool-name pairing is the discriminator, since either
-  alone (an old header on a read-only tool, or an admin-tool call with the
-  current header) is unremarkable.
+  Detection logic flags a `tools/call` request that has `admin` in the
+  tool name and whose `MCP-Protocol-Version` header is absent or set to
+  one of the three vulnerable legacy values. Replace `admin` with the
+  names of the tools that carry `scopesRequired` in your deployment. The
+  log does not show which scopes the caller's token holds, or whether the
+  server refused the call: an administrator with an older client matches
+  in the same way as an attacker, so each hit needs a check of the token.
 
   Mapped to the T1548 parent technique (Abuse Elevation Control Mechanism)
   rather than a sub-technique: none of the existing sub-techniques
@@ -44,10 +44,10 @@ references:
 - https://attack.mitre.org/techniques/T1548/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-25'
 logsource:
   category: webserver
-  definition: 'MCP sends JSON-RPC in the body of an HTTP POST, so this needs a webserver log that records cs-body and cs(MCP-Protocol-Version); the standard Sigma webserver fields do not include them.'
+  definition: 'MCP sends JSON-RPC in the body of an HTTP POST, so this needs a webserver log that records cs-body and cs(MCP-Protocol-Version); the standard Sigma webserver fields do not include them. Do not use this rule if the header is not logged: a call on the current version would match too.'
 detection:
   selection_legacy_or_missing_protocol_header:
     cs(MCP-Protocol-Version)|contains:
@@ -55,12 +55,18 @@ detection:
     - '2025-03-26'
     - '2024-11-05'
   selection_missing_protocol_header:
-    cs(MCP-Protocol-Version): null
-  selection_admin_tier_tool_call:
-    cs-body|contains:
-    - admin
-    - '"scope":"admin"'
-  condition: (selection_legacy_or_missing_protocol_header or selection_missing_protocol_header) and selection_admin_tier_tool_call
+    # nginx writes '-' for a header that was not sent.
+    cs(MCP-Protocol-Version):
+    - null
+    - '-'
+  selection_tool_call:
+    cs-body|contains: tools/call
+  selection_admin_tool_name:
+    # nginx writes a quote as \x22, so the pattern is given in both spellings.
+    cs-body|re|i:
+    - '"name"\s*:\s*"[^"]*admin'
+    - '\\x22name\\x22\s*:\s*\\x22[^\\]*admin'
+  condition: (selection_legacy_or_missing_protocol_header or selection_missing_protocol_header) and selection_tool_call and selection_admin_tool_name
 falsepositives:
 - A deployment already upgraded to 1.3.0+, where every protocol-version
   handler (including the legacy ones) now enforces `scopesRequired` -- a
@@ -71,11 +77,10 @@ falsepositives:
   correlate with the caller's actual granted scopes (if the log source
   captures the JWT claims) to distinguish a legitimate admin from a
   low-privilege token exploiting the downgrade
-- '`admin`/`"scope":"admin"` substring matching in the request body is a
-  coarse proxy for "high-privilege tool" -- this deployment-specific
-  detail needs tuning against the actual tool names configured with
-  elevated `scopesRequired` in a given MCP Toolbox instance'
-level: high
+- A call that passes an argument called `name` with `admin` in its value, such
+  as creating a user -- the pattern reads the body as text and cannot tell
+  that field from the tool name
+level: medium
 tags:
 - attack.t1548
 - wrg.observed.cve.cve_2026_11719

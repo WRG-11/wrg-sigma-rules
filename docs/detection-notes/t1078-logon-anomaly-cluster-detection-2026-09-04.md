@@ -15,7 +15,7 @@ Same shape as this corpus's other generic-template clusters (T1567, T1486, T1110
 
 ## The shared detection logic
 
-Base rule (`security` service logsource): `EventID` 4624 (successful logon) or 4625 (failed logon) with `LogonType` 3 (network) or 10 (RemoteInteractive/RDP), for every account.
+Base rule (`security` service logsource): `EventID` 4624 (successful logon) or 4625 (failed logon) with `LogonType` 3 (network) or 10 (RemoteInteractive/RDP), for every account except computer accounts with a source address and the local anonymous logon.
 
 **Correlation rule**: the alert fires when the SAME `TargetUserName` produces 4+ of these events within a **15-minute window** — the same account logging on/failing to log on across this volume in this window, which the base rule's own filter comment (see below) frames as a cross-host credential-reuse signature.
 

@@ -8,7 +8,7 @@ references:
 - https://attack.mitre.org/techniques/T1204/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
-modified: '2026-12-22'
+modified: '2026-12-25'
 logsource:
   category: process_creation
   product: windows
@@ -51,7 +51,7 @@ falsepositives:
 - Ordinary software installation, where a user downloads an installer in the browser and runs it from Explorer -- the exact parent-child pair this rule matches
 - explorer.exe as the parent, which covers anything launched from a File Explorer window or the desktop and is by far the widest of the five parents; narrow it first
 - Portable applications that users keep in Downloads and launch repeatedly instead of installing
-level: medium
+level: low
 tags:
 - attack.t1204
 - wrg.template

@@ -10,7 +10,7 @@ references:
 - https://www.ransomware.live/group/CRPxO
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-19'
-modified: '2026-12-22'
+modified: '2026-12-25'
 logsource:
   category: process_creation
   product: windows
@@ -52,7 +52,7 @@ detection:
 falsepositives:
 - A user opening a legitimate ZIP/LNK attachment or download link sent by IT (e.g.
   a scripted deployment package) that the browser or mail client then executes
-level: medium
+level: low
 tags:
 - attack.t1204.002
 - wrg.observed.actor.crpxo

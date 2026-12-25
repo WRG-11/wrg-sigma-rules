@@ -20,21 +20,22 @@ description: |
   INCOMPLETE fix for two PRIOR CVEs (CVE-2025-66448, CVE-2026-22807) --
   those closed other code paths, but these two model files were missed.
 
-  Detection logic flags a model-load event whose model architecture
-  matches NemotronVL or KimiK25 on a vLLM instance that was started with
-  `--trust-remote-code=False` (or the flag omitted, since `False` is the
-  default) -- the exact configuration the operator believed protected
-  them.
+  Detection logic flags a model-loading log message that names NemotronVL
+  or KimiK25. It does not check the `--trust-remote-code` flag, so an
+  operator who allowed remote code on purpose matches too.
 
   Aggregated from 1 first-party vendor bounty disclosure (huntr.com,
   cross-referencing vllm-project's own two prior CVEs this one is an
   incomplete fix for).
+
+  A match is not an alert on its own: read it together with the
+  installed version and the source of the request.
 references:
 - https://huntr.com/bounties/97f706f7-a852-49b2-a4eb-76811e611daf
 - https://attack.mitre.org/techniques/T1195/002/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-25'
 logsource:
   category: application
   product: vllm
@@ -60,7 +61,7 @@ falsepositives:
   deployment; this rule requires application-level logging of which
   model class is being loaded, which most infrastructure log sources do
   not capture by default
-level: high
+level: low
 tags:
 - attack.t1195.002
 - wrg.observed.cve.cve_2026_4944

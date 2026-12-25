@@ -1,7 +1,7 @@
 title: LAPSUS$ — T1199
 id: c521dac3-17f0-506a-99c3-ae45f3a4819d
 status: test
-description: Breach intel signature for actor lapsus, MITRE technique T1199. Derived from observed incident reporting; see references.
+description: Breach intel signature for actor lapsus, MITRE technique T1199. Derived from observed incident reporting; see references. It matches ordinary Kerberos logons as well; add your partner accounts or addresses before alerting on it. A logon with a stolen computer account is missed.
 references:
 - https://attack.mitre.org/techniques/T1199/
 - https://www.microsoft.com/en-us/security/blog/2022/03/22/dev-0537-criminal-actor-targeting-organizations-for-data-exfiltration-and-destruction/
@@ -14,6 +14,7 @@ references:
 - https://twitter.com/AlvieriD
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-05-10'
+modified: '2026-12-25'
 logsource:
   product: windows
   service: security
@@ -24,12 +25,16 @@ detection:
     - 3
     - 10
     AuthenticationPackageName: Kerberos
-  filter_internal:
-    WorkstationName|startswith: INT-
-  condition: selection_trusted_logon and not filter_internal
+  # Computers log on to each other all the time. A computer logon without a
+  # source address stays in, because it cannot be told from a service account.
+  filter_computer_account:
+    TargetUserName|endswith: $
+  no_source_address:
+    IpAddress: '-'
+  condition: selection_trusted_logon and not (filter_computer_account and not no_source_address)
 falsepositives:
 - Approved vendor remote access, software supply-chain deployment, or account onboarding can produce the same access telemetry.
-level: high
+level: low
 tags:
 - attack.t1199
 - wrg.observed

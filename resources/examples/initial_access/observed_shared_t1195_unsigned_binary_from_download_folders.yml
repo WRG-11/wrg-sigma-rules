@@ -4,7 +4,7 @@ status: test
 description: 'Shared detection for 4 actors with an observed T1195 incident: shai_hulud_npm_worm, teampcp_unc6780, unknown_supply_chain_2025_03, xpl0itrs. The
   logic is a generic pattern, not the documented tradecraft of these actors, so a hit does
   not say which actor, if any, is responsible. Merged on 2026-09-30 from 4 single-actor rules
-  with identical logic (their ids are listed under related).'
+  with identical logic (their ids are listed under related). Files in installer unpack folders under Temp are skipped unless a Windows program loads them, so an attacker who starts their own program from a folder with such a name is missed.'
 references:
 - https://attack.mitre.org/techniques/T1195/
 - https://www.stepsecurity.io/blog/binding-gyp-npm-supply-chain-attack-spreads-like-worm
@@ -42,7 +42,7 @@ references:
 - https://www.dataminr.com/resources/intel-brief/xpl0itrs-claims-rapidfort-breach/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2025-03-14'
-modified: '2026-12-23'
+modified: '2026-12-25'
 related:
 - id: c602c1d8-13aa-5b5c-a2e3-69632dbe2f45
   type: merged
@@ -67,7 +67,16 @@ detection:
     - .dll
   filter_signed:
     Signed: 'true'
-  condition: selection_unsigned_install and not filter_signed
+  # NSIS, Inno Setup and 7-Zip self-extractors unpack helpers into folders with
+  # these names. The names are easy to copy, so the exemption does not apply to
+  # a Windows program or to a program started from the NSIS plug-in folder.
+  filter_installer_folder:
+    ImageLoaded|re|i: '\\AppData\\Local\\Temp\\(?:\d+\\)?(?:ns[a-z0-9]+\.tmp\\.+\.dll$|is-[a-z0-9]+\.tmp\\|7zS[0-9a-f]+\\)'
+  loader_windows:
+    Image|startswith: 'C:\Windows\'
+  loader_in_nsis_folder:
+    Image|re|i: '\\AppData\\Local\\Temp\\(?:\d+\\)?ns[a-z0-9]+\.tmp\\'
+  condition: selection_unsigned_install and not filter_signed and not (filter_installer_folder and not 1 of loader_*)
 falsepositives:
 - Ordinary installers, which unpack unsigned helper libraries into the Temp folder
 - Approved vendor remote access, software supply-chain deployment, or account onboarding can
@@ -78,7 +87,7 @@ falsepositives:
   path
 - An IT-sanctioned unsigned internal tool or a portable app deployed intentionally without
   a code-signing certificate, run directly from a Downloads or Installers staging folder
-level: medium
+level: low
 tags:
 - attack.t1195
 - wrg.observed

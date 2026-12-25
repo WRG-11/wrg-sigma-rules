@@ -15,19 +15,22 @@ description: |
   calendar whose id they know -- bypassing the authorization check that
   the sibling `create_event` endpoint correctly performs.
 
-  Detection logic flags an event-update request whose `calendar_id`
-  field differs from the event's CURRENT calendar and whose destination
-  calendar does not belong to the requesting user -- the exact
-  authorization gap this advisory describes.
+  Detection logic flags every event-update request whose body contains
+  `calendar_id`. The log shows neither the event's current calendar nor
+  who owns the destination, so a user moving an event between their own
+  calendars matches too.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD), fixed in 0.9.6.
+
+  A match is not an alert on its own: read it together with the
+  installed version and the source of the request.
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-f3g7-59qc-pqg6
 - https://attack.mitre.org/techniques/T1565/001/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-25'
 logsource:
   category: webserver
   definition: 'Needs a web server or reverse proxy log that records cs-body; the standard Sigma webserver fields do not include it.'
@@ -48,7 +51,7 @@ falsepositives:
   determine calendar ownership; correlate the destination
   `calendar_id`'s actual owner against the requesting user (application-
   level logs) to confirm an unauthorized move occurred
-level: medium
+level: low
 tags:
 - attack.t1565.001
 - wrg.observed.cve.cve_2026_54006

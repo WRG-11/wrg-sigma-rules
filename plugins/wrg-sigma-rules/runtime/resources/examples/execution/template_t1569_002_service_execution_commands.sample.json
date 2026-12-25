@@ -2,5 +2,11 @@
   {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "CommandLine": "sc.exe \\\\10.0.0.21 start updsvc"}},
   {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -c Start-Service -Name updsvc"}},
   {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "CommandLine": "sc.exe query updsvc"}},
-  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -c Get-Service updsvc"}}
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -c Get-Service updsvc"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "ParentImage": "C:\\Windows\\System32\\svchost.exe", "CommandLine": "C:\\Windows\\system32\\sc.exe start wuauserv"}},
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "sc.exe start wuauserv"}},
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "ParentImage": "C:\\Windows\\System32\\svchost.exe", "CommandLine": "sc.exe start updsvc"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "ParentImage": "C:\\Windows\\System32\\svchost.exe", "CommandLine": "C:\\Windows\\system32\\sc.exe start pushtoinstall registration"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "ParentImage": "C:\\Windows\\System32\\svchost.exe", "CommandLine": "C:\\Windows\\system32\\sc.exe start w32time task_started"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "ParentImage": "C:\\Windows\\System32\\svchost.exe", "CommandLine": "\"C:\\Windows\\system32\\sc.exe\" start InventorySvc"}}
 ]

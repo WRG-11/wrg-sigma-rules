@@ -21,24 +21,27 @@ description: |
   triggered): this one is reached over a raw ZeroMQ TCP socket with no
   HTTP framing at all.
 
-  Detection logic flags an inbound TCP connection to the computed
-  expert-backup port (`SGLANG_BACKUP_PORT_BASE` plus an even offset for
-  the node rank) from a source address outside the deployment's known
-  cluster-node range -- the expert-backup channel is designed for
-  intra-cluster communication only, so any external source reaching it
-  is the anomaly.
+  Detection logic flags a TCP connection of an SGLang process to a
+  destination port between 30000 and 40000. The range is a placeholder:
+  replace it with your own `SGLANG_BACKUP_PORT_BASE`. It does not check
+  the source address, so ordinary traffic between cluster nodes matches
+  until those addresses are excluded.
 
   Aggregated from 2 independent sources (CERT/CC's vulnerability note +
   direct verification against the cited source file, which was read to
   confirm the bind address, port formula, and absence of authentication
   quoted above), no patched version confirmed in the summary available
   at authoring time.
+
+  A match is not an alert on its own: read it together with the
+  installed version and the source of the request.
 references:
 - https://www.kb.cert.org/vuls/id/326070
 - https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/elastic_ep/expert_backup_manager.py
 - https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-25'
 logsource:
   category: network_connection
   product: linux
@@ -60,7 +63,7 @@ falsepositives:
   `SGLANG_BACKUP_PORT_BASE`'s default value), so deployment requires
   substituting the actual configured base port and excluding known
   cluster-node source addresses
-level: critical
+level: low
 tags:
 - attack.t1190
 - wrg.observed.cve.cve_2026_14890

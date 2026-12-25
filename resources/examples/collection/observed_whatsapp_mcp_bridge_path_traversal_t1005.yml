@@ -31,7 +31,7 @@ references:
 - https://attack.mitre.org/techniques/T1005/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-24'
 logsource:
   category: webserver
   definition: "Needs a request log of the bridge itself (or of a proxy placed in front of it) that records cs-body. The bridge listens on loopback, so a network forward proxy does not see these requests."
@@ -40,7 +40,10 @@ detection:
     cs-method: POST
     cs-uri-stem|contains: /api/send
   selection_absolute_or_traversal_media_path:
-    cs-body|re: '"media_path"\s*:\s*"(/|[A-Za-z]:|[^"]*\.\.)'
+    # nginx writes a quote as \x22, so each pattern is given in both spellings.
+    cs-body|re:
+    - '"media_path"\s*:\s*"(/|[A-Za-z]:|[^"]*\.\.)'
+    - '\\x22media_path\\x22\s*:\s*\\x22(/|[A-Za-z]:|([^\\]|\\x([^2]|2[^2]))*\.\.)'
   condition: selection_send_endpoint and selection_absolute_or_traversal_media_path
 falsepositives:
 - A deployment already upgraded to 0.2.1+ where the fix's path confinement

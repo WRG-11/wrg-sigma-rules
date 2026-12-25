@@ -1,4 +1,39 @@
 [
-  {"expect_match": true, "event": {"cs-host": "pinot-mcp.internal:8080", "cs-body": "tool=update_table_config"}},
-  {"expect_match": false, "event": {"cs-host": "pinot-mcp.internal:8080", "cs(Authorization)": "Bearer op-token", "cs-body": "tool=update_table_config"}}
+  {
+    "expect_match": true,
+    "event": {
+      "cs-host": "pinot-mcp.internal:8080",
+      "cs-body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"update_table_config\",\"arguments\":{}}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "cs-host": "pinot.example.com",
+      "cs(Authorization)": "-",
+      "cs-body": "{\\x22jsonrpc\\x22:\\x222.0\\x22,\\x22id\\x22:1,\\x22method\\x22:\\x22tools/call\\x22,\\x22params\\x22:{\\x22name\\x22:\\x22segment_list\\x22,\\x22arguments\\x22:{}}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "cs-host": "pinot-mcp.internal:8080",
+      "cs-body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"list_tables\",\"arguments\":{}}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-host": "other-mcp.example.com",
+      "cs-body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"list_tables\",\"arguments\":{}}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-host": "pinot-mcp.internal:8080",
+      "cs(Authorization)": "Bearer op-token",
+      "cs-body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"update_table_config\",\"arguments\":{}}}"
+    }
+  }
 ]

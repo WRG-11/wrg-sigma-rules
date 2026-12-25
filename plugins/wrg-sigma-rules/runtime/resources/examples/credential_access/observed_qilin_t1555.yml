@@ -1,7 +1,7 @@
 title: Qilin -- T1555
 id: f85540e1-5e73-545a-91b3-5745cfc2e00a
 status: test
-description: Breach intel signature for actor qilin, MITRE technique T1555. Derived from observed incident reporting; see references.
+description: Breach intel signature for actor qilin, MITRE technique T1555. Derived from observed incident reporting; see references. Code injected into a browser or into Chrome's setup program is missed.
 references:
 - https://attack.mitre.org/techniques/T1555/
 - https://www.bleepingcomputer.com/news/security/qilin-ransomware-gang-linked-to-attack-on-london-hospitals/
@@ -9,7 +9,7 @@ references:
 - https://www.synnovis.co.uk/about-us/cyber-incident
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-06-05'
-modified: '2026-12-23'
+modified: '2026-12-25'
 logsource:
   category: file_event
   product: windows
@@ -26,7 +26,10 @@ detection:
     - \Google\Chrome\Application\chrome.exe
     - \Microsoft\Edge\Application\msedge.exe
     - \Mozilla Firefox\firefox.exe
-  condition: selection_browser_creds and not filter_browser_itself
+  # Chrome's own setup program, in the versioned folder only administrators can write to.
+  filter_chrome_setup:
+    Image|re|i: '^C:\\Program Files(?: \(x86\))?\\Google\\Chrome\\Application\\[0-9.]+\\Installer\\(?:chrmstp|setup)\.exe$'
+  condition: selection_browser_creds and not 1 of filter_*
 falsepositives:
 - Password-manager sync clients or IT-sanctioned browser-profile migration tooling
   reading the same Chrome/Edge/Firefox credential store paths

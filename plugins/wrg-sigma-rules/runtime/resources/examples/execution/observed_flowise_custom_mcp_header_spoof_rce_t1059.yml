@@ -20,11 +20,10 @@ description: |
   "<PORT>","-e","/bin/sh"]}},"loadMethod":"listActions"}`) -- complete
   container/host compromise from a single unauthenticated HTTP request.
 
-  Detection logic flags exactly this combination: a POST to the
-  `customMCP` node-load-method endpoint carrying the internal-request
-  spoof header, whose body's `mcpServerConfig.command` field names an
-  arbitrary-execution-capable binary rather than a fixed, allow-listed MCP
-  server launcher.
+  Detection logic flags a POST to the `customMCP` node-load-method
+  endpoint that carries the header `x-request-from: internal`. It does not
+  read the request body, so it does not show which command was sent; check
+  `mcpServerConfig.command` in the body or the processes Flowise started.
 
   Aggregated from 2 independent technical sources (FlowiseAI's own GHSA
   advisory + VulnCheck's corroborating PoC write-up with the payloads
@@ -35,6 +34,7 @@ references:
 - https://attack.mitre.org/techniques/T1059/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
+modified: '2026-12-25'
 logsource:
   category: webserver
   definition: 'Needs a webserver log that records cs(x-request-from); the standard Sigma webserver fields do not include it.'

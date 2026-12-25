@@ -22,24 +22,27 @@ description: |
   loopback, but the documented `OLLAMA_HOST=0.0.0.0` configuration is
   widely used in practice.
 
-  Detection logic flags the two-endpoint sequence this exfiltration
-  chain depends on: a `/api/create` call carrying a GGUF payload followed
-  by a `/api/push` call targeting a registry host outside an
-  operator-approved allowlist, from the same source in a short window --
-  a legitimate model-authoring workflow rarely pushes to an unfamiliar
-  registry immediately after a fresh create call.
+  Detection logic flags every POST to `/api/create` and every POST to
+  `/api/push`, each on its own. It does not check that one follows the
+  other, what the uploaded file contains or which registry receives the
+  push. Two hits from one source in a short window, with a push to a
+  registry you do not use, are the chain described above; a single hit is
+  ordinary model management.
 
   Aggregated from 1 first-party vendor fix (ollama/ollama, via the merged
   PR and NVD's technical summary, which quotes the specific vulnerable
   files and functions), fixed in 0.17.1 (validates tensor size against
   the shape-derived expected size before quantization).
+
+  A match is not an alert on its own: read it together with the
+  installed version and the source of the request.
 references:
 - https://github.com/ollama/ollama/pull/14406
 - https://github.com/ollama/ollama/releases/tag/v0.17.1
 - https://attack.mitre.org/techniques/T1005/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-25'
 logsource:
   category: webserver
 detection:
@@ -63,7 +66,7 @@ falsepositives:
   exploitation chain -- on a `OLLAMA_HOST=0.0.0.0` deployment, routine
   model management traffic to both endpoints is otherwise normal and
   expected
-level: high
+level: low
 tags:
 - attack.t1005
 - wrg.observed.cve.cve_2026_7482

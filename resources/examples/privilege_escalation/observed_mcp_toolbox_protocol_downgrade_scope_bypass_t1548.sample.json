@@ -1,6 +1,41 @@
 [
-  {"expect_match": true, "event": {"cs(MCP-Protocol-Version)": "2024-11-05", "c-uri": "/mcp", "cs-body": "tool=admin_delete_table"}},
-  {"expect_match": true, "event": {"c-uri": "/mcp", "cs-body": "tool=admin_delete_table"}},
-  {"expect_match": false, "event": {"cs(MCP-Protocol-Version)": "2025-11-25", "c-uri": "/mcp", "cs-body": "tool=admin_delete_table"}},
-  {"expect_match": false, "event": {"cs(MCP-Protocol-Version)": "2024-11-05", "c-uri": "/mcp", "cs-body": "tool=read_only_query"}}
+  {
+    "expect_match": true,
+    "event": {
+      "cs(MCP-Protocol-Version)": "2024-11-05",
+      "c-uri": "/mcp",
+      "cs-body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"admin_delete_table\",\"arguments\":{}}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "c-uri": "/mcp",
+      "cs-body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"admin_delete_table\",\"arguments\":{}}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "cs(MCP-Protocol-Version)": "-",
+      "c-uri": "/mcp",
+      "cs-body": "{\\x22jsonrpc\\x22:\\x222.0\\x22,\\x22id\\x22:1,\\x22method\\x22:\\x22tools/call\\x22,\\x22params\\x22:{\\x22name\\x22:\\x22admin_delete_table\\x22,\\x22arguments\\x22:{}}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs(MCP-Protocol-Version)": "2025-11-25",
+      "c-uri": "/mcp",
+      "cs-body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"admin_delete_table\",\"arguments\":{}}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs(MCP-Protocol-Version)": "2024-11-05",
+      "c-uri": "/mcp",
+      "cs-body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_only_query\",\"arguments\":{\"user\":\"admin\"}}}"
+    }
+  }
 ]

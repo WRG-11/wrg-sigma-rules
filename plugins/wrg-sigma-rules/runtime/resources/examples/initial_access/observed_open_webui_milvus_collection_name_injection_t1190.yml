@@ -28,7 +28,7 @@ references:
 - https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-24'
 logsource:
   category: webserver
   definition: "Needs a request log of the Open WebUI server that records cs-body; the standard Sigma webserver fields do not include it."
@@ -39,7 +39,10 @@ detection:
     - /api/v1/retrieval/query/collection
     - /api/v1/retrieval/query/doc
   selection_quote_in_collection_name:
-    cs-body|re: '"collection_names?"\s*:\s*(\[[^\]]*)?"[^",\]]*'''
+    # nginx writes a quote as \x22, so each pattern is given in both spellings.
+    cs-body|re:
+    - '"collection_names?"\s*:\s*(\[[^\]]*)?"[^",\]]*'''
+    - '\\x22collection_names?\\x22\s*:\s*(\[[^\]]*)?\\x22([^\\,\]]|\\x([^2]|2[^2]))*'''
   condition: selection_rag_query_endpoints and selection_quote_in_collection_name
 falsepositives:
 - A deployment already upgraded to 0.9.6+, where legacy/ephemeral

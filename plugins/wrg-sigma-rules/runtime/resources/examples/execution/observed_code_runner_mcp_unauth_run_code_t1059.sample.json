@@ -1,5 +1,36 @@
 [
-  {"expect_match": true, "event": {"cs-host": "10.0.0.5:3088", "cs-uri-stem": "/mcp", "cs-body": "{\"method\":\"tools/call\",\"params\":{\"name\":\"run-code\"}}"}},
-  {"expect_match": false, "event": {"cs-host": "10.0.0.5:3088", "cs(Authorization)": "Bearer eyJ...", "cs-uri-stem": "/mcp", "cs-body": "{\"method\":\"tools/call\",\"params\":{\"name\":\"run-code\"}}"}},
-  {"expect_match": false, "event": {"cs-host": "10.0.0.5:8080", "cs-uri-stem": "/mcp", "cs-body": "{\"method\":\"tools/call\",\"params\":{\"name\":\"list-tools\"}}"}}
+  {
+    "expect_match": true,
+    "event": {
+      "cs-host": "10.0.0.5:3088",
+      "cs-uri-stem": "/mcp",
+      "cs-body": "{\"method\":\"tools/call\",\"params\":{\"name\":\"run-code\"}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-host": "10.0.0.5:3088",
+      "cs(Authorization)": "Bearer eyJ...",
+      "cs-uri-stem": "/mcp",
+      "cs-body": "{\"method\":\"tools/call\",\"params\":{\"name\":\"run-code\"}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-host": "10.0.0.5:8080",
+      "cs-uri-stem": "/mcp",
+      "cs-body": "{\"method\":\"tools/call\",\"params\":{\"name\":\"list-tools\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "cs-host": "10.0.0.5:3088",
+      "cs-uri-stem": "/mcp",
+      "cs(Authorization)": "-",
+      "cs-body": "{\\x22jsonrpc\\x22:\\x222.0\\x22,\\x22id\\x22:1,\\x22method\\x22:\\x22tools/call\\x22,\\x22params\\x22:{\\x22name\\x22:\\x22run-code\\x22,\\x22arguments\\x22:{\\x22code\\x22:\\x22id\\x22}}}"
+    }
+  }
 ]

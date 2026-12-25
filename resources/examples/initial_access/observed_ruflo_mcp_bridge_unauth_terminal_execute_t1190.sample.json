@@ -1,4 +1,28 @@
 [
-  {"expect_match": true, "event": {"cs-uri-stem": "/mcp", "cs-method": "POST", "cs-body": "tool=terminal_execute"}},
-  {"expect_match": false, "event": {"cs-uri-stem": "/mcp", "cs-method": "POST", "cs(Authorization)": "Bearer mcp-token", "cs-body": "tool=terminal_execute"}}
+  {
+    "expect_match": true,
+    "event": {
+      "cs-uri-stem": "/mcp",
+      "cs-method": "POST",
+      "cs-body": "tool=terminal_execute"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-uri-stem": "/mcp",
+      "cs-method": "POST",
+      "cs(Authorization)": "Bearer mcp-token",
+      "cs-body": "tool=terminal_execute"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "cs-uri-stem": "/mcp",
+      "cs-method": "POST",
+      "cs(Authorization)": "-",
+      "cs-body": "{\\x22jsonrpc\\x22:\\x222.0\\x22,\\x22id\\x22:1,\\x22method\\x22:\\x22tools/call\\x22,\\x22params\\x22:{\\x22name\\x22:\\x22terminal_execute\\x22,\\x22arguments\\x22:{\\x22command\\x22:\\x22id\\x22}}}"
+    }
+  }
 ]

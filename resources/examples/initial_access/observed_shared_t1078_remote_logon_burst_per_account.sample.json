@@ -68,5 +68,121 @@
         "TargetUserName": "svc_backup"
       }
     ]
+  },
+  {
+    "expect_match": false,
+    "events": [
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "WS01$",
+        "IpAddress": "192.0.2.7"
+      },
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "WS01$",
+        "IpAddress": "192.0.2.7"
+      },
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "WS01$",
+        "IpAddress": "192.0.2.7"
+      },
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "WS01$",
+        "IpAddress": "192.0.2.7"
+      }
+    ]
+  },
+  {
+    "expect_match": false,
+    "events": [
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "ANONYMOUS LOGON",
+        "IpAddress": "-"
+      },
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "ANONYMOUS LOGON",
+        "IpAddress": "-"
+      },
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "ANONYMOUS LOGON",
+        "IpAddress": "-"
+      },
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "ANONYMOUS LOGON",
+        "IpAddress": "-"
+      }
+    ]
+  },
+  {
+    "expect_match": true,
+    "events": [
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "ANONYMOUS LOGON",
+        "IpAddress": "192.0.2.7"
+      },
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "ANONYMOUS LOGON",
+        "IpAddress": "192.0.2.7"
+      },
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "ANONYMOUS LOGON",
+        "IpAddress": "192.0.2.7"
+      },
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "ANONYMOUS LOGON",
+        "IpAddress": "192.0.2.7"
+      }
+    ]
+  },
+  {
+    "expect_match": true,
+    "events": [
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "svc_sync$",
+        "IpAddress": "-"
+      },
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "svc_sync$",
+        "IpAddress": "-"
+      },
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "svc_sync$",
+        "IpAddress": "-"
+      },
+      {
+        "EventID": 4624,
+        "LogonType": 3,
+        "TargetUserName": "svc_sync$",
+        "IpAddress": "-"
+      }
+    ]
   }
 ]
