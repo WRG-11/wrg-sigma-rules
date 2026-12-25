@@ -15,7 +15,7 @@ Detection/defense only, no exploit/PoC reproduced.
 
 # Six More Correlation-Rule Actor Detections: Archive Staging, Repo-Access Bursts, C2 Beaconing, and External RDP
 
-Six correlation-pair rules, closing out this corpus's full set of actor/campaign-tagged detections. Three (ShadowByt3, Shai-Hulud T1071, TeamPCP/UNC6780) had identical logic and since 2026-09-30 share one rule, `observed_shared_t1071_script_host_web_connection_burst.yml` (ShadowByt3 wrote the threshold as `gt: 30`, the others `gte: 31`: the same cutoff); the other three (Medusa, ShinyHunters, SafePay) are each genuinely distinct.
+Six correlation-pair rules, closing out this corpus's full set of actor/campaign-tagged detections. Three (ShadowByt3, Shai-Hulud T1071, TeamPCP/UNC6780) had identical logic and since 2026-09-30 share one rule, `observed_shared_t1071_script_host_web_connection_burst.yml` (ShadowByt3 wrote the threshold as `gt: 30`, the others `gte: 31`: the same cutoff). The other three (Medusa, ShinyHunters, SafePay) are each genuinely distinct. The ShadowByt3 tag was removed on 2026-12-25: the sources that could be read describe no web-protocol command and control, and the Barricade Cyber report refused automated reading.
 
 ## What each rule actually detects
 

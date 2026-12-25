@@ -32,15 +32,27 @@ Corpus 294 → 404 rules since 2.1.0, the batches below included.
 
 The sources cited for these tags do not describe the technique for that actor, so
 the tags and their references are gone. No rule was removed and no detection logic
-changed.
+changed. For CRPxO, Securotrop, ShadowByt3 and Anubis, one cited page each refused
+automated reading; those tags are removed on the sources that could be read.
 
 - T1567, repeated connections to one file-sharing host: Barracuda, Blackwater,
-  Emperador, Genesis, KryBit, MS13-089, Panzer and WorldLeaks. The sources report
-  stolen data or a leak-site listing, not an upload to a web service.
-- T1486, burst of file writes with ransomware extensions: Panzer. The sources
-  repeat a leak-site listing and do not mention encrypted files.
+  CRPxO, Emperador, Genesis, KryBit, MS13-089, Panzer, Securotrop and WorldLeaks.
+  The sources report stolen data or a leak-site listing, not an upload to a web
+  service.
+- T1486, burst of file writes with ransomware extensions: Panzer and Securotrop.
+  The sources repeat a leak-site listing and do not mention encrypted files.
 - T1490, shadow copy or backup catalog deletion: Stormous. The rule cited a
   search page, which describes no technique.
+- T1078, network or RDP logon: AuditTeam. The sources list victims and do not say
+  how the group gets in.
+- T1021.001, RDP logon: Anubis. The sources describe the encryptor and wiper and
+  do not mention RDP.
+- T1071, script host with repeated web connections: ShadowByt3. The sources
+  describe no web-protocol command and control.
+
+### Fixed: wrong source on the Qilin T1555 rule
+
+The rule cited ATT&CK S1133, which is Apostle, unrelated malware. Qilin is S1242.
 
 ### Changed: three technique templates match more forms of the same action
 

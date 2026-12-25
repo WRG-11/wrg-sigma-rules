@@ -5,7 +5,7 @@ description: Breach intel signature for actor qilin, MITRE technique T1555. Deri
 references:
 - https://attack.mitre.org/techniques/T1555/
 - https://www.bleepingcomputer.com/news/security/qilin-ransomware-gang-linked-to-attack-on-london-hospitals/
-- https://attack.mitre.org/software/S1133/
+- https://attack.mitre.org/software/S1242/
 - https://www.synnovis.co.uk/about-us/cyber-incident
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-06-05'

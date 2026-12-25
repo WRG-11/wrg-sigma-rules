@@ -1,14 +1,13 @@
 title: Network or RDP Logon Outside Service and Admin Accounts
 id: b9b55a5e-e741-5685-bd8e-bdd6f28611f4
 status: test
-description: 'Shared detection for 3 actors with an observed T1078 incident: auditteam, lapsus, ransomhouse. The logic is a generic pattern, not the documented tradecraft
-  of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30
-  from 2 single-actor rules with identical logic (LAPSUS$ added 2026-12-22) (their ids are listed under related). A logon with a stolen computer account is missed.'
+description: 'Shared detection for 2 actors with an observed T1078 incident: lapsus, ransomhouse.
+  The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not
+  say which actor, if any, is responsible. Merged on 2026-09-30 from 2 single-actor rules with identical
+  logic (LAPSUS$ added 2026-12-22) (their ids are listed under related). A logon with a stolen computer
+  account is missed.'
 references:
 - https://attack.mitre.org/techniques/T1078/
-- https://www.ransomware.live/group/AuditTeam
-- https://ransomwhere.org/groups/AuditTeam
-- https://www.dexpose.io/auditteam-ransomware-attack-on-calm/
 - https://unit42.paloaltonetworks.com/ransomhouse-encryption-upgrade/
 - https://www.fortiguard.com/threat-actor/6250/ransomhouse-ransomware
 - https://attack.mitre.org/groups/G1004/
@@ -60,7 +59,6 @@ tags:
 - attack.t1078
 - wrg.observed
 - wrg.observed.actor.lapsus
-- wrg.observed.actor.auditteam
 - wrg.observed.actor.ransomhouse
 - wrg.severity.medium
 - wrg.tactic.initial_access
