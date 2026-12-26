@@ -12,7 +12,7 @@ Detection/defense only, no exploit/PoC reproduced beyond what the advisories alr
 
 # Five CISA-Advisory Ransomware Groups: Two Shared Detection Shapes Across Five Different Actors
 
-Five distinct ransomware/RaaS operations, each with its own CISA #StopRansomware advisory or KEV listing plus independent vendor corroboration (Mandiant, Cisco Talos, FBI IC3, Unit42) — but notice the detection LOGIC itself: three of these five actors (Cl0p, Play, Rhysida) had files with the exact same `detection:` block, and two more (Akira, RansomHouse) build on the same underlying RDP-logon signal. Since 2026-09-30 identical logic lives in one shared rule per logic, carrying every actor's tag (the header lists them). This is not an authoring shortcut to be suspicious of — it reflects a genuinely recurring, group-agnostic TTP (web-shell-from-IIS/webserver, and RDP-based lateral movement) that multiple unrelated actors independently converge on, which several CISA advisories cited below explicitly call out as common tradecraft rather than any one group's signature.
+Five distinct ransomware/RaaS operations, each with its own CISA #StopRansomware advisory or KEV listing plus independent vendor corroboration (Mandiant, Cisco Talos, FBI IC3, Unit42), but notice the detection LOGIC itself: three of these five actors (Cl0p, Play, Rhysida) had files with the exact same `detection:` block, and two more (Akira, RansomHouse) build on the same underlying RDP-logon signal. Since 2026-09-30 identical logic lives in one shared rule per logic, carrying every actor's tag (the header lists them). This is not an authoring shortcut to be suspicious of — it reflects a genuinely recurring, group-agnostic TTP (web-shell-from-IIS/webserver, and RDP-based lateral movement) that multiple unrelated actors independently converge on, which several CISA advisories cited below explicitly call out as common tradecraft rather than any one group's signature.
 
 ## What each group actually does (per the cited advisory)
 
@@ -43,7 +43,7 @@ RansomHouse: a single event cannot separate one legitimate logon from credential
 ## What to do right now
 
 1. All five: none of these rules require a patch (they detect post-compromise TTP, not a specific exploited vulnerability) — review the cited CISA advisories directly for each group's own IOC list (file hashes, C2 infrastructure, specific exploited CVEs) to supplement these generic behavioral rules.
-2. For the Cl0p/Play shared shape: if your environment already tracks planned patch/maintenance windows, correlate hits against that calendar before triage — this is the single highest-value tuning step for the shared rule.
+2. For the Cl0p/Play shared shape: if your environment already tracks planned patch/maintenance windows, correlate hits against that calendar before triage; this is the single highest-value tuning step for the shared rule.
 3. For the Akira/RansomHouse RDP-based signal: expect planned administrator sessions to match. Tune by known jump hosts, source addresses or an exact account list; the rules exclude no account by name prefix.
 4. Deploy all five detection rules against process-creation (Cl0p/Play) or Windows security-event (Akira/RansomHouse) log sources as available.
 
