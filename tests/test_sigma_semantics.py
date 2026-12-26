@@ -229,6 +229,8 @@ def test_short_substrings_do_not_identify_a_program() -> None:
         ("base and 1 of selection_*_dir", {"base": True, "selection_a_dir": False, "selection_b_dir": True}, True),
         ("base and 1 of selection_*_dir", {"base": True, "selection_a_dir": False, "selection_b_dir": False}, False),
         ("all of selection_*_dir", {"selection_a_dir": True, "selection_b_dir": False}, False),
+        ("2 of selection_*", {"selection_a": True, "selection_b": True, "selection_c": False}, True),
+        ("2 of selection_*", {"selection_a": True, "selection_b": False, "selection_c": False}, False),
     ],
 )
 def test_gate_reads_a_wildcard_in_the_middle_of_a_selection_name(
@@ -361,3 +363,172 @@ def test_no_filter_exempts_a_command_line_shape_alone() -> None:
                         bypass.append(f"{_relative(path)}: {name}")
 
     assert not bypass, "\n".join(bypass)
+
+
+# A modifier the gate cannot apply must stop the check. Dropping it gives a wrong answer.
+
+
+def _fires(spec: str, expected: object, event: dict) -> bool:
+    return gate.rule_fires({"detection": {"selection": {spec: expected}, "condition": "selection"}}, event)
+
+
+@pytest.mark.parametrize(
+    "spec",
+    [
+        "C|windash|contains",
+        "C|base64|contains",
+        "C|base64offset|contains",
+        "C|wide|base64offset|contains",
+        "C|expand|contains",
+        "C|unknown|contains",
+        "C|unknown",
+        "C|fieldref",
+        "C|neq",
+        "C|cased|re",
+        "C|i|re",
+        "C|re|unknown",
+        "C|contains|i",
+        "C|contains|startswith",
+        "C|contains|contains",
+        "C|cidr|contains",
+        "C|gt|lt",
+        "C|gt|all",
+        "C|exists|all",
+        "C|all",
+    ],
+)
+@pytest.mark.parametrize("event", [{"C": "value"}, {"C": None}, {"Other": "value"}])
+def test_a_modifier_the_gate_cannot_apply_is_an_error(spec: str, event: dict) -> None:
+    with pytest.raises(gate.EvaluatorError, match="unsupported modifier"):
+        _fires(spec, "value", event)
+
+
+def test_an_unsupported_modifier_is_an_error_in_a_selection_that_does_not_decide() -> None:
+    detection = {
+        "first": {"A": "x"},
+        "second": {"B": "y", "C|windash|contains": "-z"},
+        "condition": "first and second",
+    }
+    for event in ({"A": "no"}, {"A": "x", "B": "no"}, {"A": "x", "B": "y"}):
+        with pytest.raises(gate.EvaluatorError, match="unsupported modifier"):
+            gate.rule_fires({"detection": detection}, event)
+
+
+@pytest.mark.parametrize("shape", [["keyword"], [{"A": "x"}, {"A": "y"}], "text"])
+def test_a_selection_that_is_not_a_mapping_is_an_error(shape: object) -> None:
+    detection = {"selection_a": {"A": "x"}, "selection_b": shape, "condition": "1 of selection_*"}
+    with pytest.raises(gate.EvaluatorError, match="selection_b"):
+        gate.rule_fires({"detection": detection}, {"A": "no"})
+
+
+@pytest.mark.parametrize("condition", ["selection and missing", "selection or missing"])
+@pytest.mark.parametrize("value", ["x", "no"])
+def test_an_unknown_selection_name_is_an_error_even_when_it_does_not_decide(condition: str, value: str) -> None:
+    with pytest.raises(gate.EvaluatorError, match="unknown selection name"):
+        gate.rule_fires({"detection": {"selection": {"A": "x"}, "condition": condition}}, {"A": value})
+
+
+@pytest.mark.parametrize(
+    ("spec", "expected", "value", "fires"),
+    [
+        ("C|re", "^b", "a\nb", False),
+        ("C|re|m", "^b", "a\nb", True),
+        ("C|re", "a.b", "a\nb", False),
+        ("C|re|s", "a.b", "a\nb", True),
+        ("C|re", "A", "a", False),
+        ("C|re|i", "A", "a", True),
+        ("C|re|i|m|s", "^B.c", "a\nb\nc", True),
+        ("C|re|all", ["a", "b"], "ab", True),
+        ("C|re|all", ["a", "b"], "a", False),
+    ],
+)
+def test_regex_flags_are_applied(spec: str, expected: object, value: str, fires: bool) -> None:
+    assert _fires(spec, expected, {"C": value}) is fires
+
+
+@pytest.mark.parametrize(
+    ("expected", "event", "fires"),
+    [
+        (True, {"C": "a"}, True),
+        (True, {"C": ""}, True),
+        (True, {"C": None}, True),
+        (False, {"C": None}, False),
+        (True, {"D": "a"}, False),
+        (False, {"C": "a"}, False),
+        (False, {"D": "a"}, True),
+    ],
+)
+def test_exists_looks_for_the_field_itself(expected: bool, event: dict, fires: bool) -> None:
+    assert _fires("C|exists", expected, event) is fires
+
+
+@pytest.mark.parametrize("expected", ["true", 1, None, [True]])
+def test_exists_takes_only_true_or_false(expected: object) -> None:
+    with pytest.raises(gate.EvaluatorError, match="exists"):
+        _fires("C|exists", expected, {"C": "a"})
+
+
+@pytest.mark.parametrize(
+    ("expected", "value", "fires"),
+    [
+        (1, "1", True),
+        ("1", 1, True),
+        (1, "10", False),
+        ("1*", 10, True),
+        ([1, 4688], "4688", True),
+        (1, True, False),
+        (True, 1, False),
+        (True, True, True),
+        ("True", True, False),
+    ],
+)
+def test_a_number_matches_its_text_form(expected: object, value: object, fires: bool) -> None:
+    assert _fires("EventID", expected, {"EventID": value}) is fires
+
+
+def test_a_rule_with_an_unsupported_modifier_fails_the_command(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    rule = {"title": "t", "status": "experimental", "detection": {
+        "selection": {"C|windash|contains": "-enc"}, "condition": "selection"}}
+    (tmp_path / "rule.yml").write_text(yaml.safe_dump(rule), encoding="utf-8")
+    (tmp_path / "rule.sample.json").write_text(
+        '[{"expect_match": true, "event": {"C": "a -enc b"}}, {"expect_match": false, "event": {"C": "a"}}]',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(gate, "EXAMPLES_DIR", tmp_path)
+    assert gate.main([]) == 1
+    assert capsys.readouterr().out.count("ERR (unsupported modifier") == 2
+
+
+@pytest.mark.parametrize(
+    ("spec", "value", "fires"),
+    [
+        ("P|gte", "5", True),
+        ("P|gte", "10", True),
+        ("P|gt", "5", False),
+        ("P|lte", "5", True),
+        ("P|lt", "10", False),
+        ("P|lt", "4.5", True),
+        ("P|lt", "5", False),
+        ("P|gte", 5, True),
+        ("P|gte", "-", False),
+        ("P|lt", "", False),
+        ("P|lt", "nan", False),
+        ("P|lte", True, False),
+    ],
+)
+def test_a_comparison_reads_a_number_written_as_text(spec: str, value: object, fires: bool) -> None:
+    assert _fires(spec, 5, {"P": value}) is fires
+
+
+@pytest.mark.parametrize("expected", ["5", None, True, [5, "x"]])
+def test_a_comparison_needs_a_number_in_the_rule(expected: object) -> None:
+    for event in ({"P": 5}, {"Other": 5}):
+        with pytest.raises(gate.EvaluatorError, match="needs a number"):
+            _fires("P|gte", expected, event)
+
+
+def test_a_comparison_accepts_a_list_of_numbers() -> None:
+    assert _fires("P|gte", [5, 7], {"P": "6"}) is True
+    assert _fires("P|gte", [5, 7], {"P": "4"}) is False

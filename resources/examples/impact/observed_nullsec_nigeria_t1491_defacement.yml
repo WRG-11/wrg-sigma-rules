@@ -1,14 +1,13 @@
-title: Nullsec Nigeria -- T1491
+title: Web page file written outside the web server process -- T1491
 id: fba0f94c-dd9c-5547-a670-0c9e26aab827
 status: test
-description: Breach intel signature for actor nullsec_nigeria, MITRE technique T1491. Derived from observed incident reporting; see references.
+description: Generic detection for MITRE technique T1491, a page file written under a web root by a process other than the web server. Written after the cited post, which relays a claimed website hack and data leak. The post does not mention defacement, so the rule names no actor.
 references:
 - https://attack.mitre.org/techniques/T1491/
-- https://attack.mitre.org/techniques/T1190/
 - https://x.com/DarkWebInformer/status/2053566951088103805
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-05-10'
-modified: '2026-12-22'
+modified: '2026-12-25'
 logsource:
   category: file_event
 detection:
@@ -40,7 +39,6 @@ falsepositives:
 level: medium
 tags:
 - attack.t1491
-- wrg.observed.actor.nullsec_nigeria
 - wrg.severity.medium
 - wrg.observed
 - wrg.tactic.impact

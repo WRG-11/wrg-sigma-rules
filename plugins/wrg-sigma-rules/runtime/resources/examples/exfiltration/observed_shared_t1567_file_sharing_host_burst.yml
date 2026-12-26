@@ -7,7 +7,7 @@ description: Base event match for the shared rule 'Repeated Connections to One F
   the actor list.
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2025-03-14'
-modified: '2026-12-25'
+modified: '2026-12-26'
 related:
 - id: 02450934-9742-5d77-a854-5332f29a4deb
   type: merged
@@ -57,46 +57,10 @@ tags:
 title: Repeated Connections to One File-Sharing Host
 id: df462490-a067-56de-8e9c-33e8e23001a4
 status: test
-description: 'Shared detection for 18 actors with an observed T1567 / T1567.002 incident: barracuda, blackwater, crpxo, crypto24, dragonforce, emperador, genesis,
-  global_secret_group, kairos, krybit, medusa, ms13_089, panzer, pear,
-  securotrop, shai_hulud_npm_worm, unknown_supply_chain_2025_03, worldleaks. The logic is a generic pattern, not
-  the documented tradecraft of these actors, so a hit does not say which actor, if any, is
-  responsible. Merged on 2026-09-30 from 14 single-actor rules with identical logic (their
-  ids are listed under related).'
+description: 'Shared detection for 6 actors with an observed T1567 / T1567.002 incident: crypto24, dragonforce, medusa, pear, shai_hulud_npm_worm, unknown_supply_chain_2025_03. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 14 single-actor rules with identical logic (their ids are listed under related).'
 references:
 - https://attack.mitre.org/techniques/T1567/
 - https://attack.mitre.org/techniques/T1567/002/
-- https://www.galaxywarden.com/blog/breach/micro-comm-inc-barracuda-2026-08
-- https://www.ransomware.live/group/barracuda
-- https://www.dexpose.io/barracuda-ransomware-targets-micro-comm-inc/
-- https://www.galaxywarden.com/blog/breach/shenzhen-gongjin-electronics-blackwater-2026-04
-- https://socradar.io/free-tools/ransomware-intelligence/groups/blackwater
-- https://www.ransomware.live/group/blackwater
-- https://socradar.io/free-tools/ransomware-intelligence/groups/crpxo
-- https://cyberpress.org/crpx0-ransomware-claims-hyundai-turkey-breach/
-- https://www.scworld.com/brief/new-crpx0-malware-campaign-uses-onlyfans-lure-for-crypto-theft-and-ransomware
-- https://www.ransomware.live/group/CRPxO
-- https://www.dexpose.io/emperador-ransomware-attack-targets-city-government-of-baguio/
-- https://malware.news/t/emperador-ransomware-attack-targets-city-government-of-baguio/124791
-- https://www.comparitech.com/news/new-ransomware-gang-genesis-claims-9-data-breaches-including-optometrist-and-grocer/
-- https://sosransomware.com/en/ransomware-groups/genesis-ransomware-the-emergence-of-a-new-player-in-digital-extortion-in-2025/
-- https://www.ransomware.live/group/genesis
-- https://www.dexpose.io/global-secret-group-targets-macofin-hellas-s-a-in-ransomware-attack/
-- https://www.watchguard.com/wgrd-security-hub/ransomware-tracker/global-secret-group
-- https://mallory.ai/actors/019f9faf-4972-7417-8cf8-eda4260aa1bd
-- https://socradar.io/blog/dark-web-profile-kairos-extortion-group/
-- https://malpedia.caad.fkie.fraunhofer.de/actor/kairos
-- https://securityaffairs.com/194750/security/u-s-government-agency-paid-1m-to-data-extortion-group-kairos.html
-- https://www.halcyon.ai/ransomware-research-reports/0apt-vs-krybit-ransomware-actors-list-opposing-operators-as-victims
-- https://www.infosecurity-magazine.com/news/ransomware-turf-war-0apt-krybit/
-- https://web.archive.org/web/20260121035059/https://www.redhotcyber.com/en/post/ms13-089-ransomware-double-extortion-without-encryption/
-- https://www.watchguard.com/wgrd-security-hub/ransomware-tracker/ms13-089
-- https://www.hendryadrian.com/ms13-089-ransomware-hits-virginia-urology-and-dgp-commercialisti/
-- https://www.ransomlook.io/group/panzer
-- https://www.hookphish.com/blog/ransomware-group-panzer-hits-the-minor-food-group/
-- https://www.suspectfile.com/a-young-ransomware-group-an-ancient-risk-securotrop-the-interview/
-- https://www.hookphish.com/blog/ransomware-group-securotrop-hits-structural-component-systems/
-- https://www.ransomware.live/group/securotrop
 - https://www.stepsecurity.io/blog/binding-gyp-npm-supply-chain-attack-spreads-like-worm
 - https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
 - https://unit42.paloaltonetworks.com/npm-supply-chain-attack/
@@ -108,15 +72,12 @@ references:
 - https://www.stepsecurity.io/blog/harden-runner-detection-tj-actions-changed-files-action-is-compromised
 - https://github.com/advisories/ghsa-mrrh-fwg8-r2c3
 - https://github.com/advisories/GHSA-qmg3-hpqr-gqvc
-- https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-050a
-- https://www.group-ib.com/blog/hunters-international/
-- https://www.bleepingcomputer.com/news/security/hunters-international-rebrands-as-world-leaks-in-shift-to-data-extortion/
 - https://www.trendmicro.com/en_us/research/25/h/crypto24-ransomware-stealth-attacks.html
 - https://www.trendmicro.com/vinfo/us/security/news/ransomware-spotlight/ransomware-spotlight-dragonforce
 - https://www.halcyon.ai/threat-group/pear
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2025-03-14'
-modified: '2026-12-25'
+modified: '2026-12-26'
 related:
 - id: 5e861a00-a41d-57c7-a5f4-d7a44faf9f0e
   type: merged
@@ -167,24 +128,12 @@ tags:
 - attack.t1567
 - attack.t1567.002
 - wrg.observed
-- wrg.observed.actor.barracuda
-- wrg.observed.actor.blackwater
-- wrg.observed.actor.crpxo
 - wrg.observed.actor.crypto24
 - wrg.observed.actor.dragonforce
-- wrg.observed.actor.emperador
-- wrg.observed.actor.genesis
-- wrg.observed.actor.global_secret_group
-- wrg.observed.actor.kairos
-- wrg.observed.actor.krybit
 - wrg.observed.actor.medusa
-- wrg.observed.actor.ms13_089
-- wrg.observed.actor.panzer
 - wrg.observed.actor.pear
-- wrg.observed.actor.securotrop
 - wrg.observed.actor.shai_hulud_npm_worm
 - wrg.observed.actor.unknown_supply_chain_2025_03
-- wrg.observed.actor.worldleaks
 - wrg.severity.high
 - wrg.correlation
 - wrg.tactic.exfiltration

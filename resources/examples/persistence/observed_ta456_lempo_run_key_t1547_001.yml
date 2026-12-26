@@ -1,0 +1,26 @@
+title: TA456 LEMPO -- Run key starts Schedule.vbs from the Perflog folder (T1547.001)
+id: 0076280b-41d9-48e1-9151-9c2bf0410820
+status: experimental
+description: "The Excel macro that installs LEMPO adds a Run value named Schedule that starts Schedule.vbs from a Perflog folder under AppData, as Proofpoint described in 2021. Proofpoint attributes LEMPO to TA456 and links that group to Tortoiseshell. A variant with another folder or script name is missed. The rule has not been tried on a recorded infection."
+references:
+- https://attack.mitre.org/techniques/T1547/001/
+- https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-12-26'
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|endswith: \Software\Microsoft\Windows\CurrentVersion\Run\Schedule
+    Details|contains: \AppData\Perflog\Schedule.vbs
+  condition: selection
+falsepositives:
+- None known
+level: high
+tags:
+- attack.t1547.001
+- wrg.observed
+- wrg.observed.actor.iran_nexus_tortoiseshell
+- wrg.severity.high
+- wrg.tactic.persistence

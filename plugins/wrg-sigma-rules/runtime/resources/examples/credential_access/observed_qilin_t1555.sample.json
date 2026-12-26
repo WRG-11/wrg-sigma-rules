@@ -1,12 +1,8 @@
 [
-  {"expect_match": true, "event": {"TargetFilename": "C:\\Users\\victim\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data"}},
-  {"expect_match": true, "event": {"TargetFilename": "C:\\Users\\victim\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\abc123.default\\logins.json"}},
-  {"expect_match": false, "event": {"TargetFilename": "C:\\Users\\victim\\Documents\\report.docx"}},
-  {"expect_match": true, "event": {"Image": "C:\\Windows\\Temp\\collector.exe", "TargetFilename": "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data"}},
-  {"expect_match": false, "event": {"Image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "TargetFilename": "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data-journal"}},
-  {"expect_match": false, "event": {"Image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe", "TargetFilename": "C:\\Users\\analyst\\AppData\\Local\\Microsoft\\Edge\\User Data\\Local State~RF12cf10.TMP"}},
-  {"expect_match": false, "event": {"Image": "C:\\Program Files\\Mozilla Firefox\\firefox.exe", "TargetFilename": "C:\\Users\\analyst\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\abc123.default\\prefs-1.js"}},
-  {"expect_match": true, "event": {"Image": "C:\\Users\\analyst\\AppData\\Local\\Temp\\chrome.exe", "TargetFilename": "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data"}},
-  {"expect_match": false, "event": {"Image": "C:\\Program Files\\Google\\Chrome\\Application\\98.0.4758.80\\Installer\\chrmstp.exe", "TargetFilename": "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Preferences"}},
-  {"expect_match": true, "event": {"Image": "C:\\Users\\Public\\Google\\Chrome\\Application\\98.0.4758.80\\Installer\\chrmstp.exe", "TargetFilename": "C:\\Users\\analyst\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data"}}
+  {"expect_match": true, "event": {"Image": "System", "TargetFilename": "C:\\Windows\\SYSVOL\\domain\\scripts\\WS-014\\LD"}},
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\explorer.exe", "TargetFilename": "C:\\Windows\\SYSVOL\\sysvol\\example.test\\scripts\\tmp\\IPScanner.ps1"}},
+  {"expect_match": false, "event": {"Image": "C:\\Tools\\build.exe", "TargetFilename": "C:\\Users\\dev\\project\\bin\\LD"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\explorer.exe", "TargetFilename": "C:\\Tools\\IPScanner.ps1"}},
+  {"expect_match": false, "event": {"Image": "System", "TargetFilename": "C:\\Windows\\SYSVOL\\domain\\scripts\\OLD"}},
+  {"expect_match": false, "event": {"Image": "System", "TargetFilename": "C:\\Windows\\SYSVOL\\domain\\Policies\\{31B2F340-016D-11D2-945F-00C04FB984F9}\\GPT.INI"}}
 ]

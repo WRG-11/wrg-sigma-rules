@@ -8,6 +8,7 @@ references:
 - https://attack.mitre.org/techniques/T1490/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-25'
 logsource:
   category: process_creation
   product: windows
@@ -21,11 +22,23 @@ detection:
     - delete shadows
     - shadowcopy delete
     - delete catalog
-  condition: selection_vss_delete
+  selection_restore_policy_key:
+    Image|endswith: \reg.exe
+    CommandLine|contains|all:
+    - ' add '
+    - \SystemRestore
+  selection_restore_policy_name:
+    CommandLine|contains:
+    - DisableSR
+    - DisableConfig
+  selection_restore_policy_on:
+    CommandLine|re|i: '/d\s+"?(0x0*)?1([^A-Za-z0-9_]|$)'
+  condition: selection_vss_delete or (selection_restore_policy_key and selection_restore_policy_name and selection_restore_policy_on)
 falsepositives:
 - Backup software pruning old shadow copies at the end of a job, which is its documented behaviour
 - Disk-space maintenance scripts clearing shadow storage on constrained volumes
 - Imaging and sysprep workflows during machine build
+- Gold-image or VDI build scripts that turn System Restore off on purpose
 level: medium
 tags:
 - attack.t1490

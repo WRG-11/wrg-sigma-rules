@@ -1,8 +1,7 @@
-title: Coinbase Cartel -- T1657
+title: Connection to a cryptocurrency mixer, exchange or wallet site -- T1657
 id: 85de43e1-4d5b-54ca-b1ca-e10303321ce2
 status: test
-description: Breach intel signature for actor coinbase_cartel, MITRE technique T1657.
-  Derived from observed incident reporting; see references.
+description: "Generic detection for MITRE technique T1657, tagged for 2 actors: coinbase_cartel, shinyhunters. The logic is a generic pattern, not taken from the reporting on these actors, so a hit does not say who is responsible. The cited reports describe payment in Bitcoin and name none of these sites."
 references:
 - https://attack.mitre.org/techniques/T1657/
 - https://businessinsights.bitdefender.com/coinbase-cartel-ransomware-group-extortion-tactics
@@ -13,6 +12,7 @@ references:
 - https://www.infostealers.com/article/inside-the-coinbase-cartel-how-infostealer-credentials-fueled-a-100-company-ransomware-spree/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2025-09-01'
+modified: '2026-12-26'
 logsource:
   category: network_connection
   product: windows

@@ -1,13 +1,11 @@
-title: Iran-nexus Tortoiseshell (Imperial Kitten / TA456) recruitment-deception cluster
-  — T1585.001 (base)
+title: Burst of social media sign-up requests -- T1585.001 (base)
 name: wrg_d4723922d1075327
 id: d4723922-d107-5327-af14-fac7c50ba104
 status: test
-description: Base event match for Breach intel signature for actor iran_nexus_tortoiseshell,
-  MITRE technique T1585.001. Derived from observed incident reporting (see references); the correlation document carries the alert threshold.
+description: Base event for the correlation below. One event on its own is not the alert.
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2021-07-08'
-modified: '2026-12-24'
+modified: '2026-12-26'
 logsource:
   category: proxy
   definition: "Needs a proxy log that records c-useragent; without it the tool filter never applies and approved tools match."
@@ -36,20 +34,17 @@ level: informational
 tags:
 - attack.t1585.001
 ---
-title: Iran-nexus Tortoiseshell (Imperial Kitten / TA456) recruitment-deception cluster
-  — T1585.001
+title: Burst of social media sign-up requests -- T1585.001
 id: 21d315aa-6cff-5644-b4e7-f48c7b03ff46
 status: test
-description: Breach intel signature for actor iran_nexus_tortoiseshell, MITRE technique
-  T1585.001. Derived from observed incident reporting; see references.
+description: "Generic detection for MITRE technique T1585.001, tagged for one actor: iran_nexus_tortoiseshell. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible."
 references:
 - https://attack.mitre.org/techniques/T1585/001/
-- https://attack.mitre.org/groups/G0107/
 - https://about.fb.com/news/2021/07/taking-action-against-hackers-in-iran/
 - https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2021-07-08'
-modified: '2026-12-22'
+modified: '2026-12-26'
 correlation:
   type: event_count
   rules:

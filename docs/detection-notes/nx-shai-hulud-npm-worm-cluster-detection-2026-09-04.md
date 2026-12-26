@@ -10,7 +10,7 @@ easily-confused clusters:
   vectors in total)
 - resources/examples/execution/observed_shai_hulud_npm_worm_t1059.yml
 - resources/examples/initial_access/observed_shared_t1195_unsigned_binary_from_download_folders.yml (shared rule; merged 2026-09-30 from single-actor files)
-  (a SEPARATE, generically-authored pair -- see the honesty note in Part B below)
+  (a separate pair -- see Part B below)
 Sources: Microsoft Threat Intelligence (Microsoft Security Blog, 2026-05-20) / StepSecurity blog (2026-05-18) /
 Docker AI Coding Agent Horror Stories blog (2026-05) / StepSecurity + Datadog Security Labs +
 Unit42 + Snyk (referenced but not encoded -- see Part B) / StepSecurity's Megalodon workflow-payload report
@@ -59,20 +59,27 @@ Combined (artificial, same CommandLine has both)      fires? True
 ```
 Note also that `selection_claude_skill_install_egress`'s `ParentImage` set (`claude.exe`/`claude-code.exe`/`cursor.exe`) and `selection_post_install_credential_scan`'s `ParentImage` set (`node.exe`/`powershell.exe`/`pwsh.exe`) DO NOT OVERLAP AT ALL — a single event's `ParentImage` cannot satisfy both, so the `credential_scan` branch of the OR can never combine with the install-egress selection; only the `bulk_egress` branch (whose `ParentImage` set includes `claude.exe`/`claude-code.exe`, overlapping the install selection) can theoretically co-fire, and only via the same unrealistic single-event-contains-both-substrings path. Recommend: rewrite as a `correlation`/temporal multi-event rule, same recommendation as the other two instances of this pattern.
 
-## Part B: The Generic "Shai-Hulud" Pair — a Documented Content Gap, Not a Fourth Cluster Vector
+## Part B: one narrow Shai-Hulud rule and one generic shared rule
 
-`observed_shai_hulud_npm_worm_t1059.yml` and the T1195 rule (since 2026-09-30 the shared `observed_shared_t1195_unsigned_binary_from_download_folders.yml`, which carries Shai-Hulud's tag and references among four actors) are worth reading honestly rather than folded into Part A's narrative, despite sharing a "worm" theme. Their `references:` lists ARE rich and specific — StepSecurity's binding.gyp writeup, Datadog Security Labs' "Shai-Hulud 2.0" article, Unit42's npm supply-chain-attack piece, Snyk's corroboration, and a cybersecuritynews.com summary, five real, independent, technical sources describing a real npm worm campaign. But their `description:` fields are templated boilerplate — the T1059 rule's is literally "Breach intel signature for actor shai_hulud_npm_worm, MITRE technique T1059. Derived from observed incident reporting; see references.", and the shared T1195 rule's says its logic is a generic pattern shared by four actors — with no campaign-specific narrative at all (compare this corpus's other `observed_*` rules, which all describe the specific mechanism, IOC, and timeline the references document). Their `detection:` logic matches this same generic pattern: `t1059` fires on ANY shell process (`cmd`/`powershell`/`wscript`/`cscript`) whose command line contains `Invoke-`/`DownloadString`/`FromBase64String` — a textbook PowerShell-download-cradle heuristic that would fire on thousands of unrelated malware families and red-team tools, not anything specific to this worm. `t1195` fires on ANY unsigned executable/MSI/DLL launched from `Temp`/`Downloads`/`Installers` — again a generic unsigned-install heuristic, not this campaign's IOCs.
+`observed_shai_hulud_npm_worm_t1059.yml` was a generic PowerShell download rule until
+2026-12-26. The four technical reports it cited do not mention PowerShell or the strings it
+looked for, so a hit pointed readers to the wrong place. It now matches one command that
+Datadog published from the code of Shai-Hulud 2.0: on Windows the worm passes `cmd.exe` a line
+that deletes everything under the user profile and then runs `cipher /W:%USERPROFILE%`. The
+generic logic is still in the T1059 template.
 
-**This is an honest gap, not a fabricated connection**: the five references describe a real, technically detailed npm worm (self-propagating via compromised maintainer credentials, campaign-specific package names and payload behavior per Datadog's "2.0" framing implying a first wave too) — but NEITHER rule's detection logic actually encodes any of that campaign's specific IOCs, package names, or payload signatures. Deploying these two rules gives you a generic "suspicious PowerShell download cradle" and "unsigned install from a staging directory" detector — genuinely useful baseline coverage, but NOT specific evidence of the Shai-Hulud worm the references point to. Anyone relying on a hit from either rule as "this is Shai-Hulud" is over-reading what the rule actually checks.
-
-### The detection signals (Part B)
-
-- **t1059**: `cmd.exe`/`powershell.exe`/`wscript.exe`/`cscript.exe` with a command line containing `Invoke-`, `DownloadString`, or `FromBase64String` — a generic PowerShell-download-cradle signature.
-- **t1195**: an unsigned (`Signed` field not `'true'`) `.exe`/`.msi`/`.dll` launched from a path containing `\AppData\Local\Temp\`, `\Downloads\`, or `\Installers\` — a generic unsigned-staged-install signature.
+The T1195 rule, `observed_shared_t1195_unsigned_binary_from_download_folders.yml`, is
+shared by four actors and is still generic. Its description says that a hit does not say
+which actor, if any, is responsible.
 
 ### Known limitations (Part B)
 
-Both rules will generate substantial false-positive volume in any environment with legitimate PowerShell automation or software that self-updates from a Downloads/Temp staging path — neither rule has ANY campaign-specific narrowing condition to reduce this, unlike virtually every other `observed_*` rule in this corpus. Both are `status: test` (not `experimental`), suggesting the authoring pipeline itself flagged these as needing further work before promotion — this note's finding corroborates that flag rather than contradicting it. If this corpus's maintainers want these two rules to actually detect the Shai-Hulud campaign the references describe, they need re-authoring with the campaign's actual IOCs (package names, C2 infrastructure, specific payload behavior) from the cited Datadog/Unit42/StepSecurity/Snyk sources — the sources are already collected, they're simply not yet reflected in the `detection:` block.
+- The T1059 rule sees the last, destructive step only. It says nothing about the install
+  script, the stolen secrets or the published packages. By the time it fires, files are gone.
+- It covers Windows. On Linux and macOS the worm uses `find` and `shred`.
+- It expects `%USERPROFILE%` unexpanded, as in the published code. It has not been tried on a
+  recorded infection.
+- The T1195 rule will match ordinary installers that run from Downloads or Temp.
 
 ## What to do right now
 
@@ -80,9 +87,9 @@ Both rules will generate substantial false-positive volume in any environment wi
 2. Vector 3 (nx-console): audit for `nrwl.angular-console` installs pinned to v18.95.0 specifically; the Sigstore-bypass detection signal is worth generalizing; any environment verifying release provenance via Sigstore should confirm its OWN OIDC token issuance path can't be abused the same way.
 3. Vector 4 (ClawHavoc): review the provenance/publisher reputation of any `.claude/skills/` entries already installed in your environment; per the rule's own known limitations, this is currently the weakest-VERIFIED detection of the four Part-A vectors with a same-event structural defect (see the defect above); treat a non-hit as inconclusive, not clean.
 4. Vector 5 (Megalodon): treat a hit as "a workflow with a campaign name ran", then read the workflow file to confirm the payload.
-5. Part B pair: deploy only with the explicit understanding that a hit means "generic download-cradle/unsigned-install behavior observed," not "Shai-Hulud worm confirmed"; pair with the campaign-specific IOCs from the cited sources if you want actual Shai-Hulud-specific coverage, since this rule pair does not yet provide it.
+5. Part B: treat a hit on the T1059 rule as an active wipe and isolate the machine. Treat a hit on the T1195 rule as "an unsigned program ran from a download folder", not as Shai-Hulud.
 6. Deploy all six rules against the log sources each requires (dns_query and network_connection for Vector 1; process_creation for Vectors 2-4 and Part B; github/audit for Vector 5).
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of the Nx supply-chain campaign cluster (Part A) plus an honest assessment of two generically-authored rules whose rich references are not yet reflected in their detection logic (Part B). References: [Microsoft Threat Intelligence: Mini Shai Hulud](https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/), [StepSecurity: nx-console VS Code extension compromised](https://www.stepsecurity.io/blog/nx-console-vs-code-extension-compromised), [Docker: AI Coding Agent Horror Stories](https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks), [StepSecurity: binding.gyp npm supply chain attack](https://www.stepsecurity.io/blog/binding-gyp-npm-supply-chain-attack-spreads-like-worm), [Datadog Security Labs: Shai-Hulud 2.0 npm worm](https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/), [Unit42: npm supply chain attack](https://unit42.paloaltonetworks.com/npm-supply-chain-attack/).*
+*Detection content from WinstonRedGuard (WRG-11). Defensive detection of the Nx supply-chain campaign cluster (Part A) plus one Shai-Hulud 2.0 command and one generic shared rule (Part B). References: [Microsoft Threat Intelligence: Mini Shai Hulud](https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/), [StepSecurity: nx-console VS Code extension compromised](https://www.stepsecurity.io/blog/nx-console-vs-code-extension-compromised), [Docker: AI Coding Agent Horror Stories](https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks), [StepSecurity: binding.gyp npm supply chain attack](https://www.stepsecurity.io/blog/binding-gyp-npm-supply-chain-attack-spreads-like-worm), [Datadog Security Labs: Shai-Hulud 2.0 npm worm](https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/), [Unit42: npm supply chain attack](https://unit42.paloaltonetworks.com/npm-supply-chain-attack/).*

@@ -1,0 +1,9 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "CommandLine": "sc.exe \\\\FS01 create ECLIPSEQZKD binPath= C:\\ProgramData\\payload.exe"}},
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "CommandLine": "sc \\\\DC01 create ECLIPSEABCD"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "CommandLine": "sc.exe \\\\FS01 create EclipseUpdater binPath= C:\\tools\\u.exe"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "CommandLine": "sc.exe \\\\FS01 create ECLIPSEBUILD binPath= C:\\tools\\b.exe"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "CommandLine": "sc.exe create EclipseSync binPath= C:\\tools\\s.exe"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "CommandLine": "sc.exe \\\\FS01 query ECLIPSEQZKD"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd /c echo create ECLIPSEQZKD"}}
+]

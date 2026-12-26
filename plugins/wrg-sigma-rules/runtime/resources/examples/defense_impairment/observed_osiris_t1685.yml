@@ -1,0 +1,28 @@
+title: Osiris -- T1685 Poortry Driver Load
+id: 7d1abfb6-be99-5c82-89f8-799e73e7f206
+status: experimental
+description: Detects the driver reported in the Osiris intrusion, by SHA-256 or by the file name multia.sys. Symantec identifies
+  it as Poortry (Abyssworker) posing as a Malwarebytes anti-exploit driver. A rebuilt driver under another name is missed.
+references:
+- https://www.security.com/threat-intelligence/new-ransomware-osiris
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-26'
+logsource:
+  category: driver_load
+  product: windows
+detection:
+  selection_name:
+    ImageLoaded|endswith: \multia.sys
+  selection_hash:
+    Hashes|contains: 44748C22BAEC61A0A3BD68B5739736FA15C479A3B28C1A0F9324823FC4E3FE34
+  condition: 1 of selection_*
+falsepositives:
+- An unrelated driver named multia.sys.
+level: critical
+tags:
+- attack.defense-impairment
+- attack.t1685
+- wrg.observed
+- wrg.observed.actor.osiris
+- wrg.severity.critical
+- wrg.tactic.defense_impairment

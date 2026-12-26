@@ -1,13 +1,11 @@
-title: SafePay -- T1133 (base)
+title: Repeated RDP logons from one public address -- T1133 (base)
 name: safepay_t1133_remote_service_base
 id: c180c8b1-04b7-5e44-beb0-04a4884f576b
 status: test
-description: Base event match for the SafePay T1133 external-remote-service logon
-  burst correlation below -- a single non-internal RDP/remote logon, on its own, is
-  not the alert.
+description: Base event for the correlation below. One event on its own is not the alert.
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2025-07-03'
-modified: '2026-12-25'
+modified: '2026-12-26'
 logsource:
   product: windows
   service: security
@@ -28,10 +26,10 @@ level: informational
 tags:
 - attack.t1133
 ---
-title: SafePay -- T1133
+title: Repeated RDP logons from one public address -- T1133
 id: 5d7806e0-1c0b-5ed9-831f-fa6c140e4f01
 status: test
-description: Breach intel signature for actor safepay, MITRE technique T1133. Derived from observed incident reporting; see references.
+description: "Generic detection for MITRE technique T1133, tagged for 2 actors: akira, safepay. The logic is a generic pattern, not taken from the reporting on these actors, so a hit does not say who is responsible."
 references:
 - https://attack.mitre.org/techniques/T1133/
 - https://www.bitdefender.com/en-us/blog/businessinsights/safepay-ransomware-attacks-ttps
@@ -43,7 +41,7 @@ references:
 - https://fieldeffect.com/blog/it-provider-ingram-micro-hit-by-safepay-ransomware
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2025-07-03'
-modified: '2026-12-25'
+modified: '2026-12-26'
 correlation:
   type: event_count
   rules:

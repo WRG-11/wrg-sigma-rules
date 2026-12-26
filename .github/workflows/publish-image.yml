@@ -51,7 +51,9 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build the MCP server image
-        run: docker build -t "$IMAGE_NAME:${{ github.event.release.tag_name }}" -t "$IMAGE_NAME:latest" .
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: docker build -t "$IMAGE_NAME:$RELEASE_TAG" -t "$IMAGE_NAME:latest" .
 
       # A pushed image that never actually serves MCP, or serves a different
       # corpus, is worse than no image at all. Compute the expected fingerprint

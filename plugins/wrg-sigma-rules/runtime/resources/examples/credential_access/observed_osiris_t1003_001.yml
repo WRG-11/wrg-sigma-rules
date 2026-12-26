@@ -1,0 +1,28 @@
+title: Osiris -- T1003.001 Mimikatz Build Named kaz.exe
+id: af296c29-87e1-5333-9c27-6035dbbb2ebf
+status: experimental
+description: Detects the Mimikatz build used in the Osiris intrusion, by file name or SHA-256. Symantec notes that Inc ransomware
+  attackers used the same file name before. A rebuilt copy of the tool under another name is missed.
+references:
+- https://www.security.com/threat-intelligence/new-ransomware-osiris
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-26'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith: \kaz.exe
+  selection_hash:
+    Hashes|contains: FC39CCA5D71B1A9ED3C71CCA6F1B86CFE03466624AD78CDB57580DBA90847851
+  condition: 1 of selection_*
+falsepositives:
+- An unrelated program named kaz.exe.
+level: high
+tags:
+- attack.credential-access
+- attack.t1003.001
+- wrg.observed
+- wrg.observed.actor.osiris
+- wrg.severity.high
+- wrg.tactic.credential_access

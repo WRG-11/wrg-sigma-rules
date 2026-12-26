@@ -1,0 +1,10 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Python312\\python.exe", "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "python.exe C:\\tools\\report.py"}},
+  {"expect_match": true, "event": {"Image": "C:\\Python312\\python.exe", "ParentImage": "C:\\Windows\\explorer.exe", "CommandLine": "python.exe -c \"import base64;exec(base64.b64decode('cHJpbnQoMSk='))\""}},
+  {"expect_match": false, "event": {"Image": "C:\\Python312\\python.exe", "ParentImage": "C:\\Windows\\explorer.exe", "CommandLine": "python.exe -c \"import base64;print(base64.b64encode(b'a'))\""}},
+  {"expect_match": false, "event": {"Image": "C:\\Python312\\python.exe", "ParentImage": "C:\\Windows\\explorer.exe", "CommandLine": "python.exe C:\\tools\\report.py"}},
+  {"expect_match": false, "event": {"Image": "C:\\Python312\\python.exe", "ParentImage": "C:\\Windows\\explorer.exe", "CommandLine": "python.exe -c \"exec(open('report.py').read())\""}},
+  {"expect_match": false, "event": {"Image": "C:\\Python312\\python.exe", "ParentImage": "C:\\Windows\\explorer.exe", "CommandLine": "python.exe C:\\tools\\grep.py base64 exec("}},
+  {"expect_match": false, "event": {"Image": "C:\\tools\\pytool.exe", "ParentImage": "C:\\Windows\\explorer.exe", "CommandLine": "pytool.exe -c \"import base64;exec(base64.b64decode('cHJpbnQoMSk='))\""}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\notepad.exe", "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "notepad.exe"}}
+]

@@ -2,5 +2,13 @@
   {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -enc SGVsbG8gV29ybGQh"}},
   {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -NoProfile -EncodedCommand SGVsbG8=", "ParentImage": "C:\\Windows\\CCM\\CcmExec.exe"}},
   {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "dir C:\\"}},
-  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "ParentImage": "C:\\Windows\\explorer.exe", "CommandLine": "powershell.exe -NoProfile -EncodedCommand SQBFAFgASQBFAFgASQBFAFgASQBFAFgA"}}
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "ParentImage": "C:\\Windows\\explorer.exe", "CommandLine": "powershell.exe -NoProfile -EncodedCommand SQBFAFgASQBFAFgASQBFAFgASQBFAFgA"}},
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\conhost.exe", "CommandLine": "conhost.exe --headless powershell.exe -File C:\\Users\\Public\\job.ps1"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\conhost.exe", "CommandLine": "conhost.exe --headless --width 80 --height 30 --signal 0x9b0 --server 0x9ac"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\conhost.exe", "CommandLine": "conhost.exe 0xffffffff -ForceV1"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\conhost.exe", "CommandLine": "conhost.exe powershell.exe -File C:\\tools\\report.ps1"}},
+  {"expect_match": false, "event": {"Image": "C:\\tools\\browser-tests.exe", "CommandLine": "browser-tests.exe --headless --shell powershell"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -File C:\\tools\\report.ps1"}},
+  {"expect_match": false, "event": {"Image": "C:\\tools\\convert.exe", "CommandLine": "convert.exe -enc utf-8 notes.txt"}},
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -enc SGVsbG8=", "ParentImage": "C:\\Windows\\CCM\\CcmExec.exe"}}
 ]

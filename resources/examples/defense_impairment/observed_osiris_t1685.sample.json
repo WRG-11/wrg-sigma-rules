@@ -1,0 +1,6 @@
+[
+  {"expect_match": true, "event": {"ImageLoaded": "C:\\Windows\\Temp\\multia.sys", "Hashes": "SHA256=00"}},
+  {"expect_match": true, "event": {"ImageLoaded": "C:\\Windows\\Temp\\x.sys", "Hashes": "SHA256=44748C22BAEC61A0A3BD68B5739736FA15C479A3B28C1A0F9324823FC4E3FE34"}},
+  {"expect_match": false, "event": {"ImageLoaded": "C:\\Windows\\System32\\drivers\\mbae64.sys", "Hashes": "SHA256=00"}},
+  {"expect_match": false, "event": {"ImageLoaded": "C:\\Windows\\Temp\\amultia.sys", "Hashes": "SHA256=00"}}
+]

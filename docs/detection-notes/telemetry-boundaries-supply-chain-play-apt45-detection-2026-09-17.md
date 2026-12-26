@@ -1,66 +1,59 @@
 <!--
-Companion detection note covering three observed-rule entries whose references
-provide campaign or actor context but do not establish the claimed Windows
-telemetry. This note records the evidence boundary; it does not upgrade any
-entry to production-ready or actor-attributed detection.
+Companion detection note covering three observed-rule entries: what each one can and
+cannot tell you.
 - resources/examples/stealth/observed_unknown_supply_chain_2026_05_t1036_005.yml
 - resources/examples/lateral_movement/observed_play_t1021_002.yml
 - resources/examples/resource_development/observed_apt45_t1588.yml
 No exploit or PoC involved; defensive documentation only.
 -->
 
-# Supply-Chain, Play and APT45 Rules: Telemetry Boundaries
+# JDownloader, Play and Threat-Intelligence Lookup Rules: what they can tell you
 
-These three `observed_*` files contain a real campaign or actor reference, but
-their Windows process, Security-event, or DNS selections are detection-engineering
-hypotheses. A cited report can establish that a campaign happened without
-establishing how its activity appears in the local telemetry used by a Sigma
-rule. All three therefore remain `status: test`.
+Until 2026-12-26 all three rules matched generic behavior that their reports do not describe.
+The first two now match something their report names. The third names no actor any more. The
+generic logic of all three is still in the `template_*` rule for each technique.
 
 ## What each rule actually detects
 
-**JDownloader supply-chain / T1036.005.** The rule flags a process whose
-`OriginalFileName` resembles a Windows system binary outside the two canonical
-Windows directories. That is a useful generic masquerading heuristic. The
-linked campaign reporting is context for a Python-RAT supply-chain incident;
-it does not establish that its payload used any of these original filenames,
-paths, or Windows process fields. The report could not be independently
-retrieved during this review, so this note makes no stronger claim about it.
+JDownloader site compromise, T1036.005. BleepingComputer looked at the changed Linux
+installer of May 2026. It installs `systemd-exec` in `/usr/bin`, copies its main payload to
+`/root/.local/share/.pkg` and writes `/etc/profile.d/systemd.sh`. The rule matches a write to
+any of these three paths. It does not cover the Windows installer: the report describes a
+Python remote access tool there and gives two server names, but no file names.
 
-**Play ransomware / T1021.002.** The base rule matches Windows Security event
-5140 for an administrative SMB share and the correlation document alerts on
-four matches per share in fifteen minutes. SMB administrative-share activity
-is a generic lateral-movement signal. The cited CISA advisory is relevant
-campaign context, but was unavailable to this review environment; neither it
-nor the remaining references in this audit established event 5140, this
-filter, or the four-in-fifteen-minutes threshold as Play-specific telemetry.
+The earlier logic, Windows system program names outside the Windows folders, is in
+`template_t1036_005_masquerading_match_legitimate_name_anomalous_path.yml`. It judges six of
+the names by file name as well, because a copy may carry no `OriginalFileName`. It skips
+`C:\Windows\WinSxS\`, so a fake system process started there is missed, and it expects
+Windows in `C:\Windows`. That condition matched nothing in clean logs of two machines, a
+Windows 11 client and a Windows Server 2022 domain controller (2,187,202 events). In those
+logs `svchost.exe` started 366 times, `csrss.exe` 6 times and the other four names 3 times
+each, so the result says little about anything but `svchost.exe`. Of the 192 attack
+recordings in the SigmaHQ repository it matched one, a fake `svchost.exe`.
 
-**APT45 / T1588.** The rule matches Sysmon-style DNS event 22 queries for
-threat-intelligence sites made by a non-browser process. Google Threat
-Intelligence reports APT45's use of repeated AI prompts to analyse CVEs and
-validate proof-of-concepts. It does not report these domains, Windows DNS
-telemetry, a non-browser process, or a link between the selected domains and
-APT45. The rule is therefore a generic review/research heuristic, not an
-APT45 detector.
+Play ransomware, T1021.002. CISA advisory AA23-352A lists the SHA-256 of a custom Play build
+of `psexesvc`, the service program PsExec copies to a remote computer. The rule matches that
+hash in process logs. It needs SHA-256 logging and catches that one build only: a new build
+has another hash, and the rule stays silent. The earlier rule
+counted opens of administrative shares, which the advisory does not mention.
+
+Threat-intelligence lookup, T1588. The rule matches DNS queries for malware-analysis sites
+from a program that is not a browser. It used to carry an APT45 tag. The report cited for it
+says APT45 sent an AI model thousands of prompts to analyse CVEs; it does not mention
+these sites or any DNS activity, so the tag and the link are gone. The file keeps its name.
+
+Neither of the first two rules has been tried on a recorded attack.
 
 ## Operational handling
 
-1. Treat each hit as the generic condition stated above, never as actor
-   attribution.
-2. Establish local baselines before alerting: expected software deployment
-   paths, approved administrative-share workflows, and security-research
-   tooling respectively.
-3. Add actor-specific correlation only after a source or capture establishes
-   the platform, observable fields and threshold. Until then, keep the rules
-   in the test tier and do not promote them based on a successful YAML parse
-   or a synthetic match.
+1. JDownloader and Play: treat a hit as a likely compromise. Check the file and its hash first.
+2. Threat-intelligence lookup: expect hits from security tools and research scripts. A hit
+   points to no actor. List your own tools before alerting.
+3. No hit proves nothing. The first two rules know one build each.
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Context sources: [Google
-Threat Intelligence: adversaries leverage AI for vulnerability exploitation,
-augmented operations, and initial access](https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access),
+*Detection content from WinstonRedGuard (WRG-11). Sources: [BleepingComputer: JDownloader site hacked](https://www.bleepingcomputer.com/news/security/jdownloader-site-hacked-to-replace-installers-with-python-rat-malware/),
 [CISA AA23-352A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-352a),
 [MITRE ATT&CK: SMB/Windows Admin Shares](https://attack.mitre.org/techniques/T1021/002/)
-and [MITRE ATT&CK: Obtain Capabilities](https://attack.mitre.org/techniques/T1588/).
-Context is not telemetry proof.*
+and [MITRE ATT&CK: Obtain Capabilities](https://attack.mitre.org/techniques/T1588/).*

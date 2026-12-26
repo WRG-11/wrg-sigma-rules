@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\ProgramData\\rclone.exe", "DestinationHostname": "s3.ap-southeast-1.wasabisys.com"}},
+  {"expect_match": false, "event": {"Image": "C:\\ProgramData\\rclone.exe", "DestinationHostname": "storage.googleapis.com"}},
+  {"expect_match": false, "event": {"Image": "C:\\Program Files\\Backup\\agent.exe", "DestinationHostname": "s3.wasabisys.com"}}
+]

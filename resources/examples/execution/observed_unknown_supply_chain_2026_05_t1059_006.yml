@@ -1,15 +1,14 @@
-title: Unknown (JDownloader supply-chain 2026-05) -- T1059.006
+title: Python started from a shell or with an inline base64 payload -- T1059.006
 id: e2d087ab-7f3f-5527-bcf0-3f4c5cb0a872
 status: test
-description: Breach intel signature for actor unknown_supply_chain_2026_05, MITRE
-  technique T1059.006. Derived from observed incident reporting; see references.
+description: "Generic detection for MITRE technique T1059.006, tagged for one actor: unknown_supply_chain_2026_05. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible."
 references:
 - https://attack.mitre.org/techniques/T1059/006/
 - https://attack.mitre.org/techniques/T1195/
 - https://www.bleepingcomputer.com/news/security/jdownloader-site-hacked-to-replace-installers-with-python-rat-malware/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-05-06'
-modified: '2026-12-25'
+modified: '2026-12-26'
 logsource:
   category: process_creation
   product: windows
@@ -25,7 +24,16 @@ detection:
     - \wmic.exe
     - \rundll32.exe
     - \mshta.exe
-  condition: selection_python_shell_parent
+  selection_python_inline_decode:
+    Image|endswith:
+    - \python.exe
+    - \pythonw.exe
+    - \py.exe
+    CommandLine|contains|all:
+    - ' -c '
+    - base64
+    - exec(
+  condition: selection_python_shell_parent or selection_python_inline_decode
 falsepositives:
 - Editors and developers starting Python from a shell, for example VS Code probing its interpreter
 - A legitimate automation script invoking Python from a scheduled task launched via

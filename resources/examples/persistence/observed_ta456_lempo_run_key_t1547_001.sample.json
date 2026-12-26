@@ -1,0 +1,6 @@
+[
+  {"expect_match": true, "event": {"TargetObject": "HKU\\S-1-5-21-1\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Schedule", "Details": "C:\\Users\\user\\AppData\\Perflog\\Schedule.vbs"}},
+  {"expect_match": false, "event": {"TargetObject": "HKU\\S-1-5-21-1\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Schedule", "Details": "C:\\Program Files\\Planner\\schedule.exe"}},
+  {"expect_match": false, "event": {"TargetObject": "HKU\\S-1-5-21-1\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\OneDrive", "Details": "C:\\Users\\user\\AppData\\Perflog\\Schedule.vbs"}},
+  {"expect_match": false, "event": {"TargetObject": "HKU\\S-1-5-21-1\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\OneDrive", "Details": "C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe"}}
+]

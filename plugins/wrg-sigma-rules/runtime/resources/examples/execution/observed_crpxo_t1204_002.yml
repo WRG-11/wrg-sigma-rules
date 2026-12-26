@@ -1,61 +1,32 @@
-title: CRPxO -- T1204.002
+title: CRPx0 -- script run from the sys32data folder (T1204.002)
 id: 204dd9b9-9e82-5185-b6a3-6ad1deebd834
-status: test
-description: Breach intel signature for actor crpxo, MITRE technique T1204.002. Derived from observed incident reporting; see references.
+status: experimental
+description: "The CRPx0 lure is a shortcut that creates the folder sys32data under the user's AppData Roaming folder and starts loader.vbs from it with wscript, as Aryaka described. Later stages keep their scripts in the same folder. Before 2026-12-26 this rule matched any downloaded program started by a browser; that logic is still in the T1204.002 template. A build that uses another folder name is missed. The rule has not been tried on a recorded infection."
 references:
 - https://attack.mitre.org/techniques/T1204/002/
-- https://socradar.io/free-tools/ransomware-intelligence/groups/crpxo
-- https://cyberpress.org/crpx0-ransomware-claims-hyundai-turkey-breach/
-- https://www.scworld.com/brief/new-crpx0-malware-campaign-uses-onlyfans-lure-for-crypto-theft-and-ransomware
-- https://www.ransomware.live/group/CRPxO
+- https://www.aryaka.com/blog/crpx0-ransomware-multi-stage-attack/
+- https://www.aryaka.com/docs/reports/crpx0-ransomware-operations-report.pdf
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-19'
-modified: '2026-12-25'
+modified: '2026-12-26'
 logsource:
   category: process_creation
   product: windows
 detection:
-  selection_downloaded_file:
-    Image|contains:
-    - \Downloads\
-    - \Temporary Internet Files\
-    - \INetCache\
-    Image|endswith:
-    - .exe
-    - .scr
   selection_script_host:
     Image|endswith:
-    - \cmd.exe
     - \wscript.exe
-    - \cscript.exe
-    - \msiexec.exe
-  selection_downloaded_script:
-    CommandLine|contains:
-    - \Downloads\
-    - \Temporary Internet Files\
-    - \INetCache\
-  selection_script_type:
-    CommandLine|contains:
-    - .bat
-    - .cmd
-    - .vbs
-    - .js
-    - .msi
-  selection_browser_or_mail_parent:
-    ParentImage|endswith:
-    - \chrome.exe
-    - \msedge.exe
-    - \firefox.exe
-    - \outlook.exe
-    - \explorer.exe
-  condition: (selection_downloaded_file or (selection_script_host and selection_downloaded_script and selection_script_type)) and selection_browser_or_mail_parent
+    - \python.exe
+    - \pythonw.exe
+  selection_folder:
+    CommandLine|contains: \sys32data\
+  condition: selection_script_host and selection_folder
 falsepositives:
-- A user opening a legitimate ZIP/LNK attachment or download link sent by IT (e.g.
-  a scripted deployment package) that the browser or mail client then executes
-level: low
+- None known. The folder name imitates a system folder but Windows does not create it.
+level: high
 tags:
 - attack.t1204.002
 - wrg.observed.actor.crpxo
-- wrg.severity.medium
+- wrg.severity.high
 - wrg.observed
 - wrg.tactic.execution

@@ -15,6 +15,10 @@ one that only rewrites the threshold.
 
 A rule written for several actors from the start replaced nothing: it is named
 in `WRITTEN_AS_SHARED` and has no `related` entry.
+
+A merged rule can lose a tag when its sources turn out not to describe the
+technique for that actor. If one actor is left, the file keeps its name and its
+`related` ids and is named in `ONE_ACTOR_LEFT`.
 """
 from __future__ import annotations
 
@@ -41,6 +45,10 @@ WRITTEN_AS_SHARED = frozenset(
         "observed_shared_t1490_boot_failures_ignored.yml",
     }
 )
+# The source cited for the second actor did not describe the technique.
+ONE_ACTOR_LEFT = frozenset({"observed_shared_t1021_001_rdp_logon.yml"})
+# No cited source described the technique for any actor. The file keeps its name and id.
+NO_ACTOR_LEFT = frozenset({"observed_shared_t1027_encoded_powershell_or_long_base64_blob.yml"})
 
 
 def _gte_form(docs: list[dict]) -> list[dict]:
@@ -99,13 +107,20 @@ def test_shared_rules_name_every_actor_they_tag() -> None:
         docs = _docs(path)
         alert = docs[-1]
         actors = [t.removeprefix(ACTOR) for t in alert["tags"] if t.startswith(ACTOR)]
-        assert len(actors) >= 2, path.name
+        if path.name in NO_ACTOR_LEFT:
+            assert actors == [], path.name
+            assert "a hit does not identify the attacker" in alert["description"], path.name
+        elif path.name in ONE_ACTOR_LEFT:
+            assert len(actors) == 1, path.name
+        else:
+            assert len(actors) >= 2, path.name
         for actor in actors:
             assert actor in alert["description"], (path.name, actor)
 
 
-def test_every_rule_written_as_shared_exists() -> None:
-    assert sorted(WRITTEN_AS_SHARED - {path.name for path in _shared_rules()}) == []
+def test_every_rule_named_as_an_exception_exists() -> None:
+    named = WRITTEN_AS_SHARED | ONE_ACTOR_LEFT | NO_ACTOR_LEFT
+    assert sorted(named - {path.name for path in _shared_rules()}) == []
 
 
 def test_shared_rules_relate_to_the_ids_they_replaced() -> None:

@@ -15,7 +15,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added: reviewed rules and actor attributions
 
-Corpus 294 → 404 rules since 2.1.0, the batches below included.
+Corpus 294 → 414 rules since 2.1.0, the batches below included.
 
 - 28 rules from incident reports and seven Entra audit templates, each with a
   matching and a non-matching sample event. None has been run against production
@@ -27,6 +27,142 @@ Corpus 294 → 404 rules since 2.1.0, the batches below included.
 - 32 actor tags on 12 existing rules, each with a source that ties that actor to
   the technique.
 - Three more command-and-control domains in the keyv npm worm DNS rule.
+- Three rules for tools from the Osiris intrusion that Symantec described: a Mimikatz
+  build named `kaz.exe` (T1003.001), the Poortry driver `multia.sys` (T1685) and
+  Rclone connecting to Wasabi (T1567.002). The first two know one name and one hash,
+  so they miss the same tool rebuilt under another name.
+- A rule for the service name the Eclipse locker uses to spread (T1569.002). Spreading
+  is switched off in the published build; the rule and its note say so.
+- `template_t1003_001_lsass_memory_single_open_narrow_access`: one open of `lsass.exe`
+  with one of three access masks. The T1003 burst template needs more than five opens.
+- `template_entra_audit_service_principal_credential_t1098_001` also matches a certificate or
+  secret change on an application. A recorded event showed that the rule missed it.
+- Four rules from public reports: container listing (T1613) and a privileged container
+  (T1611) through the Docker socket, a Raspberry Pi SSH worm (T1021.004) and a new
+  SharePoint or OneDrive site administrator (T1098.003). None was measured on clean logs.
+- `docs/atlas-mapping.md` lists 18 rules that match a MITRE ATLAS 2026.12 technique, with
+  the reason for each.
+- A note lists the 14 rules that matched recorded events from splunk/attack_data.
+- README says how many different detections the rules hold, and a test measures it. The
+  test treats `gt: 5` and `gte: 6` as one threshold.
+- A rule for the Run key of LEMPO, a TA456 tool that Proofpoint described (T1547.001).
+
+### Changed: rules named after an actor that matched generic behavior
+
+23 `observed_*` rules used the logic of a `template_*` rule, some with a threshold added,
+and did not say that a hit points to no actor. Each cited report was checked for something
+only that actor leaves behind.
+
+- Five rules now match what a report names, and are `experimental` again: the Shai-Hulud 2.0
+  wipe command (T1059), the CRPx0 `sys32data` folder (T1204.002), three files from the
+  changed JDownloader Linux installer (T1036.005), the custom Play build of `psexesvc`
+  (T1021.002) and 187 domains Facebook listed for Tortoiseshell (T1583.001). They match far
+  less than before; the generic logic is still in the templates.
+- 17 rules keep their logic. Their title now names the behavior and their description says
+  that a hit does not say who is responsible.
+- The T1588 rule and the shared T1027 rule lost their APT45 tag and source. The report
+  describes prompts sent to an AI model, not these techniques.
+- The shared T1027 rule and the T1059.001 rule lost their ALPHV tag: none of the three
+  sources describes encoded commands or PowerShell. The T1027 rule names no actor now; both
+  keep their file name and id. The T1059.001 rule cites CISA AA23-352A for Play instead.
+- The Tortoiseshell note no longer says that the reports describe AI-generated personas.
+
+### Removed: actor tags that their sources do not support
+
+The sources cited for these tags do not describe the technique for that actor, so
+the tags and their references are gone. No rule was removed and no detection logic
+changed. For CRPxO, Securotrop, ShadowByt3 and Anubis, one cited page each refused
+automated reading; those tags are removed on the sources that could be read.
+
+- T1567, repeated connections to one file-sharing host: Barracuda, Blackwater,
+  CRPxO, Emperador, Genesis, KryBit, MS13-089, Panzer, Securotrop and WorldLeaks.
+  The sources report stolen data or a leak-site listing, not an upload to a web
+  service.
+- T1486, burst of file writes with ransomware extensions: Panzer and Securotrop.
+  The sources repeat a leak-site listing and do not mention encrypted files.
+- T1490, shadow copy or backup catalog deletion: Stormous. The rule cited a
+  search page, which describes no technique.
+- T1078, network or RDP logon: AuditTeam. The sources list victims and do not say
+  how the group gets in.
+- T1567, the same rule: Global Secret Group and Kairos. The sources describe theft and
+  extortion, not how the data left.
+- T1486, the same rule: Global Secret Group. The source says encryption is not verified.
+- T1190, web server process spawning a shell: Nova and Rhysida. The sources name stolen
+  accounts, phishing and remote services as the way in, not an exploited application.
+- T1110, failed logon burst: LAPSUS$. The sources describe bought and stolen credentials,
+  not password guessing.
+- T1566.001, shell started by an Office program: INC Ransom. The sources mention phishing
+  but no attachment.
+- T1021.001, RDP logon: Anubis. The sources describe the encryptor and wiper and
+  do not mention RDP.
+- T1071, script host with repeated web connections: ShadowByt3. The sources
+  describe no web-protocol command and control.
+- T1491, page file written under a web root: Nullsec Nigeria. The post relays a
+  claimed website hack and data leak and does not mention defacement. The rule has
+  a general title now.
+- T1189, payload download by a browser with an outdated plugin: Interlock. The
+  article describes fake verification pages, which this rule does not detect. The
+  rule has a general title now.
+
+### Fixed: wrong ATT&CK pages on eight rules
+
+- The Qilin T1555 rule cited S1133, which is Apostle, unrelated malware. It now
+  cites a Sophos incident report that describes Qilin harvesting passwords saved
+  in Chrome. The BleepingComputer link is gone because that article does not describe
+  it, and so is the victim's incident page, which was not read for this.
+  The detection follows the report too: `IPScanner.ps1` or `LD` written under SYSVOL.
+  Files written under a browser profile are still covered by the T1555 template.
+- Seven Tortoiseshell rules cited group G0107, which is Whitefly, another group.
+  The link is gone; the Meta and Proofpoint reports stay.
+
+### Fixed: detection notes that said more than their sources
+
+- The Interlock note said its sources describe outdated Java, Flash and Silverlight
+  browsers. The article does not. The unread second source is no longer cited there.
+- The note on the Qilin T1555 rule credited the technique to Microsoft and to the
+  Synnovis reporting without a source for it. It now follows the Sophos report.
+
+### Security
+
+- The image publishing workflow put the release tag straight into a shell command, so
+  a crafted tag name could run commands there. Only someone allowed to publish a
+  release can choose that tag. It now goes through an environment variable, and a test
+  rejects the same pattern in every workflow.
+
+### Changed: three technique templates match more forms of the same action
+
+- `template_t1090_netsh_portproxy_configuration` also matches the short form
+  `netsh int portproxy add`.
+- `template_t1485_data_destruction_secure_wipe_tooling_mass_deletion` also matches
+  `cipher /w:`, which overwrites deleted data in free disk space.
+- `template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete` also matches
+  `reg add` turning System Restore off by policy, in any letter case and with the
+  value before or after its name.
+- Each has matching and non-matching sample events; two of them had none.
+
+### Changed: five rules for three techniques match one more form each
+
+The template of each technique gets a new condition, and so does one `observed_*`
+rule for T1059.001 and T1059.006. In the `observed_*` rules it is a generic pattern, not something the
+cited report describes; their descriptions say so.
+
+- T1036.005 also matches `svchost.exe`, `lsass.exe`, `csrss.exe`, `winlogon.exe`,
+  `services.exe` and `spoolsv.exe` by file name outside the Windows system folders.
+  Before, only the original file name inside the binary was checked.
+- T1059.001 also matches `conhost.exe --headless` with PowerShell on its command
+  line.
+- T1059.006 also matches `python -c` with both `base64` and `exec(` on the command
+  line, whatever the parent process is.
+- Narrower: the T1036.005 template now ignores `C:\Windows\WinSxS\`, so a fake system
+  process started from that folder is no longer reported.
+- Measured on clean logs of two machines, a Windows 11 client and a Windows Server
+  2022 domain controller (2,187,202 events): the new conditions matched nothing.
+  The T1059.006 rules still match three benign Python starts there, as before.
+- Measured on the 192 attack recordings in the SigmaHQ repository: each new
+  condition matched one recording that the rule missed before. One recording per
+  condition shows that it can fire, not how much it catches.
+- The three templates had no sample events. They have matching and non-matching
+  ones now and leave the exception baseline.
 
 ### Changed: what `observed_*` means
 
@@ -102,6 +238,19 @@ Corpus 294 → 404 rules since 2.1.0, the batches below included.
   rules that also match ordinary or administrative activity moved to `low` or
   `medium`, five Entra ID audit rules among them. 26 were `high` or `critical`,
   so alerts limited to those levels no longer include them.
+
+### Fixed: the sample checker no longer guesses at modifiers it does not support
+
+- `sample_match_gate.py` dropped a modifier it did not know when `contains`,
+  `startswith` or `endswith` stood next to it, for example `windash` or
+  `base64offset`. It now reports an error and exits non-zero, also when another
+  selection already decides the result.
+- `re|m`, `re|s` and `exists` are evaluated.
+- A selection that is not a mapping, or an unknown selection name in a condition, is
+  always an error.
+- A number and its text form now count as equal, and `gt`, `gte`, `lt` and `lte` read
+  a number written as text. Before, the first never matched and the second crashed.
+- No rule in the corpus uses an unsupported modifier.
 
 ### Changed: sample checker
 

@@ -1,0 +1,10 @@
+[
+  {"expect_match": true, "event": {"Image": "/usr/bin/curl", "CommandLine": "curl -s --unix-socket /var/run/docker.sock http://localhost/containers/json"}},
+  {"expect_match": true, "event": {"Image": "/usr/bin/curl", "CommandLine": "curl -s --unix-socket /var/run/docker.sock http://localhost/images/json"}},
+  {"expect_match": false, "event": {"Image": "/usr/bin/curl", "CommandLine": "curl -s --unix-socket /var/run/docker.sock http://localhost/_ping"}},
+  {"expect_match": false, "event": {"Image": "/usr/bin/curl", "CommandLine": "curl -s http://localhost:2375/containers/json"}},
+  {"expect_match": false, "event": {"Image": "/usr/bin/curl", "CommandLine": "curl -s --unix-socket /run/podman/podman.sock http://localhost/containers/json"}},
+  {"expect_match": false, "event": {"Image": "/usr/bin/vim", "CommandLine": "vim notes --unix-socket docker.sock /containers/json"}},
+  {"expect_match": false, "event": {"Image": "/usr/bin/curl", "CommandLine": "curl -s --config /etc/docker.sock.conf http://localhost/containers/json"}},
+  {"expect_match": false, "event": {"Image": "/usr/bin/curl", "CommandLine": "curl -s --unix-socket /var/run/podman.sock http://localhost/containers/json"}}
+]

@@ -1,0 +1,12 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Users\\Public\\update.exe", "OriginalFileName": "svchost.exe"}},
+  {"expect_match": true, "event": {"Image": "C:\\Users\\Public\\svchost.exe", "CommandLine": "C:\\Users\\Public\\svchost.exe"}},
+  {"expect_match": true, "event": {"Image": "C:\\ProgramData\\Updater\\lsass.exe", "OriginalFileName": "updater.exe"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\svchost.exe", "OriginalFileName": "svchost.exe", "CommandLine": "svchost.exe -k netsvcs"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\WinSxS\\amd64_example_31bf3856ad364e35_10.0.1.1_none_0\\services.exe", "OriginalFileName": "services.exe"}},
+  {"expect_match": false, "event": {"Image": "C:\\Users\\Public\\mysvchost.exe", "OriginalFileName": "mysvchost.exe"}},
+  {"expect_match": true, "event": {"Image": "C:\\Users\\Public\\csrss.exe"}},
+  {"expect_match": true, "event": {"Image": "C:\\Users\\Public\\winlogon.exe"}},
+  {"expect_match": true, "event": {"Image": "C:\\Users\\Public\\services.exe"}},
+  {"expect_match": true, "event": {"Image": "C:\\Users\\Public\\spoolsv.exe"}}
+]

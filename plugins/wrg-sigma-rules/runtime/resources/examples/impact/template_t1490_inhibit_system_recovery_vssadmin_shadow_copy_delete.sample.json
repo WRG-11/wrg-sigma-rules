@@ -1,0 +1,8 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin delete shadows /all /quiet"}},
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\reg.exe", "CommandLine": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore\" /v DisableSR /t REG_DWORD /d 1 /f"}},
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\reg.exe", "CommandLine": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore\" /d 1 /t reg_dword /v disableconfig /f"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin list shadows"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\reg.exe", "CommandLine": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore\" /v DisableSR /t REG_DWORD /d 0 /f"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\reg.exe", "CommandLine": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore\" /v RPSessionInterval /t REG_DWORD /d 1 /f"}}
+]

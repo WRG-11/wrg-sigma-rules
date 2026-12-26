@@ -1,11 +1,11 @@
-title: Medusa Team -- T1005 (base)
+title: Repeated archive or PowerShell commands on user documents -- T1005 (base)
 name: medusa_t1005_archive_staging_base
 id: eec23eae-8ab5-51ca-ab6d-d2719e710732
 status: test
-description: Base event match for the Medusa Team T1005 archive-staging burst correlation
-  below -- a single archive-utility invocation, on its own, is not the alert.
+description: Base event for the correlation below. One event on its own is not the alert.
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2023-11-28'
+modified: '2026-12-26'
 logsource:
   category: process_creation
   product: windows
@@ -29,10 +29,10 @@ level: informational
 tags:
 - attack.t1005
 ---
-title: Medusa Team -- T1005
+title: Repeated archive or PowerShell commands on user documents -- T1005
 id: d956c59b-b168-5b1e-98bc-cd695e4c2383
 status: test
-description: Breach intel signature for actor medusa, MITRE technique T1005. Derived from observed incident reporting; see references.
+description: "Generic detection for MITRE technique T1005, tagged for 2 actors: medusa, pear. The logic is a generic pattern, not taken from the reporting on these actors, so a hit does not say who is responsible."
 references:
 - https://attack.mitre.org/techniques/T1005/
 - https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-071a
@@ -43,6 +43,7 @@ references:
 - https://www.halcyon.ai/threat-group/pear
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2023-11-28'
+modified: '2026-12-26'
 correlation:
   type: event_count
   rules:

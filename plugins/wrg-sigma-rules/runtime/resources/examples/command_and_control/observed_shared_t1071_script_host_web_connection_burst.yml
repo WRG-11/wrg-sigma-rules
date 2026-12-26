@@ -39,15 +39,12 @@ tags:
 title: Script Host Making Repeated Web Connections
 id: 27ea92c7-6af2-57c9-85df-4c6b307cf572
 status: test
-description: 'Shared detection for 3 actors with an observed T1071 incident: shadowbyt3, shai_hulud_npm_worm, teampcp_unc6780. The logic is a generic pattern,
-  not the documented tradecraft of these actors, so a hit does not say which actor, if any,
-  is responsible. Merged on 2026-09-30 from 3 single-actor rules with identical logic (their
-  ids are listed under related).'
+description: 'Shared detection for 2 actors with an observed T1071 incident: shai_hulud_npm_worm,
+  teampcp_unc6780. The logic is a generic pattern, not the documented tradecraft of these actors,
+  so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 3 single-actor
+  rules with identical logic (their ids are listed under related).'
 references:
 - https://attack.mitre.org/techniques/T1071/
-- https://barricadecyber.com/cti-report-shadowbyt3-ransomware-group/
-- https://www.ransomware.live/group/ShadowByt3$
-- https://socradar.io/free-tools/ransomware-intelligence/groups/shadowbyt3
 - https://www.stepsecurity.io/blog/binding-gyp-npm-supply-chain-attack-spreads-like-worm
 - https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
 - https://unit42.paloaltonetworks.com/npm-supply-chain-attack/
@@ -74,7 +71,7 @@ references:
 - https://labs.cloudsecurityalliance.org/research/csa-research-note-teampcp-unc6780-ai-developer-supply-chain/
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-05-18'
-modified: '2026-09-30'
+modified: '2026-12-25'
 related:
 - id: 8274e0ce-8dfe-5873-ba8e-fd19f9c9188a
   type: merged
@@ -101,7 +98,6 @@ tags:
 - attack.command-and-control
 - attack.t1071
 - wrg.observed
-- wrg.observed.actor.shadowbyt3
 - wrg.observed.actor.shai_hulud_npm_worm
 - wrg.observed.actor.teampcp_unc6780
 - wrg.severity.critical
