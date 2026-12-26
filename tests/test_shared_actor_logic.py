@@ -46,12 +46,9 @@ WRITTEN_AS_SHARED = frozenset(
     }
 )
 # The source cited for the second actor did not describe the technique.
-ONE_ACTOR_LEFT = frozenset(
-    {
-        "observed_shared_t1021_001_rdp_logon.yml",
-        "observed_shared_t1027_encoded_powershell_or_long_base64_blob.yml",
-    }
-)
+ONE_ACTOR_LEFT = frozenset({"observed_shared_t1021_001_rdp_logon.yml"})
+# No cited source described the technique for any actor. The file keeps its name and id.
+NO_ACTOR_LEFT = frozenset({"observed_shared_t1027_encoded_powershell_or_long_base64_blob.yml"})
 
 
 def _gte_form(docs: list[dict]) -> list[dict]:
@@ -110,7 +107,10 @@ def test_shared_rules_name_every_actor_they_tag() -> None:
         docs = _docs(path)
         alert = docs[-1]
         actors = [t.removeprefix(ACTOR) for t in alert["tags"] if t.startswith(ACTOR)]
-        if path.name in ONE_ACTOR_LEFT:
+        if path.name in NO_ACTOR_LEFT:
+            assert actors == [], path.name
+            assert "a hit does not identify the attacker" in alert["description"], path.name
+        elif path.name in ONE_ACTOR_LEFT:
             assert len(actors) == 1, path.name
         else:
             assert len(actors) >= 2, path.name
@@ -119,7 +119,7 @@ def test_shared_rules_name_every_actor_they_tag() -> None:
 
 
 def test_every_rule_named_as_an_exception_exists() -> None:
-    named = WRITTEN_AS_SHARED | ONE_ACTOR_LEFT
+    named = WRITTEN_AS_SHARED | ONE_ACTOR_LEFT | NO_ACTOR_LEFT
     assert sorted(named - {path.name for path in _shared_rules()}) == []
 
 

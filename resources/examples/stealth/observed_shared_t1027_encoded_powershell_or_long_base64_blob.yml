@@ -1,12 +1,9 @@
 title: PowerShell with an Encoded Command or Long Base64 Blob
 id: c63c068e-58f0-5920-b556-acd1b4bb4563
 status: test
-description: 'Generic detection for T1027, tagged for one actor: alphv. The logic is a generic pattern, and the three pages cited for this actor do not describe encoded PowerShell, so a hit does not say who is responsible. Merged on 2026-12-22 from 2 rules with identical logic (their ids are listed under related). A long base64 value is checked only for the listed script and decoding programs, so a renamed copy of one is missed.'
+description: 'Generic detection for T1027. Many tools and attackers encode commands this way, so a hit does not identify the attacker. The rule named ALPHV and APT45 until 2026-12-26; the reports cited for them do not describe this. Merged on 2026-12-22 from 2 rules with identical logic (their ids are listed under related). A long base64 value is checked only for the listed script and decoding programs, so a renamed copy of one is missed.'
 references:
 - https://attack.mitre.org/techniques/T1027/
-- https://attack.mitre.org/software/S1068/
-- https://www.bleepingcomputer.com/news/security/mgm-resorts-ransomware-attack-led-to-100-million-loss-data-theft/
-- https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-353a
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2023-09-10'
 modified: '2026-12-26'
@@ -60,7 +57,6 @@ falsepositives:
 level: high
 tags:
 - attack.t1027
-- wrg.observed.actor.alphv
 - wrg.severity.high
 - wrg.observed
 - wrg.tactic.stealth

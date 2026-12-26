@@ -62,6 +62,8 @@ only that actor leaves behind.
   that a hit does not say who is responsible.
 - The T1588 rule and the shared T1027 rule lost their APT45 tag and source. The report
   describes prompts sent to an AI model, not these techniques.
+- The shared T1027 rule lost its ALPHV tag as well: none of its three sources describes
+  encoded commands. The rule names no actor now; its file name and id stay.
 - The Tortoiseshell note no longer says that the reports describe AI-generated personas.
 
 ### Removed: actor tags that their sources do not support
