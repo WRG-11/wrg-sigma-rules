@@ -16,7 +16,7 @@ Before 2026.5.12, an MCP server configured with `transportType: "streamable-http
 
 ## The detection signal, and why it's phrased as a precondition
 
-The corpus rule flags an MCP `streamable-http` connection whose response is a cross-origin redirect (a 3xx status with a `Location` pointing at a different host than the one the client connected to) — NOT a confirmed header leak. This is a deliberately narrower, more honest claim than "headers were exfiltrated": the advisory names neither a specific custom-header name nor the legitimate MCP server's host (both are per-deployment operator configuration), so a header-content-based selection isn't possible from the source material alone. The rule flags "the exact condition this bug turns dangerous" firing, not confirmed leakage — worth keeping in mind when triaging a hit.
+The corpus rule flags an MCP `streamable-http` connection answered with a 3xx status and a `Location` that holds a full address. It does not compare hosts, so a redirect to the same host written as a full address matches too, and a match does not show a header leak. The advisory names neither a specific custom-header name nor the legitimate MCP server's host (both are per-deployment operator configuration), so a header-content-based selection isn't possible from the source material alone. When you triage a match, compare the host in `Location` with the host in the request first.
 
 ## Known limitation
 

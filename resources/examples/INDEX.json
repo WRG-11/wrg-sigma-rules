@@ -1,7 +1,7 @@
 {
   "_schema_version": 1,
   "_generated_at": "2026-12-26",
-  "total_rules": 414,
+  "total_rules": 415,
   "categories": {
     "code_review": [
       "code_review/observed_ai_fingerprint_ansi_color_class.yml",
@@ -108,6 +108,7 @@
       "credential_access/template_t1110_003_password_spraying_distinct_account_count.yml",
       "credential_access/template_t1110_brute_force_high_volume_failed_logons.yml",
       "credential_access/template_t1187_webdav_forced_authentication.yml",
+      "credential_access/template_t1528_mcp_oauth_authorize_unlisted_redirect.yml",
       "credential_access/template_t1552_001_unsecured_credentials_in_files_kyocera_kmaddrbook.yml",
       "credential_access/template_t1552_004_unsecured_credentials_private_keys_key_file_access.yml",
       "credential_access/template_t1552_005_mcp_db_sql_ssrf_internal_metadata_target.yml",
@@ -869,6 +870,7 @@
       "credential_access/observed_open_webui_oauth_token_exchange_audience_confusion_t1528.yml",
       "credential_access/observed_open_webui_tool_source_field_readmission_t1552.yml",
       "credential_access/observed_sglang_server_info_credential_leak_t1552.yml",
+      "credential_access/template_t1528_mcp_oauth_authorize_unlisted_redirect.yml",
       "credential_access/template_t1552_001_unsecured_credentials_in_files_kyocera_kmaddrbook.yml",
       "execution/observed_code_runner_mcp_unauth_run_code_t1059.yml",
       "execution/observed_flowise_custom_mcp_header_spoof_rce_t1059.yml",
@@ -1087,6 +1089,7 @@
       "credential_access/observed_sglang_server_info_credential_leak_t1552.yml",
       "credential_access/observed_shared_t1552_printer_credential_page_burst.yml",
       "credential_access/observed_uat11985_aitm_password_check_request_t1557.yml",
+      "credential_access/template_t1528_mcp_oauth_authorize_unlisted_redirect.yml",
       "credential_access/template_t1552_001_unsecured_credentials_in_files_kyocera_kmaddrbook.yml",
       "credential_access/template_t1552_unsecured_credentials_multi_vendor_printer_admin.yml",
       "defense_impairment/observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685.yml",

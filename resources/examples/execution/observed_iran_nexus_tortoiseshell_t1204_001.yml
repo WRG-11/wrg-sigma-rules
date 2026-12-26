@@ -11,6 +11,7 @@ date: '2021-07-08'
 modified: '2026-12-26'
 logsource:
   category: proxy
+  definition: 'cs-referrer: Squid''s own log format has no referrer. Log it, for example with the combined format, or the rule stays quiet. A proxy sees the referrer of an HTTPS request only when it decrypts the traffic.'
 detection:
   selection_link_click_msg_referer:
     cs-referrer|contains:

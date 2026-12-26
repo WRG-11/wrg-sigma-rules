@@ -1,0 +1,155 @@
+title: Template -- MCP OAuth Authorize Request With An Unlisted Redirect Address
+id: e7af9d2f-d8ab-5260-a707-2d3256c9672a
+status: experimental
+description: |
+  Do not use this rule before you list your own OAuth clients in
+  filter_known_client. We tried it on 71 requests that were chosen to be hard.
+  It matches 31 of the 41 hostile ones. Of the 30 harmless ones it matches 8
+  when the clients are listed and 15 when they are not. These are not rates for
+  everyday traffic, and three of the filters were written while looking at the same
+  requests. On nine other harmless requests, those three filters cut the matches
+  from nine to two; one more spelling, added after that result, left one.
+
+  An OAuth authorization endpoint is asked to send the code to a web address
+  that is neither this computer nor a listed client. Several MCP servers and
+  AI tools accepted any redirect address, or let anyone register one, so a
+  link opened by a signed-in user hands the code to the attacker.
+
+  The list holds only the callbacks that hosted MCP clients publish, so every
+  other client will match. List each address in all four spellings (plain,
+  percent-encoded once, percent-encoded twice, and only the colon encoded) and
+  keep the path: a filter on the host alone also accepts look-alike addresses.
+
+  Some harmless requests match even then: this computer written in a rare form
+  (127.0.0.2, 127.1, a hexadecimal or decimal number, the long IPv6 form), the
+  claude.com spelling of the Claude callback, which its documentation does not
+  list, a sign-out address sent in the same request, and a known address that
+  the log cut short.
+
+  The request alone does not show whether the server refused it. The rule is
+  silent when the log holds no redirect address: the parameter was left out,
+  sent in a request object or through request_uri, or cut off by the log.
+  Paths that do not end in /authorize, such as /oauth2/auth, /authorize// or
+  /authorize;x=1, are missed. App-specific schemes such as cursor:// and
+  addresses such as javascript: are not matched. vscode.dev keeps its
+  final target in the state parameter, which this rule does not read, so a
+  chain through that page stays open.
+references:
+- https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.1
+- https://datatracker.ietf.org/doc/html/rfc8252#section-7.3
+- https://github.com/Sylius/AdminMcpServerPlugin/security/advisories/GHSA-5hcf-2vp2-2w46
+- https://nvd.nist.gov/vuln/detail/CVE-2026-142275
+- https://github.com/platformatic/mcp/security/advisories/GHSA-2895-p8wj-5w38
+- https://github.com/vincentmakes/turbo-ea/security/advisories/GHSA-wx5f-576r-gpcx
+- https://nvd.nist.gov/vuln/detail/CVE-2026-92614
+- https://nvd.nist.gov/vuln/detail/CVE-2026-72002
+- https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-w8p9-5v6q-h9ch
+- https://claude.com/docs/connectors/building/authentication
+- https://developers.openai.com/apps-sdk/build/auth
+- https://code.visualstudio.com/api/extension-guides/mcp
+- https://cursor.com/docs/context/mcp
+- https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server
+- https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugin-authentication-oauth
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-12-24'
+modified: '2026-12-26'
+logsource:
+  category: webserver
+  definition: 'Apply this rule only to the logs of hosts that serve MCP. Other OAuth servers, such as GitLab or AD FS, use the same path for every login.'
+detection:
+  selection_authorize_path:
+    cs-uri-stem|endswith:
+    - /authorize
+    - /authorize/
+  selection_web_address:
+    cs-uri-query|contains:
+    - 'redirect_uri=http'
+    - 'redirect_uri=/'
+    - 'redirect_uri=+'
+    - 'redirect_uri=%'
+    - 'redirect_uri=h%'
+    - 'redirect_uri=ht%'
+    - 'redirect_uri=htt%'
+  selection_disguised_name:
+    # A percent-encoded letter in a parameter name, or redirect_uri[]. No client needs either.
+    cs-uri-query|re:
+    - '(.*[&])?[^=&]*%(5[^BbDd]|[0-46-9A-Fa-f][0-9A-Fa-f])[^=&]*=([hH][tT%]|[%/+]).*'
+    - '(.*[&])?redirect_uri(\[|%5[Bb]).*'
+  filter_known_client:
+    cs-uri-query|contains:
+    - 'redirect_uri=https://claude.ai/api/mcp/auth_callback'
+    - 'redirect_uri=https://chatgpt.com/connector_platform_oauth_redirect'
+    - 'redirect_uri=https://chatgpt.com/connector/oauth/'
+    - 'redirect_uri=https://www.cursor.com/agents/mcp/oauth/callback'
+    - 'redirect_uri=https://vertexaisearch.cloud.google.com/oauth-redirect'
+    - 'redirect_uri=https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect'
+    - 'redirect_uri=https%3A%2F%2Fclaude.ai%2Fapi%2Fmcp%2Fauth_callback'
+    - 'redirect_uri=https%3A%2F%2Fchatgpt.com%2Fconnector_platform_oauth_redirect'
+    - 'redirect_uri=https%3A%2F%2Fchatgpt.com%2Fconnector%2Foauth%2F'
+    - 'redirect_uri=https%3A%2F%2Fwww.cursor.com%2Fagents%2Fmcp%2Foauth%2Fcallback'
+    - 'redirect_uri=https%3A%2F%2Fvertexaisearch.cloud.google.com%2Foauth-redirect'
+    - 'redirect_uri=https%3A%2F%2Fteams.microsoft.com%2Fapi%2Fplatform%2Fv1.0%2FoAuthRedirect'
+    - 'redirect_uri=https%253A%252F%252Fclaude.ai%252Fapi%252Fmcp%252Fauth_callback'
+    - 'redirect_uri=https%253A%252F%252Fchatgpt.com%252Fconnector_platform_oauth_redirect'
+    - 'redirect_uri=https%253A%252F%252Fchatgpt.com%252Fconnector%252Foauth%252F'
+    - 'redirect_uri=https%253A%252F%252Fwww.cursor.com%252Fagents%252Fmcp%252Foauth%252Fcallback'
+    - 'redirect_uri=https%253A%252F%252Fvertexaisearch.cloud.google.com%252Foauth-redirect'
+    - 'redirect_uri=https%253A%252F%252Fteams.microsoft.com%252Fapi%252Fplatform%252Fv1.0%252FoAuthRedirect'
+    - 'redirect_uri=https%3A//claude.ai/api/mcp/auth_callback'
+    - 'redirect_uri=https%3A//chatgpt.com/connector_platform_oauth_redirect'
+    - 'redirect_uri=https%3A//chatgpt.com/connector/oauth/'
+    - 'redirect_uri=https%3A//www.cursor.com/agents/mcp/oauth/callback'
+    - 'redirect_uri=https%3A//vertexaisearch.cloud.google.com/oauth-redirect'
+    - 'redirect_uri=https%3A//teams.microsoft.com/api/platform/v1.0/oAuthRedirect'
+  filter_vscode:
+    # The page forwards to its url parameter, so only the exact address is known.
+    cs-uri-query|contains:
+    - 'redirect_uri=https://vscode.dev/redirect&'
+    - 'redirect_uri=https%3A//vscode.dev/redirect&'
+    - 'redirect_uri=https://insiders.vscode.dev/redirect&'
+    - 'redirect_uri=https%3A//insiders.vscode.dev/redirect&'
+    - 'redirect_uri=https%3A%2F%2Fvscode.dev%2Fredirect&'
+    - 'redirect_uri=https%3A%2F%2Finsiders.vscode.dev%2Fredirect&'
+    - 'redirect_uri=https%253A%252F%252Fvscode.dev%252Fredirect&'
+    - 'redirect_uri=https%253A%252F%252Finsiders.vscode.dev%252Fredirect&'
+  filter_vscode_at_the_end:
+    cs-uri-query|endswith:
+    - 'redirect_uri=https://vscode.dev/redirect'
+    - 'redirect_uri=https%3A//vscode.dev/redirect'
+    - 'redirect_uri=https://insiders.vscode.dev/redirect'
+    - 'redirect_uri=https%3A//insiders.vscode.dev/redirect'
+    - 'redirect_uri=https%3A%2F%2Fvscode.dev%2Fredirect'
+    - 'redirect_uri=https%3A%2F%2Finsiders.vscode.dev%2Fredirect'
+    - 'redirect_uri=https%253A%252F%252Fvscode.dev%252Fredirect'
+    - 'redirect_uri=https%253A%252F%252Finsiders.vscode.dev%252Fredirect'
+  filter_this_computer:
+    # One encoding level per line: a mix can hide the real host behind "@".
+    # Upper and lower case are spelled out because Lucene has no (?i).
+    cs-uri-query|re:
+    - '.*redirect_uri=https?(:|%3[Aa])(/|%2[Ff]){2}([Ll][Oo][Cc][Aa][Ll][Hh][Oo][Ss][Tt]|127\.0\.0\.1|(\[|%5[Bb])(:|%3[Aa]){2}1(\]|%5[Dd])).*'
+    - '.*redirect_uri=https?%253[Aa]%252[Ff]%252[Ff]([Ll][Oo][Cc][Aa][Ll][Hh][Oo][Ss][Tt]|127\.0\.0\.1|%255[Bb]%253[Aa]%253[Aa]1%255[Dd]).*'
+  selection_not_this_computer:
+    # The same start, then anything but a port, a path, a query or the next parameter.
+    # Written this way because Lucene has no end-of-value anchor.
+    cs-uri-query|re:
+    - '.*redirect_uri=https?(:|%3[Aa])(/|%2[Ff]){2}([Ll][Oo][Cc][Aa][Ll][Hh][Oo][Ss][Tt]|127\.0\.0\.1|(\[|%5[Bb])(:|%3[Aa]){2}1(\]|%5[Dd]))([^:/&%?]|%([^23]|2[^Ff]|3[^AaFf])|(:|%3[Aa])([^0-9]|[0-9]{6}|[0-9]{1,5}([^0-9/&%?]|%([^23]|2[^Ff]|3[^Ff])))).*'
+    - '.*redirect_uri=https?%253[Aa]%252[Ff]%252[Ff]([Ll][Oo][Cc][Aa][Ll][Hh][Oo][Ss][Tt]|127\.0\.0\.1|%255[Bb]%253[Aa]%253[Aa]1%255[Dd])([^&%]|%([^2]|2[^5]|25([^23]|2[^Ff]|3[^AaFf]))|%253[Aa]([^0-9]|[0-9]{6}|[0-9]{1,5}([^0-9&%]|%([^2]|2[^5]|25([^23]|2[^Ff]|3[^Ff]))))).*'
+  selection_second_redirect:
+    cs-uri-query|contains: 'redirect_uri=*redirect_uri='
+  condition: selection_authorize_path and (selection_disguised_name or (selection_web_address and (selection_second_redirect or not (filter_known_client or filter_vscode or filter_vscode_at_the_end or (filter_this_computer and not selection_not_this_computer)))))
+falsepositives:
+- Every OAuth client you have not listed. Do not use the rule before filter_known_client holds your own clients
+- An identity provider or single sign-on server whose endpoint ends the same way
+level: low
+tags:
+- attack.credential-access
+- attack.t1528
+- cve.2026-151213
+- cve.2026-142275
+- cve.2026-149207
+- cve.2026-68556
+- cve.2026-92614
+- cve.2026-72002
+- cve.2026-157282
+- wrg.template
+- wrg.tactic.credential_access

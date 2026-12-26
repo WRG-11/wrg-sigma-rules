@@ -15,7 +15,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added: reviewed rules and actor attributions
 
-Corpus 294 → 414 rules since 2.1.0, the batches below included.
+Corpus 294 → 415 rules since 2.1.0, the batches below included.
 
 - 28 rules from incident reports and seven Entra audit templates, each with a
   matching and a non-matching sample event. None has been run against production
@@ -46,6 +46,13 @@ Corpus 294 → 414 rules since 2.1.0, the batches below included.
 - README says how many different detections the rules hold, and a test measures it. The
   test treats `gt: 5` and `gte: 6` as one threshold.
 - A rule for the Run key of LEMPO, a TA456 tool that Proofpoint described (T1547.001).
+
+### Added: OAuth codes sent to an address you did not list
+
+- `template_t1528_mcp_oauth_authorize_unlisted_redirect` matches an authorization request
+  whose redirect address is neither this computer nor a listed client, on hosts that serve
+  MCP. List your own clients before you use it. On 71 requests chosen to be hard it matches
+  31 of 41 hostile ones and, of 30 harmless ones, 8 with the clients listed and 15 without.
 
 ### Changed: rules named after an actor that matched generic behavior
 
@@ -238,6 +245,11 @@ cited report describes; their descriptions say so.
   rules that also match ordinary or administrative activity moved to `low` or
   `medium`, five Entra ID audit rules among them. 26 were `high` or `critical`,
   so alerts limited to those levels no longer include them.
+- The OpenClaw redirect rule (T1567) moved from `high` to `medium`. It does not compare
+  hosts, so it also matches a redirect to the same host; its description and note said
+  it matched only another host.
+- The Kong rule (T1190) names an ordinary User-Agent with `system:` as a false positive.
+  Its level is unchanged.
 
 ### Fixed: the sample checker no longer guesses at modifiers it does not support
 
