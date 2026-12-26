@@ -1,16 +1,14 @@
-title: Iran-nexus Tortoiseshell (Imperial Kitten / TA456) recruitment-deception cluster
-  — T1204.001
+title: Link opened from webmail or a messaging site to a login-themed host -- T1204.001
 id: 445f61ce-f2f1-5605-b652-0180148b4a58
 status: test
-description: Breach intel signature for actor iran_nexus_tortoiseshell, MITRE technique
-  T1204.001. Derived from observed incident reporting; see references.
+description: "Generic detection for MITRE technique T1204.001, tagged for one actor: iran_nexus_tortoiseshell. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible."
 references:
 - https://attack.mitre.org/techniques/T1204/001/
 - https://about.fb.com/news/2021/07/taking-action-against-hackers-in-iran/
 - https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2021-07-08'
-modified: '2026-12-25'
+modified: '2026-12-26'
 logsource:
   category: proxy
 detection:

@@ -15,7 +15,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added: reviewed rules and actor attributions
 
-Corpus 294 → 413 rules since 2.1.0, the batches below included.
+Corpus 294 → 414 rules since 2.1.0, the batches below included.
 
 - 28 rules from incident reports and seven Entra audit templates, each with a
   matching and a non-matching sample event. None has been run against production
@@ -43,7 +43,25 @@ Corpus 294 → 413 rules since 2.1.0, the batches below included.
 - `docs/atlas-mapping.md` lists 18 rules that match a MITRE ATLAS 2026.12 technique, with
   the reason for each.
 - A note lists the 14 rules that matched recorded events from splunk/attack_data.
-- README says how many different detections the rules hold, and a test measures it.
+- README says how many different detections the rules hold, and a test measures it. The
+  test treats `gt: 5` and `gte: 6` as one threshold.
+- A rule for the Run key of LEMPO, a TA456 tool that Proofpoint described (T1547.001).
+
+### Changed: rules named after an actor that matched generic behavior
+
+23 `observed_*` rules used the logic of a `template_*` rule, some with a threshold added,
+and did not say that a hit points to no actor. Each cited report was checked for something
+only that actor leaves behind.
+
+- Five rules now match what a report names, and are `experimental` again: the Shai-Hulud 2.0
+  wipe command (T1059), the CRPx0 `sys32data` folder (T1204.002), three files from the
+  changed JDownloader Linux installer (T1036.005), the custom Play build of `psexesvc`
+  (T1021.002) and 187 domains Facebook listed for Tortoiseshell (T1583.001). They match far
+  less than before; the generic logic is still in the templates.
+- 17 rules keep their logic. Their title now names the behavior and their description says
+  that a hit does not say who is responsible.
+- The T1588 rule lost its APT45 tag and source. The report describes something else.
+- The Tortoiseshell note no longer says that the reports describe AI-generated personas.
 
 ### Removed: actor tags that their sources do not support
 
@@ -109,10 +127,10 @@ automated reading; those tags are removed on the sources that could be read.
   value before or after its name.
 - Each has matching and non-matching sample events; two of them had none.
 
-### Changed: six rules for three techniques match one more form each
+### Changed: five rules for three techniques match one more form each
 
-The template and one `observed_*` rule of each technique get the same new
-condition. In the `observed_*` rules it is a generic pattern, not something the
+The template of each technique gets a new condition, and so does one `observed_*`
+rule for T1059.001 and T1059.006. In the `observed_*` rules it is a generic pattern, not something the
 cited report describes; their descriptions say so.
 
 - T1036.005 also matches `svchost.exe`, `lsass.exe`, `csrss.exe`, `winlogon.exe`,
@@ -122,7 +140,7 @@ cited report describes; their descriptions say so.
   line.
 - T1059.006 also matches `python -c` with both `base64` and `exec(` on the command
   line, whatever the parent process is.
-- Narrower: both T1036.005 rules now ignore `C:\Windows\WinSxS\`, so a fake system
+- Narrower: the T1036.005 template now ignores `C:\Windows\WinSxS\`, so a fake system
   process started from that folder is no longer reported.
 - Measured on clean logs of two machines, a Windows 11 client and a Windows Server
   2022 domain controller (2,187,202 events): the new conditions matched nothing.

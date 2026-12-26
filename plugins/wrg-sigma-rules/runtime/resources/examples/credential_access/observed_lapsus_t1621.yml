@@ -1,11 +1,11 @@
-title: LAPSUS$ -- T1621 MFA prompt burst (base)
+title: Burst of failed MFA requests for one account -- T1621 (base)
 name: lapsus_t1621_mfa_request_failed_base
 id: 4b1f2d9c-8e35-5c70-a6d1-0f7b3a925e44
 status: experimental
 description: A sign-in whose MFA request failed. One event on its own is not the alert.
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-05-10'
-modified: '2026-12-22'
+modified: '2026-12-26'
 logsource:
   product: azure
   service: signinlogs
@@ -18,20 +18,13 @@ level: informational
 tags:
 - attack.t1621
 ---
-title: LAPSUS$ -- T1621 MFA prompt burst
+title: Burst of failed MFA requests for one account -- T1621
 id: e7c05a1b-2f94-5d36-8b7a-63d8f1c4a059
 related:
 - id: 7d1af02a-a69f-5a2f-9677-fdcc72718e61
   type: obsolete
 status: experimental
-description: |
-  Repeated failed MFA requests for one account in a short window: the
-  pattern of MFA prompt bombing (T1621), where an attacker holding the
-  password keeps triggering prompts until the user approves one.
-
-  The earlier version counted permission changes (event 4670) on objects
-  named "MFA", which is not what a prompt burst produces. Field values
-  follow the SigmaHQ rule "Multifactor Authentication Interrupted".
+description: "Repeated failed MFA requests for one account in a short window: the pattern of MFA prompt bombing (T1621), where an attacker holding the password keeps triggering prompts until the user approves one. The earlier version counted permission changes (event 4670) on objects named \"MFA\", which is not what a prompt burst produces. Field values follow the SigmaHQ rule \"Multifactor Authentication Interrupted\". LAPSUS$ is reported to do this, but so are other groups, so a hit does not say who is responsible."
 references:
 - https://attack.mitre.org/techniques/T1621/
 - https://attack.mitre.org/groups/G1004/
@@ -45,7 +38,7 @@ references:
 - https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/azure/signin_logs/azure_mfa_interrupted.yml
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-05-10'
-modified: '2026-12-22'
+modified: '2026-12-26'
 correlation:
   type: event_count
   rules:

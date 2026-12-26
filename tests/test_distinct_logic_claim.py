@@ -3,6 +3,7 @@
 An ``observed_*`` rule and the ``template_*`` of its technique may share one detection
 on purpose, so the rule count alone overstates how many detections there are.
 Upper and lower case and the order of values make no difference; thresholds do.
+A correlation counts whole events, so ``gt: 5`` and ``gte: 6`` are one threshold.
 """
 
 import json
@@ -31,8 +32,21 @@ def _plain(value):
     return value.lower() if isinstance(value, str) else value
 
 
+def _whole_number_thresholds(doc):
+    """Write ``gt: 5`` as ``gte: 6`` and ``lt: 5`` as ``lte: 4`` in a correlation."""
+    correlation = doc.get("correlation")
+    condition = correlation.get("condition") if isinstance(correlation, dict) else None
+    if not isinstance(condition, dict):
+        return doc
+    same = dict(condition)
+    for key, equal, step in (("gt", "gte", 1), ("lt", "lte", -1)):
+        if type(same.get(key)) is int and equal not in same:
+            same[equal] = same.pop(key) + step
+    return {**doc, "correlation": {**correlation, "condition": same}}
+
+
 def logic_key(text):
-    docs = [doc for doc in yaml.safe_load_all(text) if isinstance(doc, dict)]
+    docs = [_whole_number_thresholds(doc) for doc in yaml.safe_load_all(text) if isinstance(doc, dict)]
     names = {str(doc["name"]) for doc in docs if "name" in doc}
     return json.dumps([_plain(_normalized_logic_document(doc, names)) for doc in docs], sort_keys=True)
 
@@ -75,4 +89,10 @@ correlation: {type: event_count, rules: [base], condition: {gte: 5}}
     assert logic_key(same) == logic_key(rule)
     assert logic_key(rule.replace("b.exe", "c.exe")) != logic_key(rule)
     assert logic_key(rule.replace("gte: 5", "gte: 6")) != logic_key(rule)
+    assert logic_key(rule.replace("gte: 5", "gt: 4")) == logic_key(rule)
+    assert logic_key(rule.replace("gte: 5", "gt: 5")) != logic_key(rule)
+    assert logic_key(rule.replace("gte: 5", "lt: 5")) == logic_key(rule.replace("gte: 5", "lte: 4"))
+    assert logic_key(rule.replace("gte: 5", "lt: 5")) != logic_key(rule)
+    both = rule.replace("gte: 5", "gt: 4, gte: 9")
+    assert logic_key(both) not in {logic_key(rule), logic_key(rule.replace("gte: 5", "gte: 9"))}
     assert logic_key(rule.replace("process_creation", "file_event")) != logic_key(rule)

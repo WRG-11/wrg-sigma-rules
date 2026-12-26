@@ -1,11 +1,11 @@
-title: ShinyHunters -- T1213 (base)
+title: Burst of SharePoint or Confluence requests to one path -- T1213 (base)
 name: shinyhunters_t1213_repo_access_base
 id: 6c2104c1-a153-53f9-adf7-649e0c180d3a
 status: test
-description: Base event match for the ShinyHunters T1213 repository-access burst correlation
-  below -- a single repo/API request, on its own, is not the alert.
+description: Base event for the correlation below. One event on its own is not the alert.
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-05-12'
+modified: '2026-12-26'
 logsource:
   category: webserver
 detection:
@@ -23,11 +23,10 @@ level: informational
 tags:
 - attack.t1213
 ---
-title: ShinyHunters -- T1213
+title: Burst of SharePoint or Confluence requests to one path -- T1213
 id: 50949fc1-d03a-53e8-9a10-5a92039c911c
 status: test
-description: Breach intel signature for actor shinyhunters, MITRE technique T1213.
-  Derived from observed incident reporting; see references.
+description: "Generic detection for MITRE technique T1213, tagged for one actor: shinyhunters. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible."
 references:
 - https://attack.mitre.org/techniques/T1213/
 - https://www.justice.gov/usao-wdwa/pr/seattle-area-man-charged-cyberattacks-multiple-companies-and-individuals-and
@@ -42,7 +41,7 @@ references:
 - 'FBI PSA Number: I-051526-PSA (2026-05-15)'
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-05-12'
-modified: '2026-12-22'
+modified: '2026-12-26'
 correlation:
   type: event_count
   rules:

@@ -13,13 +13,13 @@ Detection/defense only, no exploit/PoC involved -- these are generic technique d
 associated with named actors via breach-catalog attribution, not actor-specific TTP research.
 -->
 
-# Three named-actor signatures and one generic rule: CRPxO's malvertised downloads, Coinbase Cartel's mixer egress, Dire Wolf's shadow-copy wipe, and a web-root write rule
+# One actor-specific rule and three generic ones: CRPxO's script folder, Coinbase Cartel's mixer egress, Dire Wolf's shadow-copy wipe, and a web-root write rule
 
-Four Sigma rules, three of them attributed to a named threat actor or group, but worth reading with a different expectation than this corpus's CVE-based notes: none of these detect an actor-SPECIFIC exploitation chain the way the vendor-disclosure rules do. Each detects a GENERIC technique (a downloaded-and-executed file, egress to known mixer infrastructure, shadow-copy deletion, web-root file writes); for the first three, the actor attribution comes from a breach-catalog association, not a unique behavioral fingerprint only this actor produces. That distinction matters for how much confidence a hit should carry.
+Four Sigma rules. Since 2026-12-26 the CRPxO rule matches a folder name that a vendor report describes. The other three detect a generic technique (egress to mixer infrastructure, shadow-copy deletion, web-root file writes). Coinbase Cartel and Dire Wolf are attached to theirs through a breach catalog, not through behavior that only they show, and the fourth names no actor.
 
 ## What each rule actually detects
 
-1. CRPxO - a downloaded executable launched by a browser or mail client (T1204.002). CRPxO is documented (socradar, cyberpress, SC World) as an actor combining an OnlyFans-themed social-engineering lure with crypto-theft and ransomware delivery, including a claimed Hyundai Turkey breach. The rule itself detects nothing CRPxO-specific - it flags any executable/installer/script launched from a Downloads or browser-temp-cache path with a browser or mail client as the parent process, which is the generic "user downloaded and ran something" pattern any malvertising, phishing or drive-by campaign produces.
+1. CRPxO - a script started from the `sys32data` folder (T1204.002). Aryaka describes the chain: a ZIP file with an OnlyFans lure holds a shortcut, the shortcut creates `%APPDATA%\sys32data`, saves `loader.vbs` there and runs it with `wscript`. The later Python stages use the same folder. The rule matches `wscript` or Python with that folder in the command line. Until 2026-12-26 it matched any downloaded program started by a browser; that logic is still in the T1204 template.
 
 2. Coinbase Cartel - network egress to known cryptocurrency mixer/exchange infrastructure (T1657). Coinbase Cartel is documented (Bitdefender, Fortiguard, socradar, Infostealers.com) as an extortion group whose initial access chain runs through infostealer-harvested credentials, with a claimed 100+-company spree. The rule's actual detection logic is a static domain allowlist of known mixer/no-KYC-exchange infrastructure (Tornado Cash, Blender.io, ChipMixer, Wasabi Wallet and others) - this is the same "known-bad infrastructure" detection shape as this corpus's OFAC-sanctioned-address rules, generalized from a single address to a domain list, and is not specific to Coinbase Cartel's own operations at all; any actor or legitimate researcher reaching the same infrastructure fires identically.
 
@@ -29,16 +29,16 @@ Four Sigma rules, three of them attributed to a named threat actor or group, but
 
 ## The detection signals
 
-- #1 (process_creation): `Image` under `\Downloads\` or a browser temp-cache path, ending in `.exe`/`.msi`/`.scr`/`.bat`/`.vbs`, with `ParentImage` ending in a browser or mail-client binary (`chrome.exe`, `msedge.exe`, `firefox.exe`, `outlook.exe`, `explorer.exe`).
+- #1 (process_creation): `Image` ending in `wscript.exe`, `python.exe` or `pythonw.exe` with `\sys32data\` in the command line.
 - #2 (network_connection): `DestinationHostname` containing any of a ~14-entry mixer/exchange domain list.
 - #3 (process_creation): `vssadmin.exe`/`wmic.exe`/`wbadmin.exe` with a command line containing `delete shadows`, `shadowcopy delete`, or `delete catalog`.
 - #4 (file_event): `TargetFilename` under a common web-root path ending in a server page extension, EXCLUDING writes attributed to `w3wp.exe`/`httpd.exe`/`nginx.exe` themselves.
 
 ## Known limitations (per rule — read together, they share one root cause)
 
-All four rules share the same structural limitation: the detection pattern is generic, the attribution is not. A hit on any of these rules is evidence that the GENERIC technique occurred. It is not, by itself, evidence that CRPxO/Coinbase Cartel/Dire Wolf specifically is responsible. Dozens of unrelated actors (and, in #3's case, essentially every modern ransomware family) produce the identical observable pattern. Treat a hit as "this generic technique fired," and use the corpus's own actor tagging as a hypothesis to investigate, not a conclusion the rule itself proves.
+Rules #2 to #4 share the same structural limitation: the detection pattern is generic. A hit on any of them is evidence that the GENERIC technique occurred. It is not, by itself, evidence that Coinbase Cartel or Dire Wolf is responsible. Dozens of unrelated actors (and, in #3's case, essentially every modern ransomware family) produce the identical observable pattern. Treat a hit as "this generic technique fired," and use the corpus's own actor tagging as a hypothesis to investigate, not a conclusion the rule itself proves.
 
-#1 cannot distinguish a legitimate downloaded-and-run installer (a real IT-sanctioned package, a user's own software purchase) from a malicious one - the false-positive rate on this pattern alone, without file-hash/reputation enrichment, is expected to be high in any environment where users routinely install software.
+#1 knows one folder name, so a build that uses another one is missed. It has not been tried on a recorded infection.
 
 #2 will also fire on legitimate blockchain-research, compliance or OFAC-screening traffic reaching the same mixer infrastructure - same caveat as this corpus's dedicated sanctioned-address rules (see `ofac-sanctioned-crypto-addresses-lazarus-lockbit-detection-2026-09-04.md`).
 
@@ -48,8 +48,8 @@ All four rules share the same structural limitation: the detection pattern is ge
 
 ## What to do with a hit
 
-1. Do not treat actor attribution from the first three rules as confirmed: each detects a generic technique associated with a named group via secondary reporting, not a unique fingerprint.
-2. #1: enrich with file hash/reputation before escalating; a bare "downloaded file executed by browser" hit is expected background noise in most environments.
+1. Do not treat actor attribution from rules #2 and #3 as confirmed: each detects a generic technique associated with a named group via secondary reporting, not a unique fingerprint.
+2. #1: look at the files in `sys32data` and at the startup entries of that user. Aryaka describes a Run value named `WindowsHealthMonitor` and a `System32.vbs` file in the Startup folder.
 3. #2: cross-check the destination against your own compliance/research-tooling inventory before treating as an incident.
 4. #3: correlate with other ransomware-impact-stage signals; do not escalate on shadow-copy deletion alone without corroborating activity.
 5. #4: given the single-source basis, treat a hit primarily as "unexpected web-root write outside the webserver process", a real signal worth investigating on its own technical merits.
@@ -57,4 +57,4 @@ All four rules share the same structural limitation: the detection pattern is ge
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Generic-technique detections associated with named threat actors via secondary/aggregator sourcing — read alongside this corpus's higher-confidence, vendor/CISA-sourced rules, not as equivalent to them. References: [socradar: CRPxO](https://socradar.io/free-tools/ransomware-intelligence/groups/crpxo), [Bitdefender: Coinbase Cartel](https://businessinsights.bitdefender.com/coinbase-cartel-ransomware-group-extortion-tactics), [CSOonline: Dire Wolf](https://www.csoonline.com/article/4042182/singapore-issues-critical-alert-on-dire-wolf-ransomware-targeting-global-tech-and-manufacturing-firms.html), [X.com/DarkWebInformer status (Nullsec Nigeria)](https://x.com/DarkWebInformer/status/2053566951088103805).*
+*Detection content from WinstonRedGuard (WRG-11). One actor-specific detection and generic-technique detections associated with named threat actors via secondary/aggregator sourcing — read alongside this corpus's higher-confidence, vendor/CISA-sourced rules, not as equivalent to them. References: [Aryaka: crpx0 ransomware](https://www.aryaka.com/blog/crpx0-ransomware-multi-stage-attack/), [Bitdefender: Coinbase Cartel](https://businessinsights.bitdefender.com/coinbase-cartel-ransomware-group-extortion-tactics), [CSOonline: Dire Wolf](https://www.csoonline.com/article/4042182/singapore-issues-critical-alert-on-dire-wolf-ransomware-targeting-global-tech-and-manufacturing-firms.html), [X.com/DarkWebInformer status (Nullsec Nigeria)](https://x.com/DarkWebInformer/status/2053566951088103805).*

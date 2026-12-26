@@ -1,7 +1,7 @@
 {
   "_schema_version": 1,
   "_generated_at": "2026-12-26",
-  "total_rules": 413,
+  "total_rules": 414,
   "categories": {
     "code_review": [
       "code_review/observed_ai_fingerprint_ansi_color_class.yml",
@@ -368,6 +368,7 @@
       "persistence/observed_openvsx_solidity_extensions_t1547_001.yml",
       "persistence/observed_payoutsking_t1053_005_mozilla_named_system_task.yml",
       "persistence/observed_photo_zip_nodejs_run_key_persistence_t1547_001.yml",
+      "persistence/observed_ta456_lempo_run_key_t1547_001.yml",
       "persistence/observed_vortex_t1098_005.yml",
       "persistence/observed_worldproxypool_scheduled_tasks_t1053_005.yml",
       "persistence/template_entra_audit_app_permission_consent_t1098_003.yml",
@@ -600,6 +601,7 @@
       "persistence/observed_ollama_windows_update_rce_startup_t1547_001.yml",
       "stealth/observed_hyflock_t1036_005_edgeupdate_staging.yml",
       "stealth/observed_promptflux_llm_self_regenerating_vbscript_t1027.yml",
+      "stealth/observed_unknown_supply_chain_2026_05_t1036_005.yml",
       "stealth/observed_winrar_extracts_lpk_dll_t1574.yml"
     ],
     "firewall": [
@@ -735,6 +737,7 @@
       "initial_access/template_t1190_exploit_public_facing_application_webshell_spawn.yml",
       "initial_access/template_t1195_002_compromise_software_supply_chain_ci_package_manager_lolbin_spawn.yml",
       "initial_access/template_t1566_001_spearphishing_attachment_office_app_child_process.yml",
+      "lateral_movement/observed_play_t1021_002.yml",
       "lateral_movement/observed_raspberry_pi_ssh_worm_t1021_004.yml",
       "lateral_movement/template_t1021_006_remote_services_winrm_remote_command_execution.yml",
       "lateral_movement/template_t1570_admin_share_file_transfer.yml",
@@ -755,7 +758,6 @@
       "stealth/observed_m3rx_t1070_004_powershell_self_overwrite.yml",
       "stealth/observed_shared_t1027_encoded_powershell_or_long_base64_blob.yml",
       "stealth/observed_silent_ransom_group_t1036_003_renamed_rclone.yml",
-      "stealth/observed_unknown_supply_chain_2026_05_t1036_005.yml",
       "stealth/observed_zimbra_fake_systemd_resolved_in_shm_t1036.yml",
       "stealth/template_t1027_obfuscated_files_or_information_encoded_payload.yml",
       "stealth/template_t1036_005_masquerading_match_legitimate_name_anomalous_path.yml",
@@ -792,6 +794,7 @@
       "persistence/observed_neural_override_systemhelper_run_key_t1547_001.yml",
       "persistence/observed_openvsx_solidity_extensions_t1547_001.yml",
       "persistence/observed_photo_zip_nodejs_run_key_persistence_t1547_001.yml",
+      "persistence/observed_ta456_lempo_run_key_t1547_001.yml",
       "persistence/template_t1546_event_triggered_execution_ifeo_debugger_key_persistence.yml"
     ],
     "transaction": [
@@ -828,7 +831,6 @@
       "initial_access/template_t1078_valid_accounts_anomalous_remote_interactive_logon.yml",
       "initial_access/template_t1133_external_remote_services_anomalous_logontype_10.yml",
       "initial_access/template_t1199_trusted_relationship_third_party_contractor_pivot.yml",
-      "lateral_movement/observed_play_t1021_002.yml",
       "lateral_movement/observed_shared_t1021_001_rdp_logon.yml",
       "lateral_movement/template_t1021_001_remote_services_rdp_eventid_4624_logontype_10.yml",
       "lateral_movement/template_t1021_002_remote_services_smb_admin_shares_admin_c_ipc.yml",
@@ -1008,6 +1010,7 @@
       "persistence/observed_litellm_cook_pth_in_site_packages_t1546.yml",
       "privilege_escalation/observed_docker_socket_privileged_container_t1611.yml",
       "stealth/observed_ai_gateway_tmp_python3_supervisord_t1036.yml",
+      "stealth/observed_unknown_supply_chain_2026_05_t1036_005.yml",
       "stealth/observed_zimbra_fake_systemd_resolved_in_shm_t1036.yml"
     ],
     "llm_gateway": [
@@ -1326,6 +1329,7 @@
       "persistence/observed_openvsx_solidity_extensions_t1547_001.yml",
       "persistence/observed_payoutsking_t1053_005_mozilla_named_system_task.yml",
       "persistence/observed_photo_zip_nodejs_run_key_persistence_t1547_001.yml",
+      "persistence/observed_ta456_lempo_run_key_t1547_001.yml",
       "persistence/observed_worldproxypool_scheduled_tasks_t1053_005.yml",
       "persistence/template_t1053_005_scheduled_task_creation_from_scripting_host.yml",
       "persistence/template_t1136_windows_account_created.yml",
@@ -1348,7 +1352,6 @@
       "stealth/observed_silent_ransom_group_t1036_003_renamed_rclone.yml",
       "stealth/observed_terminalfix_dui70_sideload_t1574.yml",
       "stealth/observed_uat11587_slc_dll_sideload_t1574.yml",
-      "stealth/observed_unknown_supply_chain_2026_05_t1036_005.yml",
       "stealth/observed_winrar_extracts_lpk_dll_t1574.yml",
       "stealth/template_t1027_obfuscated_files_or_information_encoded_payload.yml",
       "stealth/template_t1036_005_masquerading_match_legitimate_name_anomalous_path.yml",

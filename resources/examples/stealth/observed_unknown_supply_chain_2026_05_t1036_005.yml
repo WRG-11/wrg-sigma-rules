@@ -1,49 +1,26 @@
-title: Unknown (JDownloader supply-chain 2026-05) — T1036.005
+title: JDownloader site compromise -- Linux installer writes system-looking files (T1036.005)
 id: ee545b17-b3cb-5a2b-855a-4e42ffbc15a7
-status: test
-description: Breach intel signature for actor unknown_supply_chain_2026_05, MITRE
-  technique T1036.005. Derived from observed incident reporting; see references.
-  The file-name selection is a generic pattern, not taken from the
-  reporting on this actor.
+status: experimental
+description: "Files that the changed JDownloader Linux installer of May 2026 wrote, as BleepingComputer found: a program named systemd-exec in /usr/bin, a hidden .pkg payload under the root user's home and a login script named systemd.sh. Before 2026-12-26 this rule matched Windows system program names in unusual folders, which the report does not describe; that logic is still in the T1036.005 template. The Windows installer is not covered here. The rule has not been tried on a recorded infection."
 references:
 - https://attack.mitre.org/techniques/T1036/005/
 - https://attack.mitre.org/techniques/T1195/
 - https://www.bleepingcomputer.com/news/security/jdownloader-site-hacked-to-replace-installers-with-python-rat-malware/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-05-06'
 modified: '2026-12-26'
 logsource:
-  category: process_creation
-  product: windows
+  category: file_event
+  product: linux
 detection:
-  selection_legit_name_anomalous_path:
-    OriginalFileName:
-    - svchost.exe
-    - lsass.exe
-    - explorer.exe
-    - csrss.exe
-    - winlogon.exe
-    - services.exe
-    - spoolsv.exe
-  # The same names judged by file name: a copy dropped in another folder may
-  # carry no OriginalFileName at all.
-  selection_system_process_file_name:
-    Image|endswith:
-    - \svchost.exe
-    - \lsass.exe
-    - \csrss.exe
-    - \winlogon.exe
-    - \services.exe
-    - \spoolsv.exe
-  filter_canonical_path:
-    Image|startswith:
-    - C:\Windows\System32\
-    - C:\Windows\SysWOW64\
-    - C:\Windows\WinSxS\
-    - C:\Windows\explorer.exe
-  condition: (selection_legit_name_anomalous_path or selection_system_process_file_name) and not filter_canonical_path
+  selection:
+    TargetFilename:
+    - /usr/bin/systemd-exec
+    - /root/.local/share/.pkg
+    - /etc/profile.d/systemd.sh
+  condition: selection
 falsepositives:
-- Approved branding, software deployment, or security-validation workflows can produce the same profile or execution-path telemetry.
+- A distribution package or local script that uses the name /etc/profile.d/systemd.sh
 level: high
 tags:
 - attack.t1036.005

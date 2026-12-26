@@ -3,7 +3,7 @@
 [![tests](https://github.com/WRG-11/wrg-sigma-rules/actions/workflows/tests.yml/badge.svg)](https://github.com/WRG-11/wrg-sigma-rules/actions/workflows/tests.yml)
 [![release](https://img.shields.io/github/v/release/WRG-11/wrg-sigma-rules)](https://github.com/WRG-11/wrg-sigma-rules/releases)
 [![last commit](https://img.shields.io/github/last-commit/WRG-11/wrg-sigma-rules)](https://github.com/WRG-11/wrg-sigma-rules/commits/main)
-[![sigma rules](https://img.shields.io/badge/sigma__rules-413-1f6feb)](resources/examples/INDEX.json)
+[![sigma rules](https://img.shields.io/badge/sigma__rules-414-1f6feb)](resources/examples/INDEX.json)
 [![license](https://img.shields.io/github/license/WRG-11/wrg-sigma-rules)](LICENSE)
 [![python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](requirements.txt)
 
@@ -18,14 +18,14 @@ from an MCP client.
 - `validate_rule` checks a rule against pySigma plus a best-practice linter.
 - `convert_rule` compiles a rule to a Splunk, Elastic, OpenSearch or Kibana query.
 
-The corpus holds <!-- METRIC:sigma_rule_count -->413<!-- /METRIC:sigma_rule_count -->
+The corpus holds <!-- METRIC:sigma_rule_count -->414<!-- /METRIC:sigma_rule_count -->
 rules in <!-- METRIC:tactic_category_count -->16<!-- /METRIC:tactic_category_count -->
 categories. It covers ransomware and threat-actor activity as well as vulnerabilities
 disclosed in AI/LLM applications and MCP servers. Rules are starting points to tune; none
 is marked stable yet.
 
-The rules hold 390 different detections: 23 `observed_*` rules use the same logic as a
-`template_*` rule. Both are kept because only the `observed_*` one is tied to a cited source.
+The rules hold 391 different detections: 23 `observed_*` rules use the same logic as a
+`template_*` rule. A hit on one of those does not say which actor is responsible.
 
 One of them looks for a
 [renamed copy of Rclone](resources/examples/stealth/observed_silent_ransom_group_t1036_003_renamed_rclone.yml):
@@ -80,7 +80,7 @@ Elastic ES|QL and EQL, OpenSearch Lucene and PPL, plus a `wazuh` target that
 reuses the Elasticsearch Lucene backend and says so in its warnings. The
 Lucene-family targets cannot express Sigma correlation rules, so `convert_rule`
 reports the
-<!-- METRIC:correlation_rule_count -->34<!-- /METRIC:correlation_rule_count -->
+<!-- METRIC:correlation_rule_count -->33<!-- /METRIC:correlation_rule_count -->
 correlation rules in the corpus as a capability gap and names the backends that
 can convert them (`esql` and `eql` are the Elastic route).
 
@@ -141,8 +141,8 @@ This corpus uses Sigma's `status:` field literally rather than aspirationally:
 
 | `status:` | Count | Meaning here |
 |---|---|---|
-| `test` | <!-- METRIC:status_test_count -->43<!-- /METRIC:status_test_count --> | Mostly `observed_*` rules; CI requires a sidecar sample for every one, with no exceptions |
-| `experimental` | <!-- METRIC:status_experimental_count -->370<!-- /METRIC:status_experimental_count --> | Both `template_*` and `observed_*` rules; new ones need a sidecar sample, older ones may sit in a tracked exception baseline |
+| `test` | <!-- METRIC:status_test_count -->38<!-- /METRIC:status_test_count --> | Mostly `observed_*` rules; CI requires a sidecar sample for every one, with no exceptions |
+| `experimental` | <!-- METRIC:status_experimental_count -->376<!-- /METRIC:status_experimental_count --> | Both `template_*` and `observed_*` rules; new ones need a sidecar sample, older ones may sit in a tracked exception baseline |
 | `stable` | <!-- METRIC:status_stable_count -->0<!-- /METRIC:status_stable_count --> | Unused, deliberately |
 
 `stable` in the Sigma specification means a rule runs in production and is well

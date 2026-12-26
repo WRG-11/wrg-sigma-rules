@@ -1,5 +1,7 @@
 [
-  {"expect_match": true, "event": {"cs-host": "bbc-news.press-alert.com"}},
-  {"expect_match": false, "event": {"cs-host": "news.bbc.co.uk"}},
-  {"expect_match": false, "event": {"cs-host": "randomsite.com"}}
+  {"expect_match": true, "event": {"cs-host": "lockheedmartinjobs.us"}},
+  {"expect_match": true, "event": {"cs-host": "www.hiremilitaryheroes.com"}},
+  {"expect_match": false, "event": {"cs-host": "bbc-news.press-alert.com"}},
+  {"expect_match": false, "event": {"cs-host": "nothiremilitaryheroes.com"}},
+  {"expect_match": false, "event": {"cs-host": "www.bbc.co.uk"}}
 ]
