@@ -15,7 +15,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added: reviewed rules and actor attributions
 
-Corpus 294 → 409 rules since 2.1.0, the batches below included.
+Corpus 294 → 413 rules since 2.1.0, the batches below included.
 
 - 28 rules from incident reports and seven Entra audit templates, each with a
   matching and a non-matching sample event. None has been run against production
@@ -37,6 +37,11 @@ Corpus 294 → 409 rules since 2.1.0, the batches below included.
   with one of three access masks. The T1003 burst template needs more than five opens.
 - `template_entra_audit_service_principal_credential_t1098_001` also matches a certificate or
   secret change on an application. A recorded event showed that the rule missed it.
+- Four rules from public reports: container listing (T1613) and a privileged container
+  (T1611) through the Docker socket, a Raspberry Pi SSH worm (T1021.004) and a new
+  SharePoint or OneDrive site administrator (T1098.003). None was measured on clean logs.
+- `docs/atlas-mapping.md` lists 18 rules that match a MITRE ATLAS 2026.12 technique, with
+  the reason for each.
 - A note lists the 14 rules that matched recorded events from splunk/attack_data.
 - README says how many different detections the rules hold, and a test measures it.
 

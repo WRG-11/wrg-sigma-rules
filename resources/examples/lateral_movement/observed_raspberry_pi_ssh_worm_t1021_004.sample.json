@@ -1,0 +1,6 @@
+[
+  {"expect_match": true, "event": {"Image": "/usr/bin/sshpass", "CommandLine": "sshpass -p raspberryraspberry993311 ssh pi@198.51.100.10"}},
+  {"expect_match": true, "event": {"Image": "/bin/bash", "CommandLine": "bash -c \"sshpass -praspberryraspberry993311 scp x pi@198.51.100.10:/tmp\""}},
+  {"expect_match": false, "event": {"Image": "/usr/bin/sshpass", "CommandLine": "sshpass -p example ssh pi@198.51.100.10"}},
+  {"expect_match": false, "event": {"Image": "/usr/bin/grep", "CommandLine": "grep raspberryraspberry993311 auth.log"}}
+]

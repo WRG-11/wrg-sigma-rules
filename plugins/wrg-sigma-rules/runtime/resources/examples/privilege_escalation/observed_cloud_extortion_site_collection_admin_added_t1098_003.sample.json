@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "event": {"Operation": "SiteCollectionAdminAdded", "Workload": "OneDrive"}},
+  {"expect_match": false, "event": {"Operation": "SiteCollectionAdminRemoved", "Workload": "OneDrive"}},
+  {"expect_match": false, "event": {"Operation": "FileAccessed", "Workload": "OneDrive"}}
+]
