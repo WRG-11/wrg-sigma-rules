@@ -35,6 +35,7 @@ Corpus 294 → 409 rules since 2.1.0, the batches below included.
   is switched off in the published build; the rule and its note say so.
 - `template_t1003_001_lsass_memory_single_open_narrow_access`: one open of `lsass.exe`
   with one of three access masks. The T1003 burst template needs more than five opens.
+- README says how many different detections the rules hold, and a test measures it.
 
 ### Removed: actor tags that their sources do not support
 

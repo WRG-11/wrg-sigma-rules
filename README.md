@@ -24,6 +24,9 @@ categories. It covers ransomware and threat-actor activity as well as vulnerabil
 disclosed in AI/LLM applications and MCP servers. Rules are starting points to tune; none
 is marked stable yet.
 
+The rules hold 386 different detections: 23 `observed_*` rules use the same logic as a
+`template_*` rule. Both are kept because only the `observed_*` one is tied to a cited source.
+
 One of them looks for a
 [renamed copy of Rclone](resources/examples/stealth/observed_silent_ransom_group_t1036_003_renamed_rclone.yml):
 
@@ -156,7 +159,7 @@ starting point to bind to your own logsource and tune; each rule's
 
 ## Quality and testing
 
-- <!-- METRIC:test_module_count -->47<!-- /METRIC:test_module_count --> Python test
+- <!-- METRIC:test_module_count -->48<!-- /METRIC:test_module_count --> Python test
   modules cover rule validation and tool-integration smoke tests.
 - pySigma 2.x compatibility is verified against the Splunk, Elasticsearch and
   OpenSearch backend packages.
