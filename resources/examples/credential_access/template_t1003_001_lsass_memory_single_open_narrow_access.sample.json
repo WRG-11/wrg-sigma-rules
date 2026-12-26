@@ -1,0 +1,8 @@
+[
+  {"expect_match": true, "event": {"SourceImage": "C:\\Temp\\tool.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1010"}},
+  {"expect_match": true, "event": {"SourceImage": "C:\\Temp\\tool.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1438"}},
+  {"expect_match": true, "event": {"SourceImage": "C:\\Temp\\tool.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x143a"}},
+  {"expect_match": false, "event": {"SourceImage": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1410"}},
+  {"expect_match": false, "event": {"SourceImage": "C:\\Windows\\System32\\svchost.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}},
+  {"expect_match": false, "event": {"SourceImage": "C:\\Temp\\tool.exe", "TargetImage": "C:\\Windows\\System32\\notepad.exe", "GrantedAccess": "0x1010"}}
+]

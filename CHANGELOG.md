@@ -15,7 +15,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added: reviewed rules and actor attributions
 
-Corpus 294 → 404 rules since 2.1.0, the batches below included.
+Corpus 294 → 409 rules since 2.1.0, the batches below included.
 
 - 28 rules from incident reports and seven Entra audit templates, each with a
   matching and a non-matching sample event. None has been run against production
@@ -27,6 +27,14 @@ Corpus 294 → 404 rules since 2.1.0, the batches below included.
 - 32 actor tags on 12 existing rules, each with a source that ties that actor to
   the technique.
 - Three more command-and-control domains in the keyv npm worm DNS rule.
+- Three rules for tools from the Osiris intrusion that Symantec described: a Mimikatz
+  build named `kaz.exe` (T1003.001), the Poortry driver `multia.sys` (T1685) and
+  Rclone connecting to Wasabi (T1567.002). The first two know one name and one hash,
+  so they miss the same tool rebuilt under another name.
+- A rule for the service name the Eclipse locker uses to spread (T1569.002). Spreading
+  is switched off in the published build; the rule and its note say so.
+- `template_t1003_001_lsass_memory_single_open_narrow_access`: one open of `lsass.exe`
+  with one of three access masks. The T1003 burst template needs more than five opens.
 
 ### Removed: actor tags that their sources do not support
 
@@ -62,8 +70,8 @@ automated reading; those tags are removed on the sources that could be read.
   cites a Sophos incident report that describes Qilin harvesting passwords saved
   in Chrome. The BleepingComputer link is gone because that article does not describe
   it, and so is the victim's incident page, which was not read for this.
-  The rule looks at files written under a browser profile. The script in the report
-  writes its output elsewhere, so the rule can miss that attack; it says so now.
+  The detection follows the report too: `IPScanner.ps1` or `LD` written under SYSVOL.
+  Files written under a browser profile are still covered by the T1555 template.
 - Seven Tortoiseshell rules cited group G0107, which is Whitefly, another group.
   The link is gone; the Meta and Proofpoint reports stay.
 
@@ -73,6 +81,13 @@ automated reading; those tags are removed on the sources that could be read.
   browsers. The article does not. The unread second source is no longer cited there.
 - The note on the Qilin T1555 rule credited the technique to Microsoft and to the
   Synnovis reporting without a source for it. It now follows the Sophos report.
+
+### Security
+
+- The image publishing workflow put the release tag straight into a shell command, so
+  a crafted tag name could run commands there. Only someone allowed to publish a
+  release can choose that tag. It now goes through an environment variable, and a test
+  rejects the same pattern in every workflow.
 
 ### Changed: three technique templates match more forms of the same action
 

@@ -11,4 +11,5 @@ the note and the YAML cannot silently drift apart.
 
 | Note | Rule |
 |---|---|
+| [Detecting how Eclipse spreads through a remote service](eclipse-remote-service-name-detection-2026-12-26.md) | [`execution/observed_eclipse_remote_service_creation_t1569_002.yml`](../../resources/examples/execution/observed_eclipse_remote_service_creation_t1569_002.yml) |
 | [Detecting the Gogs Rebase RCE Before a Patch Exists](gogs-rebase-rce-detection-2026-06-01.md) | [`execution/observed_gogs_rebase_rce_t1059.yml`](../../resources/examples/execution/observed_gogs_rebase_rce_t1059.yml) |

@@ -1,0 +1,6 @@
+[
+  {"expect_match": true, "event": {"Image": "C:\\ProgramData\\kaz.exe", "Hashes": "SHA256=00"}},
+  {"expect_match": true, "event": {"Image": "C:\\Temp\\a.exe", "Hashes": "SHA256=FC39CCA5D71B1A9ED3C71CCA6F1B86CFE03466624AD78CDB57580DBA90847851"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\lsass.exe", "Hashes": "SHA256=00"}},
+  {"expect_match": false, "event": {"Image": "C:\\ProgramData\\mykaz.exe", "Hashes": "SHA256=00"}}
+]

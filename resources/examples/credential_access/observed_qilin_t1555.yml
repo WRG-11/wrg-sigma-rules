@@ -1,10 +1,13 @@
-title: Qilin -- T1555
+title: Qilin -- T1555 Browser Password Harvest Written To SYSVOL
 id: f85540e1-5e73-545a-91b3-5745cfc2e00a
-status: test
-description: Breach intel signature for actor qilin, MITRE technique T1555. Derived from observed incident reporting; see references. Code injected into a browser or into Chrome's setup program is missed.
-  The cited report describes a PowerShell script that harvests passwords saved in Chrome and writes
-  them to a file named LD on the domain's SYSVOL share. This rule only sees files written under a
-  browser profile, so it does not report that file and can miss the attack.
+status: experimental
+description: >-
+  Detects two files from a Qilin intrusion described by Sophos, only when they are
+  written under a SYSVOL share. IPScanner.ps1 is the logon script that harvested
+  passwords saved in Chrome. LD is the SQLite file it wrote back to a folder named after
+  each computer. The script also wrote temp.log, which is left out because the name is
+  common. An attacker who renames both files is missed. Watch the domain controllers,
+  where the share is stored.
 references:
 - https://attack.mitre.org/techniques/T1555/
 - https://www.sophos.com/en-us/blog/qilin-ransomware-caught-stealing-credentials-stored-in-google-chrome
@@ -15,25 +18,15 @@ logsource:
   category: file_event
   product: windows
 detection:
-  selection_browser_creds:
-    TargetFilename|contains:
-    - \Google\Chrome\User Data\
-    - \Microsoft\Edge\User Data\
-    - \Mozilla\Firefox\Profiles\
-  # A browser writes to its own profile all the time. The filter needs the
-  # install folder, so a copy named chrome.exe elsewhere is still reported.
-  filter_browser_itself:
-    Image|endswith:
-    - \Google\Chrome\Application\chrome.exe
-    - \Microsoft\Edge\Application\msedge.exe
-    - \Mozilla Firefox\firefox.exe
-  # Chrome's own setup program, in the versioned folder only administrators can write to.
-  filter_chrome_setup:
-    Image|re|i: '^C:\\Program Files(?: \(x86\))?\\Google\\Chrome\\Application\\[0-9.]+\\Installer\\(?:chrmstp|setup)\.exe$'
-  condition: selection_browser_creds and not 1 of filter_*
+  selection_share:
+    TargetFilename|contains: \SYSVOL\
+  selection_file:
+    TargetFilename|endswith:
+    - \IPScanner.ps1
+    - \LD
+  condition: selection_share and selection_file
 falsepositives:
-- Password-manager sync clients or IT-sanctioned browser-profile migration tooling
-  reading the same Chrome/Edge/Firefox credential store paths
+- An administrator's own logon script or data file with one of these names in SYSVOL
 level: high
 tags:
 - attack.t1555

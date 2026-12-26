@@ -1,0 +1,34 @@
+title: Eclipse -- T1569.002 Remote Service Named ECLIPSE Plus Four Letters
+id: 4f0f1c5e-0a83-5b0e-9a55-3f6f7b1d2c41
+status: experimental
+description: >-
+  Detects sc.exe creating a service named ECLIPSE plus four upper-case letters, the name
+  the Eclipse Windows locker gives the service it uses to spread. Ransom-ISAC read the
+  command in the sample's code. Spreading is switched off in that build, and a defect
+  would stop it anyway, so this rule only helps against a build with both changed. No
+  captured event backs it.
+references:
+- https://ransom-isac.org/blog/eclipse-ransomware-an-affiliates-directory/
+- https://attack.mitre.org/techniques/T1569/002/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-26'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_service_tool:
+    Image|endswith: \sc.exe
+  selection_eclipse_service_name:
+    CommandLine|re: 'create\s+ECLIPSE[A-Z]{4}(\s|$)'
+  condition: selection_service_tool and selection_eclipse_service_name
+falsepositives:
+- A service deliberately named ECLIPSE followed by exactly four capital letters,
+  for example by in-house tooling around the Eclipse IDE
+level: high
+tags:
+- attack.execution
+- attack.t1569.002
+- wrg.observed
+- wrg.observed.actor.eclipse
+- wrg.severity.high
+- wrg.tactic.execution

@@ -1,0 +1,33 @@
+title: Template -- LSASS Memory (single open with a narrow access mask)
+id: 082694ed-73a8-5a38-ad65-2a84f91aaa1e
+status: experimental
+description: >-
+  Canonical sigma detection template for MITRE ATT&CK T1003.001. One open of lsass.exe
+  with access 0x1010, 0x1438 or 0x143a is enough, so it covers a tool that opens the
+  process once and stays under the threshold of the T1003 burst template. It misses tools
+  that ask for other access, for example 0x1fffff or 0x1410. Synthetic exemplar -- no
+  actor binding; review and bind to your environment before deployment.
+references:
+- https://attack.mitre.org/techniques/T1003/001/
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-12-26'
+logsource:
+  category: process_access
+  product: windows
+  definition: 'Requires Sysmon ProcessAccess (event 10) configured for lsass.exe; the default Sysmon configuration does not collect it.'
+detection:
+  selection:
+    TargetImage|endswith: \lsass.exe
+    GrantedAccess:
+    - '0x1010'
+    - '0x1438'
+    - '0x143a'
+  condition: selection
+falsepositives:
+- EDR, antivirus and memory-scanning agents that open lsass.exe with one of these masks
+level: high
+tags:
+- attack.credential-access
+- attack.t1003.001
+- wrg.template
+- wrg.tactic.credential_access

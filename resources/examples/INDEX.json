@@ -1,7 +1,7 @@
 {
   "_schema_version": 1,
-  "_generated_at": "2026-12-25",
-  "total_rules": 404,
+  "_generated_at": "2026-12-26",
+  "total_rules": 409,
   "categories": {
     "code_review": [
       "code_review/observed_ai_fingerprint_ansi_color_class.yml",
@@ -92,6 +92,7 @@
       "credential_access/observed_n0n_t1539.yml",
       "credential_access/observed_open_webui_oauth_token_exchange_audience_confusion_t1528.yml",
       "credential_access/observed_open_webui_tool_source_field_readmission_t1552.yml",
+      "credential_access/observed_osiris_t1003_001.yml",
       "credential_access/observed_qilin_t1555.yml",
       "credential_access/observed_sglang_server_info_credential_leak_t1552.yml",
       "credential_access/observed_shared_t1110_failed_logon_burst_per_source.yml",
@@ -99,6 +100,7 @@
       "credential_access/observed_storm_2949_azure_mgmt_plane_credential_harvest_t1552.yml",
       "credential_access/observed_uat11985_aitm_password_check_request_t1557.yml",
       "credential_access/template_gh_pat_token_type_confusion_t1552.yml",
+      "credential_access/template_t1003_001_lsass_memory_single_open_narrow_access.yml",
       "credential_access/template_t1003_os_credential_dumping_lsass_access_mimikatz.yml",
       "credential_access/template_t1005_mcp_db_sql_lfi_local_file_read.yml",
       "credential_access/template_t1056_001_keylogging_process_indicator.yml",
@@ -122,6 +124,7 @@
       "defense_impairment/observed_brain_cipher_t1685_security_service_delete_flag.yml",
       "defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1685.yml",
       "defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1685.yml",
+      "defense_impairment/observed_osiris_t1685.yml",
       "defense_impairment/template_entra_audit_conditional_access_change_t1556_009.yml",
       "defense_impairment/template_entra_audit_named_location_change_t1556_009.yml",
       "defense_impairment/template_entra_audit_security_defaults_update_t1685.yml",
@@ -152,6 +155,7 @@
       "execution/observed_counterfeit_installer_public_random_exe_t1204.yml",
       "execution/observed_crpxo_t1204_002.yml",
       "execution/observed_crypto24_t1569_002.yml",
+      "execution/observed_eclipse_remote_service_creation_t1569_002.yml",
       "execution/observed_fastgpt_sandbox_regex_bypass_import_t1059_007.yml",
       "execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059.yml",
       "execution/observed_flowise_custom_mcp_header_spoof_rce_t1059.yml",
@@ -203,6 +207,7 @@
       "exfiltration/observed_macsync_curl_txd_gate_t1041.yml",
       "exfiltration/observed_miasma_github_graphql_exfil_t1567_001.yml",
       "exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml",
+      "exfiltration/observed_osiris_t1567_002.yml",
       "exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041.yml",
       "exfiltration/observed_shared_t1567_file_sharing_host_burst.yml",
       "exfiltration/observed_socks5_null_byte_egress_t1041.yml",
@@ -546,6 +551,9 @@
       "resource_development/observed_apt45_t1588.yml",
       "resource_development/template_t1588_obtain_capabilities_threat_intel_lookup_dns.yml"
     ],
+    "driver_load": [
+      "defense_impairment/observed_osiris_t1685.yml"
+    ],
     "email": [
       "initial_access/observed_iran_nexus_tortoiseshell_t1566_002.yml",
       "initial_access/template_t1566_002_spearphishing_link_proxy_side_suspicious_link.yml"
@@ -611,6 +619,7 @@
       "command_and_control/observed_unc1069_axios_waveshaper_c2_address_t1071.yml",
       "command_and_control/template_t1071_application_layer_protocol_c2_over_http_https.yml",
       "defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1685.yml",
+      "exfiltration/observed_osiris_t1567_002.yml",
       "exfiltration/observed_shared_t1567_file_sharing_host_burst.yml",
       "exfiltration/template_t1567_001_exfiltration_to_cloud_storage.yml",
       "exfiltration/template_t1567_exfiltration_over_web_service_mega_anonfiles_host.yml",
@@ -623,6 +632,7 @@
     ],
     "process_access": [
       "credential_access/observed_dragonforce_t1003.yml",
+      "credential_access/template_t1003_001_lsass_memory_single_open_narrow_access.yml",
       "credential_access/template_t1003_os_credential_dumping_lsass_access_mimikatz.yml"
     ],
     "process_creation": [
@@ -643,6 +653,7 @@
       "credential_access/observed_crypto24_t1056_001.yml",
       "credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557.yml",
       "credential_access/observed_n0n_t1539.yml",
+      "credential_access/observed_osiris_t1003_001.yml",
       "credential_access/template_gh_pat_token_type_confusion_t1552.yml",
       "credential_access/template_t1056_001_keylogging_process_indicator.yml",
       "credential_access/template_t1187_webdav_forced_authentication.yml",
@@ -664,6 +675,7 @@
       "execution/observed_counterfeit_installer_public_random_exe_t1204.yml",
       "execution/observed_crpxo_t1204_002.yml",
       "execution/observed_crypto24_t1569_002.yml",
+      "execution/observed_eclipse_remote_service_creation_t1569_002.yml",
       "execution/observed_gogs_rebase_rce_t1059.yml",
       "execution/observed_gpt_sovits_webui_shell_injection_t1059.yml",
       "execution/observed_gsocket_install_fetch_t1059_004.yml",
@@ -1174,8 +1186,10 @@
       "credential_access/observed_dragonforce_t1003.yml",
       "credential_access/observed_falcon_t1557.yml",
       "credential_access/observed_n0n_t1539.yml",
+      "credential_access/observed_osiris_t1003_001.yml",
       "credential_access/observed_qilin_t1555.yml",
       "credential_access/observed_shared_t1110_failed_logon_burst_per_source.yml",
+      "credential_access/template_t1003_001_lsass_memory_single_open_narrow_access.yml",
       "credential_access/template_t1003_os_credential_dumping_lsass_access_mimikatz.yml",
       "credential_access/template_t1056_001_keylogging_process_indicator.yml",
       "credential_access/template_t1110_003_password_spraying_distinct_account_count.yml",
@@ -1188,6 +1202,7 @@
       "defense_impairment/observed_aurora_t1685.yml",
       "defense_impairment/observed_brain_cipher_t1685_001_event_log_channel_disabled.yml",
       "defense_impairment/observed_brain_cipher_t1685_security_service_delete_flag.yml",
+      "defense_impairment/observed_osiris_t1685.yml",
       "defense_impairment/template_t1112_registry_run_key_modification.yml",
       "defense_impairment/template_t1685_005_clear_windows_event_logs.yml",
       "defense_impairment/template_t1685_defender_realtime_protection_disabled.yml",
@@ -1203,6 +1218,7 @@
       "execution/observed_counterfeit_installer_public_random_exe_t1204.yml",
       "execution/observed_crpxo_t1204_002.yml",
       "execution/observed_crypto24_t1569_002.yml",
+      "execution/observed_eclipse_remote_service_creation_t1569_002.yml",
       "execution/observed_lazarus_t1204_002_tradertraitor_alticgo_installer.yml",
       "execution/observed_sckit_random_ps1_in_temp_t1059_001.yml",
       "execution/observed_shai_hulud_npm_worm_t1059.yml",
@@ -1220,6 +1236,7 @@
       "execution/template_t1569_002_service_execution_commands.yml",
       "exfiltration/observed_eclipse_t1567_002.yml",
       "exfiltration/observed_miasma_github_graphql_exfil_t1567_001.yml",
+      "exfiltration/observed_osiris_t1567_002.yml",
       "exfiltration/observed_shared_t1567_file_sharing_host_burst.yml",
       "exfiltration/template_t1567_001_exfiltration_to_cloud_storage.yml",
       "exfiltration/template_t1567_exfiltration_over_web_service_mega_anonfiles_host.yml",
