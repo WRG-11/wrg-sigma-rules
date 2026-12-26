@@ -40,9 +40,13 @@ authoring policy today: existing debt is enumerated in a reviewed baseline,
 but any new status:test rule without a sidecar fails the build.
 
 Evaluator scope (deliberately NOT a full Sigma implementation): supports
-the modifier set actually observed across this corpus's rules --
-``contains`` (+ ``all``), ``endswith``, ``startswith``, ``re``, ``cidr``,
-``gt``, ``gte``, ``lt``, ``lte``, and a bare/absent-field null check. Sigma's
+``contains``, ``startswith`` and ``endswith`` (each with ``cased`` and
+``all``), ``cased``, ``re`` (with ``i``, ``m``, ``s`` and ``all``), ``cidr``,
+``gt``, ``gte``, ``lt``, ``lte``, ``exists``, and a bare/absent-field null
+check. Every selection must be a mapping. Modifiers are checked before the
+event is read, so an unsupported one is an error even when another selection
+already decides the result. A number equals its text form, because logs carry
+both ``4688`` and ``"4688"``, and comparisons read the text form too. Sigma's
 wildcard-count syntax (``1 of selection_*``, ``all of selection_dns_*``,
 ``2 of selection_*``) is expanded to plain and/or/sum() first; the resulting
 condition string -- using ``and``/``or``/``not``/parentheses over selection
@@ -77,6 +81,7 @@ import ast
 import argparse
 from datetime import datetime, timedelta
 from fnmatch import fnmatchcase
+from operator import ge, gt, le, lt
 import ipaddress
 import json
 import re
@@ -129,6 +134,46 @@ def _match_string(value: str, expected: str, mods: list[str]) -> bool:
     return bool(re.search(pattern, value, flags))
 
 
+_TEXT_MODIFIERS = {"contains", "startswith", "endswith"}
+_COMPARISONS = {"gt": gt, "gte": ge, "lt": lt, "lte": le}
+_LONE_MODIFIERS = {"cidr", "exists", *_COMPARISONS}
+
+
+def _supported(mods: list[str]) -> bool:
+    """Whether the evaluator applies this exact modifier chain."""
+    if not mods:
+        return True
+    if len(set(mods)) != len(mods):
+        return False
+    if mods[0] == "re":
+        return set(mods[1:]) <= {"i", "m", "s", "all"}
+    if mods[0] in _LONE_MODIFIERS:
+        return len(mods) == 1
+    kinds = _TEXT_MODIFIERS & set(mods)
+    if set(mods) - kinds - {"cased", "all"} or len(kinds) > 1:
+        return False
+    return bool(kinds) or mods == ["cased"]
+
+
+def _check_selection(name: str, selection: Any) -> None:
+    """Raise if any part of a selection is outside the evaluator's scope."""
+    if not isinstance(selection, dict):
+        raise EvaluatorError(f"selection {name!r} is not a mapping")
+    for field_spec, expected in selection.items():
+        mods = field_spec.split("|")[1:]
+        if not _supported(mods):
+            raise EvaluatorError(f"unsupported modifier(s) {mods!r} in {field_spec!r}")
+        if mods == ["exists"] and not isinstance(expected, bool):
+            raise EvaluatorError(f"{field_spec!r} takes true or false, not {expected!r}")
+        numbers = expected if isinstance(expected, list) else [expected]
+        if mods and mods[0] in _COMPARISONS and not all(_is_number(number) for number in numbers):
+            raise EvaluatorError(f"{field_spec!r} needs a number, not {expected!r}")
+
+
+def _is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
 def _match_single(value: Any, expected: Any, mods: list[str]) -> bool:
     if value is None:
         # An absent field matches only an explicit null. Without this a numeric
@@ -136,7 +181,10 @@ def _match_single(value: Any, expected: Any, mods: list[str]) -> bool:
         # searches the word "None".
         return expected is None
     if "re" in mods:
-        flags = re.IGNORECASE if "i" in mods else 0
+        flags = 0
+        for modifier, flag in (("i", re.IGNORECASE), ("m", re.MULTILINE), ("s", re.DOTALL)):
+            if modifier in mods:
+                flags |= flag
         return bool(re.search(str(expected), str(value), flags))
     if "cidr" in mods:
         network = ipaddress.ip_network(str(expected))
@@ -147,18 +195,18 @@ def _match_single(value: Any, expected: Any, mods: list[str]) -> bool:
         return address in network
     if {"contains", "endswith", "startswith"} & set(mods):
         return _match_string(str(value), str(expected), mods)
-    if "gte" in mods:
-        return value >= expected
-    if "lte" in mods:
-        return value <= expected
-    if "gt" in mods:
-        return value > expected
-    if "lt" in mods:
-        return value < expected
+    if mods and mods[0] in _COMPARISONS:
+        try:
+            number = value if _is_number(value) else float(value) if isinstance(value, str) else None
+        except ValueError:
+            number = None  # "-" is not on either side of a threshold
+        return number is not None and _COMPARISONS[mods[0]](number, expected)
     if set(mods) <= {"cased"}:
         if isinstance(value, str) and isinstance(expected, str):
             return _match_string(value, expected, mods)
-        return value == expected
+        if (isinstance(value, str) and _is_number(expected)) or (_is_number(value) and isinstance(expected, str)):
+            return _match_string(str(value), str(expected), mods)
+        return isinstance(value, bool) == isinstance(expected, bool) and value == expected
     raise EvaluatorError(f"unsupported modifier(s) {mods!r} on value {expected!r}")
 
 
@@ -174,6 +222,10 @@ def _match_field(value: Any, expected: Any, mods: list[str]) -> bool:
 def _match_selection(selection: dict[str, Any], event: dict[str, Any]) -> bool:
     for field_spec, expected in selection.items():
         field_name, *mods = field_spec.split("|")
+        if mods == ["exists"]:
+            if (field_name in event) is not expected:
+                return False
+            continue
         if expected is None and field_name not in event:
             continue  # absent field satisfies an explicit null check
         value = event.get(field_name)
@@ -233,8 +285,6 @@ def _eval_node(node: ast.AST, names: dict[str, bool]) -> object:
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
         return not _eval_node(node.operand, names)
     if isinstance(node, ast.Name):
-        if node.id not in names:
-            raise EvaluatorError(f"unknown selection name: {node.id!r}")
         return names[node.id]
     if isinstance(node, ast.Constant):
         return node.value
@@ -288,6 +338,10 @@ def _evaluate_condition(condition: str, selection_results: dict[str, bool]) -> b
         tree = ast.parse(expanded, mode="eval")
     except SyntaxError as exc:
         raise EvaluatorError(f"condition {condition!r} could not be parsed: {exc}") from exc
+    calls = {id(node.func) for node in ast.walk(tree) if isinstance(node, ast.Call)}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and id(node) not in calls and node.id not in selection_results:
+            raise EvaluatorError(f"unknown selection name: {node.id!r}")
     try:
         return bool(_eval_node(tree, selection_results))
     except EvaluatorError:
@@ -306,11 +360,10 @@ def rule_fires(rule_doc: dict[str, Any], event: dict[str, Any]) -> bool:
     condition = detection.get("condition")
     if not isinstance(condition, str):
         raise EvaluatorError("no single string 'condition' -- correlation rule or multi-condition; skip")
-    selection_results = {
-        name: _match_selection(sel, event)
-        for name, sel in detection.items()
-        if name != "condition" and isinstance(sel, dict)
-    }
+    selections = {name: sel for name, sel in detection.items() if name != "condition"}
+    for name, selection in selections.items():
+        _check_selection(name, selection)
+    selection_results = {name: _match_selection(sel, event) for name, sel in selections.items()}
     return _evaluate_condition(condition, selection_results)
 
 

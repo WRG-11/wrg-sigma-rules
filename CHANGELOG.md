@@ -203,6 +203,19 @@ cited report describes; their descriptions say so.
   `medium`, five Entra ID audit rules among them. 26 were `high` or `critical`,
   so alerts limited to those levels no longer include them.
 
+### Fixed: the sample checker no longer guesses at modifiers it does not support
+
+- `sample_match_gate.py` dropped a modifier it did not know when `contains`,
+  `startswith` or `endswith` stood next to it, for example `windash` or
+  `base64offset`. It now reports an error and exits non-zero, also when another
+  selection already decides the result.
+- `re|m`, `re|s` and `exists` are evaluated.
+- A selection that is not a mapping, or an unknown selection name in a condition, is
+  always an error.
+- A number and its text form now count as equal, and `gt`, `gte`, `lt` and `lte` read
+  a number written as text. Before, the first never matched and the second crashed.
+- No rule in the corpus uses an unsupported modifier.
+
 ### Changed: sample checker
 
 - `scripts/sample_match_gate.py` treats an absent field as matching only an
