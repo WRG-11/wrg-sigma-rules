@@ -54,6 +54,15 @@ Corpus 294 → 415 rules since 2.1.0, the batches below included.
   MCP. List your own clients before you use it. On 71 requests chosen to be hard it matches
   31 of 41 hostile ones and, of 30 harmless ones, 8 with the clients listed and 15 without.
 
+### Added: which log each rule needs
+
+- README has a table that counts the rules by log source and says whether a stock
+  installation writes that log and what turns it on. `scripts/logsource_table.py` writes
+  it from the rule files and stops on a source, event ID or field it does not know. The
+  defaults come from vendor documentation, not from a test on a machine.
+- Six proxy and web server rules now say in `logsource.definition` that they read a field
+  the default log format leaves out (T1189, T1204.001 and T1499, two rules each).
+
 ### Changed: rules named after an actor that matched generic behavior
 
 23 `observed_*` rules used the logic of a `template_*` rule, some with a threshold added,

@@ -92,6 +92,8 @@ Every rule:
       (`tests/test_sigma_spec_conformance.py`)
 - [ ] `python scripts/regenerate_index.py` run so `resources/examples/INDEX.json`
       lists the rule, and `python readme_stamp.py` run so the README counts match
+- [ ] `python scripts/logsource_table.py` run so the README log source table counts
+      the change; a new source, event ID or field goes into `scripts/logsource_defaults.yml`
 - [ ] `python scripts/sync_codex_runtime.py` run so the Codex package carries the
       same corpus (CI fails when the two differ)
 - [ ] `python -m pytest -q` green
