@@ -45,8 +45,13 @@ WRITTEN_AS_SHARED = frozenset(
         "observed_shared_t1490_boot_failures_ignored.yml",
     }
 )
-# The source cited for the second actor does not mention remote desktop.
-ONE_ACTOR_LEFT = frozenset({"observed_shared_t1021_001_rdp_logon.yml"})
+# The source cited for the second actor did not describe the technique.
+ONE_ACTOR_LEFT = frozenset(
+    {
+        "observed_shared_t1021_001_rdp_logon.yml",
+        "observed_shared_t1027_encoded_powershell_or_long_base64_blob.yml",
+    }
+)
 
 
 def _gte_form(docs: list[dict]) -> list[dict]:

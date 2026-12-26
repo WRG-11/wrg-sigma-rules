@@ -33,7 +33,8 @@ recordings in the SigmaHQ repository it matched one, a fake `svchost.exe`.
 
 Play ransomware, T1021.002. CISA advisory AA23-352A lists the SHA-256 of a custom Play build
 of `psexesvc`, the service program PsExec copies to a remote computer. The rule matches that
-hash in process logs. It needs SHA-256 logging and misses a rebuilt file. The earlier rule
+hash in process logs. It needs SHA-256 logging and catches that one build only: a new build
+has another hash, and the rule stays silent. The earlier rule
 counted opens of administrative shares, which the advisory does not mention.
 
 Threat-intelligence lookup, T1588. The rule matches DNS queries for malware-analysis sites

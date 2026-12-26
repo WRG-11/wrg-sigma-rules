@@ -60,7 +60,8 @@ only that actor leaves behind.
   less than before; the generic logic is still in the templates.
 - 17 rules keep their logic. Their title now names the behavior and their description says
   that a hit does not say who is responsible.
-- The T1588 rule lost its APT45 tag and source. The report describes something else.
+- The T1588 rule and the shared T1027 rule lost their APT45 tag and source. The report
+  describes prompts sent to an AI model, not these techniques.
 - The Tortoiseshell note no longer says that the reports describe AI-generated personas.
 
 ### Removed: actor tags that their sources do not support

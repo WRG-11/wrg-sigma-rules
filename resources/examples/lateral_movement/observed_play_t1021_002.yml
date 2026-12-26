@@ -4,7 +4,7 @@ related:
 - id: 3157354e-88b1-51c1-923a-9830ca5a9f49
   type: obsolete
 status: experimental
-description: "The SHA-256 that CISA advisory AA23-352A lists as a custom Play build of psexesvc, the service program PsExec copies to a remote computer over an administrative share. Before 2026-12-26 this rule counted opens of administrative shares, which any administrator produces; the T1021.002 template still matches those opens. A rebuilt file has another hash and is missed. Your process logging must record SHA-256. The rule has not been tried on a recorded attack."
+description: "The SHA-256 that CISA advisory AA23-352A lists as a custom Play build of psexesvc, the service program PsExec copies to a remote computer over an administrative share. Before 2026-12-26 this rule counted opens of administrative shares, which any administrator produces; the T1021.002 template still matches those opens. It catches that one build only: a new build has another hash, and the rule stays silent. Your process logging must record SHA-256. The rule has not been tried on a recorded attack."
 references:
 - https://attack.mitre.org/techniques/T1021/002/
 - https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-352a
