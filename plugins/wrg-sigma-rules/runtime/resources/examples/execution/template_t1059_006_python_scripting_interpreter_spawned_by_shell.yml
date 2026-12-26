@@ -8,7 +8,7 @@ references:
 - https://attack.mitre.org/techniques/T1059/006/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
-modified: '2026-12-25'
+modified: '2026-12-26'
 logsource:
   category: process_creation
   product: windows
@@ -24,7 +24,16 @@ detection:
     - \wmic.exe
     - \rundll32.exe
     - \mshta.exe
-  condition: selection_python_shell_parent
+  selection_python_inline_decode:
+    Image|endswith:
+    - \python.exe
+    - \pythonw.exe
+    - \py.exe
+    CommandLine|contains|all:
+    - ' -c '
+    - base64
+    - exec(
+  condition: selection_python_shell_parent or selection_python_inline_decode
 falsepositives:
 - CI runners and build scripts invoking Python from a shell step
 - Developer and data-science workstations, where this is the normal working pattern

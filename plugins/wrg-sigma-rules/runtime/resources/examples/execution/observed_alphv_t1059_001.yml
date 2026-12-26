@@ -2,6 +2,8 @@ title: ALPHV/BlackCat -- T1059.001
 id: 9aa6d2c4-4cf6-5cdd-8618-724ded1815de
 status: test
 description: Breach intel signature for actor alphv, MITRE technique T1059.001. Derived from observed incident reporting; see references.
+  The headless-console selection is a generic pattern, not taken from the
+  reporting on this actor.
 references:
 - https://attack.mitre.org/techniques/T1059/001/
 - https://attack.mitre.org/software/S1068/
@@ -9,7 +11,7 @@ references:
 - https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-353a
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2023-09-10'
-modified: '2026-12-25'
+modified: '2026-12-26'
 logsource:
   category: process_creation
   product: windows
@@ -30,7 +32,12 @@ detection:
   filter_legit_sccm_installer_encoded_ps:
     ParentImage|endswith: \CcmExec.exe
     CommandLine|contains: ' -NoProfile -EncodedCommand '
-  condition: selection_pwsh_encoded and not filter_legit_sccm_installer_encoded_ps
+  selection_headless_console:
+    Image|endswith: \conhost.exe
+    CommandLine|contains|all:
+    - '--headless'
+    - powershell
+  condition: (selection_pwsh_encoded and not filter_legit_sccm_installer_encoded_ps) or selection_headless_console
 falsepositives:
 - Administrative automation that legitimately passes encoded commands through PowerShell
 level: high

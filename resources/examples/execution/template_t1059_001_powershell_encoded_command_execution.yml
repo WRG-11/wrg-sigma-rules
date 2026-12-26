@@ -7,7 +7,7 @@ references:
 - https://attack.mitre.org/techniques/T1059/001/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
-modified: '2026-12-22'
+modified: '2026-12-26'
 logsource:
   category: process_creation
   product: windows
@@ -31,7 +31,12 @@ detection:
   filter_legit_sccm_installer_encoded_ps:
     ParentImage|endswith: \CcmExec.exe
     CommandLine|contains: ' -NoProfile -EncodedCommand '
-  condition: selection_pwsh_encoded and not filter_legit_sccm_installer_encoded_ps
+  selection_headless_console:
+    Image|endswith: \conhost.exe
+    CommandLine|contains|all:
+    - '--headless'
+    - powershell
+  condition: (selection_pwsh_encoded and not filter_legit_sccm_installer_encoded_ps) or selection_headless_console
 falsepositives:
 - Configuration-management and deployment tooling (SCCM, Intune, GPO startup scripts), which routinely invokes PowerShell with -EncodedCommand
 - Scheduled administrative jobs that encode their command line to survive quoting

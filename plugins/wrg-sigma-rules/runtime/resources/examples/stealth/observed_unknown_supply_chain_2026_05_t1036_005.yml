@@ -3,13 +3,15 @@ id: ee545b17-b3cb-5a2b-855a-4e42ffbc15a7
 status: test
 description: Breach intel signature for actor unknown_supply_chain_2026_05, MITRE
   technique T1036.005. Derived from observed incident reporting; see references.
+  The file-name selection is a generic pattern, not taken from the
+  reporting on this actor.
 references:
 - https://attack.mitre.org/techniques/T1036/005/
 - https://attack.mitre.org/techniques/T1195/
 - https://www.bleepingcomputer.com/news/security/jdownloader-site-hacked-to-replace-installers-with-python-rat-malware/
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-05-06'
-modified: '2026-12-22'
+modified: '2026-12-26'
 logsource:
   category: process_creation
   product: windows
@@ -23,12 +25,23 @@ detection:
     - winlogon.exe
     - services.exe
     - spoolsv.exe
+  # The same names judged by file name: a copy dropped in another folder may
+  # carry no OriginalFileName at all.
+  selection_system_process_file_name:
+    Image|endswith:
+    - \svchost.exe
+    - \lsass.exe
+    - \csrss.exe
+    - \winlogon.exe
+    - \services.exe
+    - \spoolsv.exe
   filter_canonical_path:
     Image|startswith:
     - C:\Windows\System32\
     - C:\Windows\SysWOW64\
+    - C:\Windows\WinSxS\
     - C:\Windows\explorer.exe
-  condition: selection_legit_name_anomalous_path and not filter_canonical_path
+  condition: (selection_legit_name_anomalous_path or selection_system_process_file_name) and not filter_canonical_path
 falsepositives:
 - Approved branding, software deployment, or security-validation workflows can produce the same profile or execution-path telemetry.
 level: high
