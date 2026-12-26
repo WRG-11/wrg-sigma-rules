@@ -10,7 +10,7 @@ BleepingComputer + TrendMicro (Anubis) / CISA KEV + Microsoft's own advisory + R
 Detection/defense only, no exploit/PoC reproduced beyond what the sources already published.
 -->
 
-# Four More Threats: Office Programs Starting a Shell, Interlock's Fake-IT-Tool ClickFix Lures, Anubis's Email Attachments, and SharePoint's Actively-Exploited Zero-Day
+# Four more threats: Office programs that start a shell, fake IT tools from Interlock, email attachments from Anubis, and an exploited SharePoint zero-day
 
 Four independently-sourced threats — three ransomware operations and one CVSS-9.8 actively-exploited-as-zero-day SharePoint vulnerability — each targeting a different stage of the intrusion chain (phishing delivery, drive-by payload fetch, lateral movement, remote code execution).
 

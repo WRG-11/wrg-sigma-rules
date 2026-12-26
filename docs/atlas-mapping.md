@@ -1,4 +1,4 @@
-# Rules and MITRE ATLAS
+# How our rules map to MITRE ATLAS
 
 MITRE ATLAS describes attacks on AI systems. This table lists the 18 rules here whose detection sees behavior that an ATLAS technique describes.
 
