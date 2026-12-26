@@ -58,8 +58,12 @@ automated reading; those tags are removed on the sources that could be read.
 
 ### Fixed: wrong ATT&CK pages on eight rules
 
-- The Qilin T1555 rule cited S1133, which is Apostle, unrelated malware. Qilin is
-  S1242.
+- The Qilin T1555 rule cited S1133, which is Apostle, unrelated malware. It now
+  cites a Sophos incident report that describes Qilin harvesting passwords saved
+  in Chrome. The BleepingComputer link is gone because that article does not describe
+  it, and so is the victim's incident page, which was not read for this.
+  The rule looks at files written under a browser profile. The script in the report
+  writes its output elsewhere, so the rule can miss that attack; it says so now.
 - Seven Tortoiseshell rules cited group G0107, which is Whitefly, another group.
   The link is gone; the Meta and Proofpoint reports stay.
 
@@ -67,6 +71,8 @@ automated reading; those tags are removed on the sources that could be read.
 
 - The Interlock note said its sources describe outdated Java, Flash and Silverlight
   browsers. The article does not. The unread second source is no longer cited there.
+- The note on the Qilin T1555 rule credited the technique to Microsoft and to the
+  Synnovis reporting without a source for it. It now follows the Sophos report.
 
 ### Changed: three technique templates match more forms of the same action
 
