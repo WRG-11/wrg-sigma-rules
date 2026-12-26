@@ -1,12 +1,9 @@
 title: Script or shell started by an Office or mail program -- T1566.001
 id: a19de5f5-04f2-518d-83da-487a080564a6
 status: test
-description: "Generic detection for MITRE technique T1566.001, tagged for 2 actors: anubis_ransomware, inc_ransom. The logic is a generic pattern, not taken from the reporting on these actors, so a hit does not say who is responsible."
+description: "Generic detection for MITRE technique T1566.001, tagged for one actor: anubis_ransomware. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible."
 references:
 - https://attack.mitre.org/techniques/T1566/001/
-- https://www.microsoft.com/en-us/security/blog/2024/10/22/microsoft-threat-intelligence-healthcare-ransomware-report-highlights-need-for-collective-industry-action/
-- https://www.nhsdg.co.uk/cyber-attack/
-- https://www.bleepingcomputer.com/news/security/inc-ransom-threatens-to-leak-3tb-of-nhs-scotland-stolen-data/
 - https://www.trendmicro.com/en_us/research/25/f/anubis-a-closer-look-at-an-emerging-ransomware.html
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2024-05-07'
@@ -34,7 +31,6 @@ level: high
 tags:
 - attack.t1566.001
 - wrg.observed.actor.anubis_ransomware
-- wrg.observed.actor.inc_ransom
 - wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access

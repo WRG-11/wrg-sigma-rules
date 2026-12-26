@@ -62,8 +62,9 @@ only that actor leaves behind.
   that a hit does not say who is responsible.
 - The T1588 rule and the shared T1027 rule lost their APT45 tag and source. The report
   describes prompts sent to an AI model, not these techniques.
-- The shared T1027 rule lost its ALPHV tag as well: none of its three sources describes
-  encoded commands. The rule names no actor now; its file name and id stay.
+- The shared T1027 rule and the T1059.001 rule lost their ALPHV tag: none of the three
+  sources describes encoded commands or PowerShell. The T1027 rule names no actor now; both
+  keep their file name and id. The T1059.001 rule cites CISA AA23-352A for Play instead.
 - The Tortoiseshell note no longer says that the reports describe AI-generated personas.
 
 ### Removed: actor tags that their sources do not support
@@ -83,6 +84,15 @@ automated reading; those tags are removed on the sources that could be read.
   search page, which describes no technique.
 - T1078, network or RDP logon: AuditTeam. The sources list victims and do not say
   how the group gets in.
+- T1567, the same rule: Global Secret Group and Kairos. The sources describe theft and
+  extortion, not how the data left.
+- T1486, the same rule: Global Secret Group. The source says encryption is not verified.
+- T1190, web server process spawning a shell: Nova and Rhysida. The sources name stolen
+  accounts, phishing and remote services as the way in, not an exploited application.
+- T1110, failed logon burst: LAPSUS$. The sources describe bought and stolen credentials,
+  not password guessing.
+- T1566.001, shell started by an Office program: INC Ransom. The sources mention phishing
+  but no attachment.
 - T1021.001, RDP logon: Anubis. The sources describe the encryptor and wiper and
   do not mention RDP.
 - T1071, script host with repeated web connections: ShadowByt3. The sources

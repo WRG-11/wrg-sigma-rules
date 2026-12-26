@@ -7,7 +7,7 @@ description: Base event match for the shared rule 'Repeated Connections to One F
   the actor list.
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2025-03-14'
-modified: '2026-12-25'
+modified: '2026-12-26'
 related:
 - id: 02450934-9742-5d77-a854-5332f29a4deb
   type: merged
@@ -57,20 +57,10 @@ tags:
 title: Repeated Connections to One File-Sharing Host
 id: df462490-a067-56de-8e9c-33e8e23001a4
 status: test
-description: 'Shared detection for 8 actors with an observed T1567 / T1567.002 incident: crypto24,
-  dragonforce, global_secret_group, kairos, medusa, pear, shai_hulud_npm_worm, unknown_supply_chain_2025_03.
-  The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not
-  say which actor, if any, is responsible. Merged on 2026-09-30 from 14 single-actor rules with identical
-  logic (their ids are listed under related).'
+description: 'Shared detection for 6 actors with an observed T1567 / T1567.002 incident: crypto24, dragonforce, medusa, pear, shai_hulud_npm_worm, unknown_supply_chain_2025_03. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 14 single-actor rules with identical logic (their ids are listed under related).'
 references:
 - https://attack.mitre.org/techniques/T1567/
 - https://attack.mitre.org/techniques/T1567/002/
-- https://www.dexpose.io/global-secret-group-targets-macofin-hellas-s-a-in-ransomware-attack/
-- https://www.watchguard.com/wgrd-security-hub/ransomware-tracker/global-secret-group
-- https://mallory.ai/actors/019f9faf-4972-7417-8cf8-eda4260aa1bd
-- https://socradar.io/blog/dark-web-profile-kairos-extortion-group/
-- https://malpedia.caad.fkie.fraunhofer.de/actor/kairos
-- https://securityaffairs.com/194750/security/u-s-government-agency-paid-1m-to-data-extortion-group-kairos.html
 - https://www.stepsecurity.io/blog/binding-gyp-npm-supply-chain-attack-spreads-like-worm
 - https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
 - https://unit42.paloaltonetworks.com/npm-supply-chain-attack/
@@ -87,7 +77,7 @@ references:
 - https://www.halcyon.ai/threat-group/pear
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2025-03-14'
-modified: '2026-12-25'
+modified: '2026-12-26'
 related:
 - id: 5e861a00-a41d-57c7-a5f4-d7a44faf9f0e
   type: merged
@@ -140,8 +130,6 @@ tags:
 - wrg.observed
 - wrg.observed.actor.crypto24
 - wrg.observed.actor.dragonforce
-- wrg.observed.actor.global_secret_group
-- wrg.observed.actor.kairos
 - wrg.observed.actor.medusa
 - wrg.observed.actor.pear
 - wrg.observed.actor.shai_hulud_npm_worm

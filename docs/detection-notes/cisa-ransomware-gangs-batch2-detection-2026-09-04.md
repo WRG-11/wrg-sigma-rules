@@ -10,13 +10,13 @@ BleepingComputer + TrendMicro (Anubis) / CISA KEV + Microsoft's own advisory + R
 Detection/defense only, no exploit/PoC reproduced beyond what the sources already published.
 -->
 
-# Four More Threats: INC Ransom's Macro-Enabled Office Docs, Interlock's Fake-IT-Tool ClickFix Lures, Anubis's RDP Lateral Movement, and SharePoint's Actively-Exploited Zero-Day
+# Four More Threats: Office Programs Starting a Shell, Interlock's Fake-IT-Tool ClickFix Lures, Anubis's Email Attachments, and SharePoint's Actively-Exploited Zero-Day
 
 Four independently-sourced threats — three ransomware operations and one CVSS-9.8 actively-exploited-as-zero-day SharePoint vulnerability — each targeting a different stage of the intrusion chain (phishing delivery, drive-by payload fetch, lateral movement, remote code execution).
 
 ## What each threat actually does
 
-1. INC Ransom (BleepingComputer + Microsoft Security blog, targeting healthcare). A double-extortion ransomware operation Microsoft's own advisory ties to healthcare-sector targeting (NHS Scotland among the publicly reported victims per BleepingComputer), gaining initial access via phishing emails carrying macro-enabled Office documents that, once a victim enables macros, shell out to a script interpreter to fetch the next stage.
+1. INC Ransom (BleepingComputer + Microsoft Security blog, targeting healthcare). A double-extortion ransomware operation Microsoft's own advisory ties to healthcare-sector targeting (NHS Scotland among the publicly reported victims per BleepingComputer). MITRE records phishing as one of its ways in, but neither MITRE nor the pages cited here describe an email attachment, so the T1566.001 rule no longer carries the INC Ransom tag (removed on 2026-12-26). An earlier version of this note described macro-enabled Office documents; no source says that. The rule keeps its file name and id. Its remaining tag is Anubis: Trend Micro describes spear phishing emails with malicious attachments or links.
 
 2. Interlock (BleepingComputer, ClickFix fake-IT-tool lures). A fake verification page, one of them posing as the Advanced IP Scanner site, tells the visitor to run a PowerShell command that downloads the payload. The article does not mention Java, Flash or Silverlight. This rule matches those legacy-plugin User-Agent strings as a generic drive-by pattern; it does not detect the ClickFix step and carries no actor tag.
 

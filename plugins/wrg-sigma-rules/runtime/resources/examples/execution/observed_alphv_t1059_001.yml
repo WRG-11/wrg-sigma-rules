@@ -1,12 +1,10 @@
 title: PowerShell with an encoded command or headless console -- T1059.001
 id: 9aa6d2c4-4cf6-5cdd-8618-724ded1815de
 status: test
-description: "Generic detection for MITRE technique T1059.001, tagged for 2 actors: alphv, play. The logic is a generic pattern, not taken from the reporting on these actors, so a hit does not say who is responsible."
+description: "Generic detection for MITRE technique T1059.001, tagged for one actor: play. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible."
 references:
 - https://attack.mitre.org/techniques/T1059/001/
-- https://attack.mitre.org/software/S1068/
-- https://www.bleepingcomputer.com/news/security/mgm-resorts-ransomware-attack-led-to-100-million-loss-data-theft/
-- https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-353a
+- https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-352a
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2023-09-10'
 modified: '2026-12-26'
@@ -41,7 +39,6 @@ falsepositives:
 level: high
 tags:
 - attack.t1059.001
-- wrg.observed.actor.alphv
 - wrg.observed.actor.play
 - wrg.severity.high
 - wrg.observed

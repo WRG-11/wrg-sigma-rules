@@ -7,7 +7,7 @@ description: Base event match for the shared rule 'Burst of File Writes with Ran
   list.
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2023-02-23'
-modified: '2026-12-25'
+modified: '2026-12-26'
 related:
 - id: 46a96a47-1c5a-5f2d-9f52-193e805db153
   type: merged
@@ -49,11 +49,7 @@ tags:
 title: Burst of File Writes with Ransomware Extensions
 id: 16a5ebac-7159-5d15-bfe6-a4eb736ac53b
 status: test
-description: 'Shared detection for 14 actors with an observed T1486 incident: akira, anubis_ransomware,
-  blackwater, crpxo, dragonforce, genesis, global_secret_group, inc_ransom, lockbit, medusa, play,
-  qilin, safepay, thegentlemen. The logic is a generic pattern, not the documented tradecraft of
-  these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from
-  7 single-actor rules with identical logic (their ids are listed under related).'
+description: 'Shared detection for 13 actors with an observed T1486 incident: akira, anubis_ransomware, blackwater, crpxo, dragonforce, genesis, inc_ransom, lockbit, medusa, play, qilin, safepay, thegentlemen. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 7 single-actor rules with identical logic (their ids are listed under related).'
 references:
 - https://attack.mitre.org/techniques/T1486/
 - https://www.galaxywarden.com/blog/breach/shenzhen-gongjin-electronics-blackwater-2026-04
@@ -66,9 +62,6 @@ references:
 - https://www.comparitech.com/news/new-ransomware-gang-genesis-claims-9-data-breaches-including-optometrist-and-grocer/
 - https://sosransomware.com/en/ransomware-groups/genesis-ransomware-the-emergence-of-a-new-player-in-digital-extortion-in-2025/
 - https://www.ransomware.live/group/genesis
-- https://www.dexpose.io/global-secret-group-targets-macofin-hellas-s-a-in-ransomware-attack/
-- https://www.watchguard.com/wgrd-security-hub/ransomware-tracker/global-secret-group
-- https://mallory.ai/actors/019f9faf-4972-7417-8cf8-eda4260aa1bd
 - https://attack.mitre.org/software/S1202/
 - https://techcrunch.com/2023/02/07/lockbit-ransomware-royal-mail/
 - https://www.bleepingcomputer.com/news/security/royal-mail-cyberattack-linked-to-lockbit-ransomware-operation/
@@ -78,7 +71,7 @@ references:
 - https://www.bitdefender.com/en-us/blog/businessinsights/safepay-ransomware-attacks-ttps
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2023-02-23'
-modified: '2026-12-25'
+modified: '2026-12-26'
 related:
 - id: 13fc531e-840a-551a-b228-67ce8371c006
   type: merged
@@ -119,7 +112,6 @@ tags:
 - wrg.observed.actor.crpxo
 - wrg.observed.actor.dragonforce
 - wrg.observed.actor.genesis
-- wrg.observed.actor.global_secret_group
 - wrg.observed.actor.inc_ransom
 - wrg.observed.actor.lockbit
 - wrg.observed.actor.medusa
