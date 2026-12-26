@@ -196,7 +196,7 @@ Without a pipeline:
 ```json
 {
   "ok": true,
-  "query": "Image=\"*\\\\powershell.exe\" (CommandLine IN (\"* -enc *\", \"* -EncodedCommand *\", \"* -e *\")) NOT (ParentImage=\"*\\\\CcmExec.exe\" CommandLine=\"* -NoProfile -EncodedCommand *\")",
+  "query": "(Image=\"*\\\\powershell.exe\" (CommandLine IN (\"* -enc *\", \"* -EncodedCommand *\", \"* -e *\")) NOT (ParentImage=\"*\\\\CcmExec.exe\" CommandLine=\"* -NoProfile -EncodedCommand *\")) OR (Image=\"*\\\\conhost.exe\" CommandLine=\"*--headless*\" CommandLine=\"*powershell*\")",
   "pipelines_applied": []
 }
 ```
@@ -206,7 +206,7 @@ With `config={"pipeline": "sysmon"}`:
 ```json
 {
   "ok": true,
-  "query": "EventID=1 Image=\"*\\\\powershell.exe\" (CommandLine IN (\"* -enc *\", \"* -EncodedCommand *\", \"* -e *\")) NOT (ParentImage=\"*\\\\CcmExec.exe\" CommandLine=\"* -NoProfile -EncodedCommand *\")",
+  "query": "EventID=1 ((Image=\"*\\\\powershell.exe\" (CommandLine IN (\"* -enc *\", \"* -EncodedCommand *\", \"* -e *\")) NOT (ParentImage=\"*\\\\CcmExec.exe\" CommandLine=\"* -NoProfile -EncodedCommand *\")) OR (Image=\"*\\\\conhost.exe\" CommandLine=\"*--headless*\" CommandLine=\"*powershell*\"))",
   "pipelines_applied": ["sysmon"]
 }
 ```

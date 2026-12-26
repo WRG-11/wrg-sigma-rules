@@ -27,6 +27,20 @@ it does not establish that its payload used any of these original filenames,
 paths, or Windows process fields. The report could not be independently
 retrieved during this review, so this note makes no stronger claim about it.
 
+Since 2026-12-26 the rule also judges six of these names (`svchost.exe`,
+`lsass.exe`, `csrss.exe`, `winlogon.exe`, `services.exe`, `spoolsv.exe`) by file
+name, because a copy may carry no `OriginalFileName`. This is a generic pattern,
+not taken from the campaign reporting. The path filter now also excludes
+`C:\Windows\WinSxS\`, so a fake system process started from that folder is missed.
+The filter expects Windows in `C:\Windows`; change it if yours is elsewhere.
+
+The new condition matched nothing in clean logs of two machines, a Windows 11
+client and a Windows Server 2022 domain controller (2,187,202 events). In those
+logs `svchost.exe` started 366 times, `csrss.exe` 6 times and the other four
+names 3 times each, so the result says little about anything but `svchost.exe`.
+Of the 192 attack recordings in the SigmaHQ repository it matched one, a fake
+`svchost.exe`. The other five names have not been tried on a recorded attack.
+
 **Play ransomware / T1021.002.** The base rule matches Windows Security event
 5140 for an administrative SMB share and the correlation document alerts on
 four matches per share in fifteen minutes. SMB administrative-share activity

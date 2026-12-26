@@ -79,6 +79,30 @@ automated reading; those tags are removed on the sources that could be read.
   value before or after its name.
 - Each has matching and non-matching sample events; two of them had none.
 
+### Changed: six rules for three techniques match one more form each
+
+The template and one `observed_*` rule of each technique get the same new
+condition. In the `observed_*` rules it is a generic pattern, not something the
+cited report describes; their descriptions say so.
+
+- T1036.005 also matches `svchost.exe`, `lsass.exe`, `csrss.exe`, `winlogon.exe`,
+  `services.exe` and `spoolsv.exe` by file name outside the Windows system folders.
+  Before, only the original file name inside the binary was checked.
+- T1059.001 also matches `conhost.exe --headless` with PowerShell on its command
+  line.
+- T1059.006 also matches `python -c` with both `base64` and `exec(` on the command
+  line, whatever the parent process is.
+- Narrower: both T1036.005 rules now ignore `C:\Windows\WinSxS\`, so a fake system
+  process started from that folder is no longer reported.
+- Measured on clean logs of two machines, a Windows 11 client and a Windows Server
+  2022 domain controller (2,187,202 events): the new conditions matched nothing.
+  The T1059.006 rules still match three benign Python starts there, as before.
+- Measured on the 192 attack recordings in the SigmaHQ repository: each new
+  condition matched one recording that the rule missed before. One recording per
+  condition shows that it can fire, not how much it catches.
+- The three templates had no sample events. They have matching and non-matching
+  ones now and leave the exception baseline.
+
 ### Changed: what `observed_*` means
 
 - `observed_*` now means "derived from a specific, cited source": an incident or
