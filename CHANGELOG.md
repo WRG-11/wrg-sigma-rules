@@ -63,6 +63,12 @@ Corpus 294 → 415 rules since 2.1.0, the batches below included.
 - Six proxy and web server rules now say in `logsource.definition` that they read a field
   the default log format leaves out (T1189, T1204.001 and T1499, two rules each).
 
+### Added: a record of removed rule ids
+
+`docs/retired-rule-ids.json` lists the four ids from 2.1.0 that no rule named any more,
+with the reason and, for two of them, the rule that replaced them. A test compares the
+corpus with the last release, so the next removal has to leave a record too.
+
 ### Changed: rules named after an actor that matched generic behavior
 
 23 `observed_*` rules used the logic of a `template_*` rule, some with a threshold added,

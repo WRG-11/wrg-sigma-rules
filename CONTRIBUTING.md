@@ -136,6 +136,13 @@ uv pip compile requirements.txt --universal --python-version 3.13 --generate-has
 differ. The Codex manifest may add a local build suffix to its version, but its
 release base must match `.claude-plugin/plugin.json`.
 
+## Removing a rule
+
+People find a deployed rule again by its `id`. When a released rule is merged or
+replaced, list its old id under `related` in the rule that took over. When nothing
+takes over, add the id, the date and the reason to `docs/retired-rule-ids.json`
+(`tests/test_retired_rule_ids.py` compares the corpus with the last release).
+
 ## On volume
 
 More rules is not the goal. A corpus grows in value through rules that
