@@ -13,6 +13,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added: where a sample event comes from
+
+- Entries in a `.sample.json` file can say `origin`: `capture` for a recorded log,
+  `documented` for the log example in the rule's source, `synthetic` for one written by hand.
+  The first two also need `origin_ref`.
+- CI asks every new `status: test` rule for a matching sample with one of the first two. The
+  38 rules that already had that status are listed in `ORIGIN_UNKNOWN_BASELINE.json`, because
+  nobody recorded where their samples came from. The list may only get shorter. No rule
+  changed its status or detection.
+
 ### Added: reviewed rules and actor attributions
 
 Corpus 294 → 415 rules since 2.1.0, the batches below included.

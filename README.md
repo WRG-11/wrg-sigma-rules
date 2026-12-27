@@ -141,7 +141,7 @@ This corpus uses Sigma's `status:` field literally rather than aspirationally:
 
 | `status:` | Count | Meaning here |
 |---|---|---|
-| `test` | <!-- METRIC:status_test_count -->38<!-- /METRIC:status_test_count --> | Mostly `observed_*` rules; CI requires a sidecar sample for every one, with no exceptions |
+| `test` | <!-- METRIC:status_test_count -->38<!-- /METRIC:status_test_count --> | Mostly `observed_*` rules; CI requires a sidecar sample for every one, with no exceptions. A new one also needs a matching sample from a recorded log or from its source; for the older ones that origin is [not known yet](resources/examples/ORIGIN_UNKNOWN_BASELINE.json) |
 | `experimental` | <!-- METRIC:status_experimental_count -->377<!-- /METRIC:status_experimental_count --> | Both `template_*` and `observed_*` rules; new ones need a sidecar sample, older ones may sit in a tracked exception baseline |
 | `stable` | <!-- METRIC:status_stable_count -->0<!-- /METRIC:status_stable_count --> | Unused, deliberately |
 

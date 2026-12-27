@@ -81,6 +81,12 @@ Every rule:
       `wrg.observed.actor.*` tag and references to that rule instead of
       a new file. CI rejects a second file with the same logic, including
       one that only writes `gt: N` for `gte: N+1`
+- [ ] A `status: test` rule has at least one matching entry in its
+      `.sample.json` with an `origin`: `capture` (taken from a recorded log) or
+      `documented` (fields copied from the log example in the source). Both also
+      need `origin_ref`, the address of the source or the name of the log
+      package; do not add the log itself. Entries you wrote by hand say
+      `synthetic`; a rule with only those stays `experimental`
 - [ ] ATT&CK technique in `tags:` (e.g. `attack.t1071`); the coverage
       resource ignores rules without one
 - [ ] Passes `validate_rule` (pySigma round-trip + linter)

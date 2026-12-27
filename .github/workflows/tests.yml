@@ -186,11 +186,14 @@ jobs:
       # Every status:test rule and every correlation MUST carry a sidecar.
       # Correlation samples supply an event sequence that proves their own
       # count/value/time semantics, including experimental templates.
+      # A new status:test rule also needs a matching sample from a recorded
+      # log or from its source; older ones are listed until their source is read.
       - name: Verify sidecar samples still match their rule's own logic
         run: >-
           python scripts/sample_match_gate.py --require-samples
           --require-correlation-samples --require-new-experimental-samples
           --experimental-baseline resources/examples/EXPERIMENTAL_SAMPLE_EXCEPTION_BASELINE.json
+          --require-origin --origin-baseline resources/examples/ORIGIN_UNKNOWN_BASELINE.json
 
   dependency-audit:
     # The lock is what the published image installs, so it is what gets audited
