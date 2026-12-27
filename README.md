@@ -24,7 +24,7 @@ categories. It covers ransomware and threat-actor activity as well as vulnerabil
 disclosed in AI/LLM applications and MCP servers. Rules are starting points to tune; none
 is marked stable yet.
 
-The rules hold 392 different detections: 23 `observed_*` rules use the same logic as a
+The rules hold 391 different detections: 24 `observed_*` rules use the same logic as a
 `template_*` rule. A hit on one of those does not say which actor is responsible.
 
 One of them looks for a
@@ -196,7 +196,7 @@ fails when a count changes.
 
 ## Quality and testing
 
-- <!-- METRIC:test_module_count -->52<!-- /METRIC:test_module_count --> Python test
+- <!-- METRIC:test_module_count -->53<!-- /METRIC:test_module_count --> Python test
   modules cover rule validation and tool-integration smoke tests.
 - pySigma 2.x compatibility is verified against the Splunk, Elasticsearch and
   OpenSearch backend packages.

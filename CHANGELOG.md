@@ -23,6 +23,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   nobody recorded where their samples came from. The list may only get shorter. No rule
   changed its status or detection.
 
+### Changed: two Windows rules that missed a command their technique covers
+
+- The shared T1490 rule also matches `reg add` commands that set `DisableSR` or `DisableConfig`
+  to 1 under a `SystemRestore` key. The T1490 template already did, so the two now hold the same
+  detection. The title names the new behavior; the file name and id stay. In seven clean Windows
+  log sets `reg.exe` ran 85 times and the new part matched none of them.
+- The T1082 template also matches `wmic.exe` run directly with a computer, operating system,
+  disk or antivirus query; before, it only looked at cmd and PowerShell. `wmic.exe` ran once in
+  those log sets, and that run matched: Evernote asking for the system drive. The rule lists it
+  as a false positive. One run is too few to say how often this happens.
+
 ### Added: reviewed rules and actor attributions
 
 Corpus 294 → 415 rules since 2.1.0, the batches below included.
