@@ -39,16 +39,16 @@ Three different mechanisms of the same underlying failure: a fix that covered so
 Each rule targets its specific trigger, since the five are not interchangeable:
 
 - **#1 (application/vllm logsource):** a model-load event naming `NemotronVL` or `KimiK25`.
-- **#2 (application/vllm logsource):** a `prompt_embeds` request whose `indices` field contains a negative value. The client sends the tensor as base64, so this never matches a plain request log.
-- **#3 (application/vllm logsource):** a nested quantifier inside the `regex` value of `structured_outputs`, read from the JSON request body or from the "Received request" line vLLM writes with `--enable-log-requests`.
+- **#2 (application/vllm logsource):** a `prompt_embeds` request whose `indices` field contains a negative value.
+- **#3 (application/vllm logsource):** a `structured_outputs.regex` request containing a nested-quantifier pattern shape.
 - **#4 (process-creation logsource):** a vLLM process command line containing `-O` or `PYTHONOPTIMIZE=1` — this flags the PRECONDITION, not a specific exploitation attempt.
 - **#5 (webserver logsource):** a `/v1/completions` request with a `prompt_embeds` field and no accompanying `"prompt":"` field.
 
+Update, 2026-12-28: rule #3 now reads the `regex` value itself, from the JSON request body or from the "Received request" line vLLM writes with `--enable-log-requests`. Rule #2 never matches a plain request log, because the client sends the tensor as base64. It needs a layer of your own that decodes the tensor and logs its indices.
+
 ## Known limitations (per rule)
 
-**#2** needs a layer of your own that decodes the tensor and logs its indices. Request logging alone is not enough.
-
-**#1 and #3** require **application-level payload logging** (which model class loaded, the actual regex parameter) that most infrastructure log sources do not capture by default — deploying these rules without that logging in place means they will never fire, silently.
+**#1, #2, #3** all require **application-level payload logging** (which model class loaded, the actual embedding indices, the actual regex parameter) that most infrastructure log sources do not capture by default — deploying these rules without that logging in place means they will never fire, silently.
 
 **#4** flags configuration state, not an attack — a deployment running in optimized mode for legitimate performance reasons that never loads untrusted models will also match. Treat a hit as "review whether this deployment loads untrusted HuggingFace models," not as an attack alert by itself.
 
@@ -61,7 +61,7 @@ All five: on a deployment already upgraded past its respective fix, a matching e
 1. **Upgrade**: #1 has no stated fixed version in the sources checked for this note (verify current vllm-project guidance); #2 is fixed at 0.13.0; #3 and #5 at 0.24.0; #4 at 0.22.0.
 2. **Audit your actual runtime configuration against each assumption a fix depends on**: are you running with `-O`/`PYTHONOPTIMIZE=1`? Is `prompt-embeds` re-enabled after being disabled-by-default? Do you load NemotronVL or KimiK25 architectures?
 3. If you cannot upgrade immediately, the compensating controls differ per bug: disable `prompt-embeds` if not required (#2), avoid `-O`/`PYTHONOPTIMIZE=1` on vLLM processes specifically even if used elsewhere (#4), restrict which model architectures your deployment will load from untrusted repositories (#1).
-4. Deploy the five detection rules above against the log source each requires, with the application-level logging caveat from "Known limitations" addressed first for #1-#3. For #2, that means decoding the tensor yourself.
+4. Deploy the five detection rules above against the log source each requires, with the application-level logging caveat from "Known limitations" addressed first for #1-#3.
 
 ---
 

@@ -55,7 +55,9 @@ Six of these seven (all but #2, which is a sandbox-configuration bug) are the sa
 
 #3 and #4 flag every request to their endpoint: access logs cannot inspect the token's issuer or the folder's owner. #7 also matches a user who follows a link to Open WebUI and sends a prompt within a minute, and needs the `Sec-Fetch-*` headers in the log. All three need application-level audit logs for real confidence.
 
-**#5 and #6** ship with illustrative log-field markers (`session_owner_match`, `file_owner_match`) that approximate what a hardened build's logging MIGHT record — the advisories document the vulnerable code path, not a captured production log line. Deploying either rule requires adapting it to your actual Open WebUI application logs first. #6 never fires on Open WebUI's own logs: the product does not write the ownership result, and its audit log stores the body as nested JSON, where the text `meta.knowledge` does not appear.
+**#5 and #6** ship with illustrative log-field markers (`session_owner_match`, `file_owner_match`) that approximate what a hardened build's logging MIGHT record — the advisories document the vulnerable code path, not a captured production log line. Deploying either rule requires adapting it to your actual Open WebUI application logs first.
+
+#6 never fires on Open WebUI's own logs. The product does not write the ownership result, and its audit log stores the body as nested JSON, where the text `meta.knowledge` does not appear.
 
 #2 lists every HTML preview, so it is `level: low`: the flaw is in the sandbox, not in a payload pattern a log can see.
 
