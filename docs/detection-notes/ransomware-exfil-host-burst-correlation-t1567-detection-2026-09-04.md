@@ -21,7 +21,7 @@ This corpus used to ship this signature as fourteen single-actor rules whose `de
 
 ## The shared detection logic
 
-**Base rule** (`network_connection` logsource): a single outbound connection whose `DestinationHostname` is, or is a subdomain of, one of five well-known file-transfer/exfiltration-capable services — `mega.nz`, `anonfiles.com`, `transfer.sh`, `send.bitwarden.com`, `file.io`. On its own, one such connection is not the alert; the base document's description says so.
+Base rule (`network_connection` logsource): a single outbound connection whose `DestinationHostname` is, or is a subdomain of, one of five well-known file-transfer/exfiltration-capable services: `mega.nz`, `anonfiles.com`, `transfer.sh`, `send.bitwarden.com`, `file.io`. On its own, one such connection is not the alert; the base document's description says so.
 
 **Correlation rule**: the alert fires only when the SAME `DestinationHostname` is hit at least four times (`gte: 4`) within a **10-minute window**. Two of the merged files (KryBit, WorldLeaks) wrote the threshold as `gt: 3`; for an integer event count that selects exactly the same groups, so they merged into the same rule.
 
