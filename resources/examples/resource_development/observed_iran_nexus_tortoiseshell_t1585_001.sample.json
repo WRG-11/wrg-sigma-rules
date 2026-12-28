@@ -52,5 +52,77 @@
         "cs-uri-stem": "/signup"
       }
     ]
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "events": [
+      {
+        "cs-host": "api.x.com",
+        "cs-uri-stem": "/signup",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "api.x.com",
+        "cs-uri-stem": "/signup",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "api.x.com",
+        "cs-uri-stem": "/signup",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "api.x.com",
+        "cs-uri-stem": "/signup",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "api.x.com",
+        "cs-uri-stem": "/signup",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "api.x.com",
+        "cs-uri-stem": "/signup",
+        "c-useragent": "Mozilla/5.0"
+      }
+    ]
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "events": [
+      {
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/signup",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/signup",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/signup",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/signup",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/signup",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/signup",
+        "c-useragent": "Mozilla/5.0"
+      }
+    ]
   }
 ]

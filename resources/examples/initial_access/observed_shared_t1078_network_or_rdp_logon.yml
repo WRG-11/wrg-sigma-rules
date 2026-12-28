@@ -1,4 +1,4 @@
-title: Network or RDP Logon Outside Service and Admin Accounts
+title: Network or RDP Logon With Most Computer Accounts Left Out
 id: b9b55a5e-e741-5685-bd8e-bdd6f28611f4
 status: test
 description: 'Shared detection for 2 actors with an observed T1078 incident: lapsus, ransomhouse.
@@ -15,7 +15,7 @@ references:
 - https://securityboulevard.com/2022/03/all-about-lapsus-what-we-know-about-the-extortionist-group/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-19'
-modified: '2026-12-25'
+modified: '2026-12-28'
 related:
 - id: abe6b6cc-8877-549d-88cc-9f055175b318
   type: merged

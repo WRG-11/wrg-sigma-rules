@@ -13,6 +13,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed: host lists that matched other sites
+
+- Six rules looked for a host name anywhere in the field, so `x.com` also matched `netflix.com`
+  and `file.io` also matched `profile.io`. They now match the listed host and its subdomains:
+  the T1567 file-sharing burst rule and template, and the T1585.001 and T1684.001 rules and
+  templates. A log that writes the port into the host field (`x.com:443`) no longer matches.
+- The T1078 logon rule was titled "Outside Service and Admin Accounts" but never left those
+  accounts out. The title now says what the rule does. Its detection and id are unchanged.
+
 ### Added: where a sample event comes from
 
 - Entries in a `.sample.json` file can say `origin`: `capture` for a recorded log,

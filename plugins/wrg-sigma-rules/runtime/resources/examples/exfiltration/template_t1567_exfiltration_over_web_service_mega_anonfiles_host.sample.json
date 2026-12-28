@@ -12,5 +12,29 @@
       "DestinationHostname": "files.example.com",
       "DestinationPort": 443
     }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "DestinationHostname": "file.io",
+      "DestinationPort": 443
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "DestinationHostname": "profile.io",
+      "DestinationPort": 443
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "DestinationHostname": "cdn.profile.io",
+      "DestinationPort": 443
+    }
   }
 ]

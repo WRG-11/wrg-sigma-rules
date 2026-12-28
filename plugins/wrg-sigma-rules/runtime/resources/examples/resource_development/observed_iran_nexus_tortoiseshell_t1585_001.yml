@@ -5,19 +5,28 @@ status: test
 description: Base event for the correlation below. One event on its own is not the alert.
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2021-07-08'
-modified: '2026-12-26'
+modified: '2026-12-28'
 logsource:
   category: proxy
   definition: "Needs a proxy log that records c-useragent; without it the tool filter never applies and approved tools match."
 detection:
-  selection_social_media_signup:
-    cs-host|contains:
+  selection_social_media_host:
+    cs-host:
     - x.com
     - twitter.com
     - facebook.com
     - instagram.com
     - linkedin.com
     - tiktok.com
+  selection_social_media_subdomain:
+    cs-host|endswith:
+    - .x.com
+    - .twitter.com
+    - .facebook.com
+    - .instagram.com
+    - .linkedin.com
+    - .tiktok.com
+  selection_social_media_signup:
     cs-uri-stem|contains:
     - /signup
     - /register
@@ -29,7 +38,7 @@ detection:
     - SecurityScanner
     - BrandProtection
     - SocialMediaManager
-  condition: selection_social_media_signup and not filter_known_marketing_or_security_tooling
+  condition: (selection_social_media_host or selection_social_media_subdomain) and selection_social_media_signup and not filter_known_marketing_or_security_tooling
 level: informational
 tags:
 - attack.t1585.001
@@ -44,7 +53,7 @@ references:
 - https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2021-07-08'
-modified: '2026-12-26'
+modified: '2026-12-28'
 correlation:
   type: event_count
   rules:

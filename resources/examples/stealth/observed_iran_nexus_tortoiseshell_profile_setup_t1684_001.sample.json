@@ -63,5 +63,89 @@
         "cs-body": "displayName=CEO"
       }
     ]
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "events": [
+      {
+        "cs-host": "x.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "x.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "x.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "x.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "x.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "x.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      }
+    ]
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "events": [
+      {
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      }
+    ]
   }
 ]
