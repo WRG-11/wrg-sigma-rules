@@ -575,6 +575,10 @@ before upgrading.
   and pull request. GitHub often had no free macOS runner, and the legs were
   cancelled before running a test.
 
+### Removed: the Sponsor button
+
+- `.github/FUNDING.yml` is gone. Its only link went to a newsletter page that is closed.
+
 ## [2.1.0] - 2026-09-30
 
 Repository-content release. Corpus 294 → 294 rules (unchanged); no rule's
