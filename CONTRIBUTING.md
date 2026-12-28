@@ -81,6 +81,12 @@ Every rule:
       `wrg.observed.actor.*` tag and references to that rule instead of
       a new file. CI rejects a second file with the same logic, including
       one that only writes `gt: N` for `gte: N+1`
+- [ ] A `status: test` rule has at least one matching entry in its
+      `.sample.json` with an `origin`: `capture` (taken from a recorded log) or
+      `documented` (fields copied from the log example in the source). Both also
+      need `origin_ref`, the address of the source or the name of the log
+      package; do not add the log itself. Entries you wrote by hand say
+      `synthetic`; a rule with only those stays `experimental`
 - [ ] ATT&CK technique in `tags:` (e.g. `attack.t1071`); the coverage
       resource ignores rules without one
 - [ ] Passes `validate_rule` (pySigma round-trip + linter)
@@ -92,6 +98,8 @@ Every rule:
       (`tests/test_sigma_spec_conformance.py`)
 - [ ] `python scripts/regenerate_index.py` run so `resources/examples/INDEX.json`
       lists the rule, and `python readme_stamp.py` run so the README counts match
+- [ ] `python scripts/logsource_table.py` run so the README log source table counts
+      the change; a new source, event ID or field goes into `scripts/logsource_defaults.yml`
 - [ ] `python scripts/sync_codex_runtime.py` run so the Codex package carries the
       same corpus (CI fails when the two differ)
 - [ ] `python -m pytest -q` green
@@ -133,6 +141,13 @@ uv pip compile requirements.txt --universal --python-version 3.13 --generate-has
 --check` verifies the copy without rewriting it, and CI fails when the two
 differ. The Codex manifest may add a local build suffix to its version, but its
 release base must match `.claude-plugin/plugin.json`.
+
+## Removing a rule
+
+People find a deployed rule again by its `id`. When a released rule is merged or
+replaced, list its old id under `related` in the rule that took over. When nothing
+takes over, add the id, the date and the reason to `docs/retired-rule-ids.json`
+(`tests/test_retired_rule_ids.py` compares the corpus with the last release).
 
 ## On volume
 

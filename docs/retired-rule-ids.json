@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1013ba3d-c827-5ee3-8604-3c73daad1ed1",
+    "file": "credential_access/template_t1556_modify_authentication_process_mfa_fatigue_adfs.yml",
+    "removed": "2026-12-23",
+    "reason": "Base event of a correlation that counted permission changes on objects named \"MFA\". Prompt bombing is T1621 and appears in sign-in logs.",
+    "replaced_by": "a2d94b0e-7c16-5a8b-b2f3-91c4e0d65b28"
+  },
+  {
+    "id": "7753566a-7b67-5fab-99ee-d9a4761cb177",
+    "file": "credential_access/observed_lapsus_t1556.yml",
+    "removed": "2026-12-23",
+    "reason": "Base event of a correlation that counted permission changes on objects named \"MFA\". Prompt bombing is T1621 and appears in sign-in logs.",
+    "replaced_by": "e7c05a1b-2f94-5d36-8b7a-63d8f1c4a059"
+  },
+  {
+    "id": "73ccf4f5-247d-5fe0-b3fe-b3870f1a83b0",
+    "file": "resource_development/observed_iran_nexus_tortoiseshell_t1583.yml",
+    "removed": "2026-12-23",
+    "reason": "Searched domain names for made-up words. Domain age needs an enrichment feed this corpus does not define.",
+    "replaced_by": null
+  },
+  {
+    "id": "fb47f2be-fb3e-5f9f-b3f8-093ddc16fe50",
+    "file": "resource_development/template_t1583_acquire_infrastructure_newly_registered_domain_query.yml",
+    "removed": "2026-12-23",
+    "reason": "Searched domain names for made-up words. Domain age needs an enrichment feed this corpus does not define.",
+    "replaced_by": null
+  }
+]

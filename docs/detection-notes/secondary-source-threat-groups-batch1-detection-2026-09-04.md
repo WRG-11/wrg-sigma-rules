@@ -31,7 +31,7 @@ Four Sigma rules. Since 2026-12-26 the CRPxO rule matches a folder name that a v
 
 - #1 (process_creation): `Image` ending in `wscript.exe`, `python.exe` or `pythonw.exe` with `\sys32data\` in the command line.
 - #2 (network_connection): `DestinationHostname` containing any of a ~14-entry mixer/exchange domain list.
-- #3 (process_creation): `vssadmin.exe`/`wmic.exe`/`wbadmin.exe` with a command line containing `delete shadows`, `shadowcopy delete`, or `delete catalog`.
+- #3 (process_creation): `vssadmin.exe`/`wmic.exe`/`wbadmin.exe` with a command line containing `delete shadows`, `shadowcopy delete`, or `delete catalog`. Since 2026-12-27 the shared rule also matches `reg add` commands that turn System Restore off. That part comes from this corpus's T1490 template, not from the Dire Wolf sources.
 - #4 (file_event): `TargetFilename` under a common web-root path ending in a server page extension, EXCLUDING writes attributed to `w3wp.exe`/`httpd.exe`/`nginx.exe` themselves.
 
 ## Known limitations (per rule — read together, they share one root cause)

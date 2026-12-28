@@ -23,6 +23,18 @@ examples). Two kinds of entries are meaningful:
   shown to reject anything, which is exactly the asymmetry this gate is
   built to catch.
 
+Where a sample comes from (optional, on any entry):
+
+* ``"origin": "capture"`` -- the event was taken from a recorded log.
+* ``"origin": "documented"`` -- its fields were copied from the log example in
+  the rule's source.
+* ``"origin": "synthetic"`` -- written by hand.
+
+``capture`` and ``documented`` also need ``origin_ref``: the address of the
+source, or the name of the log package. An entry without ``origin`` is unknown,
+which is not the same as synthetic. The field is a statement by the author; the
+gate checks that it is there and well formed, not that it is true.
+
 For a correlation, use the same shape with an ``events`` list instead of
 ``event``. ``event_count`` samples prove their ``gt``/``gte`` threshold.
 ``value_count`` samples prove the number of distinct field values in a group.
@@ -64,6 +76,7 @@ Usage:
     python scripts/sample_match_gate.py --require-correlation-samples  # every correlation needs a sequence sample
     python scripts/sample_match_gate.py --require-new-samples --baseline path/to/reviewed-baseline.json
     python scripts/sample_match_gate.py --require-new-experimental-samples --experimental-baseline resources/examples/EXPERIMENTAL_SAMPLE_EXCEPTION_BASELINE.json
+    python scripts/sample_match_gate.py --require-origin --origin-baseline resources/examples/ORIGIN_UNKNOWN_BASELINE.json
     python scripts/sample_match_gate.py --json out.json
 
 The repository CI uses the stricter ``--require-samples`` path for
@@ -73,6 +86,12 @@ grandfathered status:test baseline. Experimental rules are ratcheted instead:
 ``EXPERIMENTAL_SAMPLE_EXCEPTION_BASELINE.json`` enumerates the reviewed
 pre-policy debt, any new experimental rule without a sidecar fails, and
 entries are removed as the existing debt is covered.
+
+``--require-origin`` asks every ``status: test`` rule for one matching sample
+whose origin is ``capture`` or ``documented``. ``ORIGIN_UNKNOWN_BASELINE.json``
+lists the rules that were ``test`` before the field existed. A listed rule may
+stay unknown, but not synthetic, and it has to leave the list once its origin is
+known, its status changes or its file is gone.
 """
 from __future__ import annotations
 
@@ -367,6 +386,43 @@ def rule_fires(rule_doc: dict[str, Any], event: dict[str, Any]) -> bool:
     return _evaluate_condition(condition, selection_results)
 
 
+ORIGINS_WITH_SOURCE = ("capture", "documented")
+ORIGIN_UNKNOWN = "unknown"
+ORIGIN_SYNTHETIC = "synthetic"
+
+
+def _origin_error(case: dict[str, Any]) -> str | None:
+    """Say what is wrong with a sample's origin fields, or None."""
+    if "origin" not in case:
+        return "origin_ref needs an origin" if "origin_ref" in case else None
+    origin = case["origin"]
+    if origin == ORIGIN_SYNTHETIC:
+        return None
+    if origin not in ORIGINS_WITH_SOURCE:
+        return f"unknown origin {origin!r}; use capture, documented or synthetic"
+    ref = case.get("origin_ref")
+    if not isinstance(ref, str) or not ref.strip():
+        return f"origin {origin!r} needs origin_ref: the source's address or the log package's name"
+    return None
+
+
+def _rule_origin(cases: list[Any]) -> str:
+    """The best origin among the samples that must match.
+
+    ``synthetic`` only when every one of them says so; a sample that says
+    nothing keeps the rule ``unknown``.
+    """
+    stated = [
+        case.get("origin", ORIGIN_UNKNOWN)
+        for case in cases
+        if isinstance(case, dict) and case.get("expect_match") is True
+    ]
+    for origin in (*ORIGINS_WITH_SOURCE, ORIGIN_UNKNOWN):
+        if origin in stated:
+            return origin
+    return ORIGIN_SYNTHETIC if stated else ORIGIN_UNKNOWN
+
+
 @dataclass
 class RuleCheck:
     relpath: str
@@ -374,6 +430,7 @@ class RuleCheck:
     has_sample: bool
     sample_results: list[str] = field(default_factory=list)
     ok: bool = True
+    origin: str = ORIGIN_UNKNOWN
 
 
 def _load_docs(path: Path) -> list[dict[str, Any]]:
@@ -660,6 +717,7 @@ def check_rule(rule_path: Path) -> RuleCheck:
         check.sample_results.append("ERR: sample file must contain an object or list of objects")
         return check
 
+    check.origin = _rule_origin(cases)
     saw_positive = False
     saw_negative = False
     correlation_requires_sequence = "correlation" in rule_doc
@@ -683,6 +741,9 @@ def check_rule(rule_path: Path) -> RuleCheck:
                 f"case[{i}]: ERR (expect_match must be a boolean)"
             )
             continue
+        if problem := _origin_error(case):
+            check.ok = False
+            check.sample_results.append(f"case[{i}]: ERR ({problem})")
         event = case.get("event", {})
         if expect is True:
             saw_positive = True
@@ -753,6 +814,10 @@ def main(argv: list[str] | None = None) -> int:
                         help="fail missing experimental-rule samples not listed in --experimental-baseline")
     parser.add_argument("--experimental-baseline", metavar="PATH", default=None,
                         help="reviewed allowlist for experimental rules predating the sample policy")
+    parser.add_argument("--require-origin", action="store_true",
+                        help="fail status:test rules without a sourced matching sample, unless in --origin-baseline")
+    parser.add_argument("--origin-baseline", metavar="PATH", default=None,
+                        help="status:test rules that predate the origin field; entries may only leave")
     parser.add_argument("--json", metavar="PATH", default=None)
     args = parser.parse_args(argv)
 
@@ -764,6 +829,9 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--require-new-samples requires --baseline")
     if args.require_new_experimental_samples and not args.experimental_baseline:
         parser.error("--require-new-experimental-samples requires --experimental-baseline")
+
+    if args.require_origin and not args.origin_baseline:
+        parser.error("--require-origin requires --origin-baseline")
 
     rule_paths = sorted(EXAMPLES_DIR.rglob("*.yml"))
     checks = [check_rule(path) for path in rule_paths]
@@ -795,6 +863,20 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError as exc:
             print(f"[sample-match-gate] ERROR: {exc}", file=sys.stderr)
             return 2
+    origin_baseline: set[str] = set()
+    if args.origin_baseline:
+        try:
+            origin_baseline = _load_baseline(Path(args.origin_baseline), "origin_unknown")
+        except ValueError as exc:
+            print(f"[sample-match-gate] ERROR: {exc}", file=sys.stderr)
+            return 2
+    test_rules = [c for c in checks if c.status == "test"]
+    without_origin = [
+        c for c in test_rules
+        if c.origin == ORIGIN_SYNTHETIC or (c.origin == ORIGIN_UNKNOWN and c.relpath not in origin_baseline)
+    ]
+    still_unknown = {c.relpath for c in test_rules if c.origin == ORIGIN_UNKNOWN}
+    settled = sorted(origin_baseline - still_unknown)
     newly_missing_experimental = [
         c for c in without_sample_experimental if c.relpath not in experimental_baseline
     ]
@@ -816,10 +898,18 @@ def main(argv: list[str] | None = None) -> int:
         for _, c in without_sample_correlation:
             print(f"  {c.relpath}")
 
+    if args.origin_baseline:
+        counts = ", ".join(
+            f"{sum(c.origin == origin for c in test_rules)} {origin}"
+            for origin in (*ORIGINS_WITH_SOURCE, ORIGIN_SYNTHETIC, ORIGIN_UNKNOWN)
+        )
+        print(f"\n[sample-match-gate] origin of {len(test_rules)} status:test rule(s): {counts}")
+
     if args.json:
         payload = {
             "with_sample": [
-                {"relpath": c.relpath, "status": c.status, "ok": c.ok, "results": c.sample_results}
+                {"relpath": c.relpath, "status": c.status, "ok": c.ok, "origin": c.origin,
+                 "results": c.sample_results}
                 for c in with_sample
             ],
             "test_status_missing_sample": [c.relpath for c in without_sample_test_status],
@@ -852,6 +942,16 @@ def main(argv: list[str] | None = None) -> int:
             f"\n[sample-match-gate] FAIL: {len(newly_missing_experimental)} new experimental "
             "rule(s) missing a sample (not in the reviewed baseline)"
         )
+        return 1
+    if args.require_origin and (without_origin or settled):
+        print(
+            f"\n[sample-match-gate] FAIL: {len(without_origin)} status:test rule(s) without a sourced "
+            f"matching sample, {len(settled)} baseline entries that no longer belong there"
+        )
+        for c in without_origin:
+            print(f"  no source ({c.origin}): {c.relpath}")
+        for relpath in settled:
+            print(f"  remove from the baseline: {relpath}")
         return 1
     print("\n[sample-match-gate] ok")
     return 0

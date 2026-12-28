@@ -3,7 +3,7 @@
 [![tests](https://github.com/WRG-11/wrg-sigma-rules/actions/workflows/tests.yml/badge.svg)](https://github.com/WRG-11/wrg-sigma-rules/actions/workflows/tests.yml)
 [![release](https://img.shields.io/github/v/release/WRG-11/wrg-sigma-rules)](https://github.com/WRG-11/wrg-sigma-rules/releases)
 [![last commit](https://img.shields.io/github/last-commit/WRG-11/wrg-sigma-rules)](https://github.com/WRG-11/wrg-sigma-rules/commits/main)
-[![sigma rules](https://img.shields.io/badge/sigma__rules-414-1f6feb)](resources/examples/INDEX.json)
+[![sigma rules](https://img.shields.io/badge/sigma__rules-415-1f6feb)](resources/examples/INDEX.json)
 [![license](https://img.shields.io/github/license/WRG-11/wrg-sigma-rules)](LICENSE)
 [![python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](requirements.txt)
 
@@ -18,13 +18,13 @@ from an MCP client.
 - `validate_rule` checks a rule against pySigma plus a best-practice linter.
 - `convert_rule` compiles a rule to a Splunk, Elastic, OpenSearch or Kibana query.
 
-The corpus holds <!-- METRIC:sigma_rule_count -->414<!-- /METRIC:sigma_rule_count -->
+The corpus holds <!-- METRIC:sigma_rule_count -->415<!-- /METRIC:sigma_rule_count -->
 rules in <!-- METRIC:tactic_category_count -->16<!-- /METRIC:tactic_category_count -->
 categories. It covers ransomware and threat-actor activity as well as vulnerabilities
 disclosed in AI/LLM applications and MCP servers. Rules are starting points to tune; none
 is marked stable yet.
 
-The rules hold 391 different detections: 23 `observed_*` rules use the same logic as a
+The rules hold 391 different detections: 24 `observed_*` rules use the same logic as a
 `template_*` rule. A hit on one of those does not say which actor is responsible.
 
 One of them looks for a
@@ -141,14 +141,49 @@ This corpus uses Sigma's `status:` field literally rather than aspirationally:
 
 | `status:` | Count | Meaning here |
 |---|---|---|
-| `test` | <!-- METRIC:status_test_count -->38<!-- /METRIC:status_test_count --> | Mostly `observed_*` rules; CI requires a sidecar sample for every one, with no exceptions |
-| `experimental` | <!-- METRIC:status_experimental_count -->376<!-- /METRIC:status_experimental_count --> | Both `template_*` and `observed_*` rules; new ones need a sidecar sample, older ones may sit in a tracked exception baseline |
+| `test` | <!-- METRIC:status_test_count -->38<!-- /METRIC:status_test_count --> | Mostly `observed_*` rules; CI requires a sidecar sample for every one, with no exceptions. A new one also needs a matching sample from a recorded log or from its source; for the older ones that origin is [not known yet](resources/examples/ORIGIN_UNKNOWN_BASELINE.json) |
+| `experimental` | <!-- METRIC:status_experimental_count -->377<!-- /METRIC:status_experimental_count --> | Both `template_*` and `observed_*` rules; new ones need a sidecar sample, older ones may sit in a tracked exception baseline |
 | `stable` | <!-- METRIC:status_stable_count -->0<!-- /METRIC:status_stable_count --> | Unused, deliberately |
 
 `stable` in the Sigma specification means a rule runs in production and is well
 tested. Nothing here has earned that, so nothing claims it. Treat every rule as a
 starting point to bind to your own logsource and tune; each rule's
 `falsepositives:` block names the benign activity to expect first.
+
+### Which log each rule needs
+
+"Stock installation" is our own definition: the product is installed, its logging
+settings are untouched, and there is no Sysmon and no EDR. The table follows vendor
+documentation read on 2026-12-24. None of it was tried on a machine, and it does not
+say whether a log reaches your SIEM.
+
+<!-- LOGSOURCES -->
+A stock installation writes the log for 119 of the 415 rules. 28 of those read a field the default format leaves out, so 91 rules can match without a change. 252 need a setting or an agent, and 44 read records that have no standard log.
+
+| Log | Rules | Written by default | What to turn on |
+|---|---|---|---|
+| Web server access log | 55 | yes | Nothing for 34 rules. The other 21 read a request body, a header or a request size that the `combined` format leaves out ([nginx](https://nginx.org/en/docs/http/ngx_http_log_module.html)) |
+| Proxy log | 15 | yes | Nothing for 8 rules. The other 7 read a user agent, a referrer, a body or a response header that Squid's own format leaves out ([Squid](http://www.squid-cache.org/Doc/config/logformat/)) |
+| Windows Security log | 18 | yes | Nothing ([Microsoft](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/audit-policy-recommendations)) |
+| Windows System and Defender logs | 2 | yes | Nothing ([Microsoft](https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus)) |
+| Entra ID sign-in and audit logs | 18 | yes | Nothing. The free edition keeps 7 days ([Microsoft](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention)) |
+| Microsoft 365, Azure activity and AWS CloudTrail | 7 | yes | Nothing. Small-business Microsoft 365 plans may have auditing off ([Microsoft 365](https://learn.microsoft.com/en-us/purview/audit-log-enable-disable), [Azure](https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log), [AWS](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)) |
+| Cloudflare security events | 1 | yes | Nothing. The free plan keeps a sample ([Cloudflare](https://developers.cloudflare.com/waf/analytics/security-events/)) |
+| The application's own log | 3 | yes | Nothing, according to the note in each rule |
+| Windows process creation | 92 | no | Process creation auditing (event 4688) with the command line. 4 of these rules read a field that only Sysmon or an EDR records ([Microsoft](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/command-line-process-auditing)) |
+| Windows file, registry, network, DNS, driver, library and process-access events | 81 | no | Sysmon with a configuration that records these events. Network and library events are off by default ([Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)) |
+| Windows share access and Kerberos ticket events | 2 | no | The audit subcategories for events 5140 and 4769 ([Microsoft](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/audit-policy-recommendations)) |
+| Linux process, file, network and DNS events | 36 | no | Audit rules, or an agent that records these events ([audit.rules](https://man7.org/linux/man-pages/man7/audit.rules.7.html)) |
+| macOS process events | 3 | no | An agent that records process starts. We found no vendor page for the default |
+| Endpoint events on any platform, and file reads | 10 | no | Sysmon, audit rules or an EDR, by platform. File reads need an EDR or file auditing |
+| Open WebUI audit log | 11 | no | `AUDIT_LOG_LEVEL`, which is `NONE` by default. Chat paths may also need to be included ([Open WebUI](https://docs.openwebui.com/reference/env-configuration)) |
+| Request logs of other applications and databases | 13 | no | The request or query log of that product, named in each rule |
+| GitHub audit, Microsoft Graph activity and firewall logs | 4 | no | GitHub Enterprise Cloud for the audit API, a diagnostic setting and Entra ID P1 for Graph, connection logging on the firewall ([GitHub](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization), [Graph](https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview)) |
+| No standard log | 44 | no standard log | You supply the records. These rules read custom application events, source code, email, blockchain or CI data |
+<!-- /LOGSOURCES -->
+
+`python scripts/logsource_table.py` writes this table from the rule files, and a test
+fails when a count changes.
 
 ### Resources
 
@@ -161,7 +196,7 @@ starting point to bind to your own logsource and tune; each rule's
 
 ## Quality and testing
 
-- <!-- METRIC:test_module_count -->49<!-- /METRIC:test_module_count --> Python test
+- <!-- METRIC:test_module_count -->53<!-- /METRIC:test_module_count --> Python test
   modules cover rule validation and tool-integration smoke tests.
 - pySigma 2.x compatibility is verified against the Splunk, Elasticsearch and
   OpenSearch backend packages.

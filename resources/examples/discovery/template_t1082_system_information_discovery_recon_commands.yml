@@ -7,6 +7,7 @@ references:
 - https://attack.mitre.org/techniques/T1082/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-27'
 logsource:
   category: process_creation
   product: windows
@@ -22,11 +23,20 @@ detection:
     - Get-ComputerInfo
     - hostname &&
     - ver && wmic
-  condition: selection_sysinfo_command
+  selection_wmic_system_query:
+    Image|endswith: \wmic.exe
+    CommandLine|contains:
+    - ' computersystem '
+    - ' os get '
+    - ' logicaldisk '
+    - ' csproduct '
+    - SecurityCenter2
+  condition: selection_sysinfo_command or selection_wmic_system_query
 falsepositives:
 - Inventory and asset-management agents running systeminfo or Get-ComputerInfo on a schedule from a service context (SCCM and Intune discovery, monitoring collectors)
 - Helpdesk and onboarding scripts collecting the same output when a ticket is opened
 - Administrators checking a host by hand, which the command line alone cannot distinguish from recon -- the parent process and session type carry that signal
+- Desktop programs that ask wmic for the system drive when they start; Evernote runs `wmic OS GET SystemDrive /VALUE` through cmd.exe, which matches once for each process
 level: medium
 tags:
 - attack.t1082

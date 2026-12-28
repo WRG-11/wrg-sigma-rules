@@ -12,5 +12,96 @@
       "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
       "CommandLine": "powershell.exe -NoProfile Get-Service"
     }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "Image": "C:\\Windows\\System32\\wbem\\WMIC.exe",
+      "CommandLine": "wmic computersystem get domain"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "Image": "C:\\Windows\\System32\\wbem\\WMIC.exe",
+      "CommandLine": "wmic os get caption,version"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "Image": "C:\\Windows\\System32\\wbem\\WMIC.exe",
+      "CommandLine": "wmic logicaldisk get caption,description,drivetype"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "Image": "C:\\Windows\\System32\\wbem\\WMIC.exe",
+      "CommandLine": "wmic csproduct get uuid"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "Image": "C:\\Windows\\System32\\wbem\\WMIC.exe",
+      "CommandLine": "wmic /namespace:\\\\root\\SecurityCenter2 path AntiVirusProduct get displayName"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "Image": "C:\\Windows\\System32\\wbem\\WMIC.exe",
+      "CommandLine": "wmic process list brief"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "Image": "C:\\Windows\\System32\\findstr.exe",
+      "CommandLine": "findstr /c:\" computersystem \" inventory.txt"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "Image": "C:\\Windows\\System32\\cmd.exe",
+      "CommandLine": "cmd.exe /c systeminfo"
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "Image": "C:\\Windows\\System32\\cmd.exe",
+      "CommandLine": "cmd.exe /c \"wmic os get caption\""
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "Image": "C:\\Windows\\System32\\cmd.exe",
+      "CommandLine": "cmd.exe /c \"hostname && whoami\""
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "Image": "C:\\Windows\\System32\\cmd.exe",
+      "CommandLine": "cmd.exe /c \"ver && wmic qfe list\""
+    }
+  },
+  {
+    "expect_match": true,
+    "event": {
+      "Image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "CommandLine": "pwsh.exe -NoProfile Get-ComputerInfo"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "Image": "C:\\Windows\\System32\\findstr.exe",
+      "CommandLine": "findstr /c:systeminfo inventory.txt"
+    }
   }
 ]

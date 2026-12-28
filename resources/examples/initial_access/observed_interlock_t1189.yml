@@ -7,9 +7,10 @@ references:
 - https://www.bleepingcomputer.com/news/security/interlock-ransomware-gang-pushes-fake-it-tools-in-clickfix-attacks/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-19'
-modified: '2026-12-25'
+modified: '2026-12-26'
 logsource:
   category: proxy
+  definition: 'Squid''s own log format has no user agent. Log c-useragent, for example with the combined format, or the rule stays quiet. A proxy sees the user agent and path of an HTTPS request only when it decrypts the traffic.'
 detection:
   selection_legacy_plugin_ua:
     c-useragent|contains:

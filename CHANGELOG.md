@@ -13,9 +13,30 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added: where a sample event comes from
+
+- Entries in a `.sample.json` file can say `origin`: `capture` for a recorded log,
+  `documented` for the log example in the rule's source, `synthetic` for one written by hand.
+  The first two also need `origin_ref`.
+- CI asks every new `status: test` rule for a matching sample with one of the first two. The
+  38 rules that already had that status are listed in `ORIGIN_UNKNOWN_BASELINE.json`, because
+  nobody recorded where their samples came from. The list may only get shorter. No rule
+  changed its status or detection.
+
+### Changed: two Windows rules that missed a command their technique covers
+
+- The shared T1490 rule also matches `reg add` commands that set `DisableSR` or `DisableConfig`
+  to 1 under a `SystemRestore` key. The T1490 template already did, so the two now hold the same
+  detection. The title names the new behavior; the file name and id stay. In seven clean Windows
+  log sets `reg.exe` ran 85 times and the new part matched none of them.
+- The T1082 template also matches `wmic.exe` run directly with a computer, operating system,
+  disk or antivirus query; before, it only looked at cmd and PowerShell. `wmic.exe` ran once in
+  those log sets, and that run matched: Evernote asking for the system drive. The rule lists it
+  as a false positive. One run is too few to say how often this happens.
+
 ### Added: reviewed rules and actor attributions
 
-Corpus 294 → 414 rules since 2.1.0, the batches below included.
+Corpus 294 → 415 rules since 2.1.0, the batches below included.
 
 - 28 rules from incident reports and seven Entra audit templates, each with a
   matching and a non-matching sample event. None has been run against production
@@ -46,6 +67,28 @@ Corpus 294 → 414 rules since 2.1.0, the batches below included.
 - README says how many different detections the rules hold, and a test measures it. The
   test treats `gt: 5` and `gte: 6` as one threshold.
 - A rule for the Run key of LEMPO, a TA456 tool that Proofpoint described (T1547.001).
+
+### Added: OAuth codes sent to an address you did not list
+
+- `template_t1528_mcp_oauth_authorize_unlisted_redirect` matches an authorization request
+  whose redirect address is neither this computer nor a listed client, on hosts that serve
+  MCP. List your own clients before you use it. On 71 requests chosen to be hard it matches
+  31 of 41 hostile ones and, of 30 harmless ones, 8 with the clients listed and 15 without.
+
+### Added: which log each rule needs
+
+- README has a table that counts the rules by log source and says whether a stock
+  installation writes that log and what turns it on. `scripts/logsource_table.py` writes
+  it from the rule files and stops on a source, event ID or field it does not know. The
+  defaults come from vendor documentation, not from a test on a machine.
+- Six proxy and web server rules now say in `logsource.definition` that they read a field
+  the default log format leaves out (T1189, T1204.001 and T1499, two rules each).
+
+### Added: a record of removed rule ids
+
+`docs/retired-rule-ids.json` lists the four ids from 2.1.0 that no rule named any more,
+with the reason and, for two of them, the rule that replaced them. A test compares the
+corpus with the last release, so the next removal has to leave a record too.
 
 ### Changed: rules named after an actor that matched generic behavior
 
@@ -238,6 +281,11 @@ cited report describes; their descriptions say so.
   rules that also match ordinary or administrative activity moved to `low` or
   `medium`, five Entra ID audit rules among them. 26 were `high` or `critical`,
   so alerts limited to those levels no longer include them.
+- The OpenClaw redirect rule (T1567) moved from `high` to `medium`. It does not compare
+  hosts, so it also matches a redirect to the same host; its description and note said
+  it matched only another host.
+- The Kong rule (T1190) names an ordinary User-Agent with `system:` as a false positive.
+  Its level is unchanged.
 
 ### Fixed: the sample checker no longer guesses at modifiers it does not support
 
