@@ -22,6 +22,19 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The T1078 logon rule was titled "Outside Service and Admin Accounts" but never left those
   accounts out. The title now says what the rule does. Its detection and id are unchanged.
 
+### Fixed: a vLLM rule that searched for text vLLM does not write
+
+- The vLLM `structured_outputs.regex` rule (CVE-2026-55574) searched for that dotted name, which
+  is not in a request body or a vLLM log line. It now reads the regex value from the JSON body
+  and from the "Received request" line that vLLM writes with `--enable-log-requests`. It also
+  matches open ranges such as `(a+){2,}`. A nested quantifier elsewhere in the request no longer
+  counts.
+- Two rules now say that no log of the product can fire them: the Open WebUI model metadata rule
+  (CVE-2026-54012) and the vLLM sparse tensor rule (CVE-2026-56340). Both need a layer of your
+  own that writes the missing text. Their detection is unchanged.
+- The LAPSUS$ T1621 and T1199 rules no longer cite CISA AA24-038A. That advisory is about Volt
+  Typhoon. The T1621 description now names MITRE ATT&CK G1004 as its source.
+
 ### Added: where a sample event comes from
 
 - Entries in a `.sample.json` file can say `origin`: `capture` for a recorded log,

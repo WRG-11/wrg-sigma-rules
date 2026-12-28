@@ -18,6 +18,11 @@ description: |
   any deployment that re-enables the feature (a documented, supported
   configuration) is exposed again.
 
+  This rule never fires on a real request. The client sends the tensor as
+  a base64-encoded PyTorch file, so its indices are not readable in the
+  request body. Use the rule only behind a layer of your own that decodes
+  the tensor and logs its indices.
+
   Detection logic flags a request to a prompt-embeds-enabled endpoint
   whose embedding payload declares sparse tensor indices outside the
   expected non-negative, in-bounds range -- the specific malformed-index
@@ -34,11 +39,11 @@ references:
 - https://attack.mitre.org/techniques/T1499/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-28'
 logsource:
   category: application
   product: vllm
-  definition: Needs application logging that records the request body; this is not on by default.
+  definition: Not visible in a request log. The tensor travels as base64 (vLLM v0.12.0 source, load_prompt_embeds); a layer of your own has to decode it and write its indices.
 detection:
   selection_prompt_embeds_endpoint:
     Message|contains: prompt_embeds

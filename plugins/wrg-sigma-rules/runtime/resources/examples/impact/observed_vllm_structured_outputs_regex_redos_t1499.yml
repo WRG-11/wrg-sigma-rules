@@ -17,8 +17,10 @@ description: |
   adversarial regex hangs the inference worker that compiles it
   INDEFINITELY, denying service to every other request queued behind it.
 
-  Detection logic flags a `structured_outputs.regex` request whose
-  pattern contains nested quantifiers -- e.g. `(a+)+`, `(a*)*`,
+  Detection logic reads the regex value itself, in the request body
+  (`"structured_outputs": {"regex": ...}`) or in the "Received request"
+  line that vLLM writes with `--enable-log-requests`. It flags nested
+  quantifiers -- e.g. `(a+)+`, `(a*)*`,
   `(a+){2,}` shapes -- the specific construction that defeats the
   `outlines` backend's structural-only check while still exploding
   combinatorially.
@@ -33,17 +35,23 @@ references:
 - https://attack.mitre.org/techniques/T1499/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-28'
 logsource:
   category: application
   product: vllm
-  definition: Needs application logging that records the request body; this is not on by default.
+  definition: Needs vLLM started with --enable-log-requests, or an application log that records the request body. Neither is on by default. Field names were read in the vLLM v0.23.0 source; the rule was not run against a live server.
 detection:
-  selection_structured_outputs_regex_param:
-    Message|contains: structured_outputs.regex
-  selection_nested_quantifier_pattern:
-    Message|re: '\([^)]*[+*]\)[+*]'
-  condition: selection_structured_outputs_regex_param and selection_nested_quantifier_pattern
+  selection_regex_in_body:
+    # The second form is a body stored as a string inside a JSON log line.
+    Message|re:
+    - '"structured_outputs"\s*:\s*\{[^{}]*"regex"\s*:\s*"([^"\\]|\\.)*\([^)"]*[+*]\)([+*]|\{\d+,)'
+    - '\\"structured_outputs\\"\s*:\s*\{[^{}]*\\"regex\\"\s*:\s*\\"[^"]*\([^)"]*[+*]\)([+*]|\{\d+,)'
+  selection_regex_in_request_line:
+    # Python quotes the value with " only when it holds a ' and no ".
+    Message|re:
+    - 'StructuredOutputsParams\(json=None, regex=''([^''\\]|\\.)*\([^)'']*[+*]\)([+*]|\{\d+,)'
+    - 'StructuredOutputsParams\(json=None, regex="[^"]*\([^)"]*[+*]\)([+*]|\{\d+,)'
+  condition: selection_regex_in_body or selection_regex_in_request_line
 falsepositives:
 - A deployment already upgraded to 0.24.0+, where a compilation timeout
   bounds how long an adversarial pattern can occupy the worker -- a

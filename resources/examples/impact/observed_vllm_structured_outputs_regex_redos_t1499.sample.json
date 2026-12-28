@@ -1,4 +1,65 @@
 [
-  {"expect_match": true, "event": {"Message": "structured_outputs.regex param received: (a+)+b"}},
-  {"expect_match": false, "event": {"Message": "structured_outputs.regex param received: [a-z]{3,5}"}}
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"model\": \"m\", \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"structured_outputs\": {\"regex\": \"(a+)+b\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"request_object\":\"{\\\"model\\\":\\\"m\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"hi\\\"}],\\\"structured_outputs\\\":{\\\"regex\\\":\\\"(a+)+b\\\"}}\"}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "Received request cmpl-1: params: SamplingParams(n=1, structured_outputs=StructuredOutputsParams(json=None, regex='(a+)+b', choice=None, grammar=None, json_object=None), extra_args=None), lora_request: None."
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "Received request cmpl-1: params: SamplingParams(n=1, structured_outputs=StructuredOutputsParams(json=None, regex=\"it's (a+){2,}\", choice=None, grammar=None, json_object=None), extra_args=None), lora_request: None."
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"model\": \"m\", \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"structured_outputs\": {\"regex\": \"[a-z]{3,5}\"}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"request_object\":\"{\\\"model\\\":\\\"m\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"hi\\\"}],\\\"structured_outputs\\\":{\\\"regex\\\":\\\"[a-z]{3,5}\\\"}}\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "Received request cmpl-1: params: SamplingParams(n=1, structured_outputs=StructuredOutputsParams(json=None, regex='[a-z]{3,5}', choice=None, grammar=None, json_object=None), extra_args=None), lora_request: None."
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "Received request cmpl-1: params: SamplingParams(n=1, structured_outputs=StructuredOutputsParams(json=None, regex=\"it's (a+){3}\", choice=None, grammar=None, json_object=None), extra_args=None), lora_request: None."
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"messages\": [{\"role\": \"user\", \"content\": \"is structured_outputs.regex slow with (a+)+ ?\"}]}"
+    }
+  }
 ]
