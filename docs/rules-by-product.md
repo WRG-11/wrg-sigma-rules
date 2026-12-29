@@ -1,10 +1,10 @@
 # Rules by product
 
-135 of the 415 rules here are about one of these 52 products or product types. The other rules are not listed.
+141 of the 421 rules here are about one of these 56 products or product types. The other rules are not listed.
 
 A rule can be about a flaw that nobody has been seen using. Its description says which one it is, and its `falsepositives:` block says what else can match. "none" means there is no CVE or advisory number in the rule's title or tags.
 
-The links go to `rules/`, which holds 391 files: the 415 in `resources/examples/` minus 24 templates that repeat the detection of an `observed_*` rule.
+The links go to `rules/`, which holds 397 files: the 421 in `resources/examples/` minus 24 templates that repeat the detection of an `observed_*` rule.
 
 `python scripts/product_table.py` writes this page; do not edit it.
 
@@ -31,11 +31,15 @@ The links go to `rules/`, which holds 391 files: the 415 in `resources/examples/
 | [GPT-SoVITS](#gpt-sovits) | 1 |
 | [Gradio](#gradio) | 2 |
 | [Jellyfin](#jellyfin) | 1 |
+| [Kestra](#kestra) | 1 |
 | [Kong Konnect MCP Server](#kong-konnect-mcp-server) | 1 |
+| [Langflow](#langflow) | 2 |
+| [Langflow, LiteLLM and n8n (server process)](#langflow-litellm-and-n8n-server-process) | 1 |
 | [Langroid](#langroid) | 1 |
 | [LibreChat](#librechat) | 1 |
-| [LiteLLM](#litellm) | 1 |
+| [LiteLLM](#litellm) | 2 |
 | [LM Studio](#lm-studio) | 1 |
+| [marimo](#marimo) | 1 |
 | [MaxKB](#maxkb) | 2 |
 | [MCP database servers (any)](#mcp-database-servers-any) | 3 |
 | [MCP servers with OAuth (any)](#mcp-servers-with-oauth-any) | 1 |
@@ -214,11 +218,30 @@ The links go to `rules/`, which holds 391 files: the 415 in `resources/examples/
 |---|---|---|
 | CVE-2026-35033 | [Jellyfin FFmpeg Argument Injection Arbitrary File Read via drawtext/textfile -- CVE-2026-35033 (T1190)](../rules/initial_access/observed_jellyfin_ffmpeg_arg_injection_lfi_t1190.yml) | process\_creation |
 
+## Kestra
+
+| CVE or advisory | Rule | Log source |
+|---|---|---|
+| CVE-2026-49869 | [Kestra Write Request Whose Path Ends In Configs](../rules/initial_access/observed_kestra_write_to_path_ending_in_configs_t1190.yml) | webserver |
+
 ## Kong Konnect MCP Server
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
 | CVE-2026-13341 | [Kong Konnect MCP server -- T1190 analytics-metadata indirect prompt injection + path manipulation](../rules/initial_access/observed_kong_konnect_mcp_indirect_prompt_injection_t1190.yml) | webserver |
+
+## Langflow
+
+| CVE or advisory | Rule | Log source |
+|---|---|---|
+| CVE-2025-3248, CVE-2026-0770, CVE-2026-9198 | [Langflow Code Check Called By A Client That Is Not A Browser](../rules/initial_access/observed_langflow_validate_code_from_script_client_t1190.yml) | webserver |
+| CVE-2026-33017 | [Langflow Public Flow Built From A Definition Sent By A Script](../rules/initial_access/observed_langflow_public_build_with_flow_definition_t1190.yml) | webserver |
+
+## Langflow, LiteLLM and n8n (server process)
+
+| CVE or advisory | Rule | Log source |
+|---|---|---|
+| none | [Langflow, LiteLLM Or n8n Server Runs Reconnaissance Or A Download](../rules/execution/observed_ai_app_server_shell_recon_or_download_t1059_004.yml) | linux / process\_creation |
 
 ## Langroid
 
@@ -236,6 +259,7 @@ The links go to `rules/`, which holds 391 files: the 415 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
+| CVE-2026-42208 | [LiteLLM Key Lookup With Added SQL In The PostgreSQL Log](../rules/initial_access/observed_litellm_key_lookup_carries_added_sql_t1190.yml) | postgresql / application |
 | none | [cook.pth Written Into A Python Library Directory](../rules/persistence/observed_litellm_cook_pth_in_site_packages_t1546.yml) | linux / file\_event |
 
 ## LM Studio
@@ -243,6 +267,12 @@ The links go to `rules/`, which holds 391 files: the 415 in `resources/examples/
 | CVE or advisory | Rule | Log source |
 |---|---|---|
 | CVE-2026-119979 | [LM Studio Writes An MCP Bridge Configuration](../rules/persistence/observed_lmstudio_writes_mcp_bridge_config_t1546.yml) | file\_event |
+
+## marimo
+
+| CVE or advisory | Rule | Log source |
+|---|---|---|
+| CVE-2026-39987 | [Marimo Terminal Socket Opened By A Client That Is Not A Browser](../rules/initial_access/observed_marimo_terminal_socket_from_script_client_t1190.yml) | webserver |
 
 ## MaxKB
 

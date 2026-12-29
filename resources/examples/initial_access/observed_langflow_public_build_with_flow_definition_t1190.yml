@@ -1,0 +1,42 @@
+# Not verified against the log source documentation: cs-body, cs-cookie, cs-method, cs-uri-stem, cs-user-agent
+title: Langflow Public Flow Built From A Definition Sent By A Script
+id: 7f94d2a1-83b6-4c0d-9e1f-5b2a6c8d0e37
+status: experimental
+description: |
+  CVE-2026-33017. Before 1.9.0 the public build endpoint of Langflow ran the flow definition found in
+  the request instead of the stored one. A script that uses a public flow has no need to send a
+  definition; the shared playground sends one, from a browser. The second branch is the cookie of the
+  public nuclei template, seen by Sysdig in the first attacks together with changing browser names.
+  An attacker who sends a browser name and another cookie is missed.
+references:
+- https://github.com/langflow-ai/langflow/security/advisories/GHSA-vwmf-pq79-vjvx
+- https://www.sysdig.com/blog/cve-2026-33017-how-attackers-compromised-langflow-ai-pipelines-in-20-hours
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-29'
+logsource:
+  category: 'webserver'
+  definition: 'The definition branch needs cs-body and the user agent, the scanner branch needs cs-cookie. Default access logs record neither the body nor the cookie.'
+detection:
+  selection_path:
+    cs-method: 'POST'
+    cs-uri-stem|contains: '/api/v1/build_public_tmp/'
+    cs-uri-stem|endswith: '/flow'
+  selection_definition:
+    # nginx writes a quote as \x22.
+    cs-body|re: '("|\\x22)nodes("|\\x22)\s*:\s*\['
+    cs-user-agent|re: '.+'
+  filter_browser:
+    cs-user-agent|startswith: 'Mozilla/'
+  selection_scanner:
+    cs-cookie|contains: 'client_id=nuclei-scanner'
+  condition: selection_path and (selection_scanner or (selection_definition and not filter_browser))
+falsepositives:
+- 'A script that sends an exported flow back with each request.'
+- 'Your own nuclei scan. A patched server ignores the definition and builds the stored flow.'
+level: medium
+tags:
+- attack.initial-access
+- attack.t1190
+- cve.2026-33017
+- wrg.observed
+- wrg.severity.medium

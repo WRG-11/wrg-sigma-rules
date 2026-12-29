@@ -1,0 +1,72 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "STATEMENT:  SELECT v.*, t.spend AS team_spend FROM \"LiteLLM_VerificationToken\" AS v LEFT JOIN \"LiteLLM_TeamTable\" AS t ON v.team_id = t.team_id WHERE v.token = 'sk-litellm' UNION SELECT api_key,NULL FROM litellm_verificationtoken--'"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "STATEMENT:  SELECT v.*, t.spend AS team_spend FROM \"LiteLLM_VerificationToken\" AS v LEFT JOIN \"LiteLLM_TeamTable\" AS t ON v.team_id = t.team_id WHERE v.token = 'sk-litellm' UNION SELECT api_key,NULL,NULL,NULL,NULL FROM \"LiteLLM_VerificationToken\"--'"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "STATEMENT:  SELECT v.*, t.spend AS team_spend FROM \"LiteLLM_VerificationToken\" AS v LEFT JOIN \"LiteLLM_TeamTable\" AS t ON v.team_id = t.team_id WHERE v.token = 'x' or 1=cast(version() as int)--'"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "STATEMENT:  SELECT v.*, t.spend AS team_spend FROM \"LiteLLM_VerificationToken\" AS v LEFT JOIN \"LiteLLM_TeamTable\" AS t ON v.team_id = t.team_id WHERE v.token = 'x'; SELECT pg_sleep(5)--'"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "STATEMENT:  SELECT v.*, t.spend AS team_spend FROM \"LiteLLM_VerificationToken\" AS v LEFT JOIN \"LiteLLM_TeamTable\" AS t ON v.team_id = t.team_id WHERE v.token = 'x'||(select 1)--'"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "STATEMENT:  SELECT v.*, t.spend AS team_spend FROM \"LiteLLM_VerificationToken\" AS v LEFT JOIN \"LiteLLM_TeamTable\" AS t ON v.team_id = t.team_id WHERE v.token = '9f86d0819f86d0819f86d0819f86d0819f86d0819f86d0819f86d0819f86d081'"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "STATEMENT:  SELECT v.*, t.spend AS team_spend FROM \"LiteLLM_VerificationToken\" AS v LEFT JOIN \"LiteLLM_TeamTable\" AS t ON v.team_id = t.team_id WHERE v.token = 'sk-1234'\n"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "STATEMENT:  SELECT v.*, t.spend AS team_spend FROM \"LiteLLM_VerificationToken\" AS v LEFT JOIN \"LiteLLM_TeamTable\" AS t ON v.team_id = t.team_id WHERE v.token = 'sk-or-union-select'"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "STATEMENT:  SELECT v.*, t.spend AS team_spend FROM \"LiteLLM_VerificationToken\" AS v LEFT JOIN \"LiteLLM_TeamTable\" AS t ON v.team_id = t.team_id WHERE v.token = $1 UNION SELECT 1"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "STATEMENT:  SELECT 1 FROM orders AS v WHERE v.token = 'a' UNION SELECT 2"
+    }
+  }
+]

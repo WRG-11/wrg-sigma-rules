@@ -1,0 +1,131 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/build_public_tmp/7c2e6f0a-6d5b-4c1e-9c39-0d5f3b2a1e10/flow",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200,
+      "cs-cookie": "client_id=9f1c",
+      "cs-body": "{\"data\": {\"nodes\": [{\"id\": \"a\"}], \"edges\": []}, \"inputs\": {\"session\": \"s\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/build_public_tmp/7c2e6f0a-6d5b-4c1e-9c39-0d5f3b2a1e10/flow",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200,
+      "cs-cookie": "client_id=9f1c",
+      "cs-body": "{\\x22data\\x22: {\\x22nodes\\x22: [{\\x22id\\x22: \\x22a\\x22}], \\x22edges\\x22: []}, \\x22inputs\\x22: {\\x22session\\x22: \\x22s\\x22}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/build_public_tmp/7c2e6f0a-6d5b-4c1e-9c39-0d5f3b2a1e10/flow",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200,
+      "cs-cookie": "client_id=9f1c",
+      "cs-body": "{\n \"data\": {\n  \"nodes\": [\n   {\n    \"id\": \"a\"\n   }\n  ],\n  \"edges\": []\n },\n \"inputs\": {\n  \"session\": \"s\"\n }\n}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/build_public_tmp/7c2e6f0a-6d5b-4c1e-9c39-0d5f3b2a1e10/flow",
+      "cs-user-agent": "Go-http-client/1.1",
+      "sc-status": 200,
+      "cs-cookie": "client_id=9f1c",
+      "cs-body": "{\"data\": {\"nodes\": [{\"id\": \"a\"}], \"edges\": []}, \"inputs\": {\"session\": \"s\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/build_public_tmp/7c2e6f0a-6d5b-4c1e-9c39-0d5f3b2a1e10/flow",
+      "cs-user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0",
+      "sc-status": 200,
+      "cs-cookie": "client_id=nuclei-scanner"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/build_public_tmp/7c2e6f0a-6d5b-4c1e-9c39-0d5f3b2a1e10/flow",
+      "cs-user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0",
+      "sc-status": 200,
+      "cs-cookie": "client_id=9f1c",
+      "cs-body": "{\"data\": {\"nodes\": [{\"id\": \"a\"}], \"edges\": []}, \"inputs\": {\"session\": \"s\"}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/build_public_tmp/7c2e6f0a-6d5b-4c1e-9c39-0d5f3b2a1e10/flow",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200,
+      "cs-cookie": "client_id=9f1c",
+      "cs-body": "{\"inputs\": {\"input_value\": \"explain {\\\"nodes\\\": [1]} in this data\", \"session\": \"s\"}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/build_public_tmp/7c2e6f0a-6d5b-4c1e-9c39-0d5f3b2a1e10/flow",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200,
+      "cs-cookie": "client_id=9f1c",
+      "cs-body": "{\\x22inputs\\x22: {\\x22input_value\\x22: \\x22explain {\\x5C\\x22nodes\\x5C\\x22: [1]} in this data\\x22, \\x22session\\x22: \\x22s\\x22}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/build_public_tmp/7c2e6f0a-6d5b-4c1e-9c39-0d5f3b2a1e10/flow",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200,
+      "cs-cookie": "client_id=9f1c"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/build/7c2e6f0a-6d5b-4c1e-9c39-0d5f3b2a1e10/flow",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200,
+      "cs-cookie": "client_id=9f1c",
+      "cs-body": "{\"data\": {\"nodes\": [{\"id\": \"a\"}], \"edges\": []}, \"inputs\": {\"session\": \"s\"}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/health",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200,
+      "cs-cookie": "client_id=nuclei-scanner"
+    }
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "GET",
+      "cs-uri-stem": "/terminal/ws",
+      "cs-user-agent": "Python/3.12 websockets/13.1",
+      "sc-status": 101
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "GET",
+      "cs-uri-stem": "/notebooks/a/terminal/ws",
+      "cs-user-agent": "-",
+      "sc-status": 101
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "GET",
+      "cs-uri-stem": "/terminal/ws",
+      "cs-user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0",
+      "sc-status": 101
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "GET",
+      "cs-uri-stem": "/ws",
+      "cs-user-agent": "Python/3.12 websockets/13.1",
+      "sc-status": 101
+    }
+  }
+]

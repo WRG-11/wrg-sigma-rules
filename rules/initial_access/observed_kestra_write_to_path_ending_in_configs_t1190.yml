@@ -1,0 +1,37 @@
+# Not verified against the log source documentation: cs-method, cs-uri-stem, sc-status
+title: Kestra Write Request Whose Path Ends In Configs
+id: 0b1f3c52-6d0e-4f0a-9a53-3c0c5b7f1e21
+status: experimental
+description: |
+  CVE-2026-49869. The Kestra login filter let every path ending in /configs through, because one
+  public settings page has that name. A flow, key or dashboard called "configs" could be written
+  without signing in. The public page is only read, so an accepted write with that ending is the trace.
+  The trace is derived from the advisory and the code; no field report describing it was found.
+references:
+- https://github.com/kestra-io/kestra/security/advisories/GHSA-5vc5-wxxq-3fjx
+- https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-49869
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-29'
+logsource:
+  category: 'webserver'
+  definition: 'Access log of Kestra or of the reverse proxy in front of it.'
+detection:
+  selection:
+    cs-method:
+    - 'POST'
+    - 'PUT'
+    - 'PATCH'
+    - 'DELETE'
+    cs-uri-stem|re: '/api/v1/([^/]+/)?(flows|executions|namespaces|dashboards|logs|triggers)/(.*/)?configs$'
+    sc-status|gte: 200
+    sc-status|lt: 300
+  condition: selection
+falsepositives:
+- 'A signed-in user who saves a flow, key or dashboard named "configs"; the access log does not show who was signed in.'
+level: medium
+tags:
+- attack.initial-access
+- attack.t1190
+- cve.2026-49869
+- wrg.observed
+- wrg.severity.medium

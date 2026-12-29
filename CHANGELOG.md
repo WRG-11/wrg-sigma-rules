@@ -13,6 +13,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added: rules for AI applications that are being exploited
+
+- Six rules for flaws in Kestra, Langflow, LiteLLM and marimo that are on CISA's list of
+  exploited vulnerabilities. Five read a web server or PostgreSQL log and name the CVE:
+  CVE-2025-3248, CVE-2026-0770, CVE-2026-9198, CVE-2026-33017, CVE-2026-39987, CVE-2026-42208 and
+  CVE-2026-49869. The sixth looks for a Langflow, LiteLLM or n8n server that runs `id`, `whoami`,
+  `curl` or `wget`, or reads `/etc/passwd`. It shows what follows a break-in and names no CVE.
+- The samples were written by hand from the advisories, the code and the published attack reports.
+  No rule was tried against a live attack, and the false-positive rate on real logs is not measured.
+- Three of the web rules look for a client that is not a browser, so an attacker who sends a browser
+  name gets past them. Each rule says so.
+
 ### Added: a page from product name to rule
 
 - `docs/rules-by-product.md` lists the rules about a named product with their CVE numbers.
@@ -22,7 +34,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added: the rules in a directory called `rules/`
 
-- `rules/` holds a generated copy of 391 of the 415 rule files in `resources/examples/`, in the
+- `rules/` holds a generated copy of 397 of the 421 rule files in `resources/examples/`, in the
   same tactic directories and without the samples. The other 24 are templates that repeat the
   detection of an `observed_*` rule and would report one event twice. At least one rule
   collector skips any path that has `examples` in it. No file under `resources/examples/` moved or changed.
@@ -74,7 +86,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added: reviewed rules and actor attributions
 
-Corpus 294 → 415 rules since 2.1.0, the batches below included.
+Corpus 294 → 421 rules since 2.1.0, the batches below included.
 
 - 28 rules from incident reports and seven Entra audit templates, each with a
   matching and a non-matching sample event. None has been run against production

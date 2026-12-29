@@ -1,0 +1,152 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "PUT",
+      "cs-uri-stem": "/api/v1/main/flows/company.team/configs",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/main/flows/configs",
+      "cs-user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "DELETE",
+      "cs-uri-stem": "/api/v1/flows/company.team/configs",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 204
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/kestra/api/v1/main/executions/company.team/configs",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "PUT",
+      "cs-uri-stem": "/api/v1/main/namespaces/company.team/kv/configs",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "PATCH",
+      "cs-uri-stem": "/api/v1/main/dashboards/configs",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 299
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "GET",
+      "cs-uri-stem": "/api/v1/configs",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "GET",
+      "cs-uri-stem": "/api/v1/main/flows/company.team/configs",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "PUT",
+      "cs-uri-stem": "/api/v1/main/flows/company.team/app-configs-sync",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "PUT",
+      "cs-uri-stem": "/api/v1/main/flows/company.team/app-configs",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "PUT",
+      "cs-uri-stem": "/api/v1/main/flows/company.team/configs",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 401
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "PUT",
+      "cs-uri-stem": "/api/v1/main/flows/company.team/configs",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 302
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "PUT",
+      "cs-uri-stem": "/api/v1/main/flows/company.team/configs-old",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "PUT",
+      "cs-uri-stem": "/api/v1/main/flows/company.team/configs",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 0
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/projects/7/configs",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200
+    }
+  }
+]

@@ -1,0 +1,34 @@
+# Not verified against the log source documentation: cs-uri-stem, cs-user-agent
+title: Marimo Terminal Socket Opened By A Client That Is Not A Browser
+id: 5a7de0c4-1d3c-4c86-8a0e-92f4b6f2c7d3
+status: experimental
+description: |
+  CVE-2026-39987. Marimo before 0.23.0 opened its terminal socket without checking the login, which
+  gives a shell. The editor uses the same socket from a browser, so the rule looks for other clients.
+  An attacker who sends a browser name is missed. That the attacker's client is not a browser is an
+  assumption: the Sysdig report of the attacks does not name the client.
+references:
+- https://github.com/marimo-team/marimo/security/advisories/GHSA-2679-6mx9-h9xc
+- https://www.sysdig.com/blog/marimo-oss-python-notebook-rce-from-disclosure-to-exploitation-in-under-10-hours
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-29'
+logsource:
+  category: 'webserver'
+  definition: 'Reverse proxy access log that records WebSocket requests and the user agent.'
+detection:
+  selection:
+    cs-uri-stem|endswith: '/terminal/ws'
+    cs-user-agent|re: '.+'
+  filter_browser:
+    cs-user-agent|startswith: 'Mozilla/'
+  condition: selection and not filter_browser
+falsepositives:
+- 'A script or test that opens the Marimo terminal on purpose.'
+- 'A patched server still receives the request and refuses it.'
+level: medium
+tags:
+- attack.initial-access
+- attack.t1190
+- cve.2026-39987
+- wrg.observed
+- wrg.severity.medium

@@ -1,0 +1,38 @@
+# Not verified against the log source documentation: cs-method, cs-uri-stem, cs-user-agent
+title: Langflow Code Check Called By A Client That Is Not A Browser
+id: c1e6a9b8-4f27-4e59-b0a4-7d1c93e5f862
+status: experimental
+description: |
+  CVE-2025-3248, CVE-2026-0770 and CVE-2026-9198. Langflow runs part of the code it is asked to
+  check. The code window of the editor calls this endpoint from a browser, and the endpoint is left
+  out of the published API schema, so a script calling it is unusual.
+  An attacker who sends a browser name is missed. The rule shows the call, not that code ran.
+references:
+- https://github.com/langflow-ai/langflow/security/advisories/GHSA-rvqx-wpfh-mfx7
+- https://github.com/advisories/GHSA-g22f-v6f7-2hrh
+- https://www.ibm.com/support/pages/node/7278927
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-29'
+logsource:
+  category: 'webserver'
+  definition: 'Access log of Langflow or of the reverse proxy in front of it, with the user agent.'
+detection:
+  selection:
+    cs-method: 'POST'
+    cs-uri-stem|re: '/api/v1/validate/code/?$'
+    cs-user-agent|re: '.+'
+  filter_browser:
+    cs-user-agent|startswith: 'Mozilla/'
+  condition: selection and not filter_browser
+falsepositives:
+- 'A person or a test suite that scripts the code check on purpose.'
+- 'A patched server still receives the request and refuses it without a login.'
+level: medium
+tags:
+- attack.initial-access
+- attack.t1190
+- cve.2025-3248
+- cve.2026-0770
+- cve.2026-9198
+- wrg.observed
+- wrg.severity.medium
