@@ -44,25 +44,21 @@ references:
 - https://attack.mitre.org/techniques/T1105/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-29'
 logsource:
-  category: application
-  definition: Needs workflow logging that records the module name and its parameters as JSON.
+  category: webserver
+  definition: 'Needs request logging that records in `cs-body` the body of POST /v1/execute and /v1/workflow/run; Flyto2 does not write module parameters itself (read in v2.26.6).'
 detection:
-  selection_file_writing_module_call:
-    Message|contains:
-    - image.download
-    - image.convert
-    - document.excel_write
-    - document.pdf_fill_form
-  selection_root_output_dir:
-    Message|contains:
-    - '"output_dir":"/"'
-    - '"output_dir":"/etc'
-    - '"output_dir":"/home'
-  selection_escaped_output_dir:
-    Message|re: '"output_dir":"[^"]*\.\.[/\\]'
-  condition: selection_file_writing_module_call and 1 of selection_*_output_dir
+  selection_module_request:
+    cs-method: POST
+    cs-uri-stem|endswith:
+    - /v1/execute
+    - /v1/workflow/run
+  selection_file_writing_module:
+    cs-body|re: '"(image\.download|image\.convert|image\.resize|excel\.write|pdf\.fill_form)"'
+  selection_path_outside_the_sandbox:
+    cs-body|re: '"(output_dir|output_path|output|path)"\s*:\s*"(/"|/(etc|home|root)[/"]|[^"]*\.\.[/\\])'
+  condition: all of selection_*
 falsepositives:
 - A deployment already upgraded past the fix, where every file-writing
   module uses `validate_path_with_env_config()` and confines writes to
@@ -76,7 +72,7 @@ falsepositives:
   deployment; this rule requires application-level logging of workflow
   module parameters, which most infrastructure log sources do not
   capture by default
-level: critical
+level: medium
 tags:
 - attack.t1105
 - wrg.observed.cve.cve_2026_67429

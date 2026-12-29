@@ -49,7 +49,7 @@ references:
   - https://attack.mitre.org/techniques/T1685/
 author: WRG-11
 date: '2026-05-25'
-modified: '2026-12-22'
+modified: '2026-12-29'
 tags:
   - attack.stealth
   - attack.defense-impairment
@@ -76,4 +76,4 @@ falsepositives:
   - Genuinely empty PRs (no scannable Python content; scanner correctly exits fast)
   - Scanner caching hits (incremental scan reusing prior clean state)
   - Cached PR re-runs after upstream fix (e.g., rerun trigger after fork update)
-level: high
+level: medium

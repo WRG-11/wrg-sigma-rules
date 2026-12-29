@@ -1,4 +1,29 @@
 [
-  {"expect_match": true, "event": {"Message": "normalize_dsl node name=<img src=x onerror=alert(1)>"}},
-  {"expect_match": false, "event": {"Message": "normalize_dsl node name=Summarize Document"}}
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "PUT",
+      "cs-uri-stem": "/api/v1/agents/a1",
+      "cs-body": "{\"dsl\": {\"nodes\": [{\"data\": {\"name\": \"<img src=x onerror=alert(1)>\"}}]}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "PUT",
+      "cs-uri-stem": "/api/v1/agents/a1",
+      "cs-body": "{\"dsl\": {\"nodes\": [{\"data\": {\"name\": \"Summarize Document\"}}]}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "GET",
+      "cs-uri-stem": "/api/v1/agents/a1",
+      "cs-body": "{\"name\": \"<img src=x onerror=alert(1)>\"}"
+    }
+  }
 ]

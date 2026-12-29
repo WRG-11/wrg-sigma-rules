@@ -26,5 +26,68 @@
     "removed": "2026-12-23",
     "reason": "Searched domain names for made-up words. Domain age needs an enrichment feed this corpus does not define.",
     "replaced_by": null
+  },
+  {
+    "id": "2fde7d1e-1e41-44e5-a834-50d2995b2d54",
+    "file": "collection/observed_open_webui_knowledge_file_id_cross_user_read_t1005.yml",
+    "removed": "2026-12-29",
+    "reason": "Open WebUI does not log the result of the ownership check, so no log of the product can fire the rule.",
+    "replaced_by": null
+  },
+  {
+    "id": "5038ead4-f72d-4c87-98a4-bfbfb9d4bc29",
+    "file": "collection/observed_open_webui_model_metadata_knowledge_file_bypass_t1005.yml",
+    "removed": "2026-12-29",
+    "reason": "Open WebUI does not log the result of the ownership check, so no log of the product can fire the rule.",
+    "replaced_by": null
+  },
+  {
+    "id": "8622ff34-3e12-418d-a6a6-ad63ca0f3d5d",
+    "file": "credential_access/observed_librechat_mcp_oauth_resource_mismatch_t1528.yml",
+    "removed": "2026-12-29",
+    "reason": "LibreChat logs the authorization URL, but a Sigma rule cannot compare its origin with the address of the server.",
+    "replaced_by": null
+  },
+  {
+    "id": "80c186be-d026-449c-b339-7127ce6eaa3c",
+    "file": "execution/observed_open_webui_socketio_session_hijack_t1059_007.yml",
+    "removed": "2026-12-29",
+    "reason": "Open WebUI does not log which user a session belongs to; the rule also matched ordinary requests.",
+    "replaced_by": null
+  },
+  {
+    "id": "5bdfc31a-d952-43ae-a077-2b3dd52afc7b",
+    "file": "impact/observed_vllm_sparse_tensor_multimodal_dos_t1499.yml",
+    "removed": "2026-12-29",
+    "reason": "vLLM loads the tensor from base64 and does not log its indices, so no log of the product can fire the rule.",
+    "replaced_by": null
+  },
+  {
+    "id": "8a8765af-0497-4f8a-b8ec-576d5253130d",
+    "file": "initial_access/observed_agenticmail_bridge_wake_unverified_sender_t1566.yml",
+    "removed": "2026-12-29",
+    "reason": "The function names it looked for exist only in the code; the line the product writes is the same for every wake-up.",
+    "replaced_by": null
+  },
+  {
+    "id": "71aaed06-2c3e-4320-b4b3-e62e8a7e6675",
+    "file": "initial_access/observed_vllm_hardcoded_trust_remote_code_bypass_t1195_002.yml",
+    "removed": "2026-12-29",
+    "reason": "The line vLLM writes when it loads the model is the same for an ordinary load.",
+    "replaced_by": null
+  },
+  {
+    "id": "a49caf05-ef1c-4336-8c8d-a97a07eda12f",
+    "file": "lateral_movement/observed_foreman_mcp_session_id_disclosure_t1563.yml",
+    "removed": "2026-12-29",
+    "reason": "The session id is written at DEBUG level; the rule asked for it in an INFO line.",
+    "replaced_by": null
+  },
+  {
+    "id": "6fa4b671-5509-4aa2-8e56-97281e4ec3e3",
+    "file": "privilege_escalation/observed_open_webui_terminal_ws_role_gate_bypass_t1548.yml",
+    "removed": "2026-12-29",
+    "reason": "Open WebUI writes no line that holds both the terminal connection and the role of the account.",
+    "replaced_by": null
   }
 ]

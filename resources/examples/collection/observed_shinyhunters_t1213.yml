@@ -41,7 +41,7 @@ references:
 - 'FBI PSA Number: I-051526-PSA (2026-05-15)'
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-05-12'
-modified: '2026-12-26'
+modified: '2026-12-29'
 correlation:
   type: event_count
   rules:
@@ -54,7 +54,7 @@ correlation:
 falsepositives:
 - Normal high-volume internal collaboration traffic against SharePoint/Confluence
   during business hours
-level: high
+level: medium
 tags:
 - attack.t1213
 - wrg.observed.actor.shinyhunters

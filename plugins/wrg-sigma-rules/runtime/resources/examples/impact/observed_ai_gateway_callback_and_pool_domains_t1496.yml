@@ -7,6 +7,7 @@ references:
 - https://www.microsoft.com/en-us/security/blog/2026/08/26/when-ai-infrastructure-becomes-target-securing-gateways-control-points/
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-12-23'
+modified: '2026-12-29'
 logsource:
   category: dns_query
   product: linux
@@ -20,7 +21,7 @@ detection:
   condition: 1 of selection_*
 falsepositives:
 - 'A host that mines on purpose, or a security test using the callback service.'
-level: high
+level: medium
 tags:
 - attack.impact
 - attack.t1496

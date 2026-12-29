@@ -84,7 +84,7 @@ references:
 - https://www.halcyon.ai/threat-group/pear
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2025-03-14'
-modified: '2026-12-28'
+modified: '2026-12-29'
 related:
 - id: 5e861a00-a41d-57c7-a5f4-d7a44faf9f0e
   type: merged
@@ -129,7 +129,7 @@ falsepositives:
 - Backup software uploading encrypted archives to a sanctioned cloud endpoint that happens
   to share infrastructure with a listed exfil host
 - Employees using a sanctioned file-sharing service for authorized large-file transfer
-level: high
+level: medium
 tags:
 - attack.exfiltration
 - attack.t1567

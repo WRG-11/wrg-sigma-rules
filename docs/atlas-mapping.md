@@ -1,6 +1,6 @@
 # How our rules map to MITRE ATLAS
 
-MITRE ATLAS describes attacks on AI systems. This table lists the 18 rules here whose detection sees behavior that an ATLAS technique describes.
+MITRE ATLAS describes attacks on AI systems. This table lists the 16 rules here whose detection sees behavior that an ATLAS technique describes.
 
 Source: [ATLAS 2026.12](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12), released on 2026-12-23. Technique names and IDs come from that release. The mapping is ours; MITRE has not reviewed it.
 
@@ -14,10 +14,8 @@ Source: [ATLAS 2026.12](https://github.com/mitre-atlas/atlas-data/releases/tag/v
 | AML.T0053 AI Agent Tool Invocation | [`observed_langroid_sqlchatagent_llm_rce_t1059`](../resources/examples/execution/observed_langroid_sqlchatagent_llm_rce_t1059.yml) | The agent's SQL tool runs statements that execute commands or read and write files. |
 | AML.T0053 AI Agent Tool Invocation | [`observed_pgadmin_ai_assistant_readonly_bypass_t1059`](../resources/examples/execution/observed_pgadmin_ai_assistant_readonly_bypass_t1059.yml) | The assistant's SQL tool ends its read-only transaction and then runs a write. |
 | AML.T0011.002 User Execution: Poisoned AI Agent Tool | [`observed_clawhavoc_claude_skills_t1195_002`](../resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_002.yml) | The coding assistant starts a shell or download tool with a skill path on its command line. |
-| AML.T0157 AI Agent Activation | [`observed_agenticmail_bridge_wake_unverified_sender_t1566`](../resources/examples/initial_access/observed_agenticmail_bridge_wake_unverified_sender_t1566.yml) | An incoming mail wakes an agent with permission checks off and no sender check in the log line. |
 | AML.T0011.000 User Execution: Unsafe AI Artifacts | [`observed_diffusers_weight_map_path_traversal_t1005`](../resources/examples/collection/observed_diffusers_weight_map_path_traversal_t1005.yml) | A model's weight index points to a file outside the model folder, and the file is read. |
 | AML.T0025 Exfiltration via Cyber Means | [`observed_sglang_nccl_weight_broadcast_exfil_t1041`](../resources/examples/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041.yml) | A request tells the inference server to send model weights to a remote instance. |
-| AML.T0085.000 Data from AI Services: RAG Databases | [`observed_open_webui_knowledge_file_id_cross_user_read_t1005`](../resources/examples/collection/observed_open_webui_knowledge_file_id_cross_user_read_t1005.yml) | A chat request asks the knowledge tools for another user's file. |
 | AML.T0085.000 Data from AI Services: RAG Databases | [`observed_open_webui_milvus_collection_name_injection_t1190`](../resources/examples/initial_access/observed_open_webui_milvus_collection_name_injection_t1190.yml) | A retrieval query carries a quote in the collection name, which can reach collections of other users. |
 | AML.T0029 Denial of AI Service | [`observed_vllm_structured_outputs_regex_redos_t1499`](../resources/examples/impact/observed_vllm_structured_outputs_regex_redos_t1499.yml) | A request gives the model server a regular expression that is very slow to evaluate. |
 | AML.T0029 Denial of AI Service | [`observed_vllm_audio_decompression_bomb_t1499`](../resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499.yml) | An audio upload just under the size limit, which can expand to far more memory when decoded. |

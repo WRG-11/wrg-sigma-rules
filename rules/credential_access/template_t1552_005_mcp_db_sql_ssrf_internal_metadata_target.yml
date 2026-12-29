@@ -44,7 +44,7 @@ references:
   - https://attack.mitre.org/techniques/T1090/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-06-08'
-modified: '2026-12-22'
+modified: '2026-12-29'
 tags:
   - attack.credential-access
   - attack.t1552.005
@@ -56,7 +56,7 @@ tags:
 logsource:
   category: application
   product: mcp_db_server
-  definition: Needs the database MCP server to log the SQL text it runs, as QueryText.
+  definition: 'Needs the database MCP server to log the SQL text it runs, as QueryText. No setting that turns this on was found in mcp-server-motherduck or dbhub (read 2026-12-29); a logging proxy in front of the server has to record it.'
 detection:
   selection_remote_fetch:
     QueryText|contains:

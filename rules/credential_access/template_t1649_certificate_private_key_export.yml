@@ -8,6 +8,7 @@ references:
   - https://attack.mitre.org/techniques/T1649/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-09-17'
+modified: '2026-12-29'
 logsource:
   category: process_creation
   product: windows
@@ -23,7 +24,7 @@ detection:
   condition: 1 of selection_*
 falsepositives:
   - Approved certificate backup, renewal, or migration activities
-level: high
+level: medium
 tags:
   - attack.t1649
   - wrg.template

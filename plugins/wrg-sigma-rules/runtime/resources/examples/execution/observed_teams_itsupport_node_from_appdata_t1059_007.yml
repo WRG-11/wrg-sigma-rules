@@ -6,6 +6,7 @@ references:
 - https://www.microsoft.com/en-us/security/blog/2026/09/02/impersonating-it-support-threat-actors-turn-remote-session-into-enterprise-wide-access/
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-12-23'
+modified: '2026-12-29'
 logsource:
   category: process_creation
   product: windows
@@ -17,7 +18,7 @@ detection:
   condition: selection
 falsepositives:
 - 'An application that ships its own Node.js and starts it from a script.'
-level: high
+level: medium
 tags:
 - attack.execution
 - attack.t1059.007

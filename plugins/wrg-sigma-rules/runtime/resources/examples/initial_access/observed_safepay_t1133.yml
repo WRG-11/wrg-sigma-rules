@@ -41,7 +41,7 @@ references:
 - https://fieldeffect.com/blog/it-provider-ingram-micro-hit-by-safepay-ransomware
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2025-07-03'
-modified: '2026-12-26'
+modified: '2026-12-29'
 correlation:
   type: event_count
   rules:
@@ -54,7 +54,7 @@ correlation:
 falsepositives:
 - Authorized remote-access VPN/RDS gateway usage by traveling or remote employees
   connecting from residential ISPs
-level: high
+level: medium
 tags:
 - attack.t1133
 - wrg.observed.actor.akira

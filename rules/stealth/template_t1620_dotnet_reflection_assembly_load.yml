@@ -8,6 +8,7 @@ references:
   - https://attack.mitre.org/techniques/T1620/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-09-17'
+modified: '2026-12-29'
 logsource:
   category: process_creation
   product: windows
@@ -23,7 +24,7 @@ detection:
   condition: selection_powershell and selection_reflection_load
 falsepositives:
   - Approved developer tooling that dynamically loads managed assemblies
-level: high
+level: medium
 tags:
   - attack.t1620
   - wrg.template

@@ -1,11 +1,10 @@
 <!--
-Companion detection note covering FOUR sibling Sigma rules against the same project (open-webui/open-webui),
+Companion detection note covering FOUR CVEs, three of them with a Sigma rule, in the same project (open-webui/open-webui),
 continuing the ownership/authorization theme from open-webui-access-control-detection-2026-09-04.md at a
 lower CVSS band -- grouped by shared mechanism (a caller-supplied identifier or response field skips the
 ownership/scope check other similar paths already enforce):
 - resources/examples/collection/observed_open_webui_image_url_file_id_ocr_exfil_t1005.yml
 - resources/examples/credential_access/observed_open_webui_tool_source_field_readmission_t1552.yml
-- resources/examples/collection/observed_open_webui_knowledge_file_id_cross_user_read_t1005.yml
 - resources/examples/collection/observed_open_webui_cache_serve_prefix_traversal_t1005.yml
 Advisory sources: GHSA-wch8-mhj5-9frg / GHSA-3r7g-q6cg-q2vx / GHSA-6xhv-rxhv-pwm4 / GHSA-j2c8-v969-8r5c,
 all fetched via `gh api repos/open-webui/open-webui/security-advisories/<id>`.
@@ -34,7 +33,7 @@ All four repeat a lesson this corpus's earlier Open WebUI access-control note al
 
 - #1 (application logsource): a chat-completions request whose `image_url.url` value matches a bare-identifier shape (not `http(s)://` or `data:image/`), the specific ambiguity the vulnerable parsing exploited.
 - #2 (webserver logsource): a GET of `/api/v1/tools/`, `/list` or `/id/<id>`. The leaked field is in the response, which these logs do not hold.
-- #3 (application logsource): an inline knowledge attachment reference lacking an `authorized: true` marker in application logs (illustrative field name, see limitation).
+- #3: no rule. Open WebUI does not log the result of the read check, so the rule was removed on 2026-12-29.
 - #4 (webserver logsource): a `/cache/` request path that still contains a `..` segment, plain or percent-encoded.
 
 ## Known limitations (per rule)
@@ -43,19 +42,17 @@ All four repeat a lesson this corpus's earlier Open WebUI access-control note al
 
 #2 lists every read of the affected endpoints, so it is `level: low`; only the response shows whether source was disclosed.
 
-**#3**'s log-field marker is illustrative (approximating what a hardened build's access-check logging might record), not a quote from the advisory — adapt to your actual application logs before relying on it.
-
 #4 needs the request path as received. Browsers and many proxies normalise `..` before the server sees it, which is also why exploitation needs a raw client.
 
-All four: on a deployment upgraded past its fix, a matching event reflects rejected/inert behavior rather than confirmed exploitation.
+All three: on a deployment upgraded past its fix, a matching event reflects rejected/inert behavior rather than confirmed exploitation.
 
 ## What to do right now
 
 1. **Upgrade**: #1 and #4 to 0.9.6+; #2 and #3 to 0.11.0+.
 2. If you build any response model meant to omit a sensitive field, verify a sibling/derived model doesn't silently re-admit it — #2's exact bug shape.
 3. If you use `str.startswith()` for any path-containment check anywhere in your own code, verify the comparison prefix includes the trailing separator — #4's exact bug shape, and a common one worth a dedicated code-search.
-4. Deploy the four detection rules above against the log source each requires.
+4. Deploy the three detection rules above against the log source each requires.
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of four vendor-disclosed, now-patched vulnerabilities. References: [open-webui/open-webui GHSA-wch8-mhj5-9frg](https://github.com/open-webui/open-webui/security/advisories/GHSA-wch8-mhj5-9frg), [GHSA-3r7g-q6cg-q2vx](https://github.com/open-webui/open-webui/security/advisories/GHSA-3r7g-q6cg-q2vx), [GHSA-6xhv-rxhv-pwm4](https://github.com/open-webui/open-webui/security/advisories/GHSA-6xhv-rxhv-pwm4), [GHSA-j2c8-v969-8r5c](https://github.com/open-webui/open-webui/security/advisories/GHSA-j2c8-v969-8r5c).*
+*Detection content from WinstonRedGuard (WRG-11). Defensive notes on four vendor-disclosed, now-patched vulnerabilities. References: [open-webui/open-webui GHSA-wch8-mhj5-9frg](https://github.com/open-webui/open-webui/security/advisories/GHSA-wch8-mhj5-9frg), [GHSA-3r7g-q6cg-q2vx](https://github.com/open-webui/open-webui/security/advisories/GHSA-3r7g-q6cg-q2vx), [GHSA-6xhv-rxhv-pwm4](https://github.com/open-webui/open-webui/security/advisories/GHSA-6xhv-rxhv-pwm4), [GHSA-j2c8-v969-8r5c](https://github.com/open-webui/open-webui/security/advisories/GHSA-j2c8-v969-8r5c).*

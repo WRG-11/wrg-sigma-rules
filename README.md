@@ -3,11 +3,11 @@
 [![tests](https://github.com/WRG-11/wrg-sigma-rules/actions/workflows/tests.yml/badge.svg)](https://github.com/WRG-11/wrg-sigma-rules/actions/workflows/tests.yml)
 [![release](https://img.shields.io/github/v/release/WRG-11/wrg-sigma-rules)](https://github.com/WRG-11/wrg-sigma-rules/releases)
 [![last commit](https://img.shields.io/github/last-commit/WRG-11/wrg-sigma-rules)](https://github.com/WRG-11/wrg-sigma-rules/commits/main)
-[![sigma rules](https://img.shields.io/badge/sigma__rules-421-1f6feb)](resources/examples/INDEX.json)
+[![sigma rules](https://img.shields.io/badge/sigma__rules-412-1f6feb)](resources/examples/INDEX.json)
 [![license](https://img.shields.io/github/license/WRG-11/wrg-sigma-rules)](LICENSE)
 [![python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](requirements.txt)
 
-<!-- METRIC:sigma_rule_count -->421<!-- /METRIC:sigma_rule_count --> Sigma rules for ransomware and threat-actor
+<!-- METRIC:sigma_rule_count -->412<!-- /METRIC:sigma_rule_count --> Sigma rules for ransomware and threat-actor
 activity and for vulnerabilities in AI/LLM applications and MCP servers,
 plus an MCP server that drafts, checks and converts Sigma rules.
 
@@ -16,7 +16,7 @@ is marked stable yet.
 
 - To look up a product or CVE, open [`docs/rules-by-product.md`](docs/rules-by-product.md), for
   example Open WebUI, Flowise, vLLM or Ollama.
-- To take the files, copy [`rules/`](rules/). It holds 397 files: the 421 in
+- To take the files, copy [`rules/`](rules/). It holds 388 files: the 412 in
   [`resources/examples/`](resources/examples/) minus 24 templates that repeat the detection of an
   `observed_*` rule. There are <!-- METRIC:tactic_category_count -->16<!-- /METRIC:tactic_category_count --> directories, mostly one per ATT&CK tactic.
 - To see what you must log, read [Which log each rule needs](#which-log-each-rule-needs).
@@ -122,7 +122,7 @@ is one of two kinds:
   not mean the flaw was seen exploited; its description says which one it is.
   `CONTRIBUTING.md` sets the bar these must clear.
 
-The rules hold 397 different detections: 24 `observed_*` rules use the same logic as a
+The rules hold 388 different detections: 24 `observed_*` rules use the same logic as a
 `template_*` rule. A hit on one of those does not say which actor is responsible.
 
 [`resources/examples/INDEX.json`](resources/examples/INDEX.json) enumerates every
@@ -139,7 +139,7 @@ This corpus uses Sigma's `status:` field literally rather than aspirationally:
 | `status:` | Count | Meaning here |
 |---|---|---|
 | `test` | <!-- METRIC:status_test_count -->38<!-- /METRIC:status_test_count --> | Mostly `observed_*` rules; CI requires a sidecar sample for every one, with no exceptions. A new one also needs a matching sample from a recorded log or from its source; for the older ones that origin is [not known yet](resources/examples/ORIGIN_UNKNOWN_BASELINE.json) |
-| `experimental` | <!-- METRIC:status_experimental_count -->383<!-- /METRIC:status_experimental_count --> | Both `template_*` and `observed_*` rules; new ones need a sidecar sample, older ones may sit in a tracked exception baseline |
+| `experimental` | <!-- METRIC:status_experimental_count -->374<!-- /METRIC:status_experimental_count --> | Both `template_*` and `observed_*` rules; new ones need a sidecar sample, older ones may sit in a tracked exception baseline |
 | `stable` | <!-- METRIC:status_stable_count -->0<!-- /METRIC:status_stable_count --> | Unused, deliberately |
 
 `stable` in the Sigma specification means a rule runs in production and is well
@@ -155,18 +155,18 @@ documentation read on 2026-12-24. None of it was tried on a machine, and it does
 say whether a log reaches your SIEM.
 
 <!-- LOGSOURCES -->
-A stock installation writes the log for 124 of the 421 rules. 29 of those read a field the default format leaves out, so 95 rules can match without a change. 253 need a setting or an agent, and 44 read records that have no standard log.
+A stock installation writes the log for 124 of the 412 rules. 31 of those read a field the default format leaves out, so 93 rules can match without a change. 252 need a setting or an agent, and 36 read records that have no standard log.
 
 | Log | Rules | Written by default | What to turn on |
 |---|---|---|---|
-| Web server access log | 59 | yes | Nothing for 37 rules. The other 22 read a request body, a header or a request size that the `combined` format leaves out ([nginx](https://nginx.org/en/docs/http/ngx_http_log_module.html)) |
+| Web server access log | 61 | yes | Nothing for 37 rules. The other 24 read a request body, a header or a request size that the `combined` format leaves out ([nginx](https://nginx.org/en/docs/http/ngx_http_log_module.html)) |
 | Proxy log | 15 | yes | Nothing for 8 rules. The other 7 read a user agent, a referrer, a body or a response header that Squid's own format leaves out ([Squid](http://www.squid-cache.org/Doc/config/logformat/)) |
 | Windows Security log | 18 | yes | Nothing ([Microsoft](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/audit-policy-recommendations)) |
 | Windows System and Defender logs | 2 | yes | Nothing ([Microsoft](https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus)) |
 | Entra ID sign-in and audit logs | 18 | yes | Nothing. The free edition keeps 7 days ([Microsoft](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention)) |
 | Microsoft 365, Azure activity and AWS CloudTrail | 7 | yes | Nothing. Small-business Microsoft 365 plans may have auditing off ([Microsoft 365](https://learn.microsoft.com/en-us/purview/audit-log-enable-disable), [Azure](https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log), [AWS](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)) |
 | Cloudflare security events | 1 | yes | Nothing. The free plan keeps a sample ([Cloudflare](https://developers.cloudflare.com/waf/analytics/security-events/)) |
-| The application's own log | 4 | yes | Nothing, according to the note in each rule |
+| The application's own log | 2 | yes | Nothing, according to the note in each rule |
 | Windows process creation | 92 | no | Process creation auditing (event 4688) with the command line. 4 of these rules read a field that only Sysmon or an EDR records ([Microsoft](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/command-line-process-auditing)) |
 | Windows file, registry, network, DNS, driver, library and process-access events | 81 | no | Sysmon with a configuration that records these events. Network and library events are off by default ([Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)) |
 | Windows share access and Kerberos ticket events | 2 | no | The audit subcategories for events 5140 and 4769 ([Microsoft](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/audit-policy-recommendations)) |
@@ -174,9 +174,9 @@ A stock installation writes the log for 124 of the 421 rules. 29 of those read a
 | macOS process events | 3 | no | An agent that records process starts. We found no vendor page for the default |
 | Endpoint events on any platform, and file reads | 10 | no | Sysmon, audit rules or an EDR, by platform. File reads need an EDR or file auditing |
 | Open WebUI audit log | 11 | no | `AUDIT_LOG_LEVEL`, which is `NONE` by default. Chat paths may also need to be included ([Open WebUI](https://docs.openwebui.com/reference/env-configuration)) |
-| Request logs of other applications and databases | 13 | no | The request or query log of that product, named in each rule |
+| Request logs of other applications and databases | 12 | no | The request or query log of that product, named in each rule |
 | GitHub audit, Microsoft Graph activity and firewall logs | 4 | no | GitHub Enterprise Cloud for the audit API, a diagnostic setting and Entra ID P1 for Graph, connection logging on the firewall ([GitHub](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization), [Graph](https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview)) |
-| No standard log | 44 | no standard log | You supply the records. These rules read custom application events, source code, email, blockchain or CI data |
+| No standard log | 36 | no standard log | You supply the records. These rules read custom application events, source code, email, blockchain or CI data |
 <!-- /LOGSOURCES -->
 
 `python scripts/logsource_table.py` writes this table from the rule files, and a test

@@ -7,6 +7,7 @@ references:
 - https://www.microsoft.com/en-us/security/blog/2026/11/11/global-socket-how-threat-actors-weaponizing-gsocket-stealthy-c2/
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-12-23'
+modified: '2026-12-29'
 logsource:
   category: process_creation
   product: linux
@@ -22,7 +23,7 @@ detection:
   condition: selection
 falsepositives:
 - 'Deliberate installation of GSocket.'
-level: high
+level: medium
 tags:
 - attack.execution
 - attack.t1059.004

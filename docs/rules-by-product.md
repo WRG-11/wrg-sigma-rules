@@ -1,16 +1,16 @@
 # Rules by product
 
-141 of the 421 rules here are about one of these 56 products or product types. The other rules are not listed.
+132 of the 412 rules here are about one of these 54 products or product types. The other rules are not listed.
 
 A rule can be about a flaw that nobody has been seen using. Its description says which one it is, and its `falsepositives:` block says what else can match. "none" means there is no CVE or advisory number in the rule's title or tags.
 
-The links go to `rules/`, which holds 397 files: the 421 in `resources/examples/` minus 24 templates that repeat the detection of an `observed_*` rule.
+The links go to `rules/`, which holds 388 files: the 412 in `resources/examples/` minus 24 templates that repeat the detection of an `observed_*` rule.
 
 `python scripts/product_table.py` writes this page; do not edit it.
 
 | Product | Rules |
 |---|---|
-| [AgenticMail](#agenticmail) | 2 |
+| [AgenticMail](#agenticmail) | 1 |
 | [agno](#agno) | 1 |
 | [ApostropheCMS](#apostrophecms) | 1 |
 | [AutoGPT Platform](#autogpt-platform) | 1 |
@@ -24,7 +24,6 @@ The links go to `rules/`, which holds 397 files: the 421 in `resources/examples/
 | [FastGPT](#fastgpt) | 1 |
 | [Flowise](#flowise) | 16 |
 | [Flyto2 Core](#flyto2-core) | 4 |
-| [Foreman MCP Server](#foreman-mcp-server) | 1 |
 | [GitHub Copilot](#github-copilot) | 1 |
 | [GitLab MCP Server](#gitlab-mcp-server) | 1 |
 | [Gogs](#gogs) | 1 |
@@ -36,7 +35,6 @@ The links go to `rules/`, which holds 397 files: the 421 in `resources/examples/
 | [Langflow](#langflow) | 2 |
 | [Langflow, LiteLLM and n8n (server process)](#langflow-litellm-and-n8n-server-process) | 1 |
 | [Langroid](#langroid) | 1 |
-| [LibreChat](#librechat) | 1 |
 | [LiteLLM](#litellm) | 2 |
 | [LM Studio](#lm-studio) | 1 |
 | [marimo](#marimo) | 1 |
@@ -54,7 +52,7 @@ The links go to `rules/`, which holds 397 files: the 421 in `resources/examples/
 | [NLTK](#nltk) | 4 |
 | [NVIDIA Triton Inference Server](#nvidia-triton-inference-server) | 1 |
 | [Ollama](#ollama) | 3 |
-| [Open WebUI](#open-webui) | 35 |
+| [Open WebUI](#open-webui) | 31 |
 | [OpenClaw](#openclaw) | 1 |
 | [pgAdmin 4](#pgadmin-4) | 1 |
 | [PraisonAI](#praisonai) | 1 |
@@ -62,7 +60,7 @@ The links go to `rules/`, which holds 397 files: the 421 in `resources/examples/
 | [Ruflo](#ruflo) | 1 |
 | [SGLang](#sglang) | 9 |
 | [stable-diffusion.cpp](#stable-diffusioncpp) | 1 |
-| [vLLM](#vllm) | 8 |
+| [vLLM](#vllm) | 6 |
 | [WhatsApp MCP bridge](#whatsapp-mcp-bridge) | 1 |
 | [Windows Active Directory](#windows-active-directory) | 1 |
 | [Windows-MCP](#windows-mcp) | 1 |
@@ -72,7 +70,6 @@ The links go to `rules/`, which holds 397 files: the 421 in `resources/examples/
 | CVE or advisory | Rule | Log source |
 |---|---|---|
 | CVE-2026-50287 | [AgenticMail MCP HTTP mode -- T1190 unauthenticated /mcp exposes master-key tools](../rules/initial_access/observed_agenticmail_mcp_http_unauth_masterkey_tools_t1190.yml) | webserver |
-| CVE-2026-57495 | [AgenticMail bridge-wake -- T1566 unverified-sender inbound email resumes a privileged agent session](../rules/initial_access/observed_agenticmail_bridge_wake_unverified_sender_t1566.yml) | agenticmail / application |
 
 ## agno
 
@@ -143,7 +140,7 @@ The links go to `rules/`, which holds 397 files: the 421 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-44287 | [FastGPT code sandbox -- T1059.007 block-comment regex bypass on dynamic import() reaches child\_process](../rules/execution/observed_fastgpt_sandbox_regex_bypass_import_t1059_007.yml) | fastgpt / application |
+| CVE-2026-44287 | [FastGPT code sandbox -- T1059.007 block-comment regex bypass on dynamic import() reaches child\_process](../rules/execution/observed_fastgpt_sandbox_regex_bypass_import_t1059_007.yml) | webserver |
 
 ## Flowise
 
@@ -171,15 +168,9 @@ The links go to `rules/`, which holds 397 files: the 421 in `resources/examples/
 | CVE or advisory | Rule | Log source |
 |---|---|---|
 | CVE-2026-67424 | [Flyto2 Core guarded HTTP modules -- T1190 SSRF guard validates only the initial URL, aiohttp follows the 302 into internal space](../rules/initial_access/observed_flyto2_http_redirect_ssrf_revalidation_gap_t1190.yml) | linux / network\_connection |
-| CVE-2026-67427 | [Flyto2 Core workflow engine -- T1552 ${env.VAR} interpolation reads any host secret the env.get denylist was meant to block](../rules/credential_access/observed_flyto2_env_interpolation_denylist_bypass_t1552.yml) | application |
-| CVE-2026-67428 | [Flyto2 Core sibling modules -- T1190 numerous HTTP-emitting modules carry an inert SSRF metadata tag and call no guard at all](../rules/initial_access/observed_flyto2_sibling_modules_missing_ssrf_guard_t1190.yml) | application |
-| CVE-2026-67429 | [Flyto2 Core image.download -- T1105 attacker-hosted bytes land outside the sandbox because the path check's base is caller-controlled](../rules/command_and_control/observed_flyto2_image_download_arbitrary_file_write_t1105.yml) | application |
-
-## Foreman MCP Server
-
-| CVE or advisory | Rule | Log source |
-|---|---|---|
-| CVE-2026-12112 | [foreman-mcp-server -- T1563 session-ID logged + never re-validated enables hijacking](../rules/lateral_movement/observed_foreman_mcp_session_id_disclosure_t1563.yml) | foreman / application |
+| CVE-2026-67427 | [Flyto2 Core workflow engine -- T1552 ${env.VAR} interpolation reads any host secret the env.get denylist was meant to block](../rules/credential_access/observed_flyto2_env_interpolation_denylist_bypass_t1552.yml) | webserver |
+| CVE-2026-67428 | [Flyto2 Core sibling modules -- T1190 numerous HTTP-emitting modules carry an inert SSRF metadata tag and call no guard at all](../rules/initial_access/observed_flyto2_sibling_modules_missing_ssrf_guard_t1190.yml) | webserver |
+| CVE-2026-67429 | [Flyto2 Core image.download -- T1105 attacker-hosted bytes land outside the sandbox because the path check's base is caller-controlled](../rules/command_and_control/observed_flyto2_image_download_arbitrary_file_write_t1105.yml) | webserver |
 
 ## GitHub Copilot
 
@@ -248,12 +239,6 @@ The links go to `rules/`, which holds 397 files: the 421 in `resources/examples/
 | CVE or advisory | Rule | Log source |
 |---|---|---|
 | CVE-2026-25879 | [Langroid SQLChatAgent -- T1059 LLM-generated SQL COPY-FROM-PROGRAM RCE via prompt injection](../rules/execution/observed_langroid_sqlchatagent_llm_rce_t1059.yml) | database / application |
-
-## LibreChat
-
-| CVE or advisory | Rule | Log source |
-|---|---|---|
-| CVE-2026-54030 | [LibreChat MCP OAuth -- T1528 unvalidated resource-metadata redirects a token to a malicious server](../rules/credential_access/observed_librechat_mcp_oauth_resource_mismatch_t1528.yml) | librechat / application |
 
 ## LiteLLM
 
@@ -375,14 +360,12 @@ The links go to `rules/`, which holds 397 files: the 421 in `resources/examples/
 | CVE-2026-54009 | [Open WebUI chat completions -- T1005 image\_url resolved as a foreign file id, exfiltrated via LLM OCR](../rules/collection/observed_open_webui_image_url_file_id_ocr_exfil_t1005.yml) | open\_webui / application |
 | CVE-2026-54010 | [Open WebUI shared chat -- T1005 self-shared file\_id grants access to a file the caller never owned](../rules/collection/observed_open_webui_shared_chat_file_ownership_bypass_t1005.yml) | open\_webui / application |
 | CVE-2026-54011 | [Open WebUI Mermaid preview -- T1059.007 securityLevel:'loose' + innerHTML renders attacker SVG/JS](../rules/execution/observed_open_webui_mermaid_loose_security_xss_t1059_007.yml) | open\_webui / application |
-| CVE-2026-54012 | [Open WebUI model meta.knowledge -- T1005 attached foreign file\_id authorizes read/delete via model metadata](../rules/collection/observed_open_webui_model_metadata_knowledge_file_bypass_t1005.yml) | open\_webui / application |
 | CVE-2026-54013 | [Open WebUI model profile image -- T1059.007 missing SVG validator on ModelMeta enables account takeover](../rules/execution/observed_open_webui_model_profile_svg_xss_takeover_t1059_007.yml) | open\_webui / application |
 | CVE-2026-54014 | [Open WebUI cache file serving -- T1005 startswith containment check without trailing separator](../rules/collection/observed_open_webui_cache_serve_prefix_traversal_t1005.yml) | webserver |
 | CVE-2026-54018, CVE-2026-70479 | [Open WebUI Playwright web loader -- T1190 the loader's browser connects to an internal address](../rules/initial_access/observed_open_webui_playwright_internal_connection_t1190.yml) | linux / network\_connection |
 | CVE-2026-54019 | [Open WebUI Milvus multitenancy -- T1190 unescaped collection name interpolated into a Milvus expression](../rules/initial_access/observed_open_webui_milvus_collection_name_injection_t1190.yml) | webserver |
 | CVE-2026-54020 | [Open WebUI -- T1190 DNS answer with a public address (base)](../rules/initial_access/observed_open_webui_dns_rebind_toctou_ssrf_t1190.yml) | dns\_query |
 | CVE-2026-54021 | [Open WebUI -- T1548 caller-supplied url\_idx routes to an admin-disabled Ollama backend](../rules/privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1548.yml) | webserver |
-| CVE-2026-59216 | [Open WebUI -- T1059.007 caller-supplied session\_id delivers code-interpreter events to another user](../rules/execution/observed_open_webui_socketio_session_hijack_t1059_007.yml) | open\_webui / application |
 | CVE-2026-59217 | [Open WebUI file upload -- T1005 metadata.knowledge\_id auto-links skip the write-access check](../rules/collection/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1005.yml) | webserver |
 | CVE-2026-59218 | [Open WebUI signin -- request (base)](../rules/discovery/observed_open_webui_signin_timing_account_enumeration_t1087.yml) | open\_webui / authentication |
 | CVE-2026-59219 | [Open WebUI realtime auth -- sign-out (base)](../rules/lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550.yml) | open\_webui / application |
@@ -397,10 +380,8 @@ The links go to `rules/`, which holds 397 files: the 421 in `resources/examples/
 | CVE-2026-70484 | [Open WebUI legacy chat completions -- T1548 client-supplied features flag bypasses the revoked image-generation permission](../rules/privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1548.yml) | open\_webui / application |
 | CVE-2026-70485 | [Open WebUI URL ingest -- T1190 NAT64-wrapped IPv4 bypasses is\_global SSRF filter](../rules/initial_access/observed_open_webui_nat64_ipv6_transition_ssrf_t1190.yml) | webserver |
 | CVE-2026-70486 | [Open WebUI terminal file-preview -- T1059.007 iframe grants allow-same-origin with allow-scripts](../rules/execution/observed_open_webui_terminal_preview_iframe_sandbox_t1059_007.yml) | webserver |
-| CVE-2026-70487 | [Open WebUI inline model metadata -- T1005 known file id returns another user's knowledge chunks](../rules/collection/observed_open_webui_knowledge_file_id_cross_user_read_t1005.yml) | open\_webui / application |
 | CVE-2026-70488 | [Open WebUI knowledge sync cleanup -- T1485 write-access-to-one-KB deletes files from another](../rules/impact/observed_open_webui_sync_cleanup_cross_kb_delete_t1485.yml) | webserver |
 | CVE-2026-70489 | [Open WebUI automation recurrence -- T1499 fixed-epoch minutely rule walks ~25 years synchronously](../rules/impact/observed_open_webui_automation_recurrence_dos_t1499.yml) | open\_webui / application |
-| CVE-2026-70490 | [Open WebUI terminal WebSocket -- T1548 pending-role account reaches terminal despite unapproved status](../rules/privilege_escalation/observed_open_webui_terminal_ws_role_gate_bypass_t1548.yml) | open\_webui / application |
 | CVE-2026-70491 | [Open WebUI tools API -- T1552 response-model field readmission leaks tool source + embedded credentials](../rules/credential_access/observed_open_webui_tool_source_field_readmission_t1552.yml) | webserver |
 | CVE-2026-70492 | [Open WebUI KatexRenderer -- T1059.007 stack-overflow fallback renders raw math source as HTML](../rules/execution/observed_open_webui_katex_stack_overflow_xss_t1059_007.yml) | open\_webui / application |
 | CVE-2026-70493 | [Open WebUI knowledge search -- T1499 unbounded backtracking regex pins a worker for as long as the attacker wants](../rules/impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499.yml) | open\_webui / application |
@@ -429,7 +410,7 @@ The links go to `rules/`, which holds 397 files: the 421 in `resources/examples/
 | CVE or advisory | Rule | Log source |
 |---|---|---|
 | CVE-2026-45312 | [RAGFlow Canvas -- T1059 unsandboxed Jinja2 SSTI in citation prompt generator](../rules/execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml) | webserver |
-| CVE-2026-58579 | [RAGFlow agent pipeline -- T1059.007 unsanitized DSL node name stored XSS via dangerouslySetInnerHTML](../rules/execution/observed_ragflow_agent_node_name_stored_xss_t1059_007.yml) | ragflow / application |
+| CVE-2026-58579 | [RAGFlow agent pipeline -- T1059.007 unsanitized DSL node name stored XSS via dangerouslySetInnerHTML](../rules/execution/observed_ragflow_agent_node_name_stored_xss_t1059_007.yml) | webserver |
 
 ## Ruflo
 
@@ -463,12 +444,10 @@ The links go to `rules/`, which holds 397 files: the 421 in `resources/examples/
 |---|---|---|
 | CVE-2026-115915 | [vLLM Process Starts Ghostscript](../rules/initial_access/observed_vllm_image_decoder_spawns_ghostscript_t1190.yml) | linux / process\_creation |
 | CVE-2026-41523 | [vLLM activation function loading -- T1195.002 assert-based security check disabled by python -O](../rules/initial_access/observed_vllm_assert_security_check_optimized_mode_rce_t1195_002.yml) | linux / process\_creation |
-| CVE-2026-4944 | [vLLM NemotronVL/KimiK25 -- T1195.002 hardcoded trust\_remote\_code bypasses the operator's own flag](../rules/initial_access/observed_vllm_hardcoded_trust_remote_code_bypass_t1195_002.yml) | vllm / application |
 | CVE-2026-54233 | [vLLM audio transcription -- T1499 compressed-size limit ignores decoded PCM expansion](../rules/impact/observed_vllm_audio_decompression_bomb_t1499.yml) | webserver |
 | CVE-2026-55514 | [vLLM completions -- T1499 pure prompt-embeds payload with M-RoPE model fatally crashes EngineCore](../rules/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml) | webserver |
 | CVE-2026-55574 | [vLLM structured\_outputs.regex -- T1499 uncompiled-timeout adversarial regex hangs an inference worker](../rules/impact/observed_vllm_structured_outputs_regex_redos_t1499.yml) | vllm / application |
 | CVE-2026-55646 | [vLLM audio transcription upload -- T1499 file fully buffered in memory before size-limit check](../rules/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml) | webserver |
-| CVE-2026-56340 | [vLLM multimodal embeddings -- T1499 unvalidated sparse tensor indices crash or corrupt memory](../rules/impact/observed_vllm_sparse_tensor_multimodal_dos_t1499.yml) | vllm / application |
 
 ## WhatsApp MCP bridge
 

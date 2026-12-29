@@ -431,6 +431,7 @@ def draft_rule_body(
     references: list[str] | None = None,
     target_platform: str = "windows",
     severity: str = "medium",
+    level: str = "medium",
     mitre_ttps: list[str] | None = None,
     title: str | None = None,
     author: str = "WRG sigma-rule-writer",
@@ -441,6 +442,10 @@ def draft_rule_body(
     ``{yaml, validation, mitre_mapping, draft_notes}``. Every string field
     is ASCII-coerced. User-supplied ``description`` runs through the
     always-redact + cap discipline described above.
+
+    ``severity`` is how bad the described incident is and goes to the
+    ``wrg.severity`` tag only. ``level`` is what a match proves; it is never
+    copied from ``severity``.
 
     Public for testability; do not call MCP machinery here.
     """
@@ -454,6 +459,8 @@ def draft_rule_body(
         return {"ok": False, "error": "target_platform must be a string", "kind": "invalid_input"}
     if not isinstance(severity, str):
         return {"ok": False, "error": "severity must be a string", "kind": "invalid_input"}
+    if not isinstance(level, str):
+        return {"ok": False, "error": "level must be a string", "kind": "invalid_input"}
     if title is not None and not isinstance(title, str):
         return {"ok": False, "error": "title must be a string", "kind": "invalid_input"}
     if not isinstance(author, str):
@@ -466,7 +473,7 @@ def draft_rule_body(
         not isinstance(mitre_ttps, list) or not all(isinstance(ttp, str) for ttp in mitre_ttps)
     ):
         return {"ok": False, "error": "mitre_ttps must be a list of strings", "kind": "invalid_input"}
-    input_texts = [description, rule_type, target_platform, severity, author]
+    input_texts = [description, rule_type, target_platform, severity, level, author]
     if title is not None:
         input_texts.append(title)
     input_texts.extend(references or [])
@@ -496,6 +503,14 @@ def draft_rule_body(
                 f"severity '{safe_severity}' not in sigma spec vocabulary"
             ),
             "valid_severity": sorted(_VALID_SEVERITY),
+        }
+    rule_level = (level or "medium").lower()
+    if rule_level not in _VALID_SEVERITY:
+        safe_level, _ = _redact_text(level)
+        return {
+            "ok": False,
+            "error": f"level '{safe_level}' not in sigma spec vocabulary",
+            "valid_level": sorted(_VALID_SEVERITY),
         }
 
     safe_description, applied_redactions = _redact_description(description)
@@ -581,7 +596,7 @@ def draft_rule_body(
         "logsource": logsource,
         "detection": detection,
         "falsepositives": [_FALSEPOSITIVE_PLACEHOLDER],
-        "level": sev,
+        "level": rule_level,
         "tags": tags,
     }
 
@@ -620,6 +635,7 @@ def register_draft_rule_tool(mcp: Any) -> None:
         references: list[str] | None = None,
         target_platform: str = "windows",
         severity: str = "medium",
+        level: str = "medium",
         mitre_ttps: list[str] | None = None,
         title: str | None = None,
         author: str = "WRG sigma-rule-writer",
@@ -631,7 +647,9 @@ def register_draft_rule_tool(mcp: Any) -> None:
         a structured envelope with the YAML body, a pySigma round-trip
         validation result, the inferred MITRE technique IDs, and draft
         notes covering redactions + open issues. Tool is deterministic and
-        local -- no network, no LLM call.
+        local -- no network, no LLM call. ``severity`` (how bad the incident
+        is) only sets a tag; ``level`` (what a match proves) is separate and
+        defaults to medium.
         """
         return draft_rule_body(
             description,
@@ -639,6 +657,7 @@ def register_draft_rule_tool(mcp: Any) -> None:
             references=references,
             target_platform=target_platform,
             severity=severity,
+            level=level,
             mitre_ttps=mitre_ttps,
             title=title,
             author=author,

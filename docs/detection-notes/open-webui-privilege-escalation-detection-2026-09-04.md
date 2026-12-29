@@ -1,9 +1,8 @@
 <!--
-Companion detection note covering SIX sibling Sigma rules against open-webui/open-webui, all tagged
+Companion detection note covering SIX CVEs, five of them with a Sigma rule, in open-webui/open-webui, all tagged
 privilege_escalation (T1548) -- grouped by shared mechanism (one access-controlled path in a feature has a
 sibling/alternate path that reaches the same privileged action without the same check):
 - resources/examples/privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548.yml
-- resources/examples/privilege_escalation/observed_open_webui_terminal_ws_role_gate_bypass_t1548.yml
 - resources/examples/privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1548.yml
 - resources/examples/privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1548.yml
 - resources/examples/privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1548.yml
@@ -48,7 +47,7 @@ Every single one of these six is the same audit failure in a different feature: 
 ## The detection signals
 
 - #1 (application logsource): a terminal WebSocket connect whose `session_id` contains a percent-encoded query delimiter (`%3F`/`%26`).
-- #2 (application logsource): a terminal WebSocket connection correlated with a `pending`-role authenticating account.
+- #2: no rule. Open WebUI writes no line that holds both the terminal connection and the account's role, so the rule was removed on 2026-12-29.
 - #3 (webserver logsource): a request to an indexed Ollama proxy route (`/ollama/api/{chat,generate,embed,embeddings,show}/<n>`); flags every such request.
 - #4 (webserver logsource): a request to `/api/v1/tasks/*/completions`; flags every such request.
 - #5 (application logsource): a chat-completions body with `"image_generation":true` together with `"function_calling":"legacy"`.
@@ -58,20 +57,18 @@ Every single one of these six is the same audit failure in a different feature: 
 
 #3, #4, and #6 flag every request to their endpoint rather than confirmed unauthorized access: access logs typically cannot determine the caller's actual permission grants, the arena-resolved submodel, or the target backend's admin-disabled status. Application-level access-control logs are needed to confirm an actual violation.
 
-**#2** requires correlating a WebSocket connection event with the authenticating account's role — most infrastructure logging doesn't capture this correlation by default.
-
 **#1** needs application-level logging of terminal WebSocket connect parameters specifically, and its impact additionally depends on the upstream terminal server actually trusting the unsigned identity it receives — a deployment using signed claims or non-`user_id`-scoped containers is unaffected regardless of the injection succeeding.
 
 **#5** flags every legacy-mode request carrying the flag, including from users who genuinely hold the permission — correlate against the account's actual permission grant.
 
-All six: on a deployment upgraded past its fix, a matching event reflects rejected/inert behavior.
+All five: on a deployment upgraded past its fix, a matching event reflects rejected/inert behavior.
 
 ## What to do right now
 
 1. **Upgrade**: #1 and #4 to 0.10.0+; #2 and #6 to (#2: 0.11.0+, #6: 0.10.0+ — check both, they differ); #3 to 0.9.6+; #5 to 0.11.0+. Verify each against your specific deployed version rather than assuming a single upgrade covers all six.
 2. **Run the alternate-path audit this batch demonstrates** on any feature you maintain that has more than one entry point (a WebSocket and HTTP variant, a direct-dispatch and normal-routed variant, an index/flag parameter alongside a resource permission): does every entry point apply the identical authorization check, or did only the first-built one get it?
-3. Deploy the six detection rules above against the log sources each requires, layering in the application-level correlation each limitation section describes wherever your logging supports it.
+3. Deploy the five detection rules above against the log sources each requires, layering in the application-level correlation each limitation section describes wherever your logging supports it.
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of six vendor-disclosed, now-patched vulnerabilities. References: [open-webui/open-webui GHSA-j657-m4c4-24jq](https://github.com/open-webui/open-webui/security/advisories/GHSA-j657-m4c4-24jq), [GHSA-5gpj-vj23-vhhv](https://github.com/open-webui/open-webui/security/advisories/GHSA-5gpj-vj23-vhhv), [GHSA-9rpj-v7hf-vv2w](https://github.com/open-webui/open-webui/security/advisories/GHSA-9rpj-v7hf-vv2w), [GHSA-m3qf-58wf-w979](https://github.com/open-webui/open-webui/security/advisories/GHSA-m3qf-58wf-w979), [GHSA-g423-grf7-98rv](https://github.com/open-webui/open-webui/security/advisories/GHSA-g423-grf7-98rv), [GHSA-rqj7-6wrp-6g2g](https://github.com/open-webui/open-webui/security/advisories/GHSA-rqj7-6wrp-6g2g).*
+*Detection content from WinstonRedGuard (WRG-11). Defensive notes on six vendor-disclosed, now-patched vulnerabilities. References: [open-webui/open-webui GHSA-j657-m4c4-24jq](https://github.com/open-webui/open-webui/security/advisories/GHSA-j657-m4c4-24jq), [GHSA-5gpj-vj23-vhhv](https://github.com/open-webui/open-webui/security/advisories/GHSA-5gpj-vj23-vhhv), [GHSA-9rpj-v7hf-vv2w](https://github.com/open-webui/open-webui/security/advisories/GHSA-9rpj-v7hf-vv2w), [GHSA-m3qf-58wf-w979](https://github.com/open-webui/open-webui/security/advisories/GHSA-m3qf-58wf-w979), [GHSA-g423-grf7-98rv](https://github.com/open-webui/open-webui/security/advisories/GHSA-g423-grf7-98rv), [GHSA-rqj7-6wrp-6g2g](https://github.com/open-webui/open-webui/security/advisories/GHSA-rqj7-6wrp-6g2g).*

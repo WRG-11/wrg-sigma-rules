@@ -36,10 +36,10 @@ references:
 - https://attack.mitre.org/techniques/T1059/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2026-12-29'
 logsource:
   category: application
-  definition: Needs application logging that records the request body; this is not on by default.
+  definition: 'Needs the Flowise request log with LOG_LEVEL=debug; the default, info, leaves the request body out (read in 3.0.13).'
 detection:
   selection_recordmanager_or_agentmemory_node:
     Message|contains:
@@ -65,7 +65,7 @@ falsepositives:
   deployment; this rule requires application-level logging of node
   configuration content, which most infrastructure log sources do not
   capture by default
-level: high
+level: medium
 tags:
 - attack.t1059
 - wrg.observed.cve.cve_2026_69251

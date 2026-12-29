@@ -38,21 +38,19 @@ references:
 - https://attack.mitre.org/techniques/T1565/001/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-29'
 logsource:
   category: application
   product: open_webui
-  definition: Needs application logging that records the request body; this is not on by default. Record the request path with it.
+  definition: 'Needs the Open WebUI audit log with AUDIT_LOG_LEVEL=REQUEST (default NONE). Paths in AUDIT_EXCLUDED_PATHS (by default /chats, /chat and /folders) are not written, and MAX_BODY_LOG_SIZE keeps the first 2048 bytes of a body (read in v0.10.0).'
 detection:
   selection_chat_completions_endpoint:
     Message|contains: /api/chat/completions
   selection_channel_prefixed_chat_id:
-    Message|contains: '"chat_id":"channel:'
+    Message|re: '\\?"chat_id\\?"\s*:\s*\\?"channel:'
   selection_caller_supplied_message_id:
-    Message|contains:
-    - '"message_id":'
-    - '"message_ids":'
-  condition: selection_chat_completions_endpoint and selection_channel_prefixed_chat_id and selection_caller_supplied_message_id
+    Message|re: '\\?"message_ids?\\?"\s*:'
+  condition: all of selection_*
 falsepositives:
 - A deployment already upgraded to v0.10.0+, where every entry of
   `message_ids` is validated against the target channel and
@@ -69,7 +67,7 @@ falsepositives:
   deployment; this rule requires application-level logging of chat-
   completions request bodies, which most infrastructure log sources do
   not capture by default
-level: high
+level: medium
 tags:
 - attack.t1565.001
 - wrg.observed.cve.cve_2026_59714

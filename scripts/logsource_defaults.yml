@@ -59,7 +59,6 @@ rows:
   rules:
     - observed_litellm_key_lookup_carries_added_sql_t1190
     - observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685
-    - observed_vllm_hardcoded_trust_remote_code_bypass_t1195_002
 - name: Windows process creation
   group: setting
   turn_on: "Process creation auditing (event 4688) with the command line. {short} of these rules read a field that only Sysmon or an EDR records."
@@ -120,7 +119,6 @@ rows:
     - observed_flowise_typeorm_datasource_entities_rce_t1059
     - observed_flowise_vars_injection_bypasses_permission_t1552
     - observed_flyto2_env_interpolation_denylist_bypass_t1552
-    - observed_vllm_sparse_tensor_multimodal_dos_t1499
     - observed_vllm_structured_outputs_regex_redos_t1499
 - name: GitHub audit, Microsoft Graph activity and firewall logs
   group: setting
@@ -139,10 +137,6 @@ rows:
     - observed_nltk_framenet_corpus_reader_path_traversal_t1005
     - observed_nltk_nkjp_corpus_reader_path_traversal_t1005
     - observed_nltk_reviews_corpus_reader_redos_t1499
-    - observed_open_webui_knowledge_file_id_cross_user_read_t1005
     - observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499
-    - observed_open_webui_model_metadata_knowledge_file_bypass_t1005
     - observed_open_webui_realtime_revoked_jwt_accepted_t1550
-    - observed_open_webui_socketio_session_hijack_t1059_007
     - observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548
-    - observed_open_webui_terminal_ws_role_gate_bypass_t1548

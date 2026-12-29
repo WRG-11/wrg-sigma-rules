@@ -7,6 +7,7 @@ references:
 - https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-12-23'
+modified: '2026-12-29'
 logsource:
   category: process_creation
   product: linux
@@ -29,7 +30,7 @@ detection:
   condition: selection_fetch and (selection_shell_with_arguments or selection_shell_last)
 falsepositives:
 - 'A Node.js build or install step that runs an install one-liner.'
-level: high
+level: medium
 tags:
 - attack.execution
 - attack.t1059.004

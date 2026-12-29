@@ -32,6 +32,7 @@ references:
 - https://www.ic3.gov/PSA/2026/PSA260521
 author: WinstonRedGuard -- sigma plugin observed rules (derived from FBI IC3 PSA)
 date: '2026-05-23'
+modified: '2026-12-29'
 logsource:
   product: azure
   service: signinlogs
@@ -50,7 +51,7 @@ falsepositives:
 - Legitimate device-code flow use by enterprise-approved kiosk / IoT / dev tooling -- tune the filter_known_legitimate_device_code_apps list per tenant
 - Microsoft Authenticator app registration and similar identity bootstrap flows -- consider time-window filtering
 - First-time device-code adoption by users transitioning from legacy auth -- monitor for sustained pattern vs one-off
-level: high
+level: medium
 tags:
 - attack.t1528
 - attack.t1566

@@ -34,7 +34,7 @@ references:
 - https://attack.mitre.org/techniques/T1059/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2026-12-29'
 logsource:
   category: webserver
   definition: 'MCP sends JSON-RPC in the body of an HTTP POST, so this needs a web server or reverse proxy log that records cs-body and cs(Authorization); the standard Sigma webserver fields do not include them. Do not use this rule if the header is not logged: an authorized call would match too.'
@@ -65,7 +65,7 @@ falsepositives:
 - Review for environment-specific tuning before
   deployment; port 3088 is the documented default but is operator-
   configurable, so this selection needs adjustment for non-default ports
-level: critical
+level: medium
 tags:
 - attack.t1059
 - wrg.observed.cve.cve_2026_5029

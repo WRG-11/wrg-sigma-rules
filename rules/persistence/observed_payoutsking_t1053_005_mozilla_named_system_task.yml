@@ -9,6 +9,7 @@ references:
 - https://www.zscaler.com/blogs/security-research/payouts-king-takes-aim-ransomware-throne
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-11-06'
+modified: '2026-12-29'
 logsource:
   category: process_creation
   product: windows
@@ -24,7 +25,7 @@ falsepositives:
 - A Firefox or Thunderbird deployment script that registers its own task under the \Mozilla\ folder with
   exactly the name UpdateTask or ElevateTask; Mozilla's own installers name their tasks differently, so
   confirm the task action path
-level: high
+level: medium
 tags:
 - attack.persistence
 - attack.t1053.005

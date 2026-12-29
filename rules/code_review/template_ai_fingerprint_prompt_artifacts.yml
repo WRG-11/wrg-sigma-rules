@@ -7,7 +7,7 @@ references:
 - https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
 author: WinstonRedGuard -- sigma plugin ai-fingerprint templates
 date: '2026-05-13'
-modified: '2026-12-25'
+modified: '2026-12-29'
 logsource:
   category: code_review
   product: wrg_ai_fingerprint
@@ -20,7 +20,7 @@ detection:
 falsepositives:
 - Legitimate prompt-engineering tooling
 - Educational or tutorial repositories
-level: high
+level: low
 tags:
 - attack.t1027.005
 - attack.t1059.001

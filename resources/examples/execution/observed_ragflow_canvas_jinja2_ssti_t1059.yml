@@ -40,6 +40,7 @@ references:
 - https://attack.mitre.org/techniques/T1059/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
+modified: '2026-12-29'
 logsource:
   category: webserver
   definition: 'Needs a webserver log that records cs-body; the standard Sigma webserver fields do not include it.'
@@ -71,7 +72,7 @@ falsepositives:
 - Review for environment-specific tuning before
   deployment; the log source must capture request body content for this
   rule to fire, since the payload lives in the POST body, not the URL
-level: critical
+level: high
 tags:
 - attack.t1059
 - wrg.observed.cve.cve_2026_45312

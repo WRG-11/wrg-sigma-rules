@@ -41,7 +41,7 @@ references:
   - https://www.sentinelone.com/vulnerability-database/cve-2026-35033/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from public CVE disclosure + source diff)
 date: '2026-06-07'
-modified: '2026-12-25'
+modified: '2026-12-29'
 tags:
   - attack.initial-access
   - attack.t1190
@@ -69,4 +69,4 @@ detection:
 falsepositives:
   - Video-production, broadcast, or watermarking pipelines that legitimately invoke the FFmpeg "drawtext" filter with a "textfile=" source. This is uncommon on a dedicated Jellyfin media-server host (Jellyfin transcoding does not use drawtext); on shared hosts, scope by host role or add a ParentImage filter (jellyfin / dotnet / jellyfin server process) to eliminate.
   - Administrator-run diagnostic FFmpeg commands using drawtext+textfile against non-sensitive files. Correlate the "textfile=" path against sensitive targets (/etc/, /proc/, /root/, path-traversal "..") to prioritise.
-level: high
+level: medium

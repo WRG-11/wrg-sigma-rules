@@ -13,7 +13,7 @@ references:
 - https://www.sophos.com/en-us/blog/qilin-ransomware-caught-stealing-credentials-stored-in-google-chrome
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-06-05'
-modified: '2026-12-26'
+modified: '2026-12-29'
 logsource:
   category: file_event
   product: windows
@@ -27,7 +27,7 @@ detection:
   condition: selection_share and selection_file
 falsepositives:
 - An administrator's own logon script or data file with one of these names in SYSVOL
-level: high
+level: medium
 tags:
 - attack.t1555
 - wrg.observed.actor.qilin

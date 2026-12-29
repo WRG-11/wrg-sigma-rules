@@ -1,8 +1,7 @@
 <!--
-Companion detection note covering TWO sibling Sigma rules against the same product (AgenticMail),
-distinct CVEs the corpus rules' own descriptions already cross-reference as "same product family":
+Companion detection note covering TWO CVEs in the same product (AgenticMail). The first has a Sigma rule;
+the rule for the second was removed on 2026-12-29:
 - resources/examples/initial_access/observed_agenticmail_mcp_http_unauth_masterkey_tools_t1190.yml
-- resources/examples/initial_access/observed_agenticmail_bridge_wake_unverified_sender_t1566.yml
 Advisory sources: GHSA-63gr-g7jc-v8rg / GHSA-fq4x-789w-jg5h, both fetched via
 `gh api repos/agenticmail/agenticmail/security-advisories/<id>`.
 Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
@@ -25,13 +24,13 @@ Both bugs are "an authentication check exists somewhere in this system, and a sp
 ## The detection signals
 
 - #1 (webserver logsource): an unauthenticated (no `Authorization` header) request to the `/mcp` endpoint naming one of the master-key-protected tools (`setup_email_relay`, `setup_email_domain`, `delete_agent`, `cleanup_agents`, `send_test_email`).
-- #2 (application/agenticmail logsource): a `resumeBridgeSession`/`bypassPermissions` log event with no corresponding `isOperatorReplySender` check having run first.
+- #2: no rule. The function names the rule looked for exist only in the code. The line AgenticMail does write is the same for every wake-up, so the rule was removed on 2026-12-29.
 
 ## Known limitations (per rule)
 
 **#1** produces no traffic to flag on a deployment still using the default `stdio` transport — the vulnerability is specific to opt-in HTTP mode.
 
-**#2's limitation is the most important one to internalize before deploying it**: on an UNPATCHED install, this condition is not attack-specific — it is the normal shape of EVERY bridge-wake event, because the vulnerability IS that no sender check runs at all. A hit answers "is this deployment still vulnerable and actively using bridge-wake," not "is this a confirmed attack." Correlate the email's `from` address against the configured operator identity out-of-band to make that distinction — the rule's own log-field inference is based on the advisory's source citations, not a captured production log sample, so verify field names against your actual logs before relying on it.
+**#2** leaves nothing in the product's log that separates an attacker's email from the operator's. Compare the `from` address of the mail that woke the session with the configured operator address.
 
 ## What to do right now
 
@@ -39,7 +38,7 @@ Both bugs are "an authentication check exists somewhere in this system, and a sp
 2. If you cannot upgrade #1 immediately, avoid running MCP in `--http` mode, or put it behind an authenticating reverse proxy.
 3. For #2, if you cannot upgrade immediately, consider disabling the bridge-wake feature or restricting which inbound addresses can reach the bridge inbox at the mail-routing layer, since the application itself performs no sender check pre-fix.
 4. **If you operate any AI agent system with `bypassPermissions`-equivalent privilege escalation triggered by an external, potentially-untrusted signal** (email, webhook, queue message), audit whether that trigger path verifies sender/origin identity the same way your other privileged entry points do — this is the generalizable lesson from #2.
-5. Deploy the two detection rules above against the log source each requires.
+5. Deploy the detection rule for #1 against a web server log that records request bodies and the `Authorization` header.
 
 ---
 
