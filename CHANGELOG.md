@@ -315,6 +315,11 @@ cited report describes; their descriptions say so.
 
 ### Changed: severity levels
 
+- Nine pairs of rules had one detection and two levels. In eight of them the `observed_*` rule moved
+  to the `medium` of its template: T1027, T1059.001, T1071, T1110, T1486, T1566.001, T1588 and T1657.
+  T1071 was `critical`, the others `high`, so alerts limited to those levels no longer include them.
+  The T1190 webshell template moved from `medium` to the `high` of its observed rule.
+  A test now compares the levels of rules with the same detection.
 - `level` now says what a match proves, not how severe the flaw is. 40
   rules that also match ordinary or administrative activity moved to `low` or
   `medium`, five Entra ID audit rules among them. 26 were `high` or `critical`,

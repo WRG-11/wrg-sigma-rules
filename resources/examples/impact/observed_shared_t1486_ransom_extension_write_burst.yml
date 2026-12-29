@@ -71,7 +71,7 @@ references:
 - https://www.bitdefender.com/en-us/blog/businessinsights/safepay-ransomware-attacks-ttps
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2023-02-23'
-modified: '2026-12-26'
+modified: '2026-12-29'
 related:
 - id: 13fc531e-840a-551a-b228-67ce8371c006
   type: merged
@@ -101,7 +101,7 @@ falsepositives:
   the same bulk file-change telemetry.
 - Backup or archival software writing container files with an unusual extension into user
   directories
-level: high
+level: medium
 tags:
 - attack.impact
 - attack.t1486

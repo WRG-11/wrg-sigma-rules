@@ -71,7 +71,7 @@ references:
 - https://labs.cloudsecurityalliance.org/research/csa-research-note-teampcp-unc6780-ai-developer-supply-chain/
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-05-18'
-modified: '2026-12-25'
+modified: '2026-12-29'
 related:
 - id: 8274e0ce-8dfe-5873-ba8e-fd19f9c9188a
   type: merged
@@ -93,7 +93,7 @@ falsepositives:
   process
 - Approved monitoring, package-management, or proxy traffic to the named destination is expected
   from allowlisted build and security hosts.
-level: critical
+level: medium
 tags:
 - attack.command-and-control
 - attack.t1071

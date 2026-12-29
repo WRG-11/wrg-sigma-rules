@@ -6,7 +6,7 @@ references:
 - https://attack.mitre.org/techniques/T1588/
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-05-11'
-modified: '2026-12-26'
+modified: '2026-12-29'
 logsource:
   category: dns_query
   product: windows
@@ -27,7 +27,7 @@ detection:
   condition: selection_threat_intel_lookup and not filter_security_tooling_host
 falsepositives:
 - Approved threat-intelligence research, marketing account administration, or controlled account-provisioning can produce the same telemetry.
-level: high
+level: medium
 tags:
 - attack.t1588
 - wrg.observed

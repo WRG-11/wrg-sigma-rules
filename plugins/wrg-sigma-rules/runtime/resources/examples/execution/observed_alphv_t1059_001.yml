@@ -7,7 +7,7 @@ references:
 - https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-352a
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2023-09-10'
-modified: '2026-12-26'
+modified: '2026-12-29'
 logsource:
   category: process_creation
   product: windows
@@ -36,7 +36,7 @@ detection:
   condition: (selection_pwsh_encoded and not filter_legit_sccm_installer_encoded_ps) or selection_headless_console
 falsepositives:
 - Administrative automation that legitimately passes encoded commands through PowerShell
-level: high
+level: medium
 tags:
 - attack.t1059.001
 - wrg.observed.actor.play
