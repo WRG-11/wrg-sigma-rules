@@ -1,0 +1,46 @@
+title: Account-warning e-mail with a verification link -- T1566.002
+id: ab46b7fb-30b0-52c1-81c4-b34f4daf3450
+status: test
+description: "Generic detection for MITRE technique T1566.002, tagged for one actor: iran_nexus_tortoiseshell. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible."
+references:
+- https://attack.mitre.org/techniques/T1566/002/
+- https://about.fb.com/news/2021/07/taking-action-against-hackers-in-iran/
+- https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2021-07-08'
+modified: '2026-12-26'
+logsource:
+  category: email
+detection:
+  selection_phish_link_indicator:
+    Subject|contains:
+    - verify your account
+    - password expir
+    - urgent action required
+    - security alert
+    - account suspended
+    - reset your password
+    URLs|contains:
+    - /verify/
+    - /reset/
+    - /secure/
+    - /confirm/
+    - /update-info/
+    - /auth/login\?next=
+  filter_known_safe_workflow:
+    Sender|endswith:
+    - '@docusign.net'
+    - '@adobesign.com'
+    - '@mailchimp.com'
+    - '@sendgrid.net'
+    - '@notifications.google.com'
+    - '@accounts.google.com'
+  condition: selection_phish_link_indicator and not filter_known_safe_workflow
+falsepositives:
+- Approved vendor remote access, software supply-chain deployment, or account onboarding can produce the same access telemetry.
+level: medium
+tags:
+- attack.t1566.002
+- wrg.observed
+- wrg.observed.actor.iran_nexus_tortoiseshell
+- wrg.severity.medium

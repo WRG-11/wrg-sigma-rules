@@ -6,49 +6,18 @@ Upper and lower case and the order of values make no difference; thresholds do.
 A correlation counts whole events, so ``gt: 5`` and ``gte: 6`` are one threshold.
 """
 
-import json
 import re
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-import yaml
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from duplicate_rule_check import _normalized_logic_document  # noqa: E402
+from duplicate_rule_check import logic_key  # noqa: E402
 
 EXAMPLES = ROOT / "resources" / "examples"
 CLAIM = re.compile(r"hold\s+(\d+)\s+different\s+detections:\s+(\d+)\s+`observed_\*`\s+rules")
-
-
-def _plain(value):
-    if isinstance(value, dict):
-        return {key: _plain(item) for key, item in value.items()}
-    if isinstance(value, list):
-        items = [_plain(item) for item in value]
-        return sorted(items, key=lambda item: json.dumps(item, sort_keys=True))
-    return value.lower() if isinstance(value, str) else value
-
-
-def _whole_number_thresholds(doc):
-    """Write ``gt: 5`` as ``gte: 6`` and ``lt: 5`` as ``lte: 4`` in a correlation."""
-    correlation = doc.get("correlation")
-    condition = correlation.get("condition") if isinstance(correlation, dict) else None
-    if not isinstance(condition, dict):
-        return doc
-    same = dict(condition)
-    for key, equal, step in (("gt", "gte", 1), ("lt", "lte", -1)):
-        if type(same.get(key)) is int and equal not in same:
-            same[equal] = same.pop(key) + step
-    return {**doc, "correlation": {**correlation, "condition": same}}
-
-
-def logic_key(text):
-    docs = [_whole_number_thresholds(doc) for doc in yaml.safe_load_all(text) if isinstance(doc, dict)]
-    names = {str(doc["name"]) for doc in docs if "name" in doc}
-    return json.dumps([_plain(_normalized_logic_document(doc, names)) for doc in docs], sort_keys=True)
 
 
 def _groups():
@@ -64,6 +33,14 @@ def test_readme_states_the_measured_number_of_detections():
     claim = CLAIM.search((ROOT / "README.md").read_text(encoding="utf-8"))
     assert claim, "README no longer states how many different detections there are"
     assert (int(claim[1]), int(claim[2])) == (len(groups), rules - len(groups))
+
+
+def test_readme_explains_why_the_two_directories_differ():
+    text = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
+    claim = re.search(r"holds (\d+) files: the (\d+) in \[`resources/examples/`\]\(resources/examples/\) minus (\d+) ", text)
+    assert claim, "README no longer says why rules/ is smaller"
+    copied, corpus = (len(list((ROOT / name).rglob("*.yml"))) for name in ("rules", "resources/examples"))
+    assert tuple(map(int, claim.groups())) == (copied, corpus, corpus - copied)
 
 
 def test_every_repeat_is_an_observed_rule_and_its_template():

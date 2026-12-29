@@ -1,0 +1,37 @@
+# Not verified against the log source documentation: CommandLine, ParentImage
+title: Node.js Starts A Download Piped Into A Shell
+id: 158beed3-a321-5693-96ca-19b9327fc26f
+status: experimental
+description: 'Microsoft''s guidance for CVE-2026-143945 (JSON.parse memory corruption) lists a Node.js process running curl or wget piped into sh or bash.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_fetch:
+    ParentImage|endswith: '/node'
+    CommandLine|contains:
+    - 'curl '
+    - 'wget '
+  selection_shell_with_arguments:
+    CommandLine|contains:
+    - '| bash'
+    - '|bash'
+    - '| sh '
+    - '|sh '
+  selection_shell_last:
+    CommandLine|endswith:
+    - '| sh'
+    - '|sh'
+  condition: selection_fetch and (selection_shell_with_arguments or selection_shell_last)
+falsepositives:
+- 'A Node.js build or install step that runs an install one-liner.'
+level: high
+tags:
+- attack.execution
+- attack.t1059.004
+- wrg.observed
+- wrg.severity.high

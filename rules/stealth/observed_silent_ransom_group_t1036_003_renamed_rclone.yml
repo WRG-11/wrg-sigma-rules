@@ -1,0 +1,33 @@
+title: Silent Ransom Group - Rclone Running Under Another File Name
+id: c06df0bc-95b5-5586-b0d2-e390e9a66026
+status: experimental
+description: >-
+  The version information says rclone.exe but the file has another name. The FBI reports that this
+  group copies data out with WinSCP or a hidden or renamed version of Rclone. A build without
+  version information is missed.
+references:
+- https://www.ic3.gov/CSA/2026/260526.pdf
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-25'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_original_name:
+    OriginalFileName: 'rclone.exe'
+  filter_expected_name:
+    Image|endswith: '\rclone.exe'
+  condition: selection_original_name and not filter_expected_name
+falsepositives:
+- >-
+  Backup and sync products that ship Rclone under their own file name; allow-list the signed
+  parent product.
+level: medium
+tags:
+- attack.t1036.003
+- attack.t1048
+- attack.stealth
+- attack.exfiltration
+- wrg.observed
+- wrg.observed.actor.silent_ransom_group
+- wrg.severity.medium

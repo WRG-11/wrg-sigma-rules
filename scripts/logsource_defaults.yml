@@ -18,7 +18,7 @@ rows:
   docs: {nginx: "https://nginx.org/en/docs/http/ngx_http_log_module.html"}
   sources: ["-/webserver/-"]
   fields: [cs-method, cs-uri, cs-uri-stem, cs-uri-query, sc-status, cs-user-agent]
-  extra: [cs-body, cs-host, cs-bytes, cs(Authorization), cs(x-request-from), cs(Sec-Fetch-Site), cs(Sec-Fetch-Mode), cs(MCP-Protocol-Version)]
+  extra: [cs-body, cs-cookie, cs-host, cs-bytes, cs(Authorization), cs(x-request-from), cs(Sec-Fetch-Site), cs(Sec-Fetch-Mode), cs(MCP-Protocol-Version)]
 - name: Proxy log
   group: stock
   turn_on: "Nothing for {covered} rules. The other {short} read a user agent, a referrer, a body or a response header that Squid's own format leaves out."
@@ -57,6 +57,7 @@ rows:
   turn_on: Nothing, according to the note in each rule
   sources: [foreman/application/-]
   rules:
+    - observed_litellm_key_lookup_carries_added_sql_t1190
     - observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685
     - observed_vllm_hardcoded_trust_remote_code_bypass_t1195_002
 - name: Windows process creation

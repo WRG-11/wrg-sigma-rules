@@ -1,0 +1,25 @@
+# Not verified against the log source documentation: CommandLine, Image
+title: A /tmp/python3 Binary Runs With A supervisord Argument
+id: cbd6628e-0ece-5a5e-b1ed-24ab4781187f
+status: experimental
+description: 'After taking over an AI gateway the attacker staged a payload as /tmp/python3 and passed supervisord-style arguments so that it looked like a managed service.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/08/26/when-ai-infrastructure-becomes-target-securing-gateways-control-points/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image: '/tmp/python3'
+    CommandLine|contains: 'supervisord'
+  condition: selection
+falsepositives:
+- 'A test that copies the interpreter into /tmp under a process supervisor.'
+level: high
+tags:
+- attack.stealth
+- attack.t1036
+- wrg.observed
+- wrg.severity.high

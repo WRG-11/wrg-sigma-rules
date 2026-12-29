@@ -81,7 +81,9 @@ detection:
 
 ## Severity guidance
 
-Most often **high** -- encoded payloads on the command line are a
-strong adversary signal. Drop to **medium** if your environment has
-significant legitimate use of `-enc` (build pipelines, scheduled
-tasks).
+Start at `medium`: deployment tools, build pipelines and scheduled
+tasks also pass encoded commands, so a match alone does not prove an
+attack. Use `high` when the rule also requires one of these:
+
+- an Office program or a web server started the process;
+- the decoded text downloads or runs more code.

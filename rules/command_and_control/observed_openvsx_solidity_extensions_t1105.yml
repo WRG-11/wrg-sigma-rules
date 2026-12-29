@@ -1,0 +1,24 @@
+# Not verified against the log source documentation: QueryName
+title: Fake Solidity Extension - Lookup Of The Payload Host
+id: a35a88f8-86bb-562f-aa05-146b6e06a668
+status: experimental
+description: A DNS lookup of the host that served the steganographic image in the fake Solidity extension
+  campaign reported by Unit 42.
+references:
+- https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: dns_query
+detection:
+  selection:
+    QueryName|endswith: secure-efficient2.su
+  condition: selection
+falsepositives:
+- None expected; the domain was registered for this campaign.
+level: high
+tags:
+- attack.command-and-control
+- attack.t1105
+- wrg.observed
+- wrg.severity.high

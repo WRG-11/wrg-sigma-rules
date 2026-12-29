@@ -1,0 +1,31 @@
+title: SSH Worm Password Used With sshpass -- T1021.004
+id: 544176b0-a4cd-5bcb-bce9-f7c0851d2336
+status: experimental
+description: |
+  Detects sshpass started with a password that a Raspberry Pi SSH worm tries on other
+  devices. The SANS diary lists the tool and the password but not the full command, so
+  the rule expects the password on the command line. A worm that reads the password from
+  a file or an environment variable, or uses another password, is missed.
+  Not measured on clean logs, and no recorded event of this action was available.
+references:
+- https://isc.sans.edu/diary/32708
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-26'
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains|all:
+    - sshpass
+    - raspberryraspberry993311
+  condition: selection
+falsepositives:
+- Honeypot tests that replay this password.
+level: high
+tags:
+- attack.lateral-movement
+- attack.t1021.004
+- wrg.observed
+- wrg.severity.high
+- wrg.tactic.lateral_movement

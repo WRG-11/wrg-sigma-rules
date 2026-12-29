@@ -1,0 +1,31 @@
+title: Cinder - SharePoint or OneDrive Read Through Graph by python-requests 2.34.2
+id: c564900d-c6e3-5460-9b65-2b62d386e7df
+status: experimental
+description: Microsoft Graph calls on sites or drives from the exact client Unit 42 reports for this group,
+  python-requests/2.34.2. The version string is narrow on purpose and will age.
+references:
+- https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  product: azure
+  service: graphactivitylogs
+detection:
+  selection_agent:
+    UserAgent|contains: python-requests/2.34.2
+  selection_data:
+    RequestUri|contains:
+    - /sites/
+    - /drives/
+    - /drive/
+  condition: selection_agent and selection_data
+falsepositives:
+- An internal script pinned to the same requests release; identify it by application id.
+level: medium
+tags:
+- attack.t1213.002
+- attack.t1530
+- wrg.observed
+- wrg.observed.actor.cinder
+- wrg.severity.medium
+- attack.collection

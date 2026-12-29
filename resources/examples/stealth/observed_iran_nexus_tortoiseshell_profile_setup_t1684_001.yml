@@ -5,19 +5,28 @@ status: test
 description: Base event for the correlation below. One event on its own is not the alert.
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2021-07-08'
-modified: '2026-12-26'
+modified: '2026-12-28'
 logsource:
   category: proxy
   definition: "Needs a TLS-inspecting proxy that records cs-body. It only sees profile preparation done from hosts you monitor; an actor building a persona on their own infrastructure leaves nothing in your logs."
 detection:
-  selection_brand_persona_profile_edit:
-    cs-host|contains:
+  selection_profile_host:
+    cs-host:
     - linkedin.com
     - x.com
     - twitter.com
     - facebook.com
     - github.com
     - medium.com
+  selection_profile_subdomain:
+    cs-host|endswith:
+    - .linkedin.com
+    - .x.com
+    - .twitter.com
+    - .facebook.com
+    - .github.com
+    - .medium.com
+  selection_brand_persona_profile_edit:
     cs-uri-stem|contains:
     - /profile/edit
     - /settings/profile
@@ -31,7 +40,7 @@ detection:
     - ExecutiveBranding
     - RecruiterAPI
     - HRTooling
-  condition: selection_brand_persona_profile_edit and not filter_corporate_brand_tooling
+  condition: (selection_profile_host or selection_profile_subdomain) and selection_brand_persona_profile_edit and not filter_corporate_brand_tooling
 level: informational
 tags:
 - attack.t1684.001
@@ -46,7 +55,7 @@ references:
 - https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2021-07-08'
-modified: '2026-12-26'
+modified: '2026-12-28'
 correlation:
   type: event_count
   rules:

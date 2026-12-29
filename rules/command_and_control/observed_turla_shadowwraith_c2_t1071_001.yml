@@ -1,0 +1,26 @@
+title: Turla ShadowWraith - Lookup Of The Embedded C2 Host
+id: 1da712bd-1b4c-583b-abf5-bc87fed24a31
+status: experimental
+description: A DNS lookup of the command server found in an extracted ShadowWraith configuration. Microsoft
+  attributes the backdoor to Storm-2453, a likely sub-cluster of Secret Blizzard. The host serves a script
+  inside a WordPress plugin folder, so it is probably a compromised site.
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection:
+    QueryName: ai104xrppc.smartrelease.jp
+  condition: selection
+falsepositives:
+- Legitimate visits to the compromised site before its owner cleans it.
+level: high
+tags:
+- attack.command-and-control
+- attack.t1071.001
+- wrg.observed
+- wrg.observed.actor.turla
+- wrg.severity.high

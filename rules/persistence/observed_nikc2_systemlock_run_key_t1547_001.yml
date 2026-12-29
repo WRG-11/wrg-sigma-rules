@@ -1,0 +1,26 @@
+title: Run Key SystemLock Added
+id: f3175c75-8036-51ed-ab91-9fff8140287d
+status: experimental
+description: 'The NIK C2 implant registers a fake lock screen under a Run value named SystemLock.'
+references:
+- https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\reg.exe'
+    CommandLine|contains|all:
+    - 'CurrentVersion\Run'
+    - 'SystemLock'
+  condition: selection
+falsepositives:
+- 'A kiosk product that names its autostart value this way.'
+level: high
+tags:
+- attack.persistence
+- attack.t1547.001
+- wrg.observed
+- wrg.severity.high

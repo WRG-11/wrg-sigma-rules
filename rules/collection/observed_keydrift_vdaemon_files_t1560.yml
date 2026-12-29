@@ -1,0 +1,26 @@
+# Not verified against the log source documentation: TargetFilename
+title: KeyDrift Files Beside The SD-WAN vdaemon
+id: 88d74798-44a3-5c2b-bd2e-2ddba61cf202
+status: experimental
+description: 'The LittleFilch component of KeyDrift keeps its configuration and collected keys in /var/tmp.'
+references:
+- https://blog.talosintelligence.com/uat-11473-keydrift/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection:
+    TargetFilename:
+    - '/var/tmp/vdaemon.bin'
+    - '/var/tmp/vdaemon.conf'
+  condition: selection
+falsepositives:
+- 'None known.'
+level: high
+tags:
+- attack.collection
+- attack.t1074.001
+- wrg.observed
+- wrg.severity.high

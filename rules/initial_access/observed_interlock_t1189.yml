@@ -1,0 +1,39 @@
+title: Payload download by a browser with an outdated plugin -- T1189
+id: 44b6e8fa-bc49-59bd-aa51-8ec53c31cfaa
+status: test
+description: Generic detection for MITRE technique T1189, a proxy request with an old Java, Flash or Silverlight User-Agent that fetches a script or program. The cited report describes fake verification pages that make the visitor run a PowerShell command. This rule does not detect that, so it names no actor.
+references:
+- https://attack.mitre.org/techniques/T1189/
+- https://www.bleepingcomputer.com/news/security/interlock-ransomware-gang-pushes-fake-it-tools-in-clickfix-attacks/
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-08-19'
+modified: '2026-12-26'
+logsource:
+  category: proxy
+  definition: 'Squid''s own log format has no user agent. Log c-useragent, for example with the combined format, or the rule stays quiet. A proxy sees the user agent and path of an HTTPS request only when it decrypts the traffic.'
+detection:
+  selection_legacy_plugin_ua:
+    c-useragent|contains:
+    - Java/1.
+    - Java/6
+    - Java/7
+    - Shockwave Flash
+    - Silverlight
+  selection_payload_fetch:
+    cs-uri-stem|endswith:
+    - .exe
+    - .jar
+    - .hta
+    - .js
+    - .vbs
+  condition: selection_legacy_plugin_ua and selection_payload_fetch
+falsepositives:
+- A legacy internal application still running an outdated Java/Flash/Silverlight
+  runtime that legitimately downloads a signed installer or script during a scheduled
+  update
+level: medium
+tags:
+- attack.t1189
+- wrg.severity.medium
+- wrg.observed
+- wrg.tactic.initial_access

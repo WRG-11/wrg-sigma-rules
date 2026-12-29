@@ -44,6 +44,8 @@ Each rule targets its specific trigger, since the five are not interchangeable:
 - **#4 (process-creation logsource):** a vLLM process command line containing `-O` or `PYTHONOPTIMIZE=1` — this flags the PRECONDITION, not a specific exploitation attempt.
 - **#5 (webserver logsource):** a `/v1/completions` request with a `prompt_embeds` field and no accompanying `"prompt":"` field.
 
+Update, 2026-12-28: rule #3 now reads the `regex` value itself, from the JSON request body or from the "Received request" line vLLM writes with `--enable-log-requests`. Rule #2 never matches a plain request log, because the client sends the tensor as base64. It needs a layer of your own that decodes the tensor and logs its indices.
+
 ## Known limitations (per rule)
 
 **#1, #2, #3** all require **application-level payload logging** (which model class loaded, the actual embedding indices, the actual regex parameter) that most infrastructure log sources do not capture by default — deploying these rules without that logging in place means they will never fire, silently.

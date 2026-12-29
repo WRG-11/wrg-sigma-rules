@@ -12,7 +12,7 @@ references:
 - https://www.infostealers.com/article/inside-the-coinbase-cartel-how-infostealer-credentials-fueled-a-100-company-ransomware-spree/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2025-09-01'
-modified: '2026-12-26'
+modified: '2026-12-29'
 logsource:
   category: network_connection
   product: windows
@@ -37,7 +37,7 @@ detection:
 falsepositives:
 - Security researchers or compliance teams intentionally querying sanctioned mixer/exchange
   domains for threat-intel or OFAC-screening purposes
-level: high
+level: medium
 tags:
 - attack.t1657
 - wrg.observed.actor.coinbase_cartel

@@ -1,0 +1,32 @@
+title: 'LeakNet -- Deno Runs a JavaScript Payload From an Inline data: URL'
+id: aa491d09-5ff8-5935-a728-04ae78a5ecff
+status: experimental
+description: 'Detects deno.exe executing JavaScript passed inline as a data: URL. ReliaQuest attributes
+  to LeakNet a loader started as deno.exe -A data:application/javascript with a base64 payload, launched
+  from VBS and PowerShell scripts named Romeo*.ps1 and Juliet*.vbs. The payload never touches disk as
+  a script file.'
+references:
+- https://reliaquest.com/blog/threat-spotlight-casting-a-wider-net-clickfix-deno-and-leaknets-scaling-threat/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-11-06'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_deno:
+    Image|endswith: \deno.exe
+  selection_data_url:
+    CommandLine|contains: data:application/javascript
+  condition: selection_deno and selection_data_url
+falsepositives:
+- 'A developer testing Deno with an inline data: URL module on a workstation where Deno is installed for
+  JavaScript development; check whether deno.exe is an expected install there'
+level: high
+tags:
+- attack.stealth
+- attack.t1620
+- attack.t1027
+- wrg.observed
+- wrg.observed.actor.leaknet
+- wrg.severity.high
+- wrg.tactic.stealth

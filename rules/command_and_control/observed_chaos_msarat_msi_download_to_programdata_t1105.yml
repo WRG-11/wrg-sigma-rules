@@ -1,0 +1,28 @@
+title: curl Downloads An MSI Over Plain HTTP On Port 443 Into ProgramData
+id: 400c84e1-87bf-5da5-b0ce-05bcd245328a
+status: experimental
+description: 'Before running Chaos ransomware the operator fetched the msaRAT installer with curl over plain HTTP on port 443 and saved it in ProgramData.'
+references:
+- https://blog.talosintelligence.com/chaos-msarat-living-off-the-browser-to-build-covert-c2-channel/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\curl.exe'
+    CommandLine|contains|all:
+    - 'http://'
+    - ':443/'
+    - '.msi'
+    - '\programdata\'
+  condition: selection
+falsepositives:
+- 'An in-house deployment script that serves installers over plain HTTP on port 443.'
+level: high
+tags:
+- attack.command-and-control
+- attack.t1105
+- wrg.observed
+- wrg.severity.high

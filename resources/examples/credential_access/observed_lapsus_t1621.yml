@@ -5,7 +5,7 @@ status: experimental
 description: A sign-in whose MFA request failed. One event on its own is not the alert.
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-05-10'
-modified: '2026-12-26'
+modified: '2026-12-28'
 logsource:
   product: azure
   service: signinlogs
@@ -24,12 +24,11 @@ related:
 - id: 7d1af02a-a69f-5a2f-9677-fdcc72718e61
   type: obsolete
 status: experimental
-description: "Repeated failed MFA requests for one account in a short window: the pattern of MFA prompt bombing (T1621), where an attacker holding the password keeps triggering prompts until the user approves one. The earlier version counted permission changes (event 4670) on objects named \"MFA\", which is not what a prompt burst produces. Field values follow the SigmaHQ rule \"Multifactor Authentication Interrupted\". LAPSUS$ is reported to do this, but so are other groups, so a hit does not say who is responsible."
+description: "Repeated failed MFA requests for one account in a short window: the pattern of MFA prompt bombing (T1621), where an attacker holding the password keeps triggering prompts until the user approves one. The earlier version counted permission changes (event 4670) on objects named \"MFA\", which is not what a prompt burst produces. Field values follow the SigmaHQ rule \"Multifactor Authentication Interrupted\". MITRE ATT&CK (G1004) reports this for LAPSUS$ and cites Microsoft, but other groups do it as well, so a hit does not say who is responsible."
 references:
 - https://attack.mitre.org/techniques/T1621/
 - https://attack.mitre.org/groups/G1004/
 - https://www.microsoft.com/en-us/security/blog/2022/03/22/dev-0537-criminal-actor-targeting-organizations-for-data-exfiltration-and-destruction/
-- https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a
 - https://www.theregister.com/2022/03/24/police_lapsus_arrests
 - https://sec.okta.com/articles/2022/03/official-okta-statement-lapsus-claims/
 - https://www.bleepingcomputer.com/news/security/vodafone-portugal-4g-and-5g-services-down-after-cyberattack/
@@ -38,7 +37,7 @@ references:
 - https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/azure/signin_logs/azure_mfa_interrupted.yml
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-05-10'
-modified: '2026-12-26'
+modified: '2026-12-28'
 correlation:
   type: event_count
   rules:

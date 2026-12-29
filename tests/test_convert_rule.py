@@ -41,9 +41,9 @@ def test_convert_splunk_happy_path() -> None:
 
 def test_readme_sample_is_the_rule_and_its_converted_queries() -> None:
     readme = (_PLUGIN_ROOT / "README.md").read_text(encoding="utf-8")
-    opening = readme.split("## Install", 1)[0]
+    opening = readme.split("## The MCP server", 1)[1].split("### Install", 1)[0]
     link = re.search(r"\]\((resources/examples/[^)]+\.yml)\)", opening)
-    assert link, "the README's first screen no longer links the rule it converts"
+    assert link, "the README's server section no longer links the rule it converts"
     rule = (_PLUGIN_ROOT / link[1]).read_text(encoding="utf-8")
     detection, queries = re.findall(r"^```(?:yaml)?\n(.*?)^```", opening, re.S | re.M)
     assert detection in rule

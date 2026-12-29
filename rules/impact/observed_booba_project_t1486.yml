@@ -1,0 +1,29 @@
+title: Booba Project - Ransom Note or .booba Extension Written
+id: 32a95768-7158-57ab-9cf7-7749399990f9
+status: experimental
+description: >-
+  A file named booba.txt or a file with the .booba extension is written. Unit 42 gives both for
+  this group. They appear while files are being encrypted, so this is a late signal.
+references:
+- https://unit42.paloaltonetworks.com/booba-project-extortion/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-25'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_artifact:
+    TargetFilename|endswith:
+    - '.booba'
+    - '\booba.txt'
+  condition: selection_artifact
+falsepositives:
+- >-
+  A user file that happens to be named booba.txt.
+level: high
+tags:
+- attack.t1486
+- attack.impact
+- wrg.observed
+- wrg.observed.actor.booba_project
+- wrg.severity.high

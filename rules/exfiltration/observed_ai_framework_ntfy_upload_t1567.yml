@@ -1,0 +1,28 @@
+# Not verified against the log source documentation: CommandLine, Image
+title: curl Uploads A File To ntfy.sh
+id: c18bd989-5e0a-5a6d-9532-7748aae8f2ac
+status: experimental
+description: 'In the intrusion linked to CyberStrikeAI infrastructure, Linux hosts uploaded files to ntfy.sh with --data-binary.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+- https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith: '/curl'
+    CommandLine|contains|all:
+    - 'ntfy.sh'
+    - '--data-binary @'
+  condition: selection
+falsepositives:
+- 'A script that deliberately publishes a file through ntfy.sh.'
+level: medium
+tags:
+- attack.exfiltration
+- attack.t1567
+- wrg.observed
+- wrg.severity.medium

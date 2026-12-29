@@ -1,0 +1,44 @@
+title: MedusaLocker -- File Renamed With an Extension From Advisory AA22-181A
+id: 640762e9-492e-526c-b2db-13433fefe5a7
+status: experimental
+description: Detects a file written with one of the MedusaLocker encrypted-file extensions listed in joint
+  advisory AA22-181A (FBI, CISA, Treasury, FinCEN). Only the family-specific entries are used (the marlock
+  and matlock series and the distinctive names such as .zoomzoom); generic entries in the advisory's list,
+  such as .lock, .cn and .rs, are left out because unrelated software writes them.
+references:
+- https://ic3.gov/CSA/2022/220630.pdf
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-11-06'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_medusalocker_extension:
+    TargetFilename|endswith:
+    - .marlock01
+    - .marlock02
+    - .marlock08
+    - .marlock11
+    - .marlock13
+    - .marlock25
+    - .marlock6
+    - .matlock20
+    - .zoomzoom
+    - .deadfilesgr
+    - .uslockhh
+    - .lockfilesUS
+    - .faratak
+    - .fileslocked
+    - .lockdata7
+  condition: selection_medusalocker_extension
+falsepositives:
+- A malware analyst or security product storing or restoring MedusaLocker-encrypted samples on an analysis
+  host
+level: high
+tags:
+- attack.impact
+- attack.t1486
+- wrg.observed
+- wrg.observed.actor.medusalocker
+- wrg.severity.high
+- wrg.tactic.impact

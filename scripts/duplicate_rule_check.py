@@ -140,6 +140,39 @@ def _normalized_logic_document(
     return normalized
 
 
+def _plain(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {key: _plain(item) for key, item in value.items()}
+    if isinstance(value, list):
+        items = [_plain(item) for item in value]
+        return sorted(items, key=lambda item: json.dumps(item, sort_keys=True))
+    return value.lower() if isinstance(value, str) else value
+
+
+def _whole_number_thresholds(doc: dict[str, Any]) -> dict[str, Any]:
+    """Write ``gt: 5`` as ``gte: 6`` and ``lt: 5`` as ``lte: 4`` in a correlation."""
+    correlation = doc.get("correlation")
+    condition = correlation.get("condition") if isinstance(correlation, dict) else None
+    if not isinstance(condition, dict):
+        return doc
+    same = dict(condition)
+    for key, equal, step in (("gt", "gte", 1), ("lt", "lte", -1)):
+        if type(same.get(key)) is int and equal not in same:
+            same[equal] = same.pop(key) + step
+    return {**doc, "correlation": {**correlation, "condition": same}}
+
+
+def logic_key(text: str) -> str:
+    """One key for rule files that detect the same thing, over all documents of the file.
+
+    Case, value order and the name of a local base rule make no difference. The log
+    source, every value, and the threshold, time window and grouping of a correlation do.
+    """
+    docs = [_whole_number_thresholds(doc) for doc in yaml.safe_load_all(text) if isinstance(doc, dict)]
+    names = {str(doc["name"]) for doc in docs if "name" in doc}
+    return json.dumps([_plain(_normalized_logic_document(doc, names)) for doc in docs], sort_keys=True)
+
+
 def _sidecar_digest(path: Path) -> str | None:
     """Hash an adjacent sample when present; do not interpret its contents."""
     sample_path = path.with_suffix(".sample.json")

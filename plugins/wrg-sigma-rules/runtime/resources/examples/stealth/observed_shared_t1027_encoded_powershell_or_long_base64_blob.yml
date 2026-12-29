@@ -6,7 +6,7 @@ references:
 - https://attack.mitre.org/techniques/T1027/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2023-09-10'
-modified: '2026-12-26'
+modified: '2026-12-29'
 related:
 - id: c4ec65bc-6e83-589a-932e-8180abb3f7e8
   type: merged
@@ -54,7 +54,7 @@ detection:
 falsepositives:
 - Deployment tools that start PowerShell or cmd.exe with a long base64 argument
 - Commercial installers and licensing wrappers that ship packed or obfuscated payloads
-level: high
+level: medium
 tags:
 - attack.t1027
 - wrg.severity.high

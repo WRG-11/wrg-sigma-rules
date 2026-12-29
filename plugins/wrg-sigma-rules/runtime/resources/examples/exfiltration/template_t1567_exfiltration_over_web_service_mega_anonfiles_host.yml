@@ -8,18 +8,26 @@ references:
 - https://attack.mitre.org/techniques/T1567/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2026-12-28'
 logsource:
   category: network_connection
   product: windows
 detection:
   selection_exfil_host:
-    DestinationHostname|contains:
+    DestinationHostname:
     - mega.nz
     - anonfiles.com
     - transfer.sh
     - send.bitwarden.com
     - file.io
-  condition: selection_exfil_host
+  selection_exfil_subdomain:
+    DestinationHostname|endswith:
+    - .mega.nz
+    - .anonfiles.com
+    - .transfer.sh
+    - .send.bitwarden.com
+    - .file.io
+  condition: selection_exfil_host or selection_exfil_subdomain
 falsepositives:
 - Staff using consumer file-sharing to send large files to external partners where no sanctioned channel exists
 - Users downloading software or media from those same hosts

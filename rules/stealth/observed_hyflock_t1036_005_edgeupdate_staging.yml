@@ -1,0 +1,32 @@
+title: HYFLOCK - Encryptor Staged in a Fake EdgeUpdate Folder
+id: d2c33d5e-841d-586d-a891-5dafe0c318ad
+status: experimental
+description: >-
+  The file eu.exe or eu.cfg is written to C:\ProgramData\EdgeUpdate_<suffix>. Check Point reports
+  that both October 2026 builds of the HYFLOCK encryptor copy themselves there before they
+  register a scheduled task. The real Edge updater is installed under Program Files.
+references:
+- https://checkpoint.cyberint.com/hubfs/HYFLOCK%20-%20From%20Underground%20Recruitment%20to%20Public%20Extortion.pdf
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-25'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_folder:
+    TargetFilename|contains: '\ProgramData\EdgeUpdate_'
+  selection_file:
+    TargetFilename|endswith:
+    - '\eu.exe'
+    - '\eu.cfg'
+  condition: selection_folder and selection_file
+falsepositives:
+- >-
+  None is named in the source.
+level: high
+tags:
+- attack.t1036.005
+- attack.stealth
+- wrg.observed
+- wrg.observed.actor.hyflock
+- wrg.severity.high

@@ -1,0 +1,24 @@
+title: WinRAR Extracts An lpk.dll
+id: 5b1dd880-24fd-52cc-8c6d-b0ce21de0a13
+status: experimental
+description: 'An archive sent in a chat unpacked a malicious lpk.dll. A DLL of that name next to a program is loaded in place of the Windows one.'
+references:
+- https://unit42.paloaltonetworks.com/communication-channel-identity-risks/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\WinRAR.exe'
+    TargetFilename|endswith: '\lpk.dll'
+  condition: selection
+falsepositives:
+- 'Unpacking a Windows component backup that contains lpk.dll.'
+level: medium
+tags:
+- attack.persistence
+- attack.t1574
+- wrg.observed
+- wrg.severity.medium

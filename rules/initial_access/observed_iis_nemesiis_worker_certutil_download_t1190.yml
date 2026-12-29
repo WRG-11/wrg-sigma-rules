@@ -1,0 +1,36 @@
+title: IIS Worker Leads To A certutil Download
+id: 771030a2-70ce-53a6-aa9c-8071fc886734
+status: experimental
+description: 'After exploiting NemesIIS (CVE-2026-142748) attackers ran certutil from the IIS worker process to fetch or decode the next stage.'
+references:
+- https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/
+- https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
+- https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith:
+    - '\w3wp.exe'
+    - '\cmd.exe'
+  selection_tool:
+    Image|endswith: '\certutil.exe'
+    CommandLine|contains:
+    - '-urlcache'
+    - '-decode'
+  selection_stage:
+    CommandLine|contains:
+    - 'http'
+    - '\Windows\Temp\'
+  condition: all of selection_*
+falsepositives:
+- 'An administrator script started from a command prompt that fetches a certificate.'
+level: high
+tags:
+- attack.initial-access
+- attack.t1190
+- wrg.observed
+- wrg.severity.high

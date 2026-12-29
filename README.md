@@ -3,31 +3,56 @@
 [![tests](https://github.com/WRG-11/wrg-sigma-rules/actions/workflows/tests.yml/badge.svg)](https://github.com/WRG-11/wrg-sigma-rules/actions/workflows/tests.yml)
 [![release](https://img.shields.io/github/v/release/WRG-11/wrg-sigma-rules)](https://github.com/WRG-11/wrg-sigma-rules/releases)
 [![last commit](https://img.shields.io/github/last-commit/WRG-11/wrg-sigma-rules)](https://github.com/WRG-11/wrg-sigma-rules/commits/main)
-[![sigma rules](https://img.shields.io/badge/sigma__rules-415-1f6feb)](resources/examples/INDEX.json)
+[![sigma rules](https://img.shields.io/badge/sigma__rules-421-1f6feb)](resources/examples/INDEX.json)
 [![license](https://img.shields.io/github/license/WRG-11/wrg-sigma-rules)](LICENSE)
 [![python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](requirements.txt)
 
-Sigma detection-rule authoring, validation and multi-backend conversion,
-delivered as a Model Context Protocol (MCP) server with a published rule corpus.
-It runs under Claude Code, Codex, Cursor and any MCP-capable client.
+<!-- METRIC:sigma_rule_count -->421<!-- /METRIC:sigma_rule_count --> Sigma rules for ransomware and threat-actor
+activity and for vulnerabilities in AI/LLM applications and MCP servers,
+plus an MCP server that drafts, checks and converts Sigma rules.
 
-For detection engineers who write or adapt Sigma rules and want to check and convert them
-from an MCP client.
+For detection engineers and incident responders. Rules are starting points to tune; none
+is marked stable yet.
+
+- To look up a product or CVE, open [`docs/rules-by-product.md`](docs/rules-by-product.md), for
+  example Open WebUI, Flowise, vLLM or Ollama.
+- To take the files, copy [`rules/`](rules/). It holds 397 files: the 421 in
+  [`resources/examples/`](resources/examples/) minus 24 templates that repeat the detection of an
+  `observed_*` rule. There are <!-- METRIC:tactic_category_count -->16<!-- /METRIC:tactic_category_count --> directories, mostly one per ATT&CK tactic.
+- To see what you must log, read [Which log each rule needs](#which-log-each-rule-needs).
+
+[Zircolite's rule packages](https://github.com/wagga40/Zircolite-Rules-v2) already include the
+Windows rules from this repository.
+
+## Try the rules on Windows event logs
+
+With [Hayabusa](https://github.com/Yamato-Security/hayabusa/releases) unpacked, run this in its folder:
+
+```bash
+git clone https://github.com/WRG-11/wrg-sigma-rules.git
+./hayabusa dfir-timeline -d <folder with .evtx files> -r wrg-sigma-rules/rules -w -A -a -m medium -o results.csv
+```
+
+The program's file name includes its version. We ran 4.6.1 on 129 log files from a clean Windows 7
+machine: 130,028 events, 13 detections.
+
+- `-m medium` also turns off correlation rules that count low events. Drop it to load them and the
+  low rules; the same logs then give 217 detections.
+- Keep `-A -a`. Without them Hayabusa scanned no log file and reported zero detections.
+- Hayabusa does not read a rule's `logsource`, so check the `Channel` column. One of the 13 was a
+  Defender rule that matched a HomeGroup event.
+- Process rules need Sysmon logs here. Their field names do not match Security event 4688.
+- Hayabusa rejects one rule because of a wildcard inside a name.
+
+## The MCP server
+
+It runs under Claude Code, Codex, Cursor and any MCP-capable client.
 
 - `draft_rule` turns a natural-language description into a Sigma YAML scaffold.
 - `validate_rule` checks a rule against pySigma plus a best-practice linter.
 - `convert_rule` compiles a rule to a Splunk, Elastic, OpenSearch or Kibana query.
 
-The corpus holds <!-- METRIC:sigma_rule_count -->415<!-- /METRIC:sigma_rule_count -->
-rules in <!-- METRIC:tactic_category_count -->16<!-- /METRIC:tactic_category_count -->
-categories. It covers ransomware and threat-actor activity as well as vulnerabilities
-disclosed in AI/LLM applications and MCP servers. Rules are starting points to tune; none
-is marked stable yet.
-
-The rules hold 391 different detections: 24 `observed_*` rules use the same logic as a
-`template_*` rule. A hit on one of those does not say which actor is responsible.
-
-One of them looks for a
+This rule looks for a
 [renamed copy of Rclone](resources/examples/stealth/observed_silent_ransom_group_t1036_003_renamed_rclone.yml):
 
 ```yaml
@@ -46,7 +71,7 @@ OriginalFileName="rclone.exe" NOT Image="*\\rclone.exe"
 OriginalFileName:rclone.exe AND (NOT Image:*\\rclone.exe)
 ```
 
-## Install
+### Install
 
 ```bash
 git clone https://github.com/WRG-11/wrg-sigma-rules.git
@@ -61,19 +86,12 @@ take the same server; [`docs/install.md`](docs/install.md) has the steps for eac
 notes on which interpreter runs it. Captured output from the tools is in
 [`DEMO.md`](DEMO.md).
 
-The plugin is installed directly from this repository, which is also its own
-Claude Code and Codex marketplace; it is not yet listed in Anthropic's plugin
-directory.
-
-## Skills
+### Skills
 
 There are three Claude Code skills: `sigma-rule-writer`, `sigma-rule-reviewer` and
-`threat-coverage-gap-analyzer`. The packaged Codex variants retain the same
-evidence boundaries: coverage counts do not establish missing ATT&CK scope,
-conversion does not establish deployed semantics, and `observed_*` public
-contributions require the sourcing bar in `CONTRIBUTING.md`.
+`threat-coverage-gap-analyzer`. The Codex package carries its own variants of them.
 
-## Conversion
+### Conversion
 
 Conversion runs on pySigma 2.x and targets Splunk SPL, Elastic and Kibana Lucene,
 Elastic ES|QL and EQL, OpenSearch Lucene and PPL, plus a `wazuh` target that
@@ -92,30 +110,6 @@ or unordered `temporal` correlations. Each correlation result carries
 fixed window, unenforced order); see
 [Demo 5](DEMO.md#demo-5----correlation-rules-and-where-they-cannot-go).
 
-## Quick example
-
-Validate and convert a corpus rule end to end, from the repo root:
-
-```bash
-pip install -r requirements.txt
-```
-
-```python
-import sys, json
-sys.path.insert(0, '.')
-from tools.validate_rule.validate_rule import validate_rule_body
-from tools.convert_rule.convert_rule import convert_rule_body
-
-rule = open('resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml', encoding='utf-8').read()
-
-print(json.dumps(validate_rule_body(rule), indent=2))
-print(json.dumps(convert_rule_body(rule, target='splunk'), indent=2))
-print(json.dumps(convert_rule_body(rule, target='elasticsearch'), indent=2))
-```
-
-Full captured output (validate JSON, Splunk SPL, Elasticsearch Lucene) is in
-[`DEMO.md`](DEMO.md).
-
 ## The corpus
 
 Every rule lives under `resources/examples/<tactic>/`: one directory per MITRE ATT&CK
@@ -127,6 +121,9 @@ is one of two kinds:
   report, or a published vulnerability advisory. A rule based on an advisory does
   not mean the flaw was seen exploited; its description says which one it is.
   `CONTRIBUTING.md` sets the bar these must clear.
+
+The rules hold 397 different detections: 24 `observed_*` rules use the same logic as a
+`template_*` rule. A hit on one of those does not say which actor is responsible.
 
 [`resources/examples/INDEX.json`](resources/examples/INDEX.json) enumerates every
 rule, and the `wrg-sigma://coverage/mitre-attack-matrix` resource computes the
@@ -142,7 +139,7 @@ This corpus uses Sigma's `status:` field literally rather than aspirationally:
 | `status:` | Count | Meaning here |
 |---|---|---|
 | `test` | <!-- METRIC:status_test_count -->38<!-- /METRIC:status_test_count --> | Mostly `observed_*` rules; CI requires a sidecar sample for every one, with no exceptions. A new one also needs a matching sample from a recorded log or from its source; for the older ones that origin is [not known yet](resources/examples/ORIGIN_UNKNOWN_BASELINE.json) |
-| `experimental` | <!-- METRIC:status_experimental_count -->377<!-- /METRIC:status_experimental_count --> | Both `template_*` and `observed_*` rules; new ones need a sidecar sample, older ones may sit in a tracked exception baseline |
+| `experimental` | <!-- METRIC:status_experimental_count -->383<!-- /METRIC:status_experimental_count --> | Both `template_*` and `observed_*` rules; new ones need a sidecar sample, older ones may sit in a tracked exception baseline |
 | `stable` | <!-- METRIC:status_stable_count -->0<!-- /METRIC:status_stable_count --> | Unused, deliberately |
 
 `stable` in the Sigma specification means a rule runs in production and is well
@@ -158,22 +155,22 @@ documentation read on 2026-12-24. None of it was tried on a machine, and it does
 say whether a log reaches your SIEM.
 
 <!-- LOGSOURCES -->
-A stock installation writes the log for 119 of the 415 rules. 28 of those read a field the default format leaves out, so 91 rules can match without a change. 252 need a setting or an agent, and 44 read records that have no standard log.
+A stock installation writes the log for 124 of the 421 rules. 29 of those read a field the default format leaves out, so 95 rules can match without a change. 253 need a setting or an agent, and 44 read records that have no standard log.
 
 | Log | Rules | Written by default | What to turn on |
 |---|---|---|---|
-| Web server access log | 55 | yes | Nothing for 34 rules. The other 21 read a request body, a header or a request size that the `combined` format leaves out ([nginx](https://nginx.org/en/docs/http/ngx_http_log_module.html)) |
+| Web server access log | 59 | yes | Nothing for 37 rules. The other 22 read a request body, a header or a request size that the `combined` format leaves out ([nginx](https://nginx.org/en/docs/http/ngx_http_log_module.html)) |
 | Proxy log | 15 | yes | Nothing for 8 rules. The other 7 read a user agent, a referrer, a body or a response header that Squid's own format leaves out ([Squid](http://www.squid-cache.org/Doc/config/logformat/)) |
 | Windows Security log | 18 | yes | Nothing ([Microsoft](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/audit-policy-recommendations)) |
 | Windows System and Defender logs | 2 | yes | Nothing ([Microsoft](https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus)) |
 | Entra ID sign-in and audit logs | 18 | yes | Nothing. The free edition keeps 7 days ([Microsoft](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention)) |
 | Microsoft 365, Azure activity and AWS CloudTrail | 7 | yes | Nothing. Small-business Microsoft 365 plans may have auditing off ([Microsoft 365](https://learn.microsoft.com/en-us/purview/audit-log-enable-disable), [Azure](https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log), [AWS](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)) |
 | Cloudflare security events | 1 | yes | Nothing. The free plan keeps a sample ([Cloudflare](https://developers.cloudflare.com/waf/analytics/security-events/)) |
-| The application's own log | 3 | yes | Nothing, according to the note in each rule |
+| The application's own log | 4 | yes | Nothing, according to the note in each rule |
 | Windows process creation | 92 | no | Process creation auditing (event 4688) with the command line. 4 of these rules read a field that only Sysmon or an EDR records ([Microsoft](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/command-line-process-auditing)) |
 | Windows file, registry, network, DNS, driver, library and process-access events | 81 | no | Sysmon with a configuration that records these events. Network and library events are off by default ([Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)) |
 | Windows share access and Kerberos ticket events | 2 | no | The audit subcategories for events 5140 and 4769 ([Microsoft](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/audit-policy-recommendations)) |
-| Linux process, file, network and DNS events | 36 | no | Audit rules, or an agent that records these events ([audit.rules](https://man7.org/linux/man-pages/man7/audit.rules.7.html)) |
+| Linux process, file, network and DNS events | 37 | no | Audit rules, or an agent that records these events ([audit.rules](https://man7.org/linux/man-pages/man7/audit.rules.7.html)) |
 | macOS process events | 3 | no | An agent that records process starts. We found no vendor page for the default |
 | Endpoint events on any platform, and file reads | 10 | no | Sysmon, audit rules or an EDR, by platform. File reads need an EDR or file auditing |
 | Open WebUI audit log | 11 | no | `AUDIT_LOG_LEVEL`, which is `NONE` by default. Chat paths may also need to be included ([Open WebUI](https://docs.openwebui.com/reference/env-configuration)) |
@@ -196,7 +193,7 @@ fails when a count changes.
 
 ## Quality and testing
 
-- <!-- METRIC:test_module_count -->53<!-- /METRIC:test_module_count --> Python test
+- <!-- METRIC:test_module_count -->56<!-- /METRIC:test_module_count --> Python test
   modules cover rule validation and tool-integration smoke tests.
 - pySigma 2.x compatibility is verified against the Splunk, Elasticsearch and
   OpenSearch backend packages.
@@ -233,16 +230,12 @@ matches, unsafe regex, unroutable logsource blocks, draft scaffolding and
 deprecated aggregation-pipe syntax.
 
 Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before submitting an `observed_*` rule.
-It sets the sourcing bar (attribution, platform and manifestation, each matched
-against the cited source) and documents the three upstream rejections that
-produced it.
+It says how a rule has to match its cited source.
 
 ## Scope
 
-WRG Sigma Rules is a local, deterministic detection-engineering workbench. It
-helps an MCP-capable client draft, validate and convert Sigma rules; it does
-not deploy detections, collect telemetry, operate a hosted service, or claim
-that a generated rule is production-ready.
+The MCP server runs locally. It does not deploy detections, collect telemetry or
+claim that a generated rule is production-ready.
 
 Out of scope:
 

@@ -1,0 +1,28 @@
+title: Payload -- RECOVER_payload.txt Ransom Note Written
+id: 05b2d091-01b4-4d38-9fd8-70d49898bf4a
+status: experimental
+description: Detects creation of a file named RECOVER_payload.txt, the ransom note the Payload ransomware
+  encryptor writes into the directories it encrypts. The Derp.ca reverse engineering report lists the name
+  as the note of the Windows build, next to the .payload extension for encrypted files.
+references:
+- https://www.derp.ca/research/payload-ransomware-babuk-derivative/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-09'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_note:
+    TargetFilename|endswith: \RECOVER_payload.txt
+  condition: selection_note
+falsepositives:
+- A user or backup tool that saves its own file under this exact name is unlikely; a copy of the note
+  restored from an incident archive or a malware analysis share would match and should be ignored there
+level: high
+tags:
+- attack.impact
+- attack.t1486
+- wrg.observed
+- wrg.observed.actor.payload
+- wrg.severity.high
+- wrg.tactic.impact

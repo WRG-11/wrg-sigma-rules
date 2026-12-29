@@ -13,6 +13,56 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added: rules for AI applications that are being exploited
+
+- Six rules for flaws in Kestra, Langflow, LiteLLM and marimo that are on CISA's list of
+  exploited vulnerabilities. Five read a web server or PostgreSQL log and name the CVE:
+  CVE-2025-3248, CVE-2026-0770, CVE-2026-9198, CVE-2026-33017, CVE-2026-39987, CVE-2026-42208 and
+  CVE-2026-49869. The sixth looks for a Langflow, LiteLLM or n8n server that runs `id`, `whoami`,
+  `curl` or `wget`, or reads `/etc/passwd`. It shows what follows a break-in and names no CVE.
+- The samples were written by hand from the advisories, the code and the published attack reports.
+  No rule was tried against a live attack, and the false-positive rate on real logs is not measured.
+- Three of the web rules look for a client that is not a browser, so an attacker who sends a browser
+  name gets past them. Each rule says so.
+
+### Added: a page from product name to rule
+
+- `docs/rules-by-product.md` lists the rules about a named product with their CVE numbers.
+  `scripts/product_table.py` writes it from the index, and a test fails when it is out of date or
+  when a rule with a CVE has no product.
+- The README opens with the rules and with a way to run them in Hayabusa; the MCP server follows.
+
+### Added: the rules in a directory called `rules/`
+
+- `rules/` holds a generated copy of 397 of the 421 rule files in `resources/examples/`, in the
+  same tactic directories and without the samples. The other 24 are templates that repeat the
+  detection of an `observed_*` rule and would report one event twice. At least one rule
+  collector skips any path that has `examples` in it. No file under `resources/examples/` moved or changed.
+- `scripts/sync_codex_runtime.py` writes both generated copies and `--check` compares both. It
+  stops without writing when a rule was put into `rules/` by hand.
+
+### Fixed: host lists that matched other sites
+
+- Six rules looked for a host name anywhere in the field, so `x.com` also matched `netflix.com`
+  and `file.io` also matched `profile.io`. They now match the listed host and its subdomains:
+  the T1567 file-sharing burst rule and template, and the T1585.001 and T1684.001 rules and
+  templates. A log that writes the port into the host field (`x.com:443`) no longer matches.
+- The T1078 logon rule was titled "Outside Service and Admin Accounts" but never left those
+  accounts out. The title now says what the rule does. Its detection and id are unchanged.
+
+### Fixed: a vLLM rule that searched for text vLLM does not write
+
+- The vLLM `structured_outputs.regex` rule (CVE-2026-55574) searched for that dotted name, which
+  is not in a request body or a vLLM log line. It now reads the regex value from the JSON body
+  and from the "Received request" line that vLLM writes with `--enable-log-requests`. It also
+  matches open ranges such as `(a+){2,}`. A nested quantifier elsewhere in the request no longer
+  counts.
+- Two rules now say that no log of the product can fire them: the Open WebUI model metadata rule
+  (CVE-2026-54012) and the vLLM sparse tensor rule (CVE-2026-56340). Both need a layer of your
+  own that writes the missing text. Their detection is unchanged.
+- The LAPSUS$ T1621 and T1199 rules no longer cite CISA AA24-038A. That advisory is about Volt
+  Typhoon. The T1621 description now names MITRE ATT&CK G1004 as its source.
+
 ### Added: where a sample event comes from
 
 - Entries in a `.sample.json` file can say `origin`: `capture` for a recorded log,
@@ -36,7 +86,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added: reviewed rules and actor attributions
 
-Corpus 294 → 415 rules since 2.1.0, the batches below included.
+Corpus 294 → 421 rules since 2.1.0, the batches below included.
 
 - 28 rules from incident reports and seven Entra audit templates, each with a
   matching and a non-matching sample event. None has been run against production
@@ -277,6 +327,13 @@ cited report describes; their descriptions say so.
 
 ### Changed: severity levels
 
+- Nine pairs of rules had one detection and two levels. In eight of them the `observed_*` rule moved
+  to the `medium` of its template: T1027, T1059.001, T1071, T1110, T1486, T1566.001, T1588 and T1657.
+  T1071 was `critical`, the others `high`, so alerts limited to those levels no longer include them.
+  The T1190 webshell template moved from `medium` to the `high` of its observed rule.
+  A test now compares the levels of rules with the same detection.
+- The encoded-payload pattern now recommends `medium` and says when `high` fits. It recommended
+  `high`, while the four rules it lists are `medium`.
 - `level` now says what a match proves, not how severe the flaw is. 40
   rules that also match ordinary or administrative activity moved to `low` or
   `medium`, five Entra ID audit rules among them. 26 were `high` or `critical`,
@@ -552,6 +609,10 @@ before upgrading.
 - The macOS test legs run weekly and on manual dispatch, no longer on every push
   and pull request. GitHub often had no free macOS runner, and the legs were
   cancelled before running a test.
+
+### Removed: the Sponsor button
+
+- `.github/FUNDING.yml` is gone. Its only link went to a newsletter page that is closed.
 
 ## [2.1.0] - 2026-09-30
 

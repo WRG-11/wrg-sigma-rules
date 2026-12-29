@@ -1,0 +1,25 @@
+# Not verified against the log source documentation: CommandLine, Image
+title: macOS curl Fetches A Hex Identifier Under /curl/
+id: 5b013a5c-837c-529b-8c82-947f580ca032
+status: experimental
+description: 'The macOS ClickFix chain that ends in Atomic Stealer pulls its script from a /curl/<hex id> path after the victim pastes a command into Terminal.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith: '/curl'
+    CommandLine|re: '/curl/[0-9a-f]{8,}'
+  condition: selection
+falsepositives:
+- 'A service that really publishes downloads under /curl/ with a hexadecimal name.'
+level: medium
+tags:
+- attack.execution
+- attack.t1059
+- wrg.observed
+- wrg.severity.medium

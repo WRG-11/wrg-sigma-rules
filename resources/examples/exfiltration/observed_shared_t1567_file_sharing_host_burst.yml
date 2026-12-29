@@ -7,7 +7,7 @@ description: Base event match for the shared rule 'Repeated Connections to One F
   the actor list.
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2025-03-14'
-modified: '2026-12-26'
+modified: '2026-12-28'
 related:
 - id: 02450934-9742-5d77-a854-5332f29a4deb
   type: merged
@@ -42,13 +42,20 @@ logsource:
   product: windows
 detection:
   selection_exfil_host:
-    DestinationHostname|contains:
+    DestinationHostname:
     - mega.nz
     - anonfiles.com
     - transfer.sh
     - send.bitwarden.com
     - file.io
-  condition: selection_exfil_host
+  selection_exfil_subdomain:
+    DestinationHostname|endswith:
+    - .mega.nz
+    - .anonfiles.com
+    - .transfer.sh
+    - .send.bitwarden.com
+    - .file.io
+  condition: selection_exfil_host or selection_exfil_subdomain
 level: informational
 tags:
 - attack.t1567
@@ -77,7 +84,7 @@ references:
 - https://www.halcyon.ai/threat-group/pear
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2025-03-14'
-modified: '2026-12-26'
+modified: '2026-12-28'
 related:
 - id: 5e861a00-a41d-57c7-a5f4-d7a44faf9f0e
   type: merged

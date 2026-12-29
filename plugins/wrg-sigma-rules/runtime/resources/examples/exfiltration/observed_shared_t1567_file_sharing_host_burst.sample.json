@@ -122,5 +122,41 @@
         "DestinationHostname": "file.io"
       }
     ]
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "events": [
+      {
+        "DestinationHostname": "profile.io"
+      },
+      {
+        "DestinationHostname": "profile.io"
+      },
+      {
+        "DestinationHostname": "profile.io"
+      },
+      {
+        "DestinationHostname": "profile.io"
+      }
+    ]
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "events": [
+      {
+        "DestinationHostname": "cdn.profile.io"
+      },
+      {
+        "DestinationHostname": "cdn.profile.io"
+      },
+      {
+        "DestinationHostname": "cdn.profile.io"
+      },
+      {
+        "DestinationHostname": "cdn.profile.io"
+      }
+    ]
   }
 ]

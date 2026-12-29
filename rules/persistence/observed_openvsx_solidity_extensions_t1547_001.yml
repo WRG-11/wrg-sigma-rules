@@ -1,0 +1,28 @@
+# Not verified against the log source documentation: Details, TargetObject
+title: Fake Solidity Extension - Run Key For A Script Under Users Public
+id: b1317d1f-9c94-5767-86b1-d62951943e35
+status: experimental
+description: A Run key that starts a script kept in the Users Public solidity folder. Unit 42 reports
+  that typosquatted Solidity extensions on Open VSX drop compiler.js to that folder as solidity-compiler.js
+  and register it to run through cscript.exe at every logon.
+references:
+- https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_key:
+    TargetObject|contains: \CurrentVersion\Run\
+  selection_value:
+    Details|contains: \Users\Public\solidity\
+  condition: selection_key and selection_value
+falsepositives:
+- A development tool that keeps its own autostart script in that exact folder.
+level: high
+tags:
+- attack.persistence
+- attack.t1547.001
+- wrg.observed
+- wrg.severity.high

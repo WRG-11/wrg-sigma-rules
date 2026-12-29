@@ -1,0 +1,39 @@
+title: RDP Logon (Logon Type 10)
+id: 7e953a9f-ccd1-54a2-b4d6-91881245bb12
+status: test
+description: 'Generic detection for T1021.001, observed for one actor: akira. The logic is a generic
+  pattern, not the documented tradecraft of this actor, so a hit does not say who is responsible.
+  Merged on 2026-09-30 from 2 single-actor rules with identical logic (their ids are listed under
+  related).'
+references:
+- https://attack.mitre.org/techniques/T1021/001/
+- https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-109a
+- https://blog.talosintelligence.com/akira-ransomware-continues-to-evolve/
+- https://www.ic3.gov/CSA/2024/240418.pdf
+- https://www.bleepingcomputer.com/news/security/cisco-warns-of-vpn-zero-day-exploited-by-ransomware-gangs/
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-06-03'
+modified: '2026-12-25'
+related:
+- id: e47013b3-6368-52ef-8176-959ca9f0808e
+  type: merged
+- id: a4a2805c-f310-5361-919e-52c71da2fe57
+  type: merged
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_rdp:
+    EventID: 4624
+    LogonType: 10
+  condition: selection_rdp
+falsepositives:
+- Authorized IT-admin interactive RDP sessions for routine maintenance
+- Authorized IT-admin or helpdesk interactive RDP sessions for routine remote support
+level: low
+tags:
+- attack.t1021.001
+- wrg.observed
+- wrg.observed.actor.akira
+- wrg.severity.medium
+- wrg.tactic.lateral_movement

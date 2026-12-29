@@ -1,0 +1,32 @@
+title: Site Collection Administrator Added in SharePoint or OneDrive -- T1098.003
+id: 2967f3da-dd4c-539a-8f7c-e16006aef50d
+status: experimental
+description: |
+  Detects a new site collection administrator. In an extortion case that Unit 42 described,
+  the attackers gave a second account this role over another user's OneDrive and SharePoint
+  content. The report does not print the audit event; the operation name comes from
+  Microsoft's list. Check whether the site is a personal OneDrive and who made the change.
+  Not measured on clean logs, and no recorded event of this action was available.
+references:
+- https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/
+- https://learn.microsoft.com/en-us/purview/audit-log-activities
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-26'
+logsource:
+  product: m365
+  service: audit
+detection:
+  selection:
+    Operation: SiteCollectionAdminAdded
+  condition: selection
+falsepositives:
+- Administrators taking over the OneDrive of someone who left.
+- New sites and routine changes of site owners.
+level: medium
+tags:
+- attack.privilege-escalation
+- attack.persistence
+- attack.t1098.003
+- wrg.observed
+- wrg.severity.medium
+- wrg.tactic.privilege_escalation

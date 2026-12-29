@@ -1,0 +1,64 @@
+title: Network or RDP Logon With Most Computer Accounts Left Out
+id: b9b55a5e-e741-5685-bd8e-bdd6f28611f4
+status: test
+description: 'Shared detection for 2 actors with an observed T1078 incident: lapsus, ransomhouse.
+  The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not
+  say which actor, if any, is responsible. Merged on 2026-09-30 from 2 single-actor rules with identical
+  logic (LAPSUS$ added 2026-12-22) (their ids are listed under related). A logon with a stolen computer
+  account is missed.'
+references:
+- https://attack.mitre.org/techniques/T1078/
+- https://unit42.paloaltonetworks.com/ransomhouse-encryption-upgrade/
+- https://www.fortiguard.com/threat-actor/6250/ransomhouse-ransomware
+- https://attack.mitre.org/groups/G1004/
+- https://www.bleepingcomputer.com/news/security/vodafone-portugal-4g-and-5g-services-down-after-cyberattack/
+- https://securityboulevard.com/2022/03/all-about-lapsus-what-we-know-about-the-extortionist-group/
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-08-19'
+modified: '2026-12-28'
+related:
+- id: abe6b6cc-8877-549d-88cc-9f055175b318
+  type: merged
+- id: c1081084-e2c8-5867-8a32-201d4af9afec
+  type: merged
+- id: b6d23664-a6e7-583a-b2fc-f54bd7ef04e6
+  type: merged
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_logon:
+    EventID:
+    - 4624
+    - 4625
+    LogonType:
+    - 3
+    - 10
+  # Computers log on to each other all the time. A computer logon without a
+  # source address stays in, because it cannot be told from a service account.
+  filter_computer_account:
+    TargetUserName|endswith: $
+  no_source_address:
+    IpAddress: '-'
+  # Windows logs this on its own host at start-up.
+  filter_local_anonymous:
+    TargetUserName: ANONYMOUS LOGON
+    IpAddress: '-'
+  condition: selection_logon and not (filter_computer_account and not no_source_address) and not filter_local_anonymous
+falsepositives:
+- Service accounts that sign in over the network on a schedule; tune by source address
+  or an exact account list, not by a name prefix
+- Authorized administrators opening RDP sessions (LogonType 10) for maintenance; tune
+  by known jump hosts or source addresses, not by account name
+- 'an internal tuning cycle: aggregation (count() by TargetUserName > 3 in 15m) dropped --
+  pySigma parses the pipe form but every real backend rejects it at conversion time (see T1567.001''s
+  documented fix for the same class). Single-event precision narrow until a correlation-rule
+  pairing is authored.'
+level: low
+tags:
+- attack.t1078
+- wrg.observed
+- wrg.observed.actor.lapsus
+- wrg.observed.actor.ransomhouse
+- wrg.severity.medium
+- wrg.tactic.initial_access

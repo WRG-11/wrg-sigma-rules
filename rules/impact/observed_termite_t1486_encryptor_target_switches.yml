@@ -1,0 +1,31 @@
+title: Termite -- Encryptor Target Switches --onefile and --shares
+id: 25556ae8-d9d8-459c-8897-4b713f3d5d6f
+status: experimental
+description: Detects a command line carrying one of the encryptor switches Splunk Threat Research documents
+  for Termite ransomware. The switch --onefile=<path> encrypts one named file and --shares=<path> encrypts
+  one named network share. Operators pass them to scope encryption to a chosen target.
+references:
+- https://www.splunk.com/en_us/blog/security/termite-ransomware-analysis
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-09'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_switches:
+    CommandLine|contains:
+    - --onefile=
+    - --shares=
+  condition: selection_switches
+falsepositives:
+- A command line tool or script that happens to use the same long option with an equals sign (a packaging
+  or file sharing utility) would match; check the image path and hash against the Termite sample listed
+  in the report before acting
+level: medium
+tags:
+- attack.impact
+- attack.t1486
+- wrg.observed
+- wrg.observed.actor.termite
+- wrg.severity.medium
+- wrg.tactic.impact

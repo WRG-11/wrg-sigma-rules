@@ -1,0 +1,34 @@
+# Not verified against the log source documentation: Message
+title: LiteLLM Key Lookup With Added SQL In The PostgreSQL Log
+id: e83b0d6f-2a95-4b71-8c4e-1f6d7a90c5b4
+status: experimental
+description: |
+  CVE-2026-42208. LiteLLM 1.81.16 to 1.83.6 pasted the API key of a request into its key lookup query.
+  The web log does not keep the key, but PostgreSQL by default writes a statement that fails. Sysdig
+  saw the attacker guess the column count with UNION queries; a wrong guess fails and is written with
+  the added SQL behind the key.
+  Known gap: a query that succeeds is written only when statement logging is on.
+references:
+- https://github.com/BerriAI/litellm/security/advisories/GHSA-r75f-5x8p-qvmc
+- https://www.sysdig.com/blog/cve-2026-42208-targeted-sql-injection-against-litellms-authentication-path-discovered-36-hours-following-vulnerability-disclosure
+- https://www.postgresql.org/docs/current/runtime-config-logging.html
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-29'
+logsource:
+  category: 'application'
+  product: 'postgresql'
+  definition: 'PostgreSQL server log with log_min_error_statement at its default, error. The statement spans several lines; the collector must keep it in one record.'
+detection:
+  selection:
+    Message|contains: 'LiteLLM_VerificationToken'
+    Message|re|i: 'v\.token = ''[^'']*''\s*(;|--|\|\||(union|or|and)[^a-z0-9_])'
+  condition: selection
+falsepositives:
+- 'None known: LiteLLM ends this query at the key. A security test of your own leaves the same trace.'
+level: high
+tags:
+- attack.initial-access
+- attack.t1190
+- cve.2026-42208
+- wrg.observed
+- wrg.severity.high

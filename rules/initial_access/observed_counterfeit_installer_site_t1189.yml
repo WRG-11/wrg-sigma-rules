@@ -1,0 +1,27 @@
+title: Counterfeit Installer Download Site
+id: 9f72f6a2-782a-5e3a-8260-3245a02b8103
+status: experimental
+description: 'A fake download site of the counterfeit installer campaign.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/09/01/counterfeit-installers-system-compromise-tracking-deceptive-software-download-campaign/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - 'baidu-pan.com.cn'
+  selection_sub:
+    QueryName|endswith:
+    - '.baidu-pan.com.cn'
+  condition: 1 of selection_*
+falsepositives:
+- 'Analysis tools resolving the indicators.'
+level: high
+tags:
+- attack.initial-access
+- attack.t1189
+- wrg.observed
+- wrg.severity.high

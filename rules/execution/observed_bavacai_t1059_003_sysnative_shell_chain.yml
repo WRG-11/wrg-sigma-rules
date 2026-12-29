@@ -1,0 +1,29 @@
+title: BAVACAI - 32-bit Command Shell Starts a 64-bit One Through Sysnative
+id: 88c734fa-5538-5407-8e70-d55853d11c2a
+status: experimental
+description: >-
+  The 32-bit cmd.exe runs a command through sysnative\cmd.exe. RansomLook reports that the BAVACAI
+  encryptor wraps each of its commands this way, among them shadow copy deletion and service
+  stops.
+references:
+- https://www.ransomlook.io/group/bavacai/analysis/windows
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-25'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_shell:
+    Image|endswith: '\SysWOW64\cmd.exe'
+    CommandLine|contains: '\sysnative\cmd.exe /c'
+  condition: selection_shell
+falsepositives:
+- >-
+  32-bit installers and management agents that need a 64-bit shell. Read the command that follows.
+level: medium
+tags:
+- attack.t1059.003
+- attack.execution
+- wrg.observed
+- wrg.observed.actor.bavacai
+- wrg.severity.medium

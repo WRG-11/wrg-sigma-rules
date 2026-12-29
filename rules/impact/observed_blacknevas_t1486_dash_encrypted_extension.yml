@@ -1,0 +1,29 @@
+title: BlackNevas -- File Renamed With the .-encrypted Extension
+id: 900a0b67-d3c3-58e3-a1d9-83ed134820f6
+status: experimental
+description: 'Detects a file written with the unusual .-encrypted suffix (a dot followed by a hyphen).
+  AhnLab ASEC reports that BlackNevas renames encrypted files to the "random name.random name.-encrypted"
+  format. Generic rules looking for .encrypted miss the hyphen. The signal is lagging: encryption is under
+  way when it fires.'
+references:
+- https://asec.ahnlab.com/en/90080/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-11-06'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_blacknevas_extension:
+    TargetFilename|endswith: .-encrypted
+  condition: selection_blacknevas_extension
+falsepositives:
+- A malware analyst or security product storing or restoring a BlackNevas-encrypted sample on an analysis
+  host
+level: high
+tags:
+- attack.impact
+- attack.t1486
+- wrg.observed
+- wrg.observed.actor.blacknevas
+- wrg.severity.high
+- wrg.tactic.impact

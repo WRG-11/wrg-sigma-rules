@@ -19,6 +19,11 @@ description: |
   (which reaches the same class of bug through chat sharing rather than
   model metadata).
 
+  This rule never fires on Open WebUI's own logs. Open WebUI does not
+  write the ownership result, and its audit log stores the request body as
+  nested JSON, where the text `meta.knowledge` does not appear. Use the
+  rule only behind a layer of your own that writes both strings.
+
   Detection logic flags a model create/update/import request whose
   `meta.knowledge` array references a `file_id` NOT owned by the
   requesting user -- the exact check both downstream authorization paths
@@ -31,11 +36,11 @@ references:
 - https://attack.mitre.org/techniques/T1005/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-28'
 logsource:
   category: application
   product: open_webui
-  definition: Needs records of model metadata writes with a file-ownership check. 'file_owner_match' is not a string upstream Open WebUI writes (code search, 2026-12-22); your access-control layer has to add it.
+  definition: Not visible in a log Open WebUI writes. Needs records of model metadata writes with a file-ownership check. 'file_owner_match' is not a string upstream Open WebUI writes (code search, 2026-12-22); your access-control layer has to add it.
 detection:
   selection_model_metadata_write:
     Message|contains: meta.knowledge

@@ -1,0 +1,35 @@
+title: Latin America Intrusion DuckDNS Names
+id: d4ae34d3-a94a-5a5e-b397-4ad67987394e
+status: experimental
+description: 'DuckDNS names Unit 42 found on the exfiltration server of the Latin American campaigns.'
+references:
+- https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - 'm-doxa-apodo.duckdns.org'
+    - 'm-doxa-geo.duckdns.org'
+    - 'm-doxa-intel.duckdns.org'
+    - 'm-doxa-vacunas.duckdns.org'
+    - 'm-doxa-repuve.duckdns.org'
+  selection_sub:
+    QueryName|endswith:
+    - '.m-doxa-apodo.duckdns.org'
+    - '.m-doxa-geo.duckdns.org'
+    - '.m-doxa-intel.duckdns.org'
+    - '.m-doxa-vacunas.duckdns.org'
+    - '.m-doxa-repuve.duckdns.org'
+  condition: 1 of selection_*
+falsepositives:
+- 'Analysis tools resolving the indicators.'
+level: high
+tags:
+- attack.command-and-control
+- attack.t1071.004
+- wrg.observed
+- wrg.severity.high

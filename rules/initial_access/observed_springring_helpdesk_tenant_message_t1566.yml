@@ -1,0 +1,78 @@
+title: Message From A Spring Ring Help Desk Tenant
+id: d958d32a-d7a7-51f3-98e7-810491b5001a
+status: experimental
+description: 'An external Teams account of one of the onmicrosoft.com tenants that posed as the IT help desk in the Spring Ring voice phishing campaign.'
+references:
+- https://unit42.paloaltonetworks.com/spring-ring-voice-phishing-campaigns/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  product: m365
+  service: audit
+detection:
+  selection:
+    UserId|endswith:
+    - '@internalsystemsdaily.onmicrosoft.com'
+    - '@itprotectiondepartment.onmicrosoft.com'
+    - '@mandatorynetworkmonitoring.onmicrosoft.com'
+    - '@internalusahelpdeskit.onmicrosoft.com'
+    - '@certifiedupdatenetwork.onmicrosoft.com'
+    - '@infrastructureopsdesk.onmicrosoft.com'
+    - '@systemdeploymentcenter.onmicrosoft.com'
+    - '@systemsupportoperations.onmicrosoft.com'
+    - '@ithelpcenter365.onmicrosoft.com'
+    - '@newsystemmaintenance.onmicrosoft.com'
+    - '@officedesk365.onmicrosoft.com'
+    - '@officesecures.onmicrosoft.com'
+    - '@tbcsschid.onmicrosoft.com'
+    - '@teams0137.onmicrosoft.com'
+    - '@infrastructurefirewall.onmicrosoft.com'
+    - '@bilelonellc.onmicrosoft.com'
+    - '@certifiednetworksec.onmicrosoft.com'
+    - '@idigitalserviceoperation.onmicrosoft.com'
+    - '@hapsinfrastructureops.onmicrosoft.com'
+    - '@devsitoperationhub.onmicrosoft.com'
+    - '@appssupportsys.onmicrosoft.com'
+    - '@adevpsitplatformops.onmicrosoft.com'
+    - '@itplatformops.onmicrosoft.com'
+    - '@helpaphelpitinfraops.onmicrosoft.com'
+    - '@opsnetsupportit.onmicrosoft.com'
+    - '@apsitsupporthub.onmicrosoft.com'
+    - '@apsitechsupportdesk.onmicrosoft.com'
+    - '@appopshelp.onmicrosoft.com'
+    - '@enterpriseoperationsflo.onmicrosoft.com'
+    - '@helpitsupportcore.onmicrosoft.com'
+    - '@itcoretechhelp.onmicrosoft.com'
+    - '@itservicedesk.onmicrosoft.com'
+    - '@techopshelpsupp.onmicrosoft.com'
+    - '@itopsupportdesk.onmicrosoft.com'
+    - '@netopsdeskhelp.onmicrosoft.com'
+    - '@netcorevdapp.onmicrosoft.com'
+    - '@applicationoperationsunit.onmicrosoft.com'
+    - '@syslanevdapp.onmicrosoft.com'
+    - '@supportopsupp.onmicrosoft.com'
+    - '@appdeploymentservices.onmicrosoft.com'
+    - '@infratechopsdesk.onmicrosoft.com'
+    - '@itopsdeskhelp.onmicrosoft.com'
+    - '@ioseccloudsupport.onmicrosoft.com'
+    - '@infrastructureopsservice.onmicrosoft.com'
+    - '@apstechopsdeskdev.onmicrosoft.com'
+    - '@helpssupportcloudops.onmicrosoft.com'
+    - '@seqhelpitsuppnetops.onmicrosoft.com'
+    - '@secinfrahelpdesk.onmicrosoft.com'
+    - '@apsscloudopsdesk.onmicrosoft.com'
+    - '@helpitdevsupportops.onmicrosoft.com'
+    - '@itdevsupportops.onmicrosoft.com'
+    - '@cloudinfrastr.onmicrosoft.com'
+    - '@ittechnologyopsitdesk.onmicrosoft.com'
+    - '@networkoperationsec.onmicrosoft.com'
+    - '@seqapsitsupportops.onmicrosoft.com'
+  condition: selection
+falsepositives:
+- 'None expected: these tenants were created by the attacker.'
+level: high
+tags:
+- attack.initial-access
+- attack.t1566.004
+- wrg.observed
+- wrg.severity.high

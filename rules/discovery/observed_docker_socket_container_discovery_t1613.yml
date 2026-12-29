@@ -1,0 +1,35 @@
+title: Container Listing Through a Mounted Docker Socket -- T1613
+id: feaabdce-64b3-50bc-ba06-81762bab1f6c
+status: experimental
+description: |
+  Detects curl reading the container or image list from the Docker socket. In an intrusion
+  that Sysdig described, the attacker did this inside a compromised container before
+  using the socket to reach the host.
+  Not measured on clean logs, and no recorded event of this action was available.
+references:
+- https://sysdig.com/blog/agentic-threat-actor-hits-the-orchestration-plane-ai-agent-driven-container-escape
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-26'
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_socket:
+    Image|endswith: /curl
+    CommandLine|contains|all:
+    - --unix-socket
+    - docker.sock
+  selection_listing:
+    CommandLine|contains:
+    - /containers/json
+    - /images/json
+  condition: selection_socket and selection_listing
+falsepositives:
+- Health checks and administration scripts that query Docker with curl.
+level: medium
+tags:
+- attack.discovery
+- attack.t1613
+- wrg.observed
+- wrg.severity.medium
+- wrg.tactic.discovery

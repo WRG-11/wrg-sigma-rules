@@ -8,19 +8,28 @@ references:
 - https://attack.mitre.org/techniques/T1585/001/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
-modified: '2026-12-24'
+modified: '2026-12-28'
 logsource:
   category: proxy
   definition: "Needs a proxy log that records c-useragent; without it the tool filter never applies and approved tools match."
 detection:
-  selection_social_media_signup:
-    cs-host|contains:
+  selection_social_media_host:
+    cs-host:
     - x.com
     - twitter.com
     - facebook.com
     - instagram.com
     - linkedin.com
     - tiktok.com
+  selection_social_media_subdomain:
+    cs-host|endswith:
+    - .x.com
+    - .twitter.com
+    - .facebook.com
+    - .instagram.com
+    - .linkedin.com
+    - .tiktok.com
+  selection_social_media_signup:
     cs-uri-stem|contains:
     - /signup
     - /register
@@ -32,7 +41,7 @@ detection:
     - SecurityScanner
     - BrandProtection
     - SocialMediaManager
-  condition: selection_social_media_signup and not filter_known_marketing_or_security_tooling
+  condition: (selection_social_media_host or selection_social_media_subdomain) and selection_social_media_signup and not filter_known_marketing_or_security_tooling
 falsepositives:
 - Marketing and recruitment staff creating official accounts as part of their role
 level: medium

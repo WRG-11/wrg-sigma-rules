@@ -1,0 +1,62 @@
+title: DNS query with a very long first label (base)
+name: dns_long_first_label_base
+id: 821b67cf-04ad-593d-9568-1bda8b72ceae
+status: experimental
+description: Base event match for the DNS tunneling correlation below; not an alert on its own.
+author: WRG-11
+date: '2026-05-25'
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_long_label:
+    QueryName|re: ^[A-Za-z0-9]{32,}\.
+  condition: selection_long_label
+level: informational
+tags:
+- attack.t1071.004
+---
+title: DNS Tunneling Exfiltration -- Many Long Unique Names from One Process (T1071.004)
+id: 76b0264d-225d-4f9a-b82a-ff10c32f2352
+status: experimental
+description: 'Detects potential DNS tunneling: one process resolving a
+  large number of different names with very long first labels, which is how
+  data encoded into DNS queries looks from the client.
+
+  Detection: a value_count correlation flags one process on one host that
+  resolves more than 200 distinct names whose first label is 32 characters
+  or longer within 5 minutes. The label length stands in for the high
+  entropy of base32 or base62 encoded data. Tune both numbers to the
+  environment''s baseline.
+
+  Source: technique template; it cites MITRE ATT&CK only and is not tied to
+  a campaign.'
+references:
+  - https://attack.mitre.org/techniques/T1071/004/
+  - https://attack.mitre.org/techniques/T1048/003/
+  - https://attack.mitre.org/techniques/T1041/
+author: WRG-11
+date: '2026-05-25'
+modified: '2026-12-22'
+tags:
+  - attack.exfiltration
+  - attack.command-and-control
+  - attack.t1071.004
+  - attack.t1048.003
+correlation:
+  type: value_count
+  rules:
+  - dns_long_first_label_base
+  group-by:
+  - Computer
+  - Image
+  timespan: 5m
+  condition:
+    field: QueryName
+    gt: 200
+falsepositives:
+  - CDN resolvers (LOW unique subdomain count typically; if HIGH, whitelist by ASN)
+  - Legitimate high-volume DNS clients (monitoring, telemetry, CI/CD pipeline DNS resolution)
+  - Internal DNS resolvers with many forwarder queries (whitelist by internal subnet)
+  - Public DNS-over-HTTPS (DoH) resolvers (lower priority since DoH bypasses traditional logging)
+level: high

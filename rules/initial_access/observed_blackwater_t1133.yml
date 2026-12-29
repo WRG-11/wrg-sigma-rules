@@ -1,0 +1,40 @@
+title: RDP logon from a public address -- T1133
+id: 06132b2b-d662-593c-afba-a574591e4abe
+status: test
+description: "Generic detection for MITRE technique T1133, tagged for one actor: blackwater. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible."
+references:
+- https://attack.mitre.org/techniques/T1133/
+- https://www.galaxywarden.com/blog/breach/shenzhen-gongjin-electronics-blackwater-2026-04
+- https://socradar.io/free-tools/ransomware-intelligence/groups/blackwater
+- https://www.ransomware.live/group/blackwater
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-08-19'
+modified: '2026-12-26'
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_remote_service:
+    EventID: 4624
+    LogonType: 10
+  filter_internal_range:
+    IpAddress|cidr:
+    - '10.0.0.0/8'
+    - '172.16.0.0/12'
+    - '192.168.0.0/16'
+    - '127.0.0.0/8'
+  filter_no_source_address:
+    IpAddress: '-'
+  condition: selection_remote_service and not 1 of filter_*
+falsepositives:
+- 'an internal tuning cycle: aggregation (count() by IpAddress > 5 in 10m) dropped -- pySigma parses
+  the pipe form but every real backend rejects it at conversion time (see T1567.001''s
+  documented fix for the same class). Single-event precision narrow until a correlation-rule
+  pairing is authored.'
+level: medium
+tags:
+- attack.t1133
+- wrg.observed.actor.blackwater
+- wrg.severity.medium
+- wrg.observed
+- wrg.tactic.initial_access

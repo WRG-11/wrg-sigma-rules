@@ -1,0 +1,29 @@
+title: Fake PDF Viewer Campaign Domains
+id: c8a4411d-7136-5603-9a65-d2ff823e8502
+status: experimental
+description: 'Landing and payload domains of the fake PDF Viewer ClickFix campaign.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - 'wln.ink'
+    - 'pt.macbookboost.pro'
+  selection_sub:
+    QueryName|endswith:
+    - '.wln.ink'
+    - '.pt.macbookboost.pro'
+  condition: 1 of selection_*
+falsepositives:
+- 'Analysis tools resolving the indicators.'
+level: high
+tags:
+- attack.command-and-control
+- attack.t1071.004
+- wrg.observed
+- wrg.severity.high

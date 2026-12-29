@@ -1,0 +1,32 @@
+title: Lazarus -- TraderTraitor AlticGO Application Executed on Windows
+id: a06c1a91-a2ad-5cb0-b3d5-6eafd218c677
+status: experimental
+description: Detects execution of the AlticGO application, one of the TraderTraitor trojanized cryptocurrency
+  applications in joint advisory AA22-108A (FBI, CISA, Treasury). The advisory attributes TraderTraitor
+  to the group "commonly tracked by the cybersecurity industry as Lazarus Group" and lists AlticGO as
+  NSIS Windows executables named AlticGO.exe and AlticGO_R.exe. Running it is the user-execution step
+  that drops the payload.
+references:
+- https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-108a
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-11-06'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_alticgo:
+    Image|endswith:
+    - \AlticGO.exe
+    - \AlticGO_R.exe
+  condition: selection_alticgo
+falsepositives:
+- A threat researcher detonating an archived AlticGO sample in a sandbox or analysis VM; the advisory
+  dates from 2022, so a hit on a production host is unlikely to be benign
+level: high
+tags:
+- attack.execution
+- attack.t1204.002
+- wrg.observed
+- wrg.observed.actor.lazarus
+- wrg.severity.high
+- wrg.tactic.execution
