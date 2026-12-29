@@ -55,9 +55,14 @@ detection:
     - /v1/execute
     - /v1/workflow/run
   selection_file_writing_module:
-    cs-body|re: '"(image\.download|image\.convert|image\.resize|excel\.write|pdf\.fill_form)"'
+    # nginx writes a quote as \x22, so the pattern is given in both spellings.
+    cs-body|re:
+    - '"(image\.download|image\.convert|image\.resize|excel\.write|pdf\.fill_form)"'
+    - '\\x22(image\.download|image\.convert|image\.resize|excel\.write|pdf\.fill_form)\\x22'
   selection_path_outside_the_sandbox:
-    cs-body|re: '"(output_dir|output_path|output|path)"\s*:\s*"(/"|/(etc|home|root)[/"]|[^"]*\.\.[/\\])'
+    cs-body|re:
+    - '"(output_dir|output_path|output|path)"\s*:\s*"(/"|/(etc|home|root)[/"]|[^"]*\.\.[/\\])'
+    - '\\x22(output_dir|output_path|output|path)\\x22\s*:\s*\\x22(/\\x22|/(etc|home|root)(/|\\x22)|([^\\]|\\x([^2]|2[^2]))*\.\.(/|\\x5C))'
   condition: all of selection_*
 falsepositives:
 - A deployment already upgraded past the fix, where every file-writing

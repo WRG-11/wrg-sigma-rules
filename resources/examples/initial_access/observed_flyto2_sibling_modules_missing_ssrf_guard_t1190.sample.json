@@ -9,6 +9,15 @@
     }
   },
   {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\\x22module_id\\x22: \\x22core.api.http_get\\x22, \\x22params\\x22: {\\x22url\\x22: \\x22http://169.254.169.254/latest/meta-data/\\x22}}"
+    }
+  },
+  {
     "expect_match": false,
     "origin": "synthetic",
     "event": {

@@ -44,7 +44,8 @@ The ids and reasons are in `docs/retired-rule-ids.json`. T1563 has no rule now.
 ### Fixed: nine rules that searched for text the product does not write
 
 - RAGFlow node name, three Flyto2 rules and FastGPT read the request body from a web server log.
-  Their definitions say so.
+  Their definitions say so. The RAGFlow rule and two Flyto2 rules (internal address, file write)
+  also match a body in which nginx wrote each quote as `\x22`.
 - The Bedrock AgentCore rule reads the line `Installing packages:` that the SDK writes.
 - The Open WebUI image URL, channel message and chat features rules also match the body as the
   product's audit log stores it, with escaped quotes.

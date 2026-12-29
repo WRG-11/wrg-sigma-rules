@@ -45,7 +45,10 @@ detection:
     cs-method: PUT
     cs-uri-stem|re: '/agents/[^/]+$'
   selection_markup_in_a_name:
-    cs-body|re|i: '"name"\s*:\s*"([^"\\]|\\.)*(<img|<script|<svg|onerror\s*=|onload\s*=|javascript:)'
+    # nginx writes a quote as \x22, so the pattern is given in both spellings.
+    cs-body|re|i:
+    - '"name"\s*:\s*"([^"\\]|\\.)*(<img|<script|<svg|onerror\s*=|onload\s*=|javascript:)'
+    - '\\x22name\\x22\s*:\s*\\x22([^\\]|\\x5C(\\x[0-9A-F]{2}|[^\\])|\\x([013-46-9A-F][0-9A-F]|2[013-9A-F]|5[0-9ABD-F]))*(<img|<script|<svg|onerror\s*=|onload\s*=|javascript:)'
   condition: selection_agent_update_request and selection_markup_in_a_name
 falsepositives:
 - A deployment already upgraded to 0.26.3+, where the fix presumably

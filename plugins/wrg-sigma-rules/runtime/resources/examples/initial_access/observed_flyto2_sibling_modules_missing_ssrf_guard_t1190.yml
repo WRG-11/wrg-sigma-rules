@@ -47,7 +47,10 @@ detection:
     - /v1/execute
     - /v1/workflow/run
   selection_unguarded_module:
-    cs-body|re: '"(core\.api\.http_get|core\.api\.http_post|monitor\.http_check|slack\.send|browser\.proxy_rotate)"'
+    # nginx writes a quote as \x22, so the pattern is given in both spellings.
+    cs-body|re:
+    - '"(core\.api\.http_get|core\.api\.http_post|monitor\.http_check|slack\.send|browser\.proxy_rotate)"'
+    - '\\x22(core\.api\.http_get|core\.api\.http_post|monitor\.http_check|slack\.send|browser\.proxy_rotate)\\x22'
   selection_internal_target:
     cs-body|re: '://((10|127)\.[0-9]{1,3}|169\.254|192\.168|172\.(1[6-9]|2[0-9]|3[01]))\.[0-9]{1,3}\.[0-9]{1,3}([^0-9]|$)'
   condition: all of selection_*
