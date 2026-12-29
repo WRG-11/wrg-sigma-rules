@@ -13,6 +13,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added: a page from product name to rule
+
+- `docs/rules-by-product.md` lists the rules about a named product with their CVE numbers.
+  `scripts/product_table.py` writes it from the index, and a test fails when it is out of date or
+  when a rule with a CVE has no product.
+- The README opens with the rules and with a way to run them in Hayabusa; the MCP server follows.
+
 ### Added: the rules in a directory called `rules/`
 
 - `rules/` holds a generated copy of the 415 rule files in `resources/examples/`, in the same

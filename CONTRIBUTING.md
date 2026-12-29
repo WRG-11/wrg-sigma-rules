@@ -100,6 +100,8 @@ Every rule:
       lists the rule, and `python readme_stamp.py` run so the README counts match
 - [ ] `python scripts/logsource_table.py` run so the README log source table counts
       the change; a new source, event ID or field goes into `scripts/logsource_defaults.yml`
+- [ ] `python scripts/product_table.py` run so `docs/rules-by-product.md` lists the rule;
+      a new product goes into `scripts/products.yml`
 - [ ] `python scripts/sync_codex_runtime.py` run so the Codex package and `rules/`
       carry the same corpus (CI fails when they differ)
 - [ ] `python -m pytest -q` green

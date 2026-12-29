@@ -24,8 +24,8 @@ Every rule:
 - [ ] ATT&CK technique in `tags:`
 - [ ] Passes `validate_rule`
 - [ ] No victim organisation named (CONTRIBUTING.md)
-- [ ] `python scripts/regenerate_index.py`, `python readme_stamp.py` and
-      `python scripts/sync_codex_runtime.py` run
+- [ ] `python scripts/regenerate_index.py`, `python readme_stamp.py`,
+      `python scripts/product_table.py` and `python scripts/sync_codex_runtime.py` run
 - [ ] `python -m pytest -q` green
 
 ## Non-rule changes
