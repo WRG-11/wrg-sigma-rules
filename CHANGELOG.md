@@ -320,6 +320,8 @@ cited report describes; their descriptions say so.
   T1071 was `critical`, the others `high`, so alerts limited to those levels no longer include them.
   The T1190 webshell template moved from `medium` to the `high` of its observed rule.
   A test now compares the levels of rules with the same detection.
+- The encoded-payload pattern now recommends `medium` and says when `high` fits. It recommended
+  `high`, while the four rules it lists are `medium`.
 - `level` now says what a match proves, not how severe the flaw is. 40
   rules that also match ordinary or administrative activity moved to `low` or
   `medium`, five Entra ID audit rules among them. 26 were `high` or `critical`,
