@@ -81,9 +81,9 @@ detection:
 
 ## Severity guidance
 
-Start at **medium**: deployment tools, build pipelines and scheduled
+Start at `medium`: deployment tools, build pipelines and scheduled
 tasks also pass encoded commands, so a match alone does not prove an
-attack. Use **high** when the rule also requires one of these:
+attack. Use `high` when the rule also requires one of these:
 
 - an Office program or a web server started the process;
 - the decoded text downloads or runs more code.
