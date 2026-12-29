@@ -16,8 +16,9 @@ is marked stable yet.
 
 - **Look up a product or CVE:** [`docs/rules-by-product.md`](docs/rules-by-product.md), for
   example Open WebUI, Flowise, vLLM or Ollama.
-- **Take the files:** [`rules/`](rules/) has every rule, in
-  <!-- METRIC:tactic_category_count -->16<!-- /METRIC:tactic_category_count --> directories, mostly one per ATT&CK tactic.
+- **Take the files:** [`rules/`](rules/) holds 391 files: the 415 in
+  [`resources/examples/`](resources/examples/) minus 24 templates that repeat the detection of an
+  `observed_*` rule. There are <!-- METRIC:tactic_category_count -->16<!-- /METRIC:tactic_category_count --> directories, mostly one per ATT&CK tactic.
 - **See what you must log:** [Which log each rule needs](#which-log-each-rule-needs).
 
 [Zircolite's rule packages](https://github.com/wagga40/Zircolite-Rules-v2) already include the
@@ -36,7 +37,7 @@ The program's file name includes its version. We ran 4.6.1 on 129 log files from
 machine: 130,028 events, 13 detections.
 
 - `-m medium` also turns off correlation rules that count low events. Drop it to load them and the
-  low rules; the same logs then give 404 detections.
+  low rules; the same logs then give 217 detections.
 - Keep `-A -a`. Without them Hayabusa scanned no log file and reported zero detections.
 - Hayabusa does not read a rule's `logsource`, so check the `Channel` column. One of the 13 was a
   Defender rule that matched a HomeGroup event.

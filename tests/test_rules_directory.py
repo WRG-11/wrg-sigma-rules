@@ -1,9 +1,10 @@
-"""``rules/`` is a generated copy of the rule files under ``resources/examples/``."""
+"""``rules/`` is a generated copy of ``resources/examples/`` without the repeated templates."""
 from __future__ import annotations
 
 from pathlib import Path
 
 import pytest
+import yaml
 
 from scripts import sync_codex_runtime as sync
 
@@ -48,8 +49,87 @@ def _rules(root: Path) -> dict[str, str]:
 def test_the_shipped_directory_equals_the_corpus() -> None:
     assert sync.rules_differences() == []
     corpus = {p.relative_to(ROOT / EXAMPLES) for p in (ROOT / EXAMPLES).rglob("*.yml")}
-    assert len(corpus) > 400
-    assert {p.relative_to(ROOT / "rules") for p in (ROOT / "rules").rglob("*.yml")} == corpus
+    left_out = sync.repeated_templates()
+    assert len(corpus) > 400 and left_out
+    assert {p.relative_to(ROOT / "rules") for p in (ROOT / "rules").rglob("*.yml")} == corpus - set(left_out)
+
+
+def _dangling_references(rules: Path) -> list[str]:
+    documents = [
+        (path.name, document)
+        for path in sorted(rules.rglob("*.y*ml"))
+        for document in yaml.safe_load_all(path.read_text(encoding="utf-8"))
+        if isinstance(document, dict)
+    ]
+    known = {str(document[key]) for _, document in documents for key in ("id", "name") if key in document}
+    return [
+        f"{name}: {reference}"
+        for name, document in documents
+        for reference in document.get("correlation", {}).get("rules", [])
+        if str(reference) not in known
+    ]
+
+
+def test_no_correlation_points_outside_the_directory() -> None:
+    assert _dangling_references(ROOT / "rules") == []
+
+
+CORRELATED = """title: Base
+name: {name}
+logsource: {{product: windows, category: process_creation}}
+detection: {{s: {{Image: 'a.exe'}}, condition: s}}
+---
+title: Burst
+correlation: {{type: event_count, rules: [{name}], group-by: [Host], timespan: {timespan}, condition: {{gte: {count}}}}}
+"""
+
+
+def _add_twins(repo: Path, **template: object) -> None:
+    observed = {"name": "one", "timespan": "10m", "count": 5}
+    _write(repo / EXAMPLES / "impact" / "observed_x.yml", CORRELATED.format(**observed))
+    _write(repo / EXAMPLES / "impact" / "template_x.yml", CORRELATED.format(**{**observed, "name": "two", **template}))
+
+
+def test_a_template_that_repeats_an_observed_rule_is_left_out(repo: Path, monkeypatch, capsys) -> None:
+    _add_twins(repo)
+    monkeypatch.setattr(sync, "ROOT", repo)
+    monkeypatch.setattr(sync, "RUNTIME", _runtime(repo))
+    assert sync.main([]) == 0
+    assert "left out impact/template_x.yml: same detection as observed_x.yml" in capsys.readouterr().out
+    assert "impact/observed_x.yml" in _rules(repo)
+    assert "impact/template_x.yml" not in _rules(repo)
+    _write(repo / "rules" / "impact" / "template_x.yml", CORRELATED.format(name="two", timespan="10m", count=5))
+    assert sync.rules_differences(repo) == ["rules/ differs: impact/template_x.yml"]
+
+
+@pytest.mark.parametrize("change", [{"timespan": "5m"}, {"count": 6}])
+def test_another_threshold_or_time_window_is_not_a_repeat(repo: Path, change: dict) -> None:
+    _add_twins(repo, **change)
+    assert sync.repeated_templates(repo) == {}
+    assert _sync(repo) == []
+    assert "impact/template_x.yml" in _rules(repo)
+
+
+def test_two_observed_or_two_template_rules_both_stay(repo: Path) -> None:
+    for kind in ("observed", "template"):
+        for name, count in (("p", 5), ("q", 5)):
+            text = CORRELATED.format(name=name, timespan="10m", count=count + (kind == "template"))
+            _write(repo / EXAMPLES / "impact" / f"{kind}_{name}.yml", text)
+    assert sync.repeated_templates(repo) == {}
+
+
+def test_only_a_template_is_left_out(repo: Path) -> None:
+    _add_twins(repo)
+    (repo / EXAMPLES / "impact" / "template_x.yml").rename(repo / EXAMPLES / "impact" / "other_x.yml")
+    assert sync.repeated_templates(repo) == {}
+
+
+def test_a_reference_to_a_missing_rule_is_seen(tmp_path: Path) -> None:
+    text = CORRELATED.format(name="one", timespan="10m", count=5)
+    _write(tmp_path / "a.yml", text)
+    assert _dangling_references(tmp_path) == []
+    _write(tmp_path / "a.yml", text.replace("rules: [one]", "rules: [gone]"))
+    assert _dangling_references(tmp_path) == ["a.yml: gone"]
 
 
 def test_only_rule_files_are_copied(repo: Path) -> None:

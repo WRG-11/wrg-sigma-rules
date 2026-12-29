@@ -4,7 +4,9 @@ Run this before committing changes to ``server.py``, ``tools/``, ``resources/``
 or ``requirements.txt`` that must also reach installed Codex plugins. The
 matching regression test prevents a stale runtime from being published.
 
-``rules/`` holds the rule files of ``resources/examples/`` and nothing else.
+``rules/`` holds the rule files of ``resources/examples/`` and nothing else. A
+template that detects the same thing as an ``observed_*`` rule is left out, so
+that loading the directory does not report one event twice.
 Rule collectors skip paths named ``examples`` as sample data, so the corpus
 also has to be readable from a path that says what it is. Write rules in
 ``resources/examples/``; a rule written into ``rules/`` by hand stops the sync
@@ -15,7 +17,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import shutil
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from duplicate_rule_check import logic_key  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,9 +87,29 @@ def _rule_hashes(root: Path) -> dict[Path, str]:
     return {path: digest for path, digest in _tree_hashes(root).items() if path.suffix in RULE_SUFFIXES}
 
 
+def repeated_templates(root: Path = ROOT) -> dict[Path, Path]:
+    """Templates that detect the same thing as an ``observed_*`` rule, with that rule."""
+    examples = root / EXAMPLES
+    observed: dict[str, Path] = {}
+    templates: dict[Path, str] = {}
+    for path in sorted(_rule_hashes(examples)):
+        key = logic_key((examples / path).read_text(encoding="utf-8"))
+        if path.name.startswith("observed_"):
+            observed[key] = path
+        elif path.name.startswith("template_"):
+            templates[path] = key
+    return {path: observed[key] for path, key in templates.items() if key in observed}
+
+
+def _published_hashes(root: Path) -> dict[Path, str]:
+    """What ``rules/`` has to hold."""
+    left_out = repeated_templates(root)
+    return {path: digest for path, digest in _rule_hashes(root / EXAMPLES).items() if path not in left_out}
+
+
 def rules_differences(root: Path = ROOT) -> list[str]:
-    """List the rule files on which ``rules/`` and ``resources/examples/`` disagree."""
-    source, copied = _rule_hashes(root / EXAMPLES), _rule_hashes(root / "rules")
+    """List the rule files that ``rules/`` lacks, has too many of or has in another version."""
+    source, copied = _published_hashes(root), _rule_hashes(root / "rules")
     return [
         f"rules/ differs: {path.as_posix()}"
         for path in sorted(set(source).union(copied))
@@ -105,9 +132,9 @@ def _written_by_hand(root: Path, runtime: Path) -> list[str]:
 
 
 def sync_rules(root: Path) -> None:
-    """Make the rule files in ``rules/`` equal to the corpus; other files stay."""
+    """Make the rule files in ``rules/`` equal to the published part of the corpus; other files stay."""
     source, rules = root / EXAMPLES, root / "rules"
-    wanted = _rule_hashes(source)
+    wanted = _published_hashes(root)
     for path in _rule_hashes(rules):
         if path not in wanted:
             (rules / path).unlink()
@@ -162,6 +189,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(f"Synced Codex runtime: {RUNTIME}")
     print("Synced rules/")
+    for template, observed in repeated_templates(ROOT).items():
+        print(f"  left out {template.as_posix()}: same detection as {observed.name}")
     return 0
 
 

@@ -24,6 +24,10 @@ from typing import Any
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from sync_codex_runtime import repeated_templates  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS = Path(__file__).with_name("products.yml")
 PAGE = ROOT / "docs" / "rules-by-product.md"
@@ -73,6 +77,7 @@ def render(root: Path, products: dict[str, list[str]]) -> str:
     index = json.loads((examples / "INDEX.json").read_text(encoding="utf-8"))
     paths = [path for group in index["categories"].values() for path in group]
     owner = assign(paths, products)
+    repeats = len(repeated_templates(root))
     rows: dict[str, list[tuple[str, str]]] = {product: [] for product in products}
     for path in paths:
         documents = [d for d in yaml.safe_load_all((examples / path).read_text(encoding="utf-8")) if d]
@@ -93,6 +98,9 @@ def render(root: Path, products: dict[str, list[str]]) -> str:
         "",
         "A rule can be about a flaw that nobody has been seen using. Its description says which one it is, "
         "and its `falsepositives:` block says what else can match. \"none\" means there is no CVE or advisory number in the rule's title or tags.",
+        "",
+        f"The links go to `rules/`, which holds {len(paths) - repeats} files: the {len(paths)} in `resources/examples/` "
+        f"minus {repeats} templates that repeat the detection of an `observed_*` rule.",
         "",
         "`python scripts/product_table.py` writes this page; do not edit it.",
         "",
