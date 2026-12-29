@@ -14,12 +14,12 @@ plus an MCP server that drafts, checks and converts Sigma rules.
 For detection engineers and incident responders. Rules are starting points to tune; none
 is marked stable yet.
 
-- **Look up a product or CVE:** [`docs/rules-by-product.md`](docs/rules-by-product.md), for
+- To look up a product or CVE, open [`docs/rules-by-product.md`](docs/rules-by-product.md), for
   example Open WebUI, Flowise, vLLM or Ollama.
-- **Take the files:** [`rules/`](rules/) holds 391 files: the 415 in
+- To take the files, copy [`rules/`](rules/). It holds 391 files: the 415 in
   [`resources/examples/`](resources/examples/) minus 24 templates that repeat the detection of an
   `observed_*` rule. There are <!-- METRIC:tactic_category_count -->16<!-- /METRIC:tactic_category_count --> directories, mostly one per ATT&CK tactic.
-- **See what you must log:** [Which log each rule needs](#which-log-each-rule-needs).
+- To see what you must log, read [Which log each rule needs](#which-log-each-rule-needs).
 
 [Zircolite's rule packages](https://github.com/wagga40/Zircolite-Rules-v2) already include the
 Windows rules from this repository.
