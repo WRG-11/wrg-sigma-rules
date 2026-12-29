@@ -1,0 +1,26 @@
+title: Python Runs From The DeviceSync Folder
+id: 70479874-da26-51f4-84f4-090abb3336a2
+status: experimental
+description: 'The tampered SoftwareOK installers unpack a Python RAT under C:\ProgramData\Microsoft\DeviceSync and start it with python.exe or pythonw.exe.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|contains: '\ProgramData\Microsoft\DeviceSync\'
+    Image|endswith:
+    - '\python.exe'
+    - '\pythonw.exe'
+  condition: selection
+falsepositives:
+- 'None known.'
+level: high
+tags:
+- attack.execution
+- attack.t1059.006
+- wrg.observed
+- wrg.severity.high

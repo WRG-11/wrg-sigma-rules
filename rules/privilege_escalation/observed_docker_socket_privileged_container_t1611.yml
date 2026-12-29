@@ -1,0 +1,34 @@
+title: Privileged Container Created Through a Mounted Docker Socket -- T1611
+id: 9ed4dbf0-4fef-5897-92f3-6d6df223318a
+status: experimental
+description: |
+  Detects curl asking the Docker socket to create a privileged container. In an intrusion
+  that Sysdig described, the attacker did this from a compromised container and read
+  files on the host through the new one. A request body kept in a file is missed.
+  Not measured on clean logs, and no recorded event of this action was available.
+references:
+- https://sysdig.com/blog/agentic-threat-actor-hits-the-orchestration-plane-ai-agent-driven-container-escape
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-26'
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_socket:
+    Image|endswith: /curl
+    CommandLine|contains|all:
+    - --unix-socket
+    - docker.sock
+    - /containers/create
+  selection_privileged:
+    CommandLine|re: 'Privileged\\?"\s*:\s*true'
+  condition: selection_socket and selection_privileged
+falsepositives:
+- Automation that starts privileged containers with curl instead of the Docker client.
+level: high
+tags:
+- attack.privilege-escalation
+- attack.t1611
+- wrg.observed
+- wrg.severity.high
+- wrg.tactic.privilege_escalation

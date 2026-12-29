@@ -1,0 +1,42 @@
+title: Template -- Windows Service Execution Commands
+id: 6b7e7d8d-d383-42a3-914d-20aad3cf8790
+status: experimental
+description: >-
+  Detects command-line requests to start a Windows service through Service
+  Control or PowerShell. Adversaries can execute a payload registered as a
+  service to gain execution under the service-control manager. If one of the
+  four services in the filter is hijacked, its scheduled start is missed.
+references:
+  - https://attack.mitre.org/techniques/T1569/002/
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-09-17'
+modified: '2026-12-25'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_sc_start:
+    Image|endswith: '\sc.exe'
+    CommandLine|contains: ' start '
+  selection_powershell_start_service:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+    CommandLine|contains: Start-Service
+  # Scheduled tasks that ship with Windows run exactly these commands.
+  filter_windows_tasks:
+    ParentImage: 'C:\Windows\System32\svchost.exe'
+    CommandLine|endswith:
+      - ' start pushtoinstall registration'
+      - ' start wuauserv'
+      - ' start w32time task_started'
+      - ' start InventorySvc'
+  condition: 1 of selection_* and not filter_windows_tasks
+falsepositives:
+  - Approved software deployments or endpoint-management workflows
+  - Administrators starting services during maintenance or incident response
+level: medium
+tags:
+  - attack.t1569.002
+  - wrg.template
+  - wrg.tactic.execution

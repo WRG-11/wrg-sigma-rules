@@ -1,0 +1,33 @@
+title: Blinder Tunnel Look-Alike Domains
+id: 42aa3187-8f81-56c7-92fc-5f36513006c4
+status: experimental
+description: 'C2 and look-alike domains of the Blinder Tunnel campaign.'
+references:
+- https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - 'cloud.g-drive.cam'
+    - 'googeldrive.cam'
+    - 'drivegoogel.cam'
+    - 'meetonline.cam'
+  selection_sub:
+    QueryName|endswith:
+    - '.cloud.g-drive.cam'
+    - '.googeldrive.cam'
+    - '.drivegoogel.cam'
+    - '.meetonline.cam'
+  condition: 1 of selection_*
+falsepositives:
+- 'Analysis tools resolving the indicators.'
+level: high
+tags:
+- attack.command-and-control
+- attack.t1071.004
+- wrg.observed
+- wrg.severity.high

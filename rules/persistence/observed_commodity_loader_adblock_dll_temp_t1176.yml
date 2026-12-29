@@ -1,0 +1,23 @@
+title: Adblock.dll Dropped Into Temp
+id: a54033d2-1b88-5a73-80b7-b25fbbc6f1ba
+status: experimental
+description: 'A second-stage installer drops Adblock.dll into Temp; the DLL forges Chrome''s preference HMAC to plant an extension.'
+references:
+- https://unit42.paloaltonetworks.com/ppi-network-malware-campaign-analysis/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    TargetFilename|endswith: '\AppData\Local\Temp\Adblock.dll'
+  condition: selection
+falsepositives:
+- 'An ad blocking product that unpacks a library of this name.'
+level: medium
+tags:
+- attack.persistence
+- attack.t1176
+- wrg.observed
+- wrg.severity.medium

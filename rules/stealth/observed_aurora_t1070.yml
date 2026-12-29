@@ -1,0 +1,30 @@
+title: Windows Security Event Log Cleared
+id: 6241b4e4-ab74-59df-811d-2982ddac3cfb
+status: test
+description: 'Shared detection for 2 actors with an observed T1070 incident: aurora, pear.
+  The logic is a generic pattern, not the documented tradecraft of these actors, so a hit
+  does not say which actor, if any, is responsible.'
+references:
+- https://thehackernews.com/2026/08/aurora-ransomware-operators-use-cursor.html
+- https://www.halcyon.ai/threat-group/pear
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-24'
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_log_cleared:
+    EventID: 1102
+  condition: selection_log_cleared
+falsepositives:
+- Planned log rotation or a rebuild script that clears the Security log. Covers log
+  clearing only, not other forms of indicator removal.
+level: medium
+tags:
+- attack.t1070
+- wrg.observed
+- wrg.observed.actor.aurora
+- wrg.observed.actor.pear
+- wrg.severity.medium
+- attack.stealth
+modified: '2026-12-25'

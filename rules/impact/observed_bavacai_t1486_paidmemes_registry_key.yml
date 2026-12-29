@@ -1,0 +1,28 @@
+title: BAVACAI - Victim Key Stored Under SOFTWARE PAIDMEMES
+id: 01b2ae88-5e29-5ce5-96a0-d9f2fe2d6f1d
+status: experimental
+description: >-
+  A value is written under HKLM\SOFTWARE\PAIDMEMES. RansomLook reports that the BAVACAI encryptor
+  stores the key pair it creates for the victim there before it encrypts files. Keep the key: it
+  is evidence.
+references:
+- https://www.ransomlook.io/group/bavacai/analysis/windows
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-25'
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_key:
+    TargetObject|contains: '\PAIDMEMES\'
+  condition: selection_key
+falsepositives:
+- >-
+  None is named in the source.
+level: high
+tags:
+- attack.t1486
+- attack.impact
+- wrg.observed
+- wrg.observed.actor.bavacai
+- wrg.severity.high

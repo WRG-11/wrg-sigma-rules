@@ -1,0 +1,54 @@
+title: Open WebUI tools API -- T1552 response-model field readmission leaks tool source + embedded credentials
+id: 5ee0593d-4e73-42ea-a462-210f1ccfc18f
+status: experimental
+description: |
+  Vendor-disclosed detection for CVE-2026-70491 (GHSA-3r7g-q6cg-q2vx,
+  CVSS 6.5 MEDIUM), affecting Open WebUI 0.10.2 and earlier.
+
+  `GET /api/v1/tools/`, `GET /api/v1/tools/list`, and
+  `GET /api/v1/tools/id/{id}` (`backend/open_webui/routers/tools.py`)
+  returned full Python tool source to authenticated NON-ADMIN,
+  read-only users. The response model `ToolResponse` deliberately omits
+  `source` and `specs` fields -- but a sibling model, `ToolUserResponse`,
+  permits EXTRA fields, and the route handlers spread a full tool model
+  dump into the response, re-admitting the fields `ToolResponse` was
+  built to omit. A non-admin user with nothing more than a read grant on
+  a tool can therefore pull another user's server-side tool source code
+  -- which commonly embeds hard-coded API keys, credentials, and
+  internal service URLs directly in the Python source.
+
+  Detection logic lists reads of the three affected endpoints. The leaked
+  field is in the response body, which these logs do not hold, so a match is a
+  read to review and not proof of disclosure.
+
+  Aggregated from 1 first-party vendor security advisory (open-webui, via
+  GHSA and NVD, citing the exact router file, the two response models by
+  name, and the PR), fixed in 0.11.0.
+references:
+- https://github.com/open-webui/open-webui/security/advisories/GHSA-3r7g-q6cg-q2vx
+- https://github.com/open-webui/open-webui/commit/c05de13b4fca1ac8a17153782b46b3d0aacf491c
+- https://github.com/open-webui/open-webui/pull/27005
+- https://attack.mitre.org/techniques/T1552/
+author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+date: '2026-08-11'
+modified: '2026-12-22'
+logsource:
+  category: webserver
+detection:
+  selection_tool_read_endpoints:
+    cs-method: GET
+    cs-uri-stem|re: '/api/v1/tools/(list|id/[^/]+)?$'
+  condition: selection_tool_read_endpoints
+falsepositives:
+- Every legitimate tool listing by any user; compare the reader with the users expected to open these tools
+- A deployment already upgraded to 0.11.0, which returns no source to a read-only user
+level: low
+tags:
+- attack.t1552
+- wrg.observed.cve.cve_2026_70491
+- wrg.observed.source.open_webui_ghsa_3r7g_q6cg_q2vx
+- wrg.observed.vector.response_model_field_readmission
+- wrg.observed.vector.tool_source_embedded_credentials
+- wrg.severity.low
+- wrg.observed
+- wrg.tactic.credential_access

@@ -1,0 +1,28 @@
+title: DeutzUpdateTool Writes A Script
+id: 3be4816f-54cf-5d43-ab2c-b83e39fcdee2
+status: experimental
+description: 'The official DEUTZ SerDia updater was used to write .vbs scripts, a launcher and DLLs on diagnostic workstations.'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_updater:
+    Image|endswith: '\DeutzUpdateTool.exe'
+    TargetFilename|endswith:
+    - '.vbs'
+    - '.lnk'
+  selection_folder:
+    TargetFilename|contains: '\ProgramData\zz9911probe\'
+  condition: 1 of selection_*
+falsepositives:
+- 'A vendor update that really ships a script.'
+level: high
+tags:
+- attack.initial-access
+- attack.t1195.002
+- wrg.observed
+- wrg.severity.high

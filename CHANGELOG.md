@@ -13,6 +13,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added: the rules in a directory called `rules/`
+
+- `rules/` holds a generated copy of the 415 rule files in `resources/examples/`, in the same
+  tactic directories and without the samples. Some rule collectors treat a path with `examples`
+  in it as sample data and skip it. No file under `resources/examples/` moved or changed.
+- `scripts/sync_codex_runtime.py` writes both generated copies and `--check` compares both. It
+  stops without writing when a rule was put into `rules/` by hand.
+
 ### Fixed: host lists that matched other sites
 
 - Six rules looked for a host name anywhere in the field, so `x.com` also matched `netflix.com`

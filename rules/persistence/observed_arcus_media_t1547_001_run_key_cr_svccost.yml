@@ -1,0 +1,28 @@
+title: Arcus Media -- Run Key Value Named cr
+id: cf0936fe-5f68-5242-9f70-14ab37945cd3
+status: experimental
+description: Detects the Run key value Arcus Media ransomware writes for persistence. Halcyon's RISE Team
+  reports value name "cr" under HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Run, meant to
+  start the copy at C:\ProgramData\svccost.exe. A bug writes the path as ASCII through a Unicode call, so
+  the stored data is unreadable and the rule matches the value name only.
+references:
+- https://www.halcyon.ai/blog/arcus-media-ransomware-displays-novel-process-targeting-selective-encryption-and-recovery-disruption
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-11-06'
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_run_value:
+    TargetObject|endswith: \Software\Microsoft\Windows\CurrentVersion\Run\cr
+  condition: selection_run_value
+falsepositives:
+- A program that names its own autostart value cr. Check whether C:\ProgramData\svccost.exe exists.
+level: medium
+tags:
+- attack.persistence
+- attack.t1547.001
+- wrg.observed
+- wrg.observed.actor.arcus_media
+- wrg.severity.medium
+- wrg.tactic.persistence

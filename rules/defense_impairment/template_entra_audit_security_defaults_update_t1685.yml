@@ -1,0 +1,24 @@
+title: Azure Auditlogs Security Defaults Updated
+id: 100f8046-2a88-4237-9945-e484618cde7c
+status: experimental
+description: Detects a successful change to the tenant security defaults setting. The audit event does not state the direction, so read the new value, because disabling security defaults removes baseline MFA and legacy authentication blocking for the whole tenant.
+references:
+- https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+- https://attack.mitre.org/techniques/T1685/
+author: Detection Engineering
+date: '2026-12-09'
+modified: '2026-12-25'
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    ActivityDisplayName:
+    - Update security defaults
+    Result: success
+  condition: selection
+falsepositives:
+- A planned move from security defaults to Conditional Access policies disables the setting on purpose; compare the initiator and the new value against the change ticket and confirm replacement policies exist.
+level: medium
+tags:
+- attack.t1685

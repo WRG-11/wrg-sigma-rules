@@ -1,0 +1,28 @@
+title: Play ransomware -- the group's own build of psexesvc (T1021.002)
+id: ae84d470-e68f-5cf2-85f2-475f8d18a8ba
+related:
+- id: 3157354e-88b1-51c1-923a-9830ca5a9f49
+  type: obsolete
+status: experimental
+description: "The SHA-256 that CISA advisory AA23-352A lists as a custom Play build of psexesvc, the service program PsExec copies to a remote computer over an administrative share. Before 2026-12-26 this rule counted opens of administrative shares, which any administrator produces; the T1021.002 template still matches those opens. It catches that one build only: a new build has another hash, and the rule stays silent. Your process logging must record SHA-256. The rule has not been tried on a recorded attack."
+references:
+- https://attack.mitre.org/techniques/T1021/002/
+- https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-352a
+author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+date: '2026-06-04'
+modified: '2026-12-26'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Hashes|contains: SHA256=1409E010675BF4A40DB0A845B60DB3AAE5B302834E80ADEEC884AEBC55ECCBF7
+  condition: selection
+falsepositives:
+- None known
+level: high
+tags:
+- attack.t1021.002
+- wrg.observed
+- wrg.observed.actor.play
+- wrg.severity.high

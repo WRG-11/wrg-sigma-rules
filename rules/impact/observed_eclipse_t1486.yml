@@ -1,0 +1,28 @@
+title: Eclipse - Ransom Note or Run Marker Written
+id: 47721c95-d41a-5900-9abd-c3d2b5dd8f57
+status: experimental
+description: The ransom note RECOVERY_MY_NETWORK.txt or the marker C:\ProgramData\.eclipse is created,
+  as the Eclipse Windows encryptor does according to the sample analysis in the source.
+references:
+- https://ransom-isac.org/blog/eclipse-ransomware-an-affiliates-directory/
+- https://www.atos.ai/en/news-insights/blog/TRC-eclipse-ransomware-tradecraft-exposed-through-leaked-c2-server
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_artifact:
+    TargetFilename|endswith:
+    - \RECOVERY_MY_NETWORK.txt
+    - \ProgramData\.eclipse
+  condition: selection_artifact
+falsepositives:
+- A file of the same name made by a recovery or training exercise; none is named in the source.
+level: high
+tags:
+- attack.t1486
+- wrg.observed
+- wrg.observed.actor.eclipse
+- wrg.severity.high
+- attack.impact

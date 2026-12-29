@@ -128,6 +128,9 @@ is one of two kinds:
   not mean the flaw was seen exploited; its description says which one it is.
   `CONTRIBUTING.md` sets the bar these must clear.
 
+[`rules/`](rules/) is a generated copy of the same rule files without the samples, for
+tools that read Sigma rules from a folder.
+
 [`resources/examples/INDEX.json`](resources/examples/INDEX.json) enumerates every
 rule, and the `wrg-sigma://coverage/mitre-attack-matrix` resource computes the
 technique-by-tactic breakdown from the corpus at read time. Some rules add a
@@ -196,7 +199,7 @@ fails when a count changes.
 
 ## Quality and testing
 
-- <!-- METRIC:test_module_count -->53<!-- /METRIC:test_module_count --> Python test
+- <!-- METRIC:test_module_count -->54<!-- /METRIC:test_module_count --> Python test
   modules cover rule validation and tool-integration smoke tests.
 - pySigma 2.x compatibility is verified against the Splunk, Elasticsearch and
   OpenSearch backend packages.

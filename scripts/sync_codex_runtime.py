@@ -1,8 +1,14 @@
-"""Refresh or verify the self-contained Codex plugin runtime.
+"""Refresh or verify the generated copies: the Codex plugin runtime and ``rules/``.
 
 Run this before committing changes to ``server.py``, ``tools/``, ``resources/``
 or ``requirements.txt`` that must also reach installed Codex plugins. The
 matching regression test prevents a stale runtime from being published.
+
+``rules/`` holds the rule files of ``resources/examples/`` and nothing else.
+Rule collectors skip paths named ``examples`` as sample data, so the corpus
+also has to be readable from a path that says what it is. Write rules in
+``resources/examples/``; a rule written into ``rules/`` by hand stops the sync
+instead of being overwritten.
 """
 from __future__ import annotations
 
@@ -16,6 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / "plugins" / "wrg-sigma-rules" / "runtime"
 FILES = ("server.py", "requirements.txt")
 DIRECTORIES = (".claude-plugin", "tools", "resources")
+EXAMPLES = Path("resources") / "examples"
+RULE_SUFFIXES = frozenset({".yml", ".yaml"})
 TEXT_SUFFIXES = frozenset({".py", ".txt", ".json", ".md", ".yaml", ".yml", ".cfg", ".toml"})
 
 
@@ -68,27 +76,92 @@ def sync_runtime(root: Path = ROOT, runtime: Path = RUNTIME) -> None:
         shutil.copytree(root / name, runtime / name)
 
 
+def _rule_hashes(root: Path) -> dict[Path, str]:
+    return {path: digest for path, digest in _tree_hashes(root).items() if path.suffix in RULE_SUFFIXES}
+
+
+def rules_differences(root: Path = ROOT) -> list[str]:
+    """List the rule files on which ``rules/`` and ``resources/examples/`` disagree."""
+    source, copied = _rule_hashes(root / EXAMPLES), _rule_hashes(root / "rules")
+    return [
+        f"rules/ differs: {path.as_posix()}"
+        for path in sorted(set(source).union(copied))
+        if source.get(path) != copied.get(path)
+    ]
+
+
+def _written_by_hand(root: Path, runtime: Path) -> list[str]:
+    """Files in ``rules/`` that are neither the current rule nor the last synced one.
+
+    The runtime snapshot is refreshed together with ``rules/``, so before a sync it
+    still holds what the last sync wrote.
+    """
+    source, synced = _rule_hashes(root / EXAMPLES), _rule_hashes(runtime / EXAMPLES)
+    return [
+        path.as_posix()
+        for path, digest in sorted(_rule_hashes(root / "rules").items())
+        if digest not in (source.get(path), synced.get(path))
+    ]
+
+
+def sync_rules(root: Path) -> None:
+    """Make the rule files in ``rules/`` equal to the corpus; other files stay."""
+    source, rules = root / EXAMPLES, root / "rules"
+    wanted = _rule_hashes(source)
+    for path in _rule_hashes(rules):
+        if path not in wanted:
+            (rules / path).unlink()
+            if not any((rules / path).parent.iterdir()):
+                (rules / path).parent.rmdir()
+    for path in wanted:
+        (rules / path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source / path, rules / path)
+
+
+def sync_all(root: Path, runtime: Path) -> list[str]:
+    """Refresh both copies, or change nothing and name the rules written into ``rules/``."""
+    by_hand = _written_by_hand(root, runtime)
+    if not by_hand:
+        sync_rules(root)
+        sync_runtime(root, runtime)
+    return by_hand
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--check",
         action="store_true",
-        help="verify runtime parity without modifying the snapshot",
+        help="verify both copies without modifying them",
     )
     args = parser.parse_args(argv)
 
     if args.check:
-        differences = runtime_differences()
+        differences = runtime_differences(ROOT, RUNTIME)
         if differences:
             print("Codex runtime is stale:")
             for difference in differences:
                 print(f"  - {difference}")
-            return 1
-        print(f"Codex runtime is in sync: {RUNTIME}")
-        return 0
+        else:
+            print(f"Codex runtime is in sync: {RUNTIME}")
+        stale_rules = rules_differences(ROOT)
+        if stale_rules:
+            print("rules/ is stale:")
+            for difference in stale_rules:
+                print(f"  - {difference}")
+        else:
+            print("rules/ is in sync")
+        return 1 if differences or stale_rules else 0
 
-    sync_runtime()
+    by_hand = sync_all(ROOT, RUNTIME)
+    if by_hand:
+        print("Nothing was synced. These files were written into rules/, which is generated:")
+        for name in by_hand:
+            print(f"  - {name}")
+        print("Move the change to the same path under resources/examples/ and run this again.")
+        return 1
     print(f"Synced Codex runtime: {RUNTIME}")
+    print("Synced rules/")
     return 0
 
 

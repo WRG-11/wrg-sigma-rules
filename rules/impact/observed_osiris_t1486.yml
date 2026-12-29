@@ -1,0 +1,25 @@
+title: Osiris - File Created With the .Osiris Extension
+id: bcb159a2-d71a-5bb2-85c1-7b31645c7565
+status: experimental
+description: The encryptor appends .Osiris to the files it encrypts (Symantec Threat Hunter Team).
+references:
+- https://www.security.com/threat-intelligence/new-ransomware-osiris
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_extension:
+    TargetFilename|endswith: .Osiris
+  condition: selection_extension
+falsepositives:
+- 'The extension is not unique: an older Locky variant used .osiris, and some applications may use it
+  for their own data.'
+level: medium
+tags:
+- attack.t1486
+- wrg.observed
+- wrg.observed.actor.osiris
+- wrg.severity.medium
+- attack.impact

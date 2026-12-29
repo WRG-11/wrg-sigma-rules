@@ -1,0 +1,32 @@
+title: Everest -- Network and Trust Scan Output Written to Public Downloads
+id: ede84eba-a1f5-571b-97f7-6dfa2015a1e7
+status: experimental
+description: Detects the discovery output files Everest operators write before encryption. Picus Security
+  reports that the network scan output "is consistently written to C:\Users\Public\Downloads\subnets.txt",
+  with Active Directory trust enumeration output written to C:\Users\Public\Downloads\trustdumps.txt.
+  Both files appear during reconnaissance, ahead of the encryption stage.
+references:
+- https://www.picussecurity.com/resource/blog/everest-ransomware-triple-threat-of-encryption-access-and-insiders
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-11-06'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_scan_output:
+    TargetFilename|endswith:
+    - \Users\Public\Downloads\subnets.txt
+    - \Users\Public\Downloads\trustdumps.txt
+  condition: selection_scan_output
+falsepositives:
+- An administrator saving a subnet inventory or a domain trust export under the shared Public Downloads
+  folder with one of these two exact file names
+level: medium
+tags:
+- attack.discovery
+- attack.t1018
+- attack.t1482
+- wrg.observed
+- wrg.observed.actor.everest
+- wrg.severity.medium
+- wrg.tactic.discovery

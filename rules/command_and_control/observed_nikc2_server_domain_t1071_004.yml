@@ -1,0 +1,27 @@
+title: NIK C2 Server Domain
+id: 74fef39b-169d-574f-9c41-9ad90e2e68b5
+status: experimental
+description: 'The domain that resolved to the NIK C2 server.'
+references:
+- https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-23'
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - 'total-sitevv.lol'
+  selection_sub:
+    QueryName|endswith:
+    - '.total-sitevv.lol'
+  condition: 1 of selection_*
+falsepositives:
+- 'Analysis tools resolving the indicators.'
+level: high
+tags:
+- attack.command-and-control
+- attack.t1071.004
+- wrg.observed
+- wrg.severity.high

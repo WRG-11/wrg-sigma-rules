@@ -1,0 +1,28 @@
+title: ThreeAM -- File Renamed With the .threeamtime Extension
+id: 26d57dc0-2ec1-58a4-b093-b03946a0447d
+status: experimental
+description: Detects a file written with the .threeamtime suffix. Symantec's Threat Hunter Team reports
+  that 3AM "appends encrypted files with the extension .threeamtime". The extension is specific to this
+  family, so one write is a strong signal; it is also a lagging one, because encryption is under way when
+  it fires.
+references:
+- https://www.security.com/threat-intelligence/3am-ransomware-lockbit
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-11-06'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_threeam_extension:
+    TargetFilename|endswith: .threeamtime
+  condition: selection_threeam_extension
+falsepositives:
+- A malware analyst or security product storing or restoring a 3AM-encrypted sample on an analysis host
+level: high
+tags:
+- attack.impact
+- attack.t1486
+- wrg.observed
+- wrg.observed.actor.threeam
+- wrg.severity.high
+- wrg.tactic.impact

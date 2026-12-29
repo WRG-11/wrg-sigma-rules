@@ -1,0 +1,28 @@
+title: HYFLOCK - File Written With the .locked_ Identifier Extension
+id: 810e1ace-4702-5b9a-9752-46c52e219529
+status: experimental
+description: >-
+  A file name ends in .locked_ and a 12-character identifier. Check Point gives this form for the
+  HYFLOCK build of 17 October 2026 and advises matching the form, because the identifier changes
+  with each run. Files are already being encrypted when this fires.
+references:
+- https://checkpoint.cyberint.com/hubfs/HYFLOCK%20-%20From%20Underground%20Recruitment%20to%20Public%20Extortion.pdf
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-25'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_extension:
+    TargetFilename|re: '\.locked_[0-9a-zA-Z]{12}$'
+  condition: selection_extension
+falsepositives:
+- >-
+  None is named in the source.
+level: high
+tags:
+- attack.t1486
+- attack.impact
+- wrg.observed
+- wrg.observed.actor.hyflock
+- wrg.severity.high

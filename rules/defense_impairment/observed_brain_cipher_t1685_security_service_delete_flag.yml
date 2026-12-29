@@ -1,0 +1,45 @@
+title: Brain Cipher - Security or Shadow Copy Service Marked for Deletion
+id: 5ac4a418-a858-5fd3-a9e5-64ef42e1f502
+status: experimental
+description: >-
+  The DeleteFlag value is set to 1 on the service key of a Defender, Security Center, Software
+  Protection or shadow copy service. Proven Data reports this together with Start set to 4 in
+  Brain Cipher samples. The encryptor comes from the leaked LockBit 3.0 builder, so a hit does not
+  say which group is responsible. The writes come from services.exe. Common Sysmon configurations
+  do not record DeleteFlag; add it first.
+references:
+- https://www.provendata.com/blog/brain-cipher-ransomware
+- https://shinkensec.com/2025/05/24/brain-cipher-ransomware/
+author: WinstonRedGuard -- sigma plugin observed rules
+date: '2026-12-25'
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_flag:
+    TargetObject|endswith:
+    - '\Services\WinDefend\DeleteFlag'
+    - '\Services\WdNisSvc\DeleteFlag'
+    - '\Services\WdFilter\DeleteFlag'
+    - '\Services\WdBoot\DeleteFlag'
+    - '\Services\WdNisDrv\DeleteFlag'
+    - '\Services\Sense\DeleteFlag'
+    - '\Services\SecurityHealthService\DeleteFlag'
+    - '\Services\wscsvc\DeleteFlag'
+    - '\Services\sppsvc\DeleteFlag'
+    - '\Services\VSS\DeleteFlag'
+    - '\Services\vmicvss\DeleteFlag'
+    Details: 'DWORD (0x00000001)'
+  condition: selection_flag
+falsepositives:
+- >-
+  Removing Defender for Endpoint or a Windows component that owns one of these services.
+level: high
+tags:
+- attack.t1685
+- attack.t1490
+- attack.defense-impairment
+- attack.impact
+- wrg.observed
+- wrg.observed.actor.brain_cipher
+- wrg.severity.high
