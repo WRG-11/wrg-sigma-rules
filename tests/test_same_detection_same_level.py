@@ -52,6 +52,7 @@ def test_only_twins_with_two_levels_are_reported(
             f"detection:\n  selection:\n    Image: {value}\n  condition: selection\nlevel: {severity}\n",
             encoding="utf-8",
         )
+    assert bool(_twins(tmp_path)) is (image == "a.exe")
     assert bool(_conflicts(tmp_path)) is found
 
 
