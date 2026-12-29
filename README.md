@@ -29,15 +29,16 @@ With [Hayabusa](https://github.com/Yamato-Security/hayabusa/releases) unpacked, 
 
 ```bash
 git clone https://github.com/WRG-11/wrg-sigma-rules.git
-./hayabusa dfir-timeline -d <folder with .evtx files> -r wrg-sigma-rules/rules -w -A -a -o results.csv
+./hayabusa dfir-timeline -d <folder with .evtx files> -r wrg-sigma-rules/rules -w -A -a -m medium -o results.csv
 ```
 
 The program's file name includes its version. We ran 4.6.1 on 129 log files from a clean Windows 7
-machine: 130,028 events, 404 detections. Two rules for unsigned files loaded from Temp or Downloads
-folders made 374 of them.
+machine: 130,028 events, 13 detections.
 
+- `-m medium` also turns off correlation rules that count low events. Drop it to load them and the
+  low rules; the same logs then give 404 detections.
 - Keep `-A -a`. Without them Hayabusa scanned no log file and reported zero detections.
-- Hayabusa does not read a rule's `logsource`, so check the `Channel` column. One of the 404 was a
+- Hayabusa does not read a rule's `logsource`, so check the `Channel` column. One of the 13 was a
   Defender rule that matched a HomeGroup event.
 - Process rules need Sysmon logs here. Their field names do not match Security event 4688.
 - Hayabusa rejects one rule because of a wildcard inside a name.
