@@ -36,8 +36,8 @@ Three different mechanisms of the same underlying failure: a fix that covered so
 
 Three of the five have a rule. Each targets its own trigger:
 
-- **#1:** no rule. The line vLLM writes when it loads one of these models is the same for an ordinary load, so the rule was removed on 2026-12-29.
-- **#2:** no rule. The client sends the tensor as base64 and vLLM does not log its indices, so the rule was removed on 2026-12-29.
+- #1: no rule. The line vLLM writes when it loads one of these models is the same for an ordinary load, so the rule was removed on 2026-12-29.
+- #2: no rule. The client sends the tensor as base64 and vLLM does not log its indices, so the rule was removed on 2026-12-29.
 - **#3 (application/vllm logsource):** a `structured_outputs.regex` request containing a nested-quantifier pattern shape.
 - **#4 (process-creation logsource):** a vLLM process command line containing `-O` or `PYTHONOPTIMIZE=1` — this flags the PRECONDITION, not a specific exploitation attempt.
 - **#5 (webserver logsource):** a `/v1/completions` request with a `prompt_embeds` field and no accompanying `"prompt":"` field.
@@ -46,7 +46,7 @@ Update, 2026-12-28: rule #3 now reads the `regex` value itself, from the JSON re
 
 ## Known limitations (per rule)
 
-**#3** needs a log that holds the request parameters. Most infrastructure log sources do not capture them by default, and without them the rule stays silent.
+#3 needs a log that holds the request parameters. Most infrastructure log sources do not capture them by default, and without them the rule stays silent.
 
 **#4** flags configuration state, not an attack — a deployment running in optimized mode for legitimate performance reasons that never loads untrusted models will also match. Treat a hit as "review whether this deployment loads untrusted HuggingFace models," not as an attack alert by itself.
 

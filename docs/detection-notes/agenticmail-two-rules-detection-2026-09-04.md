@@ -30,7 +30,7 @@ Both bugs are "an authentication check exists somewhere in this system, and a sp
 
 **#1** produces no traffic to flag on a deployment still using the default `stdio` transport — the vulnerability is specific to opt-in HTTP mode.
 
-**#2** leaves nothing in the product's log that separates an attacker's email from the operator's. Compare the `from` address of the mail that woke the session with the configured operator address.
+#2 leaves nothing in the product's log that separates an attacker's email from the operator's. Compare the `from` address of the mail that woke the session with the configured operator address.
 
 ## What to do right now
 
