@@ -23,6 +23,7 @@ references:
   - https://attack.mitre.org/techniques/T1059/007/
 author: WRG-11
 date: 2026-06-28
+modified: '2026-12-29'
 logsource:
   category: registry_set
   product: windows
@@ -42,7 +43,7 @@ falsepositives:
     alerting.
   - Developer tooling that auto-starts a local Node script at logon; scope by
     user and by the AppData\Local\Nodejs path, which is specific to this implant.
-level: high
+level: medium
 tags:
   - attack.t1547.001
   - attack.t1059.007

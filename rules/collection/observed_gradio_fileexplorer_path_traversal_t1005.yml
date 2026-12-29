@@ -29,7 +29,7 @@ references:
 - https://attack.mitre.org/techniques/T1005/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-24'
+modified: '2026-12-29'
 logsource:
   category: webserver
   definition: "Apply to Gradio applications that use FileExplorer, with a request log that records cs-body."
@@ -57,7 +57,7 @@ falsepositives:
 - Review for environment-specific tuning before
   deployment; the exact query-parameter shape a given FileExplorer-backed
   Gradio app uses may differ from this rule's generic assumptions
-level: high
+level: medium
 tags:
 - attack.t1005
 - wrg.observed.cve.cve_2026_49119

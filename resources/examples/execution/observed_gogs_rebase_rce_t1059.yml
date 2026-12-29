@@ -15,7 +15,7 @@ references:
 - https://thehackernews.com/2026/05/critical-gogs-rce-vulnerability-lets.html
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-06-01'
-modified: '2026-12-25'
+modified: '2026-12-29'
 logsource:
   category: process_creation
   product: linux
@@ -47,7 +47,7 @@ falsepositives:
 - Very low by design. A legitimate `git rebase --exec` from a developer shell, IDE, or CI runner has a non-gogs ParentImage
   and will not match. If a deployment intentionally scripts `git rebase --exec` as the gogs service user (uncommon), add a
   CommandLine allowlist for that specific command after field-testing -- do not relax the gogs-parent scope.
-level: critical
+level: high
 tags:
 - attack.t1059
 - attack.t1190

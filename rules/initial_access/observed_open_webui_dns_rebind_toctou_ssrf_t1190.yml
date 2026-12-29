@@ -76,7 +76,7 @@ references:
 - https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-29'
 correlation:
   type: temporal_ordered
   rules:
@@ -99,7 +99,7 @@ falsepositives:
   deployment; this rule requires DNS-resolution logging correlated to
   the requesting application process, which most infrastructure log
   sources do not capture by default
-level: high
+level: medium
 tags:
 - attack.t1190
 - wrg.observed.cve.cve_2026_54020

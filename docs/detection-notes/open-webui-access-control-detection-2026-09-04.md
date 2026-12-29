@@ -1,13 +1,11 @@
 <!--
-Companion detection note covering SEVEN sibling Sigma rules against the same project (open-webui/open-webui),
+Companion detection note covering SEVEN CVEs, five of them with a Sigma rule, in the same project (open-webui/open-webui),
 grouped by shared mechanism (a downstream code path trusts a caller's claim of ownership/identity that was
 never actually checked):
 - resources/examples/collection/observed_open_webui_shared_chat_file_ownership_bypass_t1005.yml
 - resources/examples/execution/observed_open_webui_terminal_preview_iframe_sandbox_t1059_007.yml
 - resources/examples/credential_access/observed_open_webui_oauth_token_exchange_audience_confusion_t1528.yml
 - resources/examples/impact/observed_open_webui_folder_delete_ownership_bypass_t1485.yml
-- resources/examples/execution/observed_open_webui_socketio_session_hijack_t1059_007.yml
-- resources/examples/collection/observed_open_webui_model_metadata_knowledge_file_bypass_t1005.yml
 - resources/examples/execution/observed_open_webui_cross_origin_postmessage_prompt_injection_t1059.yml
 This is 3 of 3 grouped notes for this corpus's 13 uncovered Open WebUI rules; the other two cover
 stored-XSS-rendering and SSRF/URL-ingest rules respectively.
@@ -47,29 +45,25 @@ Six of these seven (all but #2, which is a sandbox-configuration bug) are the sa
 - #2 (webserver logsource): a GET of an HTML file through `/api/v1/terminals/<id>/files/serve/`, the path the preview iframe loads.
 - #3 (webserver logsource): a `POST` to `/oauth/<provider>/token/exchange`; every request is flagged, since access logs cannot inspect the token's issuing-client claim; correlate with OAuth audit logs.
 - #4 (webserver logsource): a `DELETE` to `/api/v1/folders/<id>`; every request is flagged; correlate the caller against the folder's actual owner.
-- #5 (application logsource): a chat-completions request whose body carries a `session_id` not matching the connection's own authenticated session.
-- #6 (application logsource): a model create/update/import request whose `meta.knowledge` references a `file_id` not owned by the requester.
+- #5: no rule. Open WebUI does not log which user a session belongs to, so the rule was removed on 2026-12-29.
+- #6: no rule. Open WebUI does not log the result of the ownership check, so the rule was removed on 2026-12-29.
 - #7 (webserver logsource, correlation): another site opens Open WebUI (`Sec-Fetch-Site: cross-site` navigation) and the same client posts to `/api/chat/completions` within a minute. The injected prompt is submitted by the Open WebUI page itself, so its `Referer` and `Origin` are the application's own.
 
 ## Known limitations (shared pattern across most of these)
 
 #3 and #4 flag every request to their endpoint: access logs cannot inspect the token's issuer or the folder's owner. #7 also matches a user who follows a link to Open WebUI and sends a prompt within a minute, and needs the `Sec-Fetch-*` headers in the log. All three need application-level audit logs for real confidence.
 
-**#5 and #6** ship with illustrative log-field markers (`session_owner_match`, `file_owner_match`) that approximate what a hardened build's logging MIGHT record — the advisories document the vulnerable code path, not a captured production log line. Deploying either rule requires adapting it to your actual Open WebUI application logs first.
-
-#6 never fires on Open WebUI's own logs. The product does not write the ownership result, and its audit log stores the body as nested JSON, where the text `meta.knowledge` does not appear.
-
 #2 lists every HTML preview, so it is `level: low`: the flaw is in the sandbox, not in a payload pattern a log can see.
 
-All seven: on a deployment upgraded past its fix, a matching event reflects rejected/inert behavior rather than successful exploitation.
+All five: on a deployment upgraded past its fix, a matching event reflects rejected/inert behavior rather than successful exploitation.
 
 ## What to do right now
 
 1. **Upgrade**: #1, #6, #7 to 0.9.6+; #5 to 0.10.0+; #2, #3, #4 to 0.11.0+.
 2. **Audit any caller-supplied-identifier-grants-access pattern in your own code** against the "ownership vs. existence" distinction above — this is the single most repeated root cause in this batch.
 3. For #3 specifically, if you use `ENABLE_OAUTH_TOKEN_EXCHANGE`, verify your deployment's client-id validation independent of the version number, since this is exactly the kind of check worth confirming directly rather than trusting a changelog entry.
-4. Deploy the seven detection rules above against the log sources each requires, adapting #5/#6's illustrative markers to your actual logging first.
+4. Deploy the five detection rules above against the log sources each requires.
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of seven vendor-disclosed, now-patched vulnerabilities. References: [open-webui/open-webui GHSA-vrhc-3fr6-pc3c](https://github.com/open-webui/open-webui/security/advisories/GHSA-vrhc-3fr6-pc3c), [GHSA-3xpf-xq7r-v8c5](https://github.com/open-webui/open-webui/security/advisories/GHSA-3xpf-xq7r-v8c5), [GHSA-rq84-p6rr-vf89](https://github.com/open-webui/open-webui/security/advisories/GHSA-rq84-p6rr-vf89), [GHSA-3cg5-48j3-v4gv](https://github.com/open-webui/open-webui/security/advisories/GHSA-3cg5-48j3-v4gv), [GHSA-74h3-cxq7-vc5q](https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q), [GHSA-vjqm-6gcc-62cr](https://github.com/open-webui/open-webui/security/advisories/GHSA-vjqm-6gcc-62cr), [GHSA-3vv5-8xxp-4f55](https://github.com/open-webui/open-webui/security/advisories/GHSA-3vv5-8xxp-4f55).*
+*Detection content from WinstonRedGuard (WRG-11). Defensive notes on seven vendor-disclosed, now-patched vulnerabilities. References: [open-webui/open-webui GHSA-vrhc-3fr6-pc3c](https://github.com/open-webui/open-webui/security/advisories/GHSA-vrhc-3fr6-pc3c), [GHSA-3xpf-xq7r-v8c5](https://github.com/open-webui/open-webui/security/advisories/GHSA-3xpf-xq7r-v8c5), [GHSA-rq84-p6rr-vf89](https://github.com/open-webui/open-webui/security/advisories/GHSA-rq84-p6rr-vf89), [GHSA-3cg5-48j3-v4gv](https://github.com/open-webui/open-webui/security/advisories/GHSA-3cg5-48j3-v4gv), [GHSA-74h3-cxq7-vc5q](https://github.com/open-webui/open-webui/security/advisories/GHSA-74h3-cxq7-vc5q), [GHSA-vjqm-6gcc-62cr](https://github.com/open-webui/open-webui/security/advisories/GHSA-vjqm-6gcc-62cr), [GHSA-3vv5-8xxp-4f55](https://github.com/open-webui/open-webui/security/advisories/GHSA-3vv5-8xxp-4f55).*

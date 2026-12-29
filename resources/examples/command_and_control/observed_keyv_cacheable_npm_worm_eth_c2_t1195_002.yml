@@ -39,7 +39,7 @@ references:
 - https://attack.mitre.org/techniques/T1071/001/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-05'
-modified: '2026-12-25'
+modified: '2026-12-29'
 logsource:
   category: dns_query
   product: windows
@@ -54,7 +54,7 @@ detection:
 falsepositives:
 - Threat-intel enrichment tooling or a sandbox resolving the indicator domain during analysis
 - The security team's own verification lookups after this rule fires
-level: critical
+level: high
 tags:
 - attack.t1195.002
 - attack.t1071.001

@@ -88,7 +88,7 @@ references:
 - https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-29'
 correlation:
   type: temporal
   rules:
@@ -111,7 +111,7 @@ falsepositives:
 - Review for environment-specific tuning before
   deployment; a script that downloads a corpus and also talks to a local
   service within the window matches this rule
-level: high
+level: medium
 tags:
 - attack.t1190
 - wrg.observed.cve.cve_2026_12075

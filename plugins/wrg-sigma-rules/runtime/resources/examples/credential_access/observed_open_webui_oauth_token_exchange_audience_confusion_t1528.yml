@@ -17,13 +17,6 @@ description: |
   valid for this provider" instead of "was this token issued to MY
   client".
 
-  This corpus already carries `observed_librechat_mcp_oauth_resource_mismatch_t1528`
-  for a similarly-shaped OAuth trust bug in a different product; that one
-  is a resource-metadata redirect, this one is missing audience/client
-  validation on token exchange -- distinct mechanisms, same
-  broader class of "the OAuth trust boundary was assumed rather than
-  checked".
-
   Detection logic flags every POST to `/oauth/{provider}/token/exchange`.
   The log does not show which client the token was issued to or whether
   the exchange succeeded, so an exchange from the operator's own client
@@ -41,7 +34,7 @@ references:
 - https://attack.mitre.org/techniques/T1528/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2026-12-29'
 logsource:
   category: webserver
 detection:

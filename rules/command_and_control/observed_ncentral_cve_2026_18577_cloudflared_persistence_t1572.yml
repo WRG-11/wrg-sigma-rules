@@ -27,7 +27,7 @@ references:
 - https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
 date: '2026-08-05'
-modified: '2026-12-22'
+modified: '2026-12-29'
 logsource:
   category: process_creation
   product: windows
@@ -44,7 +44,7 @@ falsepositives:
   inventory before escalating on the Cloudflared selection alone
 - A user manually saving or extracting an unrelated file literally named svchost.exe into Documents (rare, but not impossible)
   -- the real distinguishing signal is execution, not presence
-level: high
+level: medium
 tags:
 - attack.t1572
 - attack.t1190

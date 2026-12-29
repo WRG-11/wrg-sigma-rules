@@ -10,6 +10,7 @@ references:
 - https://www.pcrisk.com/removal-guides/36158-aoqin-ransomware
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-12-25'
+modified: '2026-12-29'
 logsource:
   category: file_event
   product: windows
@@ -22,7 +23,7 @@ detection:
 falsepositives:
 - >-
   A product that ships its own HELP-SUPPORT.txt; one file is weak, one in every folder is not.
-level: high
+level: medium
 tags:
 - attack.t1486
 - attack.impact

@@ -6,6 +6,7 @@ references:
 - https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-12-23'
+modified: '2026-12-29'
 logsource:
   category: process_creation
   product: windows
@@ -18,7 +19,7 @@ detection:
   condition: selection
 falsepositives:
 - 'A kiosk product that names its autostart value this way.'
-level: high
+level: medium
 tags:
 - attack.persistence
 - attack.t1547.001

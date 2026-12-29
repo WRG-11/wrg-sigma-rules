@@ -38,6 +38,7 @@ references:
 - https://www.stepsecurity.io/blog/nx-console-vs-code-extension-compromised
 author: WinstonRedGuard -- sigma plugin observed rules (derived from StepSecurity disclosure)
 date: '2026-05-24'
+modified: '2026-12-29'
 logsource:
   category: process_creation
   product: windows
@@ -79,7 +80,7 @@ falsepositives:
 - Legitimate developer install of nrwl.angular-console at safe versions (not v18.95.0; verify version pin against StepSecurity disclosure window) -- tune CommandLine substring to include affected version marker
 - Developer-tool egress to api.github.com is normal for project workflow -- combine parent-image VS Code filter AND credential-file substring to reduce noise
 - Legitimate Sigstore signing workflow (cosign / rekor) by your own release pipelines -- exclude known build identities from the selection_sigstore_artifact_indicator selection
-level: high
+level: medium
 tags:
 - attack.t1195.002
 - attack.t1041

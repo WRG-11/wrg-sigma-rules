@@ -35,7 +35,7 @@ references:
   - https://attack.mitre.org/techniques/T1105/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-06-08'
-modified: '2026-12-22'
+modified: '2026-12-29'
 tags:
   - attack.impact
   - attack.t1565
@@ -47,7 +47,7 @@ tags:
 logsource:
   category: application
   product: mcp_db_server
-  definition: Needs the database MCP server to log the SQL text as QueryText and its read-only setting as ServerReadOnlyMode.
+  definition: 'Needs the database MCP server to log the SQL text as QueryText and its read-only setting as ServerReadOnlyMode. No setting that turns this on was found in mcp-server-motherduck or dbhub (read 2026-12-29); a logging proxy in front of the server has to record it.'
 detection:
   selection_write_op:
     QueryText|contains:
@@ -78,4 +78,4 @@ detection:
 falsepositives:
   - Legitimate read-write MCP DB servers performing normal CREATE / INSERT / UPDATE. Branch A does not fire for these because ServerReadOnlyMode is not true; only servers that claim read-only trigger it.
   - Legitimate data-export COPY (...) TO a normal data directory. Branch B does not fire because the target is not a system/sensitive path. Tune the sensitive-write-target list to the environment.
-level: high
+level: medium

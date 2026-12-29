@@ -1,4 +1,29 @@
 [
-  {"expect_match": true, "event": {"Message": "POST /v1/workflow/run step_param=\"${env.AWS_SECRET_ACCESS_KEY}\""}},
-  {"expect_match": false, "event": {"Message": "POST /v1/workflow/run step_param=\"static text with no interpolation\""}}
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/workflow/run",
+      "cs-body": "{\"steps\": [{\"params\": {\"text\": \"${env.EXAMPLE_KEY}\"}}]}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/workflow/run",
+      "cs-body": "{\"steps\": [{\"params\": {\"text\": \"static text\"}}]}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "GET",
+      "cs-uri-stem": "/v1/workflow/run",
+      "cs-body": "{\"text\": \"${env.EXAMPLE_KEY}\"}"
+    }
+  }
 ]

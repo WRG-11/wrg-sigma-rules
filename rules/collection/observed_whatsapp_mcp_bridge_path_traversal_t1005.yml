@@ -31,7 +31,7 @@ references:
 - https://attack.mitre.org/techniques/T1005/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-24'
+modified: '2026-12-29'
 logsource:
   category: webserver
   definition: "Needs a request log of the bridge itself (or of a proxy placed in front of it) that records cs-body. The bridge listens on loopback, so a network forward proxy does not see these requests."
@@ -53,7 +53,7 @@ falsepositives:
 - Legitimate local automation that happens to pass an absolute path to a
   correctly-scoped, patched bridge instance -- this rule targets the
   pre-fix behavior where the parameter was NOT confined at all
-level: high
+level: medium
 tags:
 - attack.t1005
 - wrg.observed.cve.cve_2026_46555

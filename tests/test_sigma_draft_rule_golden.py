@@ -212,6 +212,7 @@ _GOLDEN_CASES: list[dict[str, Any]] = [
         "description": "informational baseline capture of normal admin tool usage",
         "rule_type": "process_creation",
         "severity": "informational",
+        "level": "informational",
         "check_level": "informational",
     },
     {
@@ -219,7 +220,15 @@ _GOLDEN_CASES: list[dict[str, Any]] = [
         "description": "low severity DNS lookup for unusual TLD research tracking",
         "rule_type": "dns",
         "severity": "low",
+        "level": "low",
         "check_level": "low",
+    },
+    {
+        "id": "level_is_not_copied_from_severity",
+        "description": "critical incident where a script host wrote a file",
+        "rule_type": "process_creation",
+        "severity": "critical",
+        "check_level": "medium",
     },
     {
         "id": "unknown_rule_type_fallback",
@@ -248,6 +257,8 @@ def _run_draft(case: dict[str, Any]) -> dict[str, Any]:
         kwargs["target_platform"] = case["target_platform"]
     if "severity" in case:
         kwargs["severity"] = case["severity"]
+    if "level" in case:
+        kwargs["level"] = case["level"]
     if "mitre_ttps" in case:
         kwargs["mitre_ttps"] = case["mitre_ttps"]
     if "references" in case:

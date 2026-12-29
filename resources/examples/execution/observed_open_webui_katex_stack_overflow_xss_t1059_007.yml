@@ -33,11 +33,11 @@ references:
 - https://attack.mitre.org/techniques/T1059/007/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-29'
 logsource:
   category: application
   product: open_webui
-  definition: Needs application logging that records the request body; this is not on by default. The text is in the chat message.
+  definition: 'Needs the Open WebUI audit log with AUDIT_LOG_LEVEL=REQUEST (default NONE). Paths in AUDIT_EXCLUDED_PATHS (by default /chats, /chat and /folders) are not written, and MAX_BODY_LOG_SIZE keeps the first 2048 bytes of a body (read in v0.10.0). The text is in the chat message.'
 detection:
   selection_math_block_delimiter:
     Message|contains:
@@ -63,7 +63,7 @@ falsepositives:
   deployment; this rule requires application-level logging of stored
   chat message content, which most infrastructure log sources do not
   capture by default
-level: high
+level: medium
 tags:
 - attack.t1059.007
 - wrg.observed.cve.cve_2026_70492

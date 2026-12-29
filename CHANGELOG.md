@@ -13,6 +13,45 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Removed: nine rules that could not give a true alert
+
+We read the source of each product to find the log line its rule looks for. No product was run.
+The ids and reasons are in `docs/retired-rule-ids.json`. T1563 has no rule now.
+
+- vLLM sparse tensor (CVE-2026-56340): vLLM does not log the tensor's indices.
+- vLLM hardcoded `trust_remote_code` (CVE-2026-4944): an ordinary load of the model writes the
+  same line.
+- Open WebUI knowledge file id (CVE-2026-70487): the product does not log the result of the read check.
+- Open WebUI model metadata (CVE-2026-54012): the product does not log the result of the ownership check.
+- Open WebUI Socket.IO session (CVE-2026-59216): the log does not say which user a session belongs
+  to, and the rule matched ordinary requests.
+- Open WebUI terminal role (CVE-2026-70490): no line holds both the terminal connection and the
+  account's role.
+- LibreChat MCP OAuth (CVE-2026-54030): a Sigma rule cannot compare the logged address with the
+  address of the server, so ordinary sign-ins matched.
+- AgenticMail bridge wake (CVE-2026-57495): the names it looked for exist only in the code.
+- foreman-mcp-server session id (CVE-2026-12112): the id is written at DEBUG level, and the rule
+  asked for INFO.
+
+### Changed: the level says what a match proves
+
+- 90 rules have a new `level`. Many had copied the severity of the vulnerability or the incident. A
+  rule whose match can also come from ordinary work is now `medium` or `low`; `high` and `critical`
+  stay where the matched text itself points to the attack. Most of these decisions come from
+  reading the rule, not from measured false-positive rates.
+- `draft_rule` takes `level` on its own and defaults to `medium`. The severity goes only into the tag.
+
+### Fixed: nine rules that searched for text the product does not write
+
+- RAGFlow node name, three Flyto2 rules and FastGPT read the request body from a web server log.
+  Their definitions say so. The RAGFlow rule and two Flyto2 rules (internal address, file write)
+  also match a body in which nginx wrote each quote as `\x22`.
+- The Bedrock AgentCore rule reads the line `Installing packages:` that the SDK writes.
+- The Open WebUI image URL, channel message and chat features rules also match the body as the
+  product's audit log stores it, with escaped quotes.
+- Rules for Open WebUI, Flowise, pgAdmin, MaxKB and Langroid name the setting that controls the log.
+  For the three MCP database templates we found no such setting, and they say so.
+
 ### Added: rules for AI applications that are being exploited
 
 - Six rules for flaws in Kestra, Langflow, LiteLLM and marimo that are on CISA's list of
@@ -34,7 +73,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added: the rules in a directory called `rules/`
 
-- `rules/` holds a generated copy of 397 of the 421 rule files in `resources/examples/`, in the
+- `rules/` holds a generated copy of 388 of the 412 rule files in `resources/examples/`, in the
   same tactic directories and without the samples. The other 24 are templates that repeat the
   detection of an `observed_*` rule and would report one event twice. At least one rule
   collector skips any path that has `examples` in it. No file under `resources/examples/` moved or changed.
@@ -57,9 +96,6 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and from the "Received request" line that vLLM writes with `--enable-log-requests`. It also
   matches open ranges such as `(a+){2,}`. A nested quantifier elsewhere in the request no longer
   counts.
-- Two rules now say that no log of the product can fire them: the Open WebUI model metadata rule
-  (CVE-2026-54012) and the vLLM sparse tensor rule (CVE-2026-56340). Both need a layer of your
-  own that writes the missing text. Their detection is unchanged.
 - The LAPSUS$ T1621 and T1199 rules no longer cite CISA AA24-038A. That advisory is about Volt
   Typhoon. The T1621 description now names MITRE ATT&CK G1004 as its source.
 
@@ -86,7 +122,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added: reviewed rules and actor attributions
 
-Corpus 294 → 421 rules since 2.1.0, the batches below included.
+Corpus 294 → 412 rules since 2.1.0, the batches below included.
 
 - 28 rules from incident reports and seven Entra audit templates, each with a
   matching and a non-matching sample event. None has been run against production
@@ -111,7 +147,7 @@ Corpus 294 → 421 rules since 2.1.0, the batches below included.
 - Four rules from public reports: container listing (T1613) and a privileged container
   (T1611) through the Docker socket, a Raspberry Pi SSH worm (T1021.004) and a new
   SharePoint or OneDrive site administrator (T1098.003). None was measured on clean logs.
-- `docs/atlas-mapping.md` lists 18 rules that match a MITRE ATLAS 2026.12 technique, with
+- `docs/atlas-mapping.md` lists 16 rules that match a MITRE ATLAS 2026.12 technique, with
   the reason for each.
 - A note lists the 14 rules that matched recorded events from splunk/attack_data.
 - README says how many different detections the rules hold, and a test measures it. The

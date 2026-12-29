@@ -46,7 +46,7 @@ references:
 - https://attack.mitre.org/techniques/T1552/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-24'
+modified: '2026-12-29'
 logsource:
   category: webserver
   definition: 'Needs a web server or reverse proxy log that records cs(Authorization) and cs-body; the standard Sigma webserver fields do not include them. Do not use this rule if the header is not logged: every request to the config path would match. Log only whether the header was sent, not its value.'
@@ -87,7 +87,7 @@ falsepositives:
   intentionally co-located and the operator has configured a
   private-range `ollama_base_url` on purpose -- this rule cannot
   distinguish that from an attacker-supplied value by content alone'
-level: critical
+level: medium
 tags:
 - attack.t1552
 - wrg.observed.cve.cve_2026_59706

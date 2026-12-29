@@ -127,7 +127,7 @@ references:
 - https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard -- sigma plugin observed rules (derived from Docker disclosure)
 date: '2026-05-24'
-modified: '2026-12-22'
+modified: '2026-12-29'
 correlation:
   type: temporal_ordered
   rules:
@@ -141,7 +141,7 @@ falsepositives:
 - Build pipeline that reads .npmrc / GITHUB_TOKEN as part of normal CI workflow -- exclude by source-host identity (CI runner hostname) or session-user (svc account)
 - Developer-tool egress with curl / Invoke-WebRequest is common in install scripts that fetch supplementary assets -- combine with credential-file scan selection to reduce false positives
 - The `Computer`-level group-by correlates same-host activity, not same-process-tree activity -- a developer machine running many concurrent, unrelated npm installs and credential-adjacent tooling could coincidentally satisfy the ordering within the 5-minute window; narrow further with a process-tree/session correlation field if your log source provides one
-level: high
+level: medium
 tags:
 - attack.t1195.002
 - attack.t1552.001

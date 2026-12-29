@@ -1,7 +1,7 @@
 {
   "_schema_version": 1,
   "_generated_at": "2026-12-29",
-  "total_rules": 421,
+  "total_rules": 412,
   "categories": {
     "code_review": [
       "code_review/observed_ai_fingerprint_ansi_color_class.yml",
@@ -29,8 +29,6 @@
       "collection/observed_ollama_gguf_heap_overread_exfil_t1005.yml",
       "collection/observed_open_webui_cache_serve_prefix_traversal_t1005.yml",
       "collection/observed_open_webui_image_url_file_id_ocr_exfil_t1005.yml",
-      "collection/observed_open_webui_knowledge_file_id_cross_user_read_t1005.yml",
-      "collection/observed_open_webui_model_metadata_knowledge_file_bypass_t1005.yml",
       "collection/observed_open_webui_shared_chat_file_ownership_bypass_t1005.yml",
       "collection/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1005.yml",
       "collection/observed_shinyhunters_t1213.yml",
@@ -86,7 +84,6 @@
       "credential_access/observed_flyto2_env_interpolation_denylist_bypass_t1552.yml",
       "credential_access/observed_kali365_oauth_device_code_phishing_t1528.yml",
       "credential_access/observed_lapsus_t1621.yml",
-      "credential_access/observed_librechat_mcp_oauth_resource_mismatch_t1528.yml",
       "credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557.yml",
       "credential_access/observed_mem0_unauth_config_apikey_ssrf_t1552.yml",
       "credential_access/observed_n0n_t1539.yml",
@@ -176,7 +173,6 @@
       "execution/observed_open_webui_katex_stack_overflow_xss_t1059_007.yml",
       "execution/observed_open_webui_mermaid_loose_security_xss_t1059_007.yml",
       "execution/observed_open_webui_model_profile_svg_xss_takeover_t1059_007.yml",
-      "execution/observed_open_webui_socketio_session_hijack_t1059_007.yml",
       "execution/observed_open_webui_terminal_preview_iframe_sandbox_t1059_007.yml",
       "execution/observed_pgadmin_ai_assistant_readonly_bypass_t1059.yml",
       "execution/observed_praisonai_claude_gha_branch_injection_t1059_004.yml",
@@ -263,7 +259,6 @@
       "impact/observed_vllm_audio_decompression_bomb_t1499.yml",
       "impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml",
       "impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml",
-      "impact/observed_vllm_sparse_tensor_multimodal_dos_t1499.yml",
       "impact/observed_vllm_structured_outputs_regex_redos_t1499.yml",
       "impact/template_t1485_data_destruction_secure_wipe_tooling_mass_deletion.yml",
       "impact/template_t1486_data_encrypted_for_impact_ransomware_extension_marker.yml",
@@ -276,7 +271,6 @@
       "impact/template_t1657_financial_theft_extortion_crypto_mixer_payout.yml"
     ],
     "initial_access": [
-      "initial_access/observed_agenticmail_bridge_wake_unverified_sender_t1566.yml",
       "initial_access/observed_agenticmail_mcp_http_unauth_masterkey_tools_t1190.yml",
       "initial_access/observed_aws_compromised_key_quarantine_attached_t1078_004.yml",
       "initial_access/observed_blackwater_t1133.yml",
@@ -331,7 +325,6 @@
       "initial_access/observed_thecom_it_help_domain_t1566.yml",
       "initial_access/observed_uat11587_fake_installer_domains_t1583.yml",
       "initial_access/observed_vllm_assert_security_check_optimized_mode_rce_t1195_002.yml",
-      "initial_access/observed_vllm_hardcoded_trust_remote_code_bypass_t1195_002.yml",
       "initial_access/observed_vllm_image_decoder_spawns_ghostscript_t1190.yml",
       "initial_access/template_t1078_002_domain_account_exploitation_nopac_cve_2021_42278_42287.yml",
       "initial_access/template_t1078_004_aws_root_console_login_without_mfa.yml",
@@ -349,7 +342,6 @@
       "initial_access/template_t1566_002_spearphishing_link_proxy_side_suspicious_link.yml"
     ],
     "lateral_movement": [
-      "lateral_movement/observed_foreman_mcp_session_id_disclosure_t1563.yml",
       "lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550.yml",
       "lateral_movement/observed_play_t1021_002.yml",
       "lateral_movement/observed_raspberry_pi_ssh_worm_t1021_004.yml",
@@ -400,7 +392,6 @@
       "privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1548.yml",
       "privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1548.yml",
       "privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548.yml",
-      "privilege_escalation/observed_open_webui_terminal_ws_role_gate_bypass_t1548.yml",
       "privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1548.yml",
       "privilege_escalation/template_entra_audit_privileged_role_assignment_t1098_003.yml",
       "privilege_escalation/template_entra_audit_role_added_outside_pim_t1098_003.yml",
@@ -462,13 +453,8 @@
       "collection/observed_nltk_framenet_corpus_reader_path_traversal_t1005.yml",
       "collection/observed_nltk_nkjp_corpus_reader_path_traversal_t1005.yml",
       "collection/observed_open_webui_image_url_file_id_ocr_exfil_t1005.yml",
-      "collection/observed_open_webui_knowledge_file_id_cross_user_read_t1005.yml",
-      "collection/observed_open_webui_model_metadata_knowledge_file_bypass_t1005.yml",
       "collection/observed_open_webui_shared_chat_file_ownership_bypass_t1005.yml",
-      "command_and_control/observed_flyto2_image_download_arbitrary_file_write_t1105.yml",
       "credential_access/observed_flowise_vars_injection_bypasses_permission_t1552.yml",
-      "credential_access/observed_flyto2_env_interpolation_denylist_bypass_t1552.yml",
-      "credential_access/observed_librechat_mcp_oauth_resource_mismatch_t1528.yml",
       "credential_access/template_t1005_mcp_db_sql_lfi_local_file_read.yml",
       "credential_access/template_t1552_005_mcp_db_sql_ssrf_internal_metadata_target.yml",
       "defense_impairment/observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685.yml",
@@ -476,7 +462,6 @@
       "execution/observed_agno_clickhouse_metadata_sqli_t1059.yml",
       "execution/observed_banks_prompt_jinja2_ssti_t1059.yml",
       "execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059.yml",
-      "execution/observed_fastgpt_sandbox_regex_bypass_import_t1059_007.yml",
       "execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059.yml",
       "execution/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059.yml",
       "execution/observed_flowise_typeorm_datasource_entities_rce_t1059.yml",
@@ -484,30 +469,22 @@
       "execution/observed_open_webui_katex_stack_overflow_xss_t1059_007.yml",
       "execution/observed_open_webui_mermaid_loose_security_xss_t1059_007.yml",
       "execution/observed_open_webui_model_profile_svg_xss_takeover_t1059_007.yml",
-      "execution/observed_open_webui_socketio_session_hijack_t1059_007.yml",
       "execution/observed_pgadmin_ai_assistant_readonly_bypass_t1059.yml",
-      "execution/observed_ragflow_agent_node_name_stored_xss_t1059_007.yml",
       "impact/observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001.yml",
       "impact/observed_nltk_reviews_corpus_reader_redos_t1499.yml",
       "impact/observed_open_webui_automation_recurrence_dos_t1499.yml",
       "impact/observed_open_webui_channel_message_cross_channel_overwrite_t1565_001.yml",
       "impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499.yml",
       "impact/observed_open_webui_skill_mention_regex_redos_t1499.yml",
-      "impact/observed_vllm_sparse_tensor_multimodal_dos_t1499.yml",
       "impact/observed_vllm_structured_outputs_regex_redos_t1499.yml",
       "impact/template_t1565_mcp_db_sql_readonly_write_bypass.yml",
-      "initial_access/observed_agenticmail_bridge_wake_unverified_sender_t1566.yml",
       "initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_002.yml",
-      "initial_access/observed_flyto2_sibling_modules_missing_ssrf_guard_t1190.yml",
       "initial_access/observed_litellm_key_lookup_carries_added_sql_t1190.yml",
       "initial_access/observed_open_webui_vega_resource_loader_ssrf_t1190.yml",
-      "initial_access/observed_vllm_hardcoded_trust_remote_code_bypass_t1195_002.yml",
-      "lateral_movement/observed_foreman_mcp_session_id_disclosure_t1563.yml",
       "lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550.yml",
       "privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1611.yml",
       "privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1548.yml",
       "privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548.yml",
-      "privilege_escalation/observed_open_webui_terminal_ws_role_gate_bypass_t1548.yml",
       "stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027.yml",
       "stealth/observed_maxkb_frame_introspection_result_spoofing_t1036.yml",
       "stealth/observed_pliny_dataset_card_pretext_jailbreak_t1027.yml"
@@ -872,8 +849,10 @@
       "collection/observed_shinyhunters_t1213.yml",
       "collection/observed_whatsapp_mcp_bridge_path_traversal_t1005.yml",
       "collection/template_t1213_data_from_information_repositories_sharepoint_access.yml",
+      "command_and_control/observed_flyto2_image_download_arbitrary_file_write_t1105.yml",
       "credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1552.yml",
       "credential_access/observed_flowise_oauth2_refresh_whitelisted_token_leak_t1528.yml",
+      "credential_access/observed_flyto2_env_interpolation_denylist_bypass_t1552.yml",
       "credential_access/observed_mem0_unauth_config_apikey_ssrf_t1552.yml",
       "credential_access/observed_open_webui_oauth_token_exchange_audience_confusion_t1528.yml",
       "credential_access/observed_open_webui_tool_source_field_readmission_t1552.yml",
@@ -881,9 +860,11 @@
       "credential_access/template_t1528_mcp_oauth_authorize_unlisted_redirect.yml",
       "credential_access/template_t1552_001_unsecured_credentials_in_files_kyocera_kmaddrbook.yml",
       "execution/observed_code_runner_mcp_unauth_run_code_t1059.yml",
+      "execution/observed_fastgpt_sandbox_regex_bypass_import_t1059_007.yml",
       "execution/observed_flowise_custom_mcp_header_spoof_rce_t1059.yml",
       "execution/observed_open_webui_cross_origin_postmessage_prompt_injection_t1059.yml",
       "execution/observed_open_webui_terminal_preview_iframe_sandbox_t1059_007.yml",
+      "execution/observed_ragflow_agent_node_name_stored_xss_t1059_007.yml",
       "execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml",
       "execution/observed_sglang_dumper_configure_eval_t1059.yml",
       "execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059.yml",
@@ -899,6 +880,7 @@
       "impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml",
       "impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml",
       "initial_access/observed_agenticmail_mcp_http_unauth_masterkey_tools_t1190.yml",
+      "initial_access/observed_flyto2_sibling_modules_missing_ssrf_guard_t1190.yml",
       "initial_access/observed_gitlab_mcp_server_unauth_pat_abuse_t1190.yml",
       "initial_access/observed_gradio_file_fetch_ssrf_metadata_t1190.yml",
       "initial_access/observed_kestra_write_to_path_ending_in_configs_t1190.yml",
@@ -925,9 +907,6 @@
     ]
   },
   "by_target_platform": {
-    "agenticmail": [
-      "initial_access/observed_agenticmail_bridge_wake_unverified_sender_t1566.yml"
-    ],
     "any": [
       "credential_access/template_gh_pat_token_type_confusion_t1552.yml",
       "credential_access/template_t1078_infostealer_credential_replay_burst.yml",
@@ -974,20 +953,11 @@
     "database": [
       "execution/observed_langroid_sqlchatagent_llm_rce_t1059.yml"
     ],
-    "fastgpt": [
-      "execution/observed_fastgpt_sandbox_regex_bypass_import_t1059_007.yml"
-    ],
-    "foreman": [
-      "lateral_movement/observed_foreman_mcp_session_id_disclosure_t1563.yml"
-    ],
     "github": [
       "defense_impairment/template_scanner_crash_t1027.yml",
       "initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_002.yml",
       "initial_access/observed_megalodon_github_actions_base64_payload_t1195_002.yml",
       "initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_002.yml"
-    ],
-    "librechat": [
-      "credential_access/observed_librechat_mcp_oauth_resource_mismatch_t1528.yml"
     ],
     "linux": [
       "collection/observed_keydrift_vdaemon_files_t1560.yml",
@@ -1048,14 +1018,11 @@
     ],
     "open_webui": [
       "collection/observed_open_webui_image_url_file_id_ocr_exfil_t1005.yml",
-      "collection/observed_open_webui_knowledge_file_id_cross_user_read_t1005.yml",
-      "collection/observed_open_webui_model_metadata_knowledge_file_bypass_t1005.yml",
       "collection/observed_open_webui_shared_chat_file_ownership_bypass_t1005.yml",
       "discovery/observed_open_webui_signin_timing_account_enumeration_t1087.yml",
       "execution/observed_open_webui_katex_stack_overflow_xss_t1059_007.yml",
       "execution/observed_open_webui_mermaid_loose_security_xss_t1059_007.yml",
       "execution/observed_open_webui_model_profile_svg_xss_takeover_t1059_007.yml",
-      "execution/observed_open_webui_socketio_session_hijack_t1059_007.yml",
       "impact/observed_open_webui_automation_recurrence_dos_t1499.yml",
       "impact/observed_open_webui_channel_message_cross_channel_overwrite_t1565_001.yml",
       "impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499.yml",
@@ -1063,8 +1030,7 @@
       "initial_access/observed_open_webui_vega_resource_loader_ssrf_t1190.yml",
       "lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550.yml",
       "privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1548.yml",
-      "privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548.yml",
-      "privilege_escalation/observed_open_webui_terminal_ws_role_gate_bypass_t1548.yml"
+      "privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548.yml"
     ],
     "postgresql": [
       "execution/observed_pgadmin_ai_assistant_readonly_bypass_t1059.yml",
@@ -1073,9 +1039,6 @@
     "python": [
       "execution/observed_banks_prompt_jinja2_ssti_t1059.yml",
       "stealth/observed_maxkb_frame_introspection_result_spoofing_t1036.yml"
-    ],
-    "ragflow": [
-      "execution/observed_ragflow_agent_node_name_stored_xss_t1059_007.yml"
     ],
     "unspecified": [
       "collection/observed_diffusers_weight_map_path_traversal_t1005.yml",
@@ -1110,6 +1073,7 @@
       "defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1685.yml",
       "execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059.yml",
       "execution/observed_code_runner_mcp_unauth_run_code_t1059.yml",
+      "execution/observed_fastgpt_sandbox_regex_bypass_import_t1059_007.yml",
       "execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059.yml",
       "execution/observed_flowise_custom_mcp_header_spoof_rce_t1059.yml",
       "execution/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059.yml",
@@ -1117,6 +1081,7 @@
       "execution/observed_iran_nexus_tortoiseshell_t1204_001.yml",
       "execution/observed_open_webui_cross_origin_postmessage_prompt_injection_t1059.yml",
       "execution/observed_open_webui_terminal_preview_iframe_sandbox_t1059_007.yml",
+      "execution/observed_ragflow_agent_node_name_stored_xss_t1059_007.yml",
       "execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml",
       "execution/observed_sglang_dumper_configure_eval_t1059.yml",
       "execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059.yml",
@@ -1181,9 +1146,7 @@
       "stealth/template_t1684_001_impersonation_brand_or_personnel_profile_setup.yml"
     ],
     "vllm": [
-      "impact/observed_vllm_sparse_tensor_multimodal_dos_t1499.yml",
-      "impact/observed_vllm_structured_outputs_regex_redos_t1499.yml",
-      "initial_access/observed_vllm_hardcoded_trust_remote_code_bypass_t1195_002.yml"
+      "impact/observed_vllm_structured_outputs_regex_redos_t1499.yml"
     ],
     "windows": [
       "collection/observed_github_copilot_fetchpage_file_uri_exfil_t1005.yml",

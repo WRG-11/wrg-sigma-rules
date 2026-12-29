@@ -149,6 +149,7 @@ references:
 - https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard -- sigma plugin observed rules (derived from Docker disclosure)
 date: '2026-05-24'
+modified: '2026-12-29'
 correlation:
   type: temporal_ordered
   rules:
@@ -163,7 +164,7 @@ falsepositives:
 - Build pipeline that legitimately reads `.npmrc` / `GITHUB_TOKEN` as part of CI workflow (exclude by source-host CI runner hostname or session-user svc-account)
 - The `Computer`-level group-by correlates same-host activity, not same-process-tree activity -- a developer machine running many concurrent, unrelated Claude Code sessions and credential-adjacent tooling could coincidentally satisfy the ordering within the 5-minute window; narrow further with a process-tree/session correlation field if your log source provides one
 - Review for environment-specific tuning before deployment; Claude Code product attribution and skill execution surface require environment-specific log source tuning
-level: high
+level: medium
 tags:
 - attack.t1195.002
 - attack.t1059.001

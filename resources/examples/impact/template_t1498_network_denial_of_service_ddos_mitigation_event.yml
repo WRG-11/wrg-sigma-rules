@@ -7,6 +7,7 @@ references:
 - https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/firewall_events/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-09-10'
+modified: '2026-12-29'
 logsource:
   category: firewall
   product: cloudflare
@@ -18,7 +19,7 @@ detection:
 falsepositives:
 - An approved DDoS exercise against a non-production zone deliberately triggers the protection
 - A large flash-crowd event is classified as L7 DDoS by the provider and requires incident review
-level: high
+level: medium
 tags:
 - attack.t1498
 - wrg.template

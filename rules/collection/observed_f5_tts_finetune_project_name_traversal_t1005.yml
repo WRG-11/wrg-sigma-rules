@@ -34,7 +34,7 @@ references:
 - https://attack.mitre.org/techniques/T1005/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-24'
+modified: '2026-12-29'
 logsource:
   category: webserver
   definition: "Apply to the F5-TTS finetune web application only, with a request log that records cs-body. Gradio sends handler arguments as a positional `data` array without parameter names."
@@ -54,7 +54,7 @@ detection:
 falsepositives:
 - A deployment that contains the fix, which rejects these names
 - Another handler in the same application whose first argument is legitimately an absolute path
-level: high
+level: medium
 tags:
 - attack.t1005
 - wrg.observed.cve.cve_2026_43624

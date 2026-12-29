@@ -32,17 +32,19 @@ references:
 - https://attack.mitre.org/techniques/T1059/007/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2026-12-29'
 logsource:
-  category: application
-  product: fastgpt
-  definition: Needs records of the source code submitted to the FastGPT sandbox.
+  category: webserver
+  definition: 'Needs request logging that records in `cs-body` the body of POST /sandbox/js between FastGPT and its code sandbox; the sandbox does not write the code itself (read in v4.14.32).'
 detection:
+  selection_sandbox_request:
+    cs-method: POST
+    cs-uri-stem|endswith: /sandbox/js
   selection_comment_bypassed_import:
-    Message|re: 'import\s*/\*.*?\*/\s*\('
+    cs-body|re: 'import\s*/\*.*?\*/\s*\('
   selection_child_process_target:
-    Message|contains: child_process
-  condition: selection_comment_bypassed_import and selection_child_process_target
+    cs-body|contains: child_process
+  condition: all of selection_*
 falsepositives:
 - A deployment already upgraded to 4.15.0-beta1+, where the fix (an
   AST-parse-based check rather than the whitespace-only regex) rejects
@@ -57,7 +59,7 @@ falsepositives:
   deployment; this rule requires application-level logging of the actual
   code string submitted to the sandbox, which most infrastructure log
   sources do not capture by default
-level: critical
+level: high
 tags:
 - attack.t1059.007
 - wrg.observed.cve.cve_2026_44287

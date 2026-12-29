@@ -1,8 +1,6 @@
 <!--
-Companion detection note covering FIVE sibling Sigma rules against the same project (vllm-project/vllm),
-each a distinct CVE:
-- resources/examples/initial_access/observed_vllm_hardcoded_trust_remote_code_bypass_t1195_002.yml
-- resources/examples/impact/observed_vllm_sparse_tensor_multimodal_dos_t1499.yml
+Companion detection note covering FIVE CVEs in the same project (vllm-project/vllm).
+Three have a Sigma rule; the rules for the other two were removed on 2026-12-29:
 - resources/examples/impact/observed_vllm_structured_outputs_regex_redos_t1499.yml
 - resources/examples/initial_access/observed_vllm_assert_security_check_optimized_mode_rce_t1195_002.yml
 - resources/examples/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml
@@ -36,33 +34,33 @@ Three different mechanisms of the same underlying failure: a fix that covered so
 
 ## The detection signals
 
-Each rule targets its specific trigger, since the five are not interchangeable:
+Three of the five have a rule. Each targets its own trigger:
 
-- **#1 (application/vllm logsource):** a model-load event naming `NemotronVL` or `KimiK25`.
-- **#2 (application/vllm logsource):** a `prompt_embeds` request whose `indices` field contains a negative value.
+- #1: no rule. The line vLLM writes when it loads one of these models is the same for an ordinary load, so the rule was removed on 2026-12-29.
+- #2: no rule. The client sends the tensor as base64 and vLLM does not log its indices, so the rule was removed on 2026-12-29.
 - **#3 (application/vllm logsource):** a `structured_outputs.regex` request containing a nested-quantifier pattern shape.
 - **#4 (process-creation logsource):** a vLLM process command line containing `-O` or `PYTHONOPTIMIZE=1` — this flags the PRECONDITION, not a specific exploitation attempt.
 - **#5 (webserver logsource):** a `/v1/completions` request with a `prompt_embeds` field and no accompanying `"prompt":"` field.
 
-Update, 2026-12-28: rule #3 now reads the `regex` value itself, from the JSON request body or from the "Received request" line vLLM writes with `--enable-log-requests`. Rule #2 never matches a plain request log, because the client sends the tensor as base64. It needs a layer of your own that decodes the tensor and logs its indices.
+Update, 2026-12-28: rule #3 now reads the `regex` value itself, from the JSON request body or from the "Received request" line vLLM writes with `--enable-log-requests`.
 
 ## Known limitations (per rule)
 
-**#1, #2, #3** all require **application-level payload logging** (which model class loaded, the actual embedding indices, the actual regex parameter) that most infrastructure log sources do not capture by default — deploying these rules without that logging in place means they will never fire, silently.
+#3 needs a log that holds the request parameters. Most infrastructure log sources do not capture them by default, and without them the rule stays silent.
 
 **#4** flags configuration state, not an attack — a deployment running in optimized mode for legitimate performance reasons that never loads untrusted models will also match. Treat a hit as "review whether this deployment loads untrusted HuggingFace models," not as an attack alert by itself.
 
 **#5** cannot distinguish the vulnerable M-RoPE-model case from the safe, supported non-M-RoPE prompt-embeds-only use case by request content alone — correlate with which model the request actually targets.
 
-All five: on a deployment already upgraded past its respective fix, a matching event reflects safe, handled behavior rather than a real risk — check your version against each rule's specific fix version before treating a hit as urgent.
+All three: on a deployment already upgraded past its respective fix, a matching event reflects safe, handled behavior rather than a real risk — check your version against each rule's specific fix version before treating a hit as urgent.
 
 ## What to do right now
 
 1. **Upgrade**: #1 has no stated fixed version in the sources checked for this note (verify current vllm-project guidance); #2 is fixed at 0.13.0; #3 and #5 at 0.24.0; #4 at 0.22.0.
 2. **Audit your actual runtime configuration against each assumption a fix depends on**: are you running with `-O`/`PYTHONOPTIMIZE=1`? Is `prompt-embeds` re-enabled after being disabled-by-default? Do you load NemotronVL or KimiK25 architectures?
 3. If you cannot upgrade immediately, the compensating controls differ per bug: disable `prompt-embeds` if not required (#2), avoid `-O`/`PYTHONOPTIMIZE=1` on vLLM processes specifically even if used elsewhere (#4), restrict which model architectures your deployment will load from untrusted repositories (#1).
-4. Deploy the five detection rules above against the log source each requires, with the application-level logging caveat from "Known limitations" addressed first for #1-#3.
+4. Deploy the three detection rules above against the log source each requires. Rule #3 needs the request parameters in the log.
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of five vendor-disclosed vulnerabilities, four now patched. References: [vllm-project/vllm GHSA-mcmc-2m55-j8jj](https://github.com/vllm-project/vllm/security/advisories/GHSA-mcmc-2m55-j8jj), [GHSA-rwxx-mrjm-wc2m](https://github.com/vllm-project/vllm/security/advisories/GHSA-rwxx-mrjm-wc2m), [GHSA-q8gq-377p-jq3r](https://github.com/vllm-project/vllm/security/advisories/GHSA-q8gq-377p-jq3r), [GHSA-33cg-gxv8-3p8g](https://github.com/vllm-project/vllm/security/advisories/GHSA-33cg-gxv8-3p8g), [huntr.com bounty 97f706f7](https://huntr.com/bounties/97f706f7-a852-49b2-a4eb-76811e611daf), [huntr.com bounty dcb05b04](https://huntr.com/bounties/dcb05b04-e625-41e7-adbc-bbae0cc2d64c).*
+*Detection content from WinstonRedGuard (WRG-11). Defensive notes on five vendor-disclosed vulnerabilities, four now patched. References: [vllm-project/vllm GHSA-mcmc-2m55-j8jj](https://github.com/vllm-project/vllm/security/advisories/GHSA-mcmc-2m55-j8jj), [GHSA-rwxx-mrjm-wc2m](https://github.com/vllm-project/vllm/security/advisories/GHSA-rwxx-mrjm-wc2m), [GHSA-q8gq-377p-jq3r](https://github.com/vllm-project/vllm/security/advisories/GHSA-q8gq-377p-jq3r), [GHSA-33cg-gxv8-3p8g](https://github.com/vllm-project/vllm/security/advisories/GHSA-33cg-gxv8-3p8g), [huntr.com bounty 97f706f7](https://huntr.com/bounties/97f706f7-a852-49b2-a4eb-76811e611daf), [huntr.com bounty dcb05b04](https://huntr.com/bounties/dcb05b04-e625-41e7-adbc-bbae0cc2d64c).*

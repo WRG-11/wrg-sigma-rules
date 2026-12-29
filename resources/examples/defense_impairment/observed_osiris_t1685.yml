@@ -7,6 +7,7 @@ references:
 - https://www.security.com/threat-intelligence/new-ransomware-osiris
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-12-26'
+modified: '2026-12-29'
 logsource:
   category: driver_load
   product: windows
@@ -18,7 +19,7 @@ detection:
   condition: 1 of selection_*
 falsepositives:
 - An unrelated driver named multia.sys.
-level: critical
+level: high
 tags:
 - attack.defense-impairment
 - attack.t1685

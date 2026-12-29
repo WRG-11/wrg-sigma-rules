@@ -7,6 +7,7 @@ references:
 - https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-12-23'
+modified: '2026-12-29'
 logsource:
   category: registry_set
   product: windows
@@ -16,7 +17,7 @@ detection:
   condition: selection
 falsepositives:
 - 'Software that names its autostart value this way.'
-level: high
+level: medium
 tags:
 - attack.persistence
 - attack.t1547.001

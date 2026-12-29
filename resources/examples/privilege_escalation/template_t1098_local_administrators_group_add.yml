@@ -8,6 +8,7 @@ references:
   - https://attack.mitre.org/techniques/T1098/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-09-17'
+modified: '2026-12-29'
 logsource:
   category: process_creation
   product: windows
@@ -21,7 +22,7 @@ detection:
   condition: selection_net and selection_group_add
 falsepositives:
   - Approved administrator provisioning through documented endpoint management
-level: high
+level: medium
 tags:
   - attack.t1098
   - wrg.template

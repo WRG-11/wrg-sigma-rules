@@ -1,4 +1,28 @@
 [
-  {"expect_match": true, "event": {"Message": "chat completions body {\"image_url\":{\"url\":\"f-victim-abc123\"}}"}},
-  {"expect_match": false, "event": {"Message": "chat completions body {\"image_url\":{\"url\":\"https://example.com/img.png\"}}"}}
+  {
+    "expect_match": true,
+    "event": {
+      "Message": "chat completions body {\"image_url\":{\"url\":\"f-victim-abc123\"}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "Message": "chat completions body {\"image_url\":{\"url\":\"https://example.com/img.png\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"verb\": \"POST\", \"request_uri\": \"/api/chat/completions\", \"request_object\": \"{\\\"messages\\\": [{\\\"content\\\": [{\\\"type\\\": \\\"image_url\\\", \\\"image_url\\\": {\\\"url\\\": \\\"f-other-abc123\\\"}}]}]}\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"verb\": \"POST\", \"request_uri\": \"/api/chat/completions\", \"request_object\": \"{\\\"messages\\\": [{\\\"content\\\": [{\\\"type\\\": \\\"image_url\\\", \\\"image_url\\\": {\\\"url\\\": \\\"https://example.com/img.png\\\"}}]}]}\"}"
+    }
+  }
 ]
