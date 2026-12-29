@@ -24,8 +24,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - `rules/` holds a generated copy of 391 of the 415 rule files in `resources/examples/`, in the
   same tactic directories and without the samples. The other 24 are templates that repeat the
-  detection of an `observed_*` rule and would report one event twice. Some rule collectors treat a path with `examples`
-  in it as sample data and skip it. No file under `resources/examples/` moved or changed.
+  detection of an `observed_*` rule and would report one event twice. At least one rule
+  collector skips any path that has `examples` in it. No file under `resources/examples/` moved or changed.
 - `scripts/sync_codex_runtime.py` writes both generated copies and `--check` compares both. It
   stops without writing when a rule was put into `rules/` by hand.
 

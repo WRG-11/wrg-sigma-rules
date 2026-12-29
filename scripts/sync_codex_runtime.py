@@ -7,8 +7,8 @@ matching regression test prevents a stale runtime from being published.
 ``rules/`` holds the rule files of ``resources/examples/`` and nothing else. A
 template that detects the same thing as an ``observed_*`` rule is left out, so
 that loading the directory does not report one event twice.
-Rule collectors skip paths named ``examples`` as sample data, so the corpus
-also has to be readable from a path that says what it is. Write rules in
+At least one rule collector skips any path that has ``examples`` in it, so the
+corpus also has to be readable from a path that says what it is. Write rules in
 ``resources/examples/``; a rule written into ``rules/`` by hand stops the sync
 instead of being overwritten.
 """
