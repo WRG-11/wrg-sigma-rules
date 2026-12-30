@@ -1,6 +1,6 @@
 ---
 name: sigma-rule-reviewer
-description: Review an existing Sigma rule for errors, noise and weak detection logic. Use when the user pastes or points to a Sigma rule and asks for a review, asks why it is noisy, or wants fewer false positives.
+description: Review an existing Sigma rule for errors, noise and weak detection logic. Use when the user pastes or points to a Sigma rule and asks for a review or for fewer false positives.
 user-invocable: true
 allowed-tools:
   - Read
@@ -48,7 +48,7 @@ Result: PASS / WARN / FAIL (read, not parsed)
 
 - PASS means no errors and no warnings.
 - Every finding names a line and shows the fix, not "consider improving".
-- Mention internal host names, addresses or user names in the rule as a possible leak.
+- Mention internal host names and addresses in the rule as a possible leak.
 - Leave out an empty section.
 
 ## 4. Offer a revision

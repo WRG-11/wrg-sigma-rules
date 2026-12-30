@@ -6,7 +6,7 @@ open rule format for log events.
 | Skill | What it does |
 |---|---|
 | `sigma-rule-writer` | Turns a description of an attack into a Sigma rule and checks it against a list of common mistakes. |
-| `sigma-rule-reviewer` | Reviews a rule you already have: errors, noise, and what a match really proves. |
+| `sigma-rule-reviewer` | Finds errors and noise in a rule you already have, and says what a match proves. |
 | `threat-coverage-gap-analyzer` | Reads a folder of Sigma rules and reports which ATT&CK techniques they cover. |
 
 ## Try it
@@ -23,8 +23,7 @@ open rule format for log events.
 
 ## Data
 
-The plugin is text files. It has no server and no script, and it does not connect to anything or
-keep your data. Claude reads the rules you point it to, like any other file in your session.
+The plugin is text files. It runs nothing and connects to nothing. Claude reads the rules you point it to, like any other file in your session.
 
 ## The full version
 
