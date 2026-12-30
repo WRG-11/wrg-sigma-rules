@@ -112,7 +112,7 @@ def _small_repo(root: Path) -> Path:
         "LICENSE": "license\n",
         "docs/rules-by-product.md": "| [A](../rules/x/a.yml) | [B](#b) |\n",
         "resources/canonical-patterns/INDEX.md": "index\n",
-        "resources/canonical-patterns/01-a.md": "- `x/a.yml`\n- `Image`\n",
+        "resources/canonical-patterns/01-a.md": "- `x/a.yml`\n- **`Image`**\n",
         str(sync.CHECKS): "checks\n",
     }.items():
         (root / name).parent.mkdir(parents=True, exist_ok=True)

@@ -1,9 +1,9 @@
 # Pattern 1 -- Command-line encoded payload
 
-**MITRE coverage**: T1027 (Obfuscated Files or Information),
+MITRE coverage: T1027 (Obfuscated Files or Information),
 T1059.001 (PowerShell), T1059.006 (Python).
 
-**Detection type**: `process_creation` (Windows + Linux).
+Detection type: `process_creation` (Windows + Linux).
 
 ## What it detects
 
@@ -40,26 +40,26 @@ detection:
 
 ## Why it works
 
-- **Encoding flag selection** catches the most common case --
+- Encoding flag selection catches the most common case --
   explicit `-enc` / `-EncodedCommand` / `-e` flags on PowerShell, or
   `base64 -d` piped on Linux. High-precision, low false-positive.
-- **Long base64 blob regex** catches the case where an actor avoids
+- Long base64 blob regex catches the case where an actor avoids
   the explicit flag (e.g., by using `[System.Convert]::FromBase64String`
   inline) but still emits a recognisable base64 string on the command
   line. Width threshold `>=200` filters out incidental base64 strings
   that legitimately appear (e.g., GUID encodes).
-- **Interpreter selection** ensures the rule only fires on actual
+- Interpreter selection ensures the rule only fires on actual
   command interpreters, not on every process that happens to have a
   base64 substring in its argv.
 
 ## False positives
 
-- **Build tools**: MSBuild + CMake + npm sometimes pass base64-encoded
+- Build tools: MSBuild + CMake + npm sometimes pass base64-encoded
   arguments to scripts. Filter on `ParentImage|endswith` for known
   build-tool parents.
-- **Telemetry encoders**: APM agents may pass base64-encoded
+- Telemetry encoders: APM agents may pass base64-encoded
   configuration. Filter on signed binary status.
-- **Compressed Powershell launchers**: legitimate IT scripts
+- Compressed Powershell launchers: legitimate IT scripts
   occasionally use `-enc` for cross-OS portability. Whitelist by
   PowerShell script hash if available.
 
@@ -72,11 +72,11 @@ detection:
 
 ## Specialisations
 
-- **PowerShell-only variant**: drop the `cmd.exe`/`bash`/`python`
+- PowerShell-only variant: drop the `cmd.exe`/`bash`/`python`
   entries from `selection_interpreter`.
-- **Sub-technique T1059.006 (Python)**: pivot to Python-specific
+- Sub-technique T1059.006 (Python): pivot to Python-specific
   encoding patterns -- `python -c "exec(...)"` + `__import__('base64')`.
-- **Sub-technique T1218.011 (rundll32)**: pivot to rundll32 with
+- Sub-technique T1218.011 (rundll32): pivot to rundll32 with
   COM-server-launch + base64 PowerShell trail; see Pattern 3.
 
 ## Severity guidance

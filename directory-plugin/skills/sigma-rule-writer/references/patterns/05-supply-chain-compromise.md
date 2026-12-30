@@ -1,6 +1,6 @@
 # Pattern 5 -- Cross-platform supply chain compromise
 
-**MITRE coverage**: T1195 (Supply Chain Compromise), T1195.001
+MITRE coverage: T1195 (Supply Chain Compromise), T1195.001
 (Compromise Software Dependencies), T1195.002 (Compromise Software
 Supply Chain), T1583 (Acquire Infrastructure), T1583.006 (Web Services).
 
@@ -77,14 +77,14 @@ detection:
 
 ## False positives
 
-- **Legitimate package installs**: every `npm install` triggers
+- Legitimate package installs: every `npm install` triggers
   install scripts for some dependencies, so the script shape is noisy
   on its own -- scope it to specific user contexts (build server vs
   developer workstation).
-- **CI/CD pipelines**: build agents run package installs continuously.
+- CI/CD pipelines: build agents run package installs continuously.
   Whitelist by parent process being a known CI runner (`gha-runner`,
   `gitlab-runner`, etc.).
-- **Container image bootstraps**: Dockerfile RUN instructions may
+- Container image bootstraps: Dockerfile RUN instructions may
   match install-script patterns. Filter by hostname pattern being a
   build-isolated host.
 
@@ -96,27 +96,27 @@ detection:
 
 ## Specialisations
 
-- **NPM postinstall-only (T1195.001 sub-variant)**: pivot to
+- NPM postinstall-only (T1195.001 sub-variant): pivot to
   `selection_pkg_install_script` with `npm.exe` parent + `postinstall`
   / `prepublish` script hooks. Combine with newly-published-package
   filter (package age `<7 days`).
-- **GitHub Actions workflow injection (T1195.002 sub-variant)**:
+- GitHub Actions workflow injection (T1195.002 sub-variant):
   pivot to `gha-runner` process + reference to third-party Action
   with a moved tag (`@v1` rewritten to point at a malicious commit
   SHA).
-- **Pip + dependency confusion**: pivot to `pip install` with private
+- Pip + dependency confusion: pivot to `pip install` with private
   package name resolving against public PyPI (organisation
   namespace-takeover variant).
-- **VSCode extension supply chain**: pivot to
+- VSCode extension supply chain: pivot to
   VSCode extension install path + post-install scripted command
   execution.
-- **IoT/printer firmware supply chain**: pivot to printer-vendor
+- IoT/printer firmware supply chain: pivot to printer-vendor
   firmware download + post-install configuration mutation.
 
 ## Severity guidance
 
-Supply chain compromise is typically **high** to **critical** --
+Supply chain compromise is typically high to critical --
 the blast radius extends to every downstream consumer of the
-compromised dependency. Lower to **medium** for single-package
+compromised dependency. Lower to medium for single-package
 install-script signals without secondary corroboration (network or
 file-event signal).

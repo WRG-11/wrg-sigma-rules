@@ -1,6 +1,6 @@
 # Pattern 4 -- C2 beaconing network signal
 
-**MITRE coverage**: T1071 (Application Layer Protocol), T1071.001
+MITRE coverage: T1071 (Application Layer Protocol), T1071.001
 (HTTP/HTTPS), T1572 (Protocol Tunneling), T1090 (Proxy), T1567
 (Exfiltration Over Web Service).
 
@@ -82,12 +82,12 @@ detection:
 
 ## False positives
 
-- **Browser update checks**: legitimate browser components beacon to
+- Browser update checks: legitimate browser components beacon to
   update servers (Chrome, Firefox, Edge). Whitelist by signed binary
   + known update host.
-- **Telemetry agents**: APM + crash-reporter agents beacon home.
+- Telemetry agents: APM + crash-reporter agents beacon home.
   Whitelist by user-agent / known telemetry host.
-- **CDN provisioning**: cloud workloads pull configuration from CDN
+- CDN provisioning: cloud workloads pull configuration from CDN
   hosts that look subdomain-encoded. Whitelist by signed binary +
   cloud-provider FQDN suffix.
 
@@ -100,18 +100,18 @@ detection:
 
 ## Specialisations
 
-- **Cobalt Strike beacon detection**: pivot to specific beacon
+- Cobalt Strike beacon detection: pivot to specific beacon
   jitter pattern (e.g., 60s +/- 15% interval) using a custom
   correlation rule.
-- **DNS-over-HTTPS C2**: replace `selection_c2_http` with TLS-SNI-
+- DNS-over-HTTPS C2: replace `selection_c2_http` with TLS-SNI-
   layer detection on DoH provider hosts.
-- **Tor exit node beaconing**: pivot to known Tor exit IP list as
+- Tor exit node beaconing: pivot to known Tor exit IP list as
   a dynamic selection.
 
 ## Severity guidance
 
-C2 beaconing is typically **high** to **critical** -- it is a
+C2 beaconing is typically high to critical -- it is a
 late-kill-chain signal indicating successful initial access +
-persistence. Lower to **medium** for single connections without
-aggregation; raise to **critical** when correlated with a recent
+persistence. Lower to medium for single connections without
+aggregation; raise to critical when correlated with a recent
 file-event signal (Pattern 1 or Pattern 2).

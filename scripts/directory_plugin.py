@@ -3,7 +3,7 @@
 ``directory-plugin/`` is the text-only plugin for the Claude plugin directory. Its
 manifest, README, icon, skills and checklist are written there. Its license, detection
 patterns and product table are copies, with links that lead to this repository, because
-an installed plugin holds only its own folder.
+an installed plugin holds only its own folder. The patterns lose their bold type.
 
 Usage::
 
@@ -38,7 +38,7 @@ def copies(root: Path) -> dict[Path, str]:
     }
     for pattern in sorted((root / "resources" / "canonical-patterns").glob("[0-9]*.md")):
         found[REFERENCES / "patterns" / pattern.name] = re.sub(
-            r"`(\w+/\w+\.yml)`", rf"[`\1`]({BLOB}resources/examples/\1)", read(pattern)
+            r"`(\w+/\w+\.yml)`", rf"[`\1`]({BLOB}resources/examples/\1)", read(pattern).replace("**", "")
         )
     return found
 

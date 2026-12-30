@@ -1,6 +1,6 @@
 # Pattern 2 -- Credential access via OS internals
 
-**MITRE coverage**: T1003 (OS Credential Dumping), T1003.001
+MITRE coverage: T1003 (OS Credential Dumping), T1003.001
 (LSASS memory), T1003.002 (SAM registry hive), T1110 (Brute Force),
 T1555 (Credentials from Password Stores), T1621 (Multi-Factor
 Authentication Request Generation).
@@ -112,7 +112,7 @@ detection:
 
 ## Severity guidance
 
-LSASS / SAM access patterns are almost always **high** or **critical**
+LSASS / SAM access patterns are almost always high or critical
 -- they are post-compromise credential-pivot signals with high
-fidelity. Brute force is typically **medium** unless the volume
-threshold is exceeded (then **high**).
+fidelity. Brute force is typically medium unless the volume
+threshold is exceeded (then high).

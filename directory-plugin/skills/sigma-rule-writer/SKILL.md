@@ -19,10 +19,10 @@ you read it against.
 
 Ask only for what the user has not said and you cannot infer:
 
-- **Behavior**: what happens (process start, file write, registry change, connection, sign-in, API call).
-- **Log source**: which log sees it, and whether the user collects that log.
-- **Technique**: the ATT&CK ID, if the user knows it.
-- **Source**: the CVE, report or incident behind the request.
+- Behavior: what happens (process start, file write, registry change, connection, sign-in, API call).
+- Log source: which log sees it, and whether the user collects that log.
+- Technique: the ATT&CK ID, if the user knows it.
+- Source: the CVE, report or incident behind the request.
 
 If the request names a product or a CVE, search
 [rules-by-product.md](references/rules-by-product.md) first. When a public rule exists, show its

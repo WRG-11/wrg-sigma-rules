@@ -23,8 +23,8 @@ open rule format for log events.
 
 ## Data
 
-The plugin is text files. It starts no server, runs no script, makes no network request and stores
-nothing. Claude reads the rules you point it to, like any other file in your session.
+The plugin is text files. It has no server and no script, and it does not connect to anything or
+keep your data. Claude reads the rules you point it to, like any other file in your session.
 
 ## The full version
 
