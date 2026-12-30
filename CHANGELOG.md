@@ -13,6 +13,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added: a text-only plugin for the Claude plugin directory
+
+The directory accepts local MCP servers and scripts only from verified organizations, so it has
+refused every version of this repository since the end of October. `directory-plugin/` holds what
+it does accept: the three skills, rewritten to work without the server, the five detection
+patterns, a review checklist and the product table.
+
+- It has no parser. Its skills tell the user that a rule was read, not validated.
+- It has its own version, 3.0.0, because an installed copy loses the three server tools when it
+  updates. The plugin at the root of this repository does not change.
+- `scripts/directory_plugin.py` writes its copied files, and `--check` compares them.
+
 ### Removed: nine rules that could not give a true alert
 
 We read the source of each product to find the log line its rule looks for. No product was run.

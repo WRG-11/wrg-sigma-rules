@@ -148,6 +148,13 @@ release base must match `.claude-plugin/plugin.json`.
 `resources/examples/`, without a template that repeats an `observed_*` rule. Edit the rule there, not in `rules/`: the command stops
 and names the file when a rule was written into `rules/` by hand.
 
+`directory-plugin/` is the text-only plugin for the Claude plugin directory. Its license, patterns,
+product table and the reviewer's checklist are copies: after changing their source, run
+`python scripts/directory_plugin.py`. Its manifest, README, icon, skills and
+`skills/sigma-rule-writer/references/checks.md` are edited in place. It must stay free of scripts,
+servers and tools other than Read, Grep, Glob and LS; `tests/test_directory_plugin.py` holds those
+limits. Raise the version in its manifest when its text changes.
+
 ## Removing a rule
 
 People find a deployed rule again by its `id`. When a released rule is merged or

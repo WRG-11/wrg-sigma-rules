@@ -1,0 +1,20 @@
+{
+  "name": "wrg-sigma-rules",
+  "displayName": "WRG Sigma Rules",
+  "version": "3.0.0",
+  "description": "Skills for writing and reviewing Sigma detection rules and for finding ATT&CK coverage gaps in a rule set. Includes five detection patterns, a review checklist and a table of public rules by product and CVE. Text only: it runs no server and no script.",
+  "author": {
+    "name": "WRG (WinstonRedGuard)"
+  },
+  "homepage": "https://github.com/WRG-11/wrg-sigma-rules",
+  "repository": "https://github.com/WRG-11/wrg-sigma-rules",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "sigma",
+    "detection",
+    "siem",
+    "soc",
+    "threat-intel"
+  ]
+}
