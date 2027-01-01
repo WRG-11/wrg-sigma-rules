@@ -13,11 +13,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Removed: the severity tag from 265 rules
+### Removed: the severity tag
 
-`wrg.severity.*` recorded how bad the incident was, and `level` says what a match proves. A reader saw two
-answers in one rule: in 103 of these rules they differed. No script or test read the tag. If you filter on
-it, use `level`. No detection changed.
+The tag `wrg.severity.*` said how bad the reported incident or flaw was. `level` says what a match proves, so
+the two could differ on purpose, and in 103 of these 265 rules they did. We never explained the tag here, and
+no script used it, so a reader saw two ratings and no reason. Now only `level` is left.
+
+- If you filter on `wrg.severity.*`, filter on `level` instead. The value may differ from the old tag.
+- `draft_rule` no longer writes the tag. It still accepts `severity`, but the value changes nothing, and the
+  `id` of a draft no longer depends on it. Use `level`.
+- No detection changed.
 
 One rule (T1583.001) carried the date of the incident as its own date. It now has the day it joined the corpus.
 
@@ -59,7 +64,7 @@ The ids and reasons are in `docs/retired-rule-ids.json`. T1563 has no rule now.
   rule whose match can also come from ordinary work is now `medium` or `low`; `high` and `critical`
   stay where the matched text itself points to the attack. Most of these decisions come from
   reading the rule, not from measured false-positive rates.
-- `draft_rule` takes `level` on its own and defaults to `medium`. The severity goes only into the tag.
+- `draft_rule` takes `level` on its own and defaults to `medium`.
 
 ### Fixed: nine rules that searched for text the product does not write
 

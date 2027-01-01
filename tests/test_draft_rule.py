@@ -339,3 +339,13 @@ detection:
     assert result["valid"] is False
     assert len(result["errors"]) == 1
     assert "detection" in result["errors"][0]["message"].lower()
+
+
+@pytest.mark.parametrize("ttps", [["T1059.001"], None])
+def test_severity_is_accepted_and_changes_nothing(ttps) -> None:
+    drafts = [draft_rule_body("Encoded script launch", severity=s, mitre_ttps=ttps) for s in ("low", "critical")]
+
+    assert drafts[0]["ok"] is True
+    assert drafts[0] == drafts[1]
+    assert "wrg.severity" not in drafts[0]["yaml"]
+    assert drafts[0]["validation"]["valid"] is True

@@ -2,7 +2,7 @@
 
 Builds a sigma YAML detection rule scaffold from a natural-language threat
 description plus structured hints (rule_type, target_platform, references,
-severity, mitre_ttps). The tool is deterministic: it does NOT call any LLM.
+level, mitre_ttps). The tool is deterministic: it does NOT call any LLM.
 LLM-assisted enrichment is the calling skill's responsibility
 (see ``skills/sigma-rule-writer/SKILL.md``).
 
@@ -213,7 +213,6 @@ def _draft_identity_seed(
     description: str,
     rule_type: str,
     target_platform: str,
-    severity: str,
     mitre_ttps: list[str],
 ) -> str:
     """Return a stable identity for the fields that shape a draft rule.
@@ -227,7 +226,6 @@ def _draft_identity_seed(
             "description": description,
             "mitre_ttps": mitre_ttps,
             "rule_type": rule_type.strip().lower(),
-            "severity": severity,
             "target_platform": target_platform.strip().lower(),
             "title": title,
         },
@@ -443,9 +441,9 @@ def draft_rule_body(
     is ASCII-coerced. User-supplied ``description`` runs through the
     always-redact + cap discipline described above.
 
-    ``severity`` is how bad the described incident is and goes to the
-    ``wrg.severity`` tag only. ``level`` is what a match proves; it is never
-    copied from ``severity``.
+    ``level`` is what a match proves. ``severity`` no longer changes the
+    draft; it is still accepted, and checked, so that older callers keep
+    working.
 
     Public for testability; do not call MCP machinery here.
     """
@@ -538,7 +536,6 @@ def draft_rule_body(
             description=safe_description,
             rule_type=rule_type,
             target_platform=target_platform,
-            severity=sev,
             mitre_ttps=inferred_ttps,
         )
     )
@@ -547,12 +544,9 @@ def draft_rule_body(
     logsource = _build_logsource(rule_type, target_platform)
     detection = _draft_detection_block(rule_type, target_platform)
 
-    # Tags: MITRE TTPs + severity convention used by this corpus
-    # (the ``wrg.severity.<level>`` tag the corpus examples carry).
     tags: list[str] = []
     for ttp in inferred_ttps:
         tags.append(f"attack.{ttp.lower()}")
-    tags.append(f"wrg.severity.{sev}")
     if not inferred_ttps:
         notes.append(
             "No MITRE TTP detected from inputs; consider adding a "
@@ -647,9 +641,9 @@ def register_draft_rule_tool(mcp: Any) -> None:
         a structured envelope with the YAML body, a pySigma round-trip
         validation result, the inferred MITRE technique IDs, and draft
         notes covering redactions + open issues. Tool is deterministic and
-        local -- no network, no LLM call. ``severity`` (how bad the incident
-        is) only sets a tag; ``level`` (what a match proves) is separate and
-        defaults to medium.
+        local -- no network, no LLM call. ``level`` (what a match proves)
+        defaults to medium. ``severity`` is accepted for older callers and
+        has no effect.
         """
         return draft_rule_body(
             description,

@@ -1,6 +1,6 @@
 ---
 name: sigma-rule-writer
-description: Guided sigma detection rule writing from a natural language threat description. Use when the user asks to write a sigma rule, SIEM detection rule, EDR alert logic, or any "detect when X happens" question. Asks clarifying questions (logsource, MITRE ATT&CK TTP, severity), drafts YAML via mcp__plugin_wrg-sigma-rules_wrg-sigma-rules__draft_rule, validates via mcp__plugin_wrg-sigma-rules_wrg-sigma-rules__validate_rule, and offers backend conversion.
+description: Guided sigma detection rule writing from a natural language threat description. Use when the user asks to write a sigma rule, SIEM detection rule, EDR alert logic, or any "detect when X happens" question. Asks clarifying questions (logsource, MITRE ATT&CK TTP, level), drafts YAML via mcp__plugin_wrg-sigma-rules_wrg-sigma-rules__draft_rule, validates via mcp__plugin_wrg-sigma-rules_wrg-sigma-rules__validate_rule, and offers backend conversion.
 user-invocable: true
 allowed-tools:
   - Read
@@ -41,7 +41,7 @@ form on the user.
   GCP / SaaS)
 - **MITRE ATT&CK TTP** -- technique ID if known (e.g. T1059.001 PowerShell);
   ask only if the user has not already cited one
-- **Severity** -- low / medium / high / critical (default: medium if absent)
+- **Level** -- low / medium / high / critical (default: medium if absent)
   -- the level says what a match proves, not how severe the flaw is: high or
   critical for a trace that normal use does not leave, medium for a rare or
   administrative action, low when an ordinary user action matches too
