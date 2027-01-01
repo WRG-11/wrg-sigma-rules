@@ -1,0 +1,43 @@
+title: Persona or Fake-Profile Generator Run from a Script Host
+id: 601b9767-137e-52c0-9886-88600e27383c
+status: experimental
+description: >-
+  Generic pattern for MITRE ATT&CK T1585. A script host runs a tool that generates fake
+  people or portraits. It cites no incident and names no actor. The id of the observed_ rule
+  that had the same detection is listed under related.
+references:
+- https://attack.mitre.org/techniques/T1585/
+author: WinstonRedGuard
+date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: e375afaf-fee4-5750-b973-645667117cb6
+  type: merged
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_persona_generation_tooling:
+    Image|endswith:
+    - \powershell.exe
+    - \python.exe
+    - \pythonw.exe
+    - \node.exe
+    - \cscript.exe
+    - \wscript.exe
+    CommandLine|contains:
+    - thispersondoesnotexist
+    - faker
+    - persona_factory
+    - fake-name-generator
+    - stylegan
+    - generated-photos
+  condition: selection_persona_generation_tooling
+falsepositives:
+- QA and test-data generation producing synthetic identities for non-production environments
+- Design or marketing tooling generating placeholder avatars and bios for mockups
+level: medium
+tags:
+- attack.t1585
+- wrg.template
+- wrg.tactic.resource_development

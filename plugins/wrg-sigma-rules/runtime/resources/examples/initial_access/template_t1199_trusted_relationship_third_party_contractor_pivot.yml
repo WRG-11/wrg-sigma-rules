@@ -2,8 +2,9 @@ title: Kerberos Network or RDP Logon
 id: 4cc5062a-9b25-528b-a811-1cdbd0ac9e14
 status: test
 description: >-
-  Generic pattern for MITRE ATT&CK T1199. A successful Kerberos network or RDP logon. It matches
-  ordinary logons as well; add your partner accounts or addresses before alerting on it. A logon
+  Generic pattern for MITRE ATT&CK T1199. A successful Kerberos network or RDP logon. A match
+  does not show that the account belongs to a partner: every such logon matches until you add your
+  partner accounts or addresses. A logon
   with a stolen computer account is missed. It cites no incident and names no actor. The id of
   the observed_ rule that had the same detection is listed under related.
 references:

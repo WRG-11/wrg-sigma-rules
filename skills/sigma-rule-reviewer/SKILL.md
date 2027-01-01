@@ -40,13 +40,14 @@ indentation drift).
 
 ### Step 2 -- Validate via `mcp__plugin_wrg-sigma-rules_wrg-sigma-rules__validate_rule`
 
-Run validation and capture the full output. Categorize findings into three
-buckets:
+Run validation and sort the result into three buckets:
 
-- **Errors (hard fail)** -- rule will not parse or load in pySigma
-- **Warnings** -- best-practices linter findings; rule loads but has quality
-  issues
-- **Notes** -- informational observations
+- **Errors (hard fail)** -- `schema_errors` and `pysigma_errors`: a required
+  field is missing or wrong, or pySigma cannot parse the rule
+- **Warnings** -- `linter_warnings`: the rule loads but has quality issues
+- **Notes** -- your own observations; the tool does not return any
+
+If `pysigma_available` is false, the parser did not run. Say so in the report.
 
 Two warnings deserve more than a one-line mention in the report, because both
 describe a rule that looks finished and is not:
@@ -55,8 +56,7 @@ describe a rule that looks finished and is not:
   nothing tunable ("Unknown", "N/A", a `TODO --` line, boilerplate about
   reviewing before deployment). Do not report this as cosmetic. Ask what
   benign process, path or schedule produces the same telemetry the rule keys
-  on, and write that instead. This was the single most common defect in the
-  published corpus at the time of the last sweep.
+  on, and write that instead.
 - `draft_scaffold_left_in` -- a `REPLACE_ME` value survived from the drafting
   scaffold, so the rule matches that literal string and detects nothing.
 
@@ -64,6 +64,18 @@ For a base-rule + correlation-rule pair, the linter judges the correlation
 document. `falsepositives:` and `references:` belong there, not on the
 informational base rule -- do not report their absence from the base half as
 a finding.
+
+The linter cannot judge these. Read the rule for them yourself:
+
+- **Level** -- what does a match prove? `high` or `critical` is for a trace that
+  normal use does not leave, `medium` for a rare or administrative action,
+  `low` when an ordinary user action matches too.
+- **Filters** -- a filter on a file name alone (`Image|endswith: '\tool.exe'`)
+  also hides an attacker's program with that name. Use the full path.
+- **Fields** -- every field in the detection must exist in the named log source.
+- **ATT&CK tag** -- it must describe the event the rule matches, not what the
+  actor does in general. Use the sub-technique when one fits.
+- **Title** -- it says what the rule finds, without a technique number.
 
 ### Step 3 -- Produce structured findings report
 
@@ -99,9 +111,8 @@ what telemetry it relies on, and one realistic false positive scenario>
 ...
 ```
 
-Do not skip the **Detection logic walkthrough** -- many sigma rules are
-shipped without anyone being able to articulate what they detect in plain
-language. This is the highest-value section of the review.
+Do not skip the **Detection logic walkthrough**. It shows the user whether the
+rule finds what they think it finds.
 
 ### Step 4 -- Offer revisions (opt-in)
 
@@ -119,9 +130,10 @@ to convert to Splunk, Elastic/Kibana (Lucene, `esql` or `eql`), OpenSearch
 (Lucene or `opensearch-ppl`) or Wazuh. Always relay the `warnings` array rather
 than only the query.
 
-Two things to get right here:
+Three things to get right here:
 
-- For a windows/sysmon rule, pass `config={"pipeline": "sysmon"}`. Without a
+- For a windows/sysmon rule, pass `config={"pipeline": "sysmon"}`, or
+  `windows-audit` when the events come from the Security log. Without a
   processing pipeline the query keeps the field names but drops the event
   selection, so it matches events of every type carrying those fields. The
   response echoes `pipelines_applied`; an empty list on a windows rule means
@@ -158,14 +170,13 @@ supplies environment-specific evidence.
 
 - Rewriting the entire rule without showing the original (loss of operator
   decision authority)
-- Marking a rule PASS when warnings exist (warnings matter)
+- Marking a rule PASS when warnings exist
 - Treating parser success or backend conversion as deployed semantic evidence
-- Ignoring `falsepositives:` block emptiness (top-3 cause of SOC alert
-  fatigue observed across this corpus)
+- Ignoring an empty `falsepositives:` block
 - Adding closure cues ("Hope this is helpful!") -- operator drives next step
 
 ## Live example
 
-See [`DEMO.md`](../../DEMO.md) (Demo 1, 4, 5) for real, captured
-`validate_rule` output and the shape of a `convert_rule` backend-capability
-gap envelope -- the kind of finding this skill's review should surface.
+See [`DEMO.md`](../../DEMO.md) for captured output: `validate_rule` (Demo 1),
+a query with and without a pipeline (Demo 4), and a correlation rule on a
+backend that cannot express it (Demo 5).

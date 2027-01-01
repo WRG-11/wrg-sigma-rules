@@ -269,7 +269,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| none | [MCP Database Server SQL Abuse - Read-Only Bypass by File Write through DuckDB COPY TO](../rules/impact/template_t1565_mcp_db_sql_readonly_write_bypass.yml) | mcp\_db\_server / application |
+| none | [MCP Database Server SQL Abuse - Read-Only Bypass by File Write through DuckDB COPY TO](../rules/impact/template_t1565_001_mcp_db_sql_readonly_write_bypass.yml) | mcp\_db\_server / application |
 | none | [MCP Database Server SQL Abuse - SSRF to Internal or Cloud Metadata Target through DuckDB httpfs](../rules/credential_access/template_t1552_005_mcp_db_sql_ssrf_internal_metadata_target.yml) | mcp\_db\_server / application |
 | none | [MCP Database Server SQL Abuse - Sensitive Local File Read through DuckDB read\_text or read\_blob](../rules/credential_access/template_t1005_mcp_db_sql_lfi_local_file_read.yml) | mcp\_db\_server / application |
 
@@ -459,7 +459,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2021-42278, CVE-2021-42287 | [Computer Account Renamed without a Trailing $ (noPac, CVE-2021-42278 and CVE-2021-42287)](../rules/initial_access/template_t1078_002_domain_account_exploitation_nopac_cve_2021_42278_42287.yml) | windows / security |
+| CVE-2021-42278, CVE-2021-42287 | [Computer Account Renamed without a Trailing $ (noPac, CVE-2021-42278 and CVE-2021-42287)](../rules/privilege_escalation/template_t1068_nopac_computer_rename_cve_2021_42278_42287.yml) | windows / security |
 
 ## Windows-MCP
 

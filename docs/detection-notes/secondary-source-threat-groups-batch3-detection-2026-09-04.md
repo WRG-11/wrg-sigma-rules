@@ -7,7 +7,7 @@ linked to a real 2022 incident (Vodafone Portugal), although that link rests on 
 reported Telegram claim rather than on an investigation.
 - resources/examples/initial_access/template_t1078_valid_accounts_anomalous_remote_interactive_logon.yml
 - resources/examples/initial_access/template_t1190_exploit_public_facing_application_webshell_spawn.yml
-- resources/examples/initial_access/template_t1195_supply_chain_compromise_untrusted_installer_execution.yml
+- resources/examples/execution/template_t1204_002_unsigned_executable_from_download_folder.yml
 Detection/defense only, no exploit/PoC involved.
 -->
 
@@ -20,7 +20,7 @@ Detection/defense only, no exploit/PoC involved.
 >
 > - `template_t1078_valid_accounts_anomalous_remote_interactive_logon`
 > - `template_t1190_exploit_public_facing_application_webshell_spawn`
-> - `template_t1195_supply_chain_compromise_untrusted_installer_execution`
+> - `template_t1204_002_unsigned_executable_from_download_folder`
 
 The last four rules attributed to actors from secondary sources. The first two notes of this series (`secondary-source-threat-groups-batch1-detection-2026-09-04.md` and `secondary-source-threat-groups-batch2-detection-2026-09-04.md`) explain what such an attribution is worth.
 

@@ -3,7 +3,7 @@ id: 33550986-f326-5c9c-8345-c377e837117e
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1583.001 (Acquire Infrastructure Domains (lookalike domain)).
   Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
-  before deployment.
+  before deployment. A match shows a request to a domain with such a name, not who registered the domain or why.
 references:
 - https://attack.mitre.org/techniques/T1583/001/
 author: WinstonRedGuard
@@ -44,7 +44,7 @@ detection:
 falsepositives:
 - Legitimate brand variants, regional domains and partner sites that are string-similar by nature
 - Users mistyping a domain and being caught by a benign parked page
-level: medium
+level: low
 tags:
 - attack.t1583.001
 - wrg.template

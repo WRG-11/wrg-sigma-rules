@@ -1,0 +1,58 @@
+title: Burst of SharePoint or Confluence Requests to One Path (Base)
+name: t1213_repository_request_base
+id: 6c2104c1-a153-53f9-adf7-649e0c180d3a
+status: experimental
+description: >-
+  Base event of the correlation below. One event on its own is not the alert.
+author: WinstonRedGuard
+date: '2026-08-19'
+modified: '2027-01-01'
+logsource:
+  category: webserver
+detection:
+  selection_repo_access:
+    cs-uri-stem|contains:
+    - /_api/
+    - /sites/
+    - /wiki/
+    - /confluence/
+    sc-status:
+    - 200
+    - 206
+  condition: selection_repo_access
+level: informational
+tags:
+- attack.t1213.001
+- attack.t1213.002
+---
+title: Burst of SharePoint or Confluence Requests to One Path
+id: 50949fc1-d03a-53e8-9a10-5a92039c911c
+status: experimental
+description: >-
+  Generic pattern for MITRE ATT&CK T1213.001 and T1213.002. One SharePoint or Confluence path is requested more
+  than ten times in ten minutes. It cites no incident and names no actor.
+references:
+- https://attack.mitre.org/techniques/T1213/001/
+- https://attack.mitre.org/techniques/T1213/002/
+author: WinstonRedGuard
+date: '2026-08-19'
+modified: '2027-01-01'
+correlation:
+  type: event_count
+  rules:
+  - t1213_repository_request_base
+  group-by:
+  - cs-uri-stem
+  timespan: 10m
+  condition:
+    gt: 10
+falsepositives:
+- Normal high-volume internal collaboration traffic against SharePoint/Confluence
+  during business hours
+level: medium
+tags:
+- attack.t1213.001
+- attack.t1213.002
+- wrg.correlation
+- wrg.tactic.collection
+- wrg.template

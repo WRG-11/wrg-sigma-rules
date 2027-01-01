@@ -1,0 +1,54 @@
+title: Online Profile Edited with a Senior or Press Job Title
+id: 18e9d6ba-8342-523b-bd92-b1aa17250a1e
+status: experimental
+description: Canonical sigma detection template for MITRE ATT&CK T1585.001 (Social Media Accounts).
+  Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
+  before deployment.
+references:
+- https://attack.mitre.org/techniques/T1585/001/
+author: WinstonRedGuard
+date: '2026-05-21'
+modified: '2027-01-01'
+logsource:
+  category: proxy
+  definition: "Needs a TLS-inspecting proxy that records cs-body. It only sees profile preparation done from hosts you monitor; an actor building a persona on their own infrastructure leaves nothing in your logs."
+detection:
+  selection_profile_host:
+    cs-host:
+    - linkedin.com
+    - x.com
+    - twitter.com
+    - facebook.com
+    - github.com
+    - medium.com
+  selection_profile_subdomain:
+    cs-host|endswith:
+    - .linkedin.com
+    - .x.com
+    - .twitter.com
+    - .facebook.com
+    - .github.com
+    - .medium.com
+  selection_brand_persona_profile_edit:
+    cs-uri-stem|contains:
+    - /profile/edit
+    - /settings/profile
+    - /me/edit
+    - /i/profile
+    - /edit-profile
+    cs-body|re: .*(displayName|bio|company|jobTitle|title)=.*(CEO|CFO|CTO|director|VP|founder|spokesperson|journalist|reporter|professor|researcher|analyst).*
+  filter_corporate_brand_tooling:
+    c-useragent|contains:
+    - BrandProtection
+    - ExecutiveBranding
+    - RecruiterAPI
+    - HRTooling
+  condition: (selection_profile_host or selection_profile_subdomain) and selection_brand_persona_profile_edit and not filter_corporate_brand_tooling
+falsepositives:
+- Marketing or comms staff creating official brand profiles on those platforms
+- An agency managing social accounts on the organisation's behalf
+level: medium
+tags:
+- attack.t1585.001
+- wrg.template
+- wrg.tactic.resource_development

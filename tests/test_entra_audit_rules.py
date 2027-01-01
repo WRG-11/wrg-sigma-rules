@@ -22,7 +22,7 @@ SPEC.loader.exec_module(gate)
 RULES = (
     "defense_impairment/template_entra_audit_conditional_access_change_t1556_009.yml",
     "persistence/template_entra_audit_app_permission_consent_t1098_003.yml",
-    "persistence/template_entra_audit_federation_trust_change_t1484_002.yml",
+    "privilege_escalation/template_entra_audit_federation_trust_change_t1484_002.yml",
     "persistence/template_entra_audit_mfa_method_change_t1556_006.yml",
     "persistence/template_entra_audit_service_principal_credential_t1098_001.yml",
     "privilege_escalation/template_entra_audit_privileged_role_assignment_t1098_003.yml",

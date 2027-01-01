@@ -718,7 +718,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/collection/template_t1213_data_from_information_repositories_sharepoint_access.yml",
+   "rule": "resources/examples/collection/template_t1213_002_sharepoint_or_confluence_page_access.yml",
    "id": "1e5038d3-ea08-5839-a55f-af55e5d1987b",
    "title": "SharePoint or Confluence Page Requested",
    "status": "experimental",
@@ -738,7 +738,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/collection/template_t1213_sharepoint_or_confluence_request_burst.yml",
+   "rule": "resources/examples/collection/template_t1213_002_sharepoint_or_confluence_request_burst.yml",
    "id": "6c2104c1-a153-53f9-adf7-649e0c180d3a",
    "title": "Burst of SharePoint or Confluence Requests to One Path",
    "status": "experimental",
@@ -758,7 +758,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/collection/template_t1560_archive_collection_command_line.yml",
+   "rule": "resources/examples/collection/template_t1560_001_archive_collection_command_line.yml",
    "id": "9dc32a89-4de2-562f-b473-cc6fb1d0500d",
    "title": "Archive Collection through Command-Line Tooling",
    "status": "experimental",
@@ -1403,6 +1403,26 @@
    "default_log": "stock"
   },
   {
+   "rule": "resources/examples/command_and_control/template_t1071_001_script_host_repeated_web_connections.yml",
+   "id": "638088a7-254d-5bfe-86d0-87d91c20c319",
+   "title": "Script Host Making Repeated Web Connections",
+   "status": "test",
+   "level": "medium",
+   "source_comparison": {
+    "result": "pattern_rule"
+   },
+   "matching_sample": {
+    "origin": "capture",
+    "recorded_events": 1
+   },
+   "clean_windows": {
+    "result": "measured",
+    "detections": 0,
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "setting"
+  },
+  {
    "rule": "resources/examples/command_and_control/template_t1071_004_dns_tunneling_exfil_high_volume_unique_subdomain.yml",
    "id": "821b67cf-04ad-593d-9568-1bda8b72ceae",
    "title": "DNS Tunneling Exfiltration - Many Long Unique Names from One Process",
@@ -1423,27 +1443,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/command_and_control/template_t1071_application_layer_protocol_c2_over_http_https.yml",
-   "id": "638088a7-254d-5bfe-86d0-87d91c20c319",
-   "title": "Script Host Making Repeated Web Connections",
-   "status": "test",
-   "level": "medium",
-   "source_comparison": {
-    "result": "pattern_rule"
-   },
-   "matching_sample": {
-    "origin": "capture",
-    "recorded_events": 1
-   },
-   "clean_windows": {
-    "result": "measured",
-    "detections": 0,
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "setting"
-  },
-  {
-   "rule": "resources/examples/command_and_control/template_t1090_netsh_portproxy_configuration.yml",
+   "rule": "resources/examples/command_and_control/template_t1090_001_netsh_portproxy_configuration.yml",
    "id": "1d3f6f3d-1200-4fd8-956d-10523586ac7e",
    "title": "Netsh Portproxy Configuration",
    "status": "experimental",
@@ -1483,7 +1483,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/command_and_control/template_t1219_remote_access_software_execution.yml",
+   "rule": "resources/examples/command_and_control/template_t1219_002_remote_access_software_execution.yml",
    "id": "6b098a4c-57bd-43bf-a6a2-5fdede6b50c6",
    "title": "Remote Access Software Execution",
    "status": "experimental",
@@ -1998,6 +1998,26 @@
    "default_log": "setting"
   },
   {
+   "rule": "resources/examples/credential_access/template_t1003_001_lsass_memory_repeated_opens.yml",
+   "id": "61f1903a-7227-5dc0-882c-95522d071115",
+   "title": "LSASS Memory Opened Repeatedly by One Process",
+   "status": "experimental",
+   "level": "medium",
+   "source_comparison": {
+    "result": "pattern_rule"
+   },
+   "matching_sample": {
+    "origin": "unknown",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "measured",
+    "detections": 1,
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "setting"
+  },
+  {
    "rule": "resources/examples/credential_access/template_t1003_001_lsass_memory_single_open_narrow_access.yml",
    "id": "082694ed-73a8-5a38-ad65-2a84f91aaa1e",
    "title": "LSASS Memory Opened with a Narrow Access Mask",
@@ -2013,26 +2033,6 @@
    "clean_windows": {
     "result": "measured",
     "detections": 0,
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "setting"
-  },
-  {
-   "rule": "resources/examples/credential_access/template_t1003_os_credential_dumping_lsass_access_mimikatz.yml",
-   "id": "61f1903a-7227-5dc0-882c-95522d071115",
-   "title": "LSASS Memory Opened Repeatedly by One Process",
-   "status": "experimental",
-   "level": "medium",
-   "source_comparison": {
-    "result": "pattern_rule"
-   },
-   "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "measured",
-    "detections": 1,
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -2082,7 +2082,7 @@
    "id": "626860b7-7456-5219-9252-5fe55b6fb00b",
    "title": "Credential Replay Burst from One IP",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
@@ -2178,26 +2178,6 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/credential_access/template_t1552_001_unsecured_credentials_in_files_kyocera_kmaddrbook.yml",
-   "id": "f152dc18-5aa2-5688-8c0f-e1236dd5e7ff",
-   "title": "Kyocera Printer Address Book Read over SOAP",
-   "status": "experimental",
-   "level": "medium",
-   "source_comparison": {
-    "result": "pattern_rule"
-   },
-   "matching_sample": {
-    "origin": "synthetic",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no webserver log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "stock"
-  },
-  {
    "rule": "resources/examples/credential_access/template_t1552_004_unsecured_credentials_private_keys_key_file_access.yml",
    "id": "a2c30152-fc4a-512f-8c93-c583228ecc3b",
    "title": "Private Key File Created",
@@ -2236,6 +2216,26 @@
     "counted_on": "2027-01-01"
    },
    "default_log": "none"
+  },
+  {
+   "rule": "resources/examples/credential_access/template_t1552_kyocera_address_book_read.yml",
+   "id": "f152dc18-5aa2-5688-8c0f-e1236dd5e7ff",
+   "title": "Kyocera Printer Address Book Read over SOAP",
+   "status": "experimental",
+   "level": "medium",
+   "source_comparison": {
+    "result": "pattern_rule"
+   },
+   "matching_sample": {
+    "origin": "synthetic",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no webserver log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "stock"
   },
   {
    "rule": "resources/examples/credential_access/template_t1552_printer_credential_page_burst.yml",
@@ -2278,7 +2278,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/credential_access/template_t1555_credentials_from_password_stores_browser_cred_files.yml",
+   "rule": "resources/examples/credential_access/template_t1555_003_browser_credential_file_on_command_line.yml",
    "id": "0f11ecbf-da68-59fc-8e4f-f82279febbb2",
    "title": "Browser Credential File Named on a Command Line",
    "status": "experimental",
@@ -2508,6 +2508,26 @@
    "default_log": "setting"
   },
   {
+   "rule": "resources/examples/defense_impairment/template_audit_log_gap_t1685.yml",
+   "id": "66852d1e-1085-4131-8646-827412b0fddf",
+   "title": "Audit Log Gap through Logger Crash on a Full Disk",
+   "status": "experimental",
+   "level": "medium",
+   "source_comparison": {
+    "result": "pattern_rule"
+   },
+   "matching_sample": {
+    "origin": "none",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no any host log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "none"
+  },
+  {
    "rule": "resources/examples/defense_impairment/template_entra_audit_conditional_access_change_t1556_009.yml",
    "id": "b2be4b13-71b9-41c0-906a-66b0a9d317e5",
    "title": "Azure Auditlogs Conditional Access Policy Changed",
@@ -2568,7 +2588,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/defense_impairment/template_scanner_crash_t1027.yml",
+   "rule": "resources/examples/defense_impairment/template_scanner_crash_t1685.yml",
    "id": "1f73044a-d9da-4855-a56c-60448a8fb61f",
    "title": "Secret Scanner Crash as Deliberate Defense Impairment",
    "status": "experimental",
@@ -2626,6 +2646,26 @@
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
+  },
+  {
+   "rule": "resources/examples/defense_impairment/template_t1685_005_security_event_log_cleared.yml",
+   "id": "6241b4e4-ab74-59df-811d-2982ddac3cfb",
+   "title": "Windows Security Event Log Cleared",
+   "status": "test",
+   "level": "medium",
+   "source_comparison": {
+    "result": "pattern_rule"
+   },
+   "matching_sample": {
+    "origin": "capture",
+    "recorded_events": 1
+   },
+   "clean_windows": {
+    "result": "measured",
+    "detections": 1,
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "stock"
   },
   {
    "rule": "resources/examples/defense_impairment/template_t1685_defender_protection_disabled_event.yml",
@@ -4083,7 +4123,7 @@
    "default_log": "field"
   },
   {
-   "rule": "resources/examples/execution/template_t1204_user_execution_downloaded_file_follow_through.yml",
+   "rule": "resources/examples/execution/template_t1204_002_downloaded_file_run_by_user.yml",
    "id": "682df058-4191-5746-b355-b0e8bfccde5a",
    "title": "Downloaded File Run by the User",
    "status": "test",
@@ -4098,6 +4138,26 @@
    "clean_windows": {
     "result": "measured",
     "detections": 27,
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "setting"
+  },
+  {
+   "rule": "resources/examples/execution/template_t1204_002_unsigned_executable_from_download_folder.yml",
+   "id": "002bd902-f6ee-54dc-9693-235badec6aaf",
+   "title": "Unsigned Executable Launched from Temp, Downloads or Installers",
+   "status": "test",
+   "level": "low",
+   "source_comparison": {
+    "result": "pattern_rule"
+   },
+   "matching_sample": {
+    "origin": "capture",
+    "recorded_events": 1
+   },
+   "clean_windows": {
+    "result": "measured",
+    "detections": 230,
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -4373,11 +4433,11 @@
    "default_log": "none"
   },
   {
-   "rule": "resources/examples/exfiltration/template_t1567_001_exfiltration_to_cloud_storage.yml",
+   "rule": "resources/examples/exfiltration/template_t1567_002_exfiltration_to_cloud_storage.yml",
    "id": "603cca63-f53e-5ae6-8687-3515df78816c",
    "title": "Connection to a Cloud Storage Host",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
@@ -4397,7 +4457,7 @@
    "id": "8e21adce-4a25-5905-923b-8e86c89665e0",
    "title": "Connection to a File-Sharing Host Such as Mega or Anonfiles",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
@@ -4417,7 +4477,7 @@
    "id": "dd85979f-4400-558d-ba48-c3655c20beb0",
    "title": "Repeated Connections to One File-Sharing Host",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
@@ -5458,6 +5518,26 @@
    "default_log": "setting"
   },
   {
+   "rule": "resources/examples/impact/template_crypto_r2_mixer.yml",
+   "id": "ba8ddef6-769d-5972-83be-6cac159bbb41",
+   "title": "Crypto Wallet Interacts with a Listed Mixer Address",
+   "status": "experimental",
+   "level": "low",
+   "source_comparison": {
+    "result": "pattern_rule"
+   },
+   "matching_sample": {
+    "origin": "none",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no blockchain transaction log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "none"
+  },
+  {
    "rule": "resources/examples/impact/template_t1485_data_destruction_secure_wipe_tooling_mass_deletion.yml",
    "id": "17edffc9-99d1-59e6-b924-0d99e432a294",
    "title": "Secure Wipe Tool or Mass Deletion Command",
@@ -5578,7 +5658,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/impact/template_t1498_network_denial_of_service_ddos_mitigation_event.yml",
+   "rule": "resources/examples/impact/template_t1499_002_l7_ddos_mitigation_event.yml",
    "id": "8394c08c-046d-4a5d-a642-d10a9bc5adbd",
    "title": "Cloudflare Blocked an L7 DDoS Attack",
    "status": "experimental",
@@ -5598,7 +5678,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/impact/template_t1565_mcp_db_sql_readonly_write_bypass.yml",
+   "rule": "resources/examples/impact/template_t1565_001_mcp_db_sql_readonly_write_bypass.yml",
    "id": "39bc3045-6b5c-4ecd-acaf-7099499a1523",
    "title": "MCP Database Server SQL Abuse - Read-Only Bypass by File Write through DuckDB COPY TO",
    "status": "experimental",
@@ -5622,7 +5702,7 @@
    "id": "ed72a309-7043-5291-96af-9c4dd5c61345",
    "title": "Connection to a Cryptocurrency Mixer, Exchange or Wallet Site",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
@@ -6763,26 +6843,6 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/initial_access/template_t1078_002_domain_account_exploitation_nopac_cve_2021_42278_42287.yml",
-   "id": "6f0c1a52-9d3e-5b7a-8c41-2e9f5d0b7a63",
-   "title": "Computer Account Renamed without a Trailing $ (noPac, CVE-2021-42278 and CVE-2021-42287)",
-   "status": "experimental",
-   "level": "high",
-   "source_comparison": {
-    "result": "pattern_rule"
-   },
-   "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "measured",
-    "detections": 0,
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "stock"
-  },
-  {
    "rule": "resources/examples/initial_access/template_t1078_004_aws_root_console_login_without_mfa.yml",
    "id": "7ea92052-1ca0-4b89-b1e5-3a94b125a748",
    "title": "AWS Root Console Login without MFA",
@@ -6807,7 +6867,7 @@
    "id": "cbfc4dea-f9fa-5a47-b349-3ea823d02b44",
    "title": "Burst of Network or RDP Logons for One Account",
    "status": "test",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
@@ -6983,7 +7043,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/initial_access/template_t1195_002_compromise_software_supply_chain_ci_package_manager_lolbin_spawn.yml",
+   "rule": "resources/examples/initial_access/template_t1195_001_package_script_lolbin_spawn.yml",
    "id": "95bd227d-bc9c-5327-a115-41dedd14f12f",
    "title": "Node.js, Bun or a Package Script Shell Starts a LOLBin",
    "status": "experimental",
@@ -6998,26 +7058,6 @@
    "clean_windows": {
     "result": "measured",
     "detections": 0,
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "setting"
-  },
-  {
-   "rule": "resources/examples/initial_access/template_t1195_supply_chain_compromise_untrusted_installer_execution.yml",
-   "id": "002bd902-f6ee-54dc-9693-235badec6aaf",
-   "title": "Unsigned Executable Launched from Temp, Downloads or Installers",
-   "status": "test",
-   "level": "low",
-   "source_comparison": {
-    "result": "pattern_rule"
-   },
-   "matching_sample": {
-    "origin": "capture",
-    "recorded_events": 1
-   },
-   "clean_windows": {
-    "result": "measured",
-    "detections": 230,
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -7728,26 +7768,6 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/persistence/template_entra_audit_cross_tenant_partner_change_t1484_002.yml",
-   "id": "6d9abf3e-d22c-43a6-bbc0-1cecbad2e7eb",
-   "title": "Azure Auditlogs Cross Tenant Access Partner Setting Changed",
-   "status": "experimental",
-   "level": "medium",
-   "source_comparison": {
-    "result": "pattern_rule"
-   },
-   "matching_sample": {
-    "origin": "synthetic",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no azure auditlogs log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "stock"
-  },
-  {
    "rule": "resources/examples/persistence/template_entra_audit_external_user_invited_t1136_003.yml",
    "id": "ca509501-01fb-411f-a2ea-80c515efabbf",
    "title": "Azure Auditlogs External User Invited",
@@ -7758,26 +7778,6 @@
    },
    "matching_sample": {
     "origin": "synthetic",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no azure auditlogs log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "stock"
-  },
-  {
-   "rule": "resources/examples/persistence/template_entra_audit_federation_trust_change_t1484_002.yml",
-   "id": "77582ee3-6118-4826-93d5-7c307d3a8206",
-   "title": "Azure Auditlogs Federation Trust Changed",
-   "status": "experimental",
-   "level": "high",
-   "source_comparison": {
-    "result": "pattern_rule"
-   },
-   "matching_sample": {
-    "origin": "unknown",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7908,7 +7908,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/persistence/template_t1546_event_triggered_execution_ifeo_debugger_key_persistence.yml",
+   "rule": "resources/examples/persistence/template_t1546_012_ifeo_debugger_key_persistence.yml",
    "id": "accde563-b835-503e-8f7f-834ec78e19b5",
    "title": "Debugger Value Set Under Image File Execution Options",
    "status": "experimental",
@@ -8178,6 +8178,46 @@
    "default_log": "stock"
   },
   {
+   "rule": "resources/examples/privilege_escalation/template_entra_audit_cross_tenant_partner_change_t1484_002.yml",
+   "id": "6d9abf3e-d22c-43a6-bbc0-1cecbad2e7eb",
+   "title": "Azure Auditlogs Cross Tenant Access Partner Setting Changed",
+   "status": "experimental",
+   "level": "medium",
+   "source_comparison": {
+    "result": "pattern_rule"
+   },
+   "matching_sample": {
+    "origin": "synthetic",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no azure auditlogs log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "stock"
+  },
+  {
+   "rule": "resources/examples/privilege_escalation/template_entra_audit_federation_trust_change_t1484_002.yml",
+   "id": "77582ee3-6118-4826-93d5-7c307d3a8206",
+   "title": "Azure Auditlogs Federation Trust Changed",
+   "status": "experimental",
+   "level": "high",
+   "source_comparison": {
+    "result": "pattern_rule"
+   },
+   "matching_sample": {
+    "origin": "unknown",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no azure auditlogs log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "stock"
+  },
+  {
    "rule": "resources/examples/privilege_escalation/template_entra_audit_privileged_role_assignment_t1098_003.yml",
    "id": "67161bb6-624f-459c-8926-d1f2079cd8a3",
    "title": "Azure Auditlogs Cloud Role Assignment Added",
@@ -8218,7 +8258,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/privilege_escalation/template_entra_audit_role_setting_update_pim_t1098_003.yml",
+   "rule": "resources/examples/privilege_escalation/template_entra_audit_role_setting_update_pim_t1484.yml",
    "id": "e9591e5b-06da-474f-8e4c-3db2a41d7ce5",
    "title": "Azure Auditlogs PIM Role Setting Updated",
    "status": "experimental",
@@ -8233,6 +8273,26 @@
    "clean_windows": {
     "result": "cannot_be_measured",
     "reason": "no azure auditlogs log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "stock"
+  },
+  {
+   "rule": "resources/examples/privilege_escalation/template_t1068_nopac_computer_rename_cve_2021_42278_42287.yml",
+   "id": "6f0c1a52-9d3e-5b7a-8c41-2e9f5d0b7a63",
+   "title": "Computer Account Renamed without a Trailing $ (noPac, CVE-2021-42278 and CVE-2021-42287)",
+   "status": "experimental",
+   "level": "high",
+   "source_comparison": {
+    "result": "pattern_rule"
+   },
+   "matching_sample": {
+    "origin": "unknown",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "measured",
+    "detections": 0,
     "counted_on": "2027-01-01"
    },
    "default_log": "stock"
@@ -8258,7 +8318,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/privilege_escalation/template_t1098_local_administrators_group_add.yml",
+   "rule": "resources/examples/privilege_escalation/template_t1098_007_local_administrators_group_add.yml",
    "id": "06019512-74a7-4881-b524-0a0b51cc7a21",
    "title": "Local Administrators Group Membership Added",
    "status": "experimental",
@@ -8343,6 +8403,26 @@
    "default_log": "stock"
   },
   {
+   "rule": "resources/examples/reconnaissance/template_t1681_threat_intel_lookup_dns.yml",
+   "id": "e794c455-fa53-5332-8cc3-8c8ad888b563",
+   "title": "Threat-Intelligence or Sandbox Site Looked Up Outside a Browser",
+   "status": "experimental",
+   "level": "low",
+   "source_comparison": {
+    "result": "pattern_rule"
+   },
+   "matching_sample": {
+    "origin": "unknown",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "measured",
+    "detections": 0,
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "setting"
+  },
+  {
    "rule": "resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1583_001.yml",
    "id": "fcaa790d-ca3a-5f9a-be10-b0a1cca743ea",
    "title": "Tortoiseshell - Request to a Domain Facebook Listed in 2021",
@@ -8372,7 +8452,7 @@
    "id": "33550986-f326-5c9c-8345-c377e837117e",
    "title": "Request to a Look-Alike News, Brand or Government Domain",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
@@ -8408,6 +8488,46 @@
    "default_log": "stock"
   },
   {
+   "rule": "resources/examples/resource_development/template_t1585_001_persona_profile_setup.yml",
+   "id": "18e9d6ba-8342-523b-bd92-b1aa17250a1e",
+   "title": "Online Profile Edited with a Senior or Press Job Title",
+   "status": "experimental",
+   "level": "medium",
+   "source_comparison": {
+    "result": "pattern_rule"
+   },
+   "matching_sample": {
+    "origin": "synthetic",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no proxy log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "field"
+  },
+  {
+   "rule": "resources/examples/resource_development/template_t1585_001_social_media_profile_edit_burst.yml",
+   "id": "3c5e55c0-da74-59b5-96ab-fc6ca37e996b",
+   "title": "Repeated Profile Edits with a Senior or Press Job Title",
+   "status": "experimental",
+   "level": "medium",
+   "source_comparison": {
+    "result": "pattern_rule"
+   },
+   "matching_sample": {
+    "origin": "synthetic",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no proxy log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "field"
+  },
+  {
    "rule": "resources/examples/resource_development/template_t1585_001_social_media_signup_burst.yml",
    "id": "d4723922-d107-5327-af14-fac7c50ba104",
    "title": "Burst of Social Media Sign-up Requests",
@@ -8428,9 +8548,9 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/resource_development/template_t1588_obtain_capabilities_threat_intel_lookup_dns.yml",
-   "id": "e794c455-fa53-5332-8cc3-8c8ad888b563",
-   "title": "Threat-Intelligence or Sandbox Site Looked Up Outside a Browser",
+   "rule": "resources/examples/resource_development/template_t1585_persona_generation_tooling_on_host.yml",
+   "id": "601b9767-137e-52c0-9886-88600e27383c",
+   "title": "Persona or Fake-Profile Generator Run from a Script Host",
    "status": "experimental",
    "level": "medium",
    "source_comparison": {
@@ -8844,47 +8964,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/stealth/template_audit_log_gap_t1070.yml",
-   "id": "66852d1e-1085-4131-8646-827412b0fddf",
-   "title": "Audit Log Gap through Logger Crash on a Full Disk",
-   "status": "experimental",
-   "level": "medium",
-   "source_comparison": {
-    "result": "pattern_rule"
-   },
-   "matching_sample": {
-    "origin": "none",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no any host log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "none"
-  },
-  {
-   "rule": "resources/examples/stealth/template_crypto_r2_mixer.yml",
-   "id": "ba8ddef6-769d-5972-83be-6cac159bbb41",
-   "title": "Crypto Wallet Interacts with a Listed Mixer Address",
-   "status": "experimental",
-   "level": "medium",
-   "source_comparison": {
-    "result": "pattern_rule"
-   },
-   "matching_sample": {
-    "origin": "none",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no blockchain transaction log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "none"
-  },
-  {
-   "rule": "resources/examples/stealth/template_t1027_obfuscated_files_or_information_encoded_payload.yml",
+   "rule": "resources/examples/stealth/template_t1027_010_encoded_command_payload.yml",
    "id": "d735a2ed-439d-5a15-b31d-9c04955794cb",
    "title": "PowerShell with an Encoded Command or Long Base64 Blob",
    "status": "test",
@@ -8964,26 +9044,6 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/stealth/template_t1070_security_event_log_cleared.yml",
-   "id": "6241b4e4-ab74-59df-811d-2982ddac3cfb",
-   "title": "Windows Security Event Log Cleared",
-   "status": "test",
-   "level": "medium",
-   "source_comparison": {
-    "result": "pattern_rule"
-   },
-   "matching_sample": {
-    "origin": "capture",
-    "recorded_events": 1
-   },
-   "clean_windows": {
-    "result": "measured",
-    "detections": 1,
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "stock"
-  },
-  {
    "rule": "resources/examples/stealth/template_t1218_011_rundll32_user_writable_dll.yml",
    "id": "bfa09052-9fcb-58a6-9801-328bbb75c092",
    "title": "Rundll32 Loading a DLL from a User-Writable Path",
@@ -9004,7 +9064,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/stealth/template_t1574_hijack_execution_flow_dll_search_order_hijack_side_loading.yml",
+   "rule": "resources/examples/stealth/template_t1574_001_unsigned_dll_from_user_writable_path.yml",
    "id": "ce82f814-68e6-5d95-ab82-d716bf98759d",
    "title": "Unsigned DLL Loaded from a User-Writable Path",
    "status": "experimental",
@@ -9042,66 +9102,6 @@
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
-  },
-  {
-   "rule": "resources/examples/stealth/template_t1684_001_impersonation_brand_or_personnel_profile_setup.yml",
-   "id": "18e9d6ba-8342-523b-bd92-b1aa17250a1e",
-   "title": "Online Profile Edited with a Senior or Press Job Title",
-   "status": "experimental",
-   "level": "medium",
-   "source_comparison": {
-    "result": "pattern_rule"
-   },
-   "matching_sample": {
-    "origin": "synthetic",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no proxy log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "field"
-  },
-  {
-   "rule": "resources/examples/stealth/template_t1684_001_impersonation_persona_generation_tooling_on_host.yml",
-   "id": "601b9767-137e-52c0-9886-88600e27383c",
-   "title": "Persona or Fake-Profile Generator Run from a Script Host",
-   "status": "experimental",
-   "level": "medium",
-   "source_comparison": {
-    "result": "pattern_rule"
-   },
-   "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "measured",
-    "detections": 0,
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "setting"
-  },
-  {
-   "rule": "resources/examples/stealth/template_t1684_001_social_media_profile_edit_burst.yml",
-   "id": "3c5e55c0-da74-59b5-96ab-fc6ca37e996b",
-   "title": "Repeated Profile Edits with a Senior or Press Job Title",
-   "status": "experimental",
-   "level": "medium",
-   "source_comparison": {
-    "result": "pattern_rule"
-   },
-   "matching_sample": {
-    "origin": "synthetic",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no proxy log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "field"
   }
  ]
 }

@@ -65,7 +65,8 @@ id: df462490-a067-56de-8e9c-33e8e23001a4
 status: experimental
 description: >-
   Generic pattern for MITRE ATT&CK T1567. Four connections to one file-sharing host in ten
-  minutes. It cites no incident and names no actor.
+  minutes. A match shows a connection, not that a file was uploaded. It cites no
+  incident and names no actor.
 references:
 - https://attack.mitre.org/techniques/T1567/
 - https://attack.mitre.org/techniques/T1567/002/
@@ -116,7 +117,7 @@ falsepositives:
 - Backup software uploading encrypted archives to a sanctioned cloud endpoint that happens
   to share infrastructure with a listed exfil host
 - Employees using a sanctioned file-sharing service for authorized large-file transfer
-level: medium
+level: low
 tags:
 - attack.exfiltration
 - attack.t1567

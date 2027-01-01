@@ -2,7 +2,8 @@ title: RDP Logon (Logon Type 10)
 id: 846ef798-a33a-5857-a3c8-5fff979b3b90
 status: test
 description: >-
-  Generic pattern for MITRE ATT&CK T1021.001. Every successful RDP logon. It cites no incident
+  Generic pattern for MITRE ATT&CK T1021.001. Every successful RDP logon. A match
+  does not show misuse: administrators match until you add your own known accounts or addresses. It cites no incident
   and names no actor. The id of the observed_ rule that had the same detection is listed under
   related.
 references:

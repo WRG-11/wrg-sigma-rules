@@ -291,7 +291,7 @@ stale against the rules. Reading it returns markdown beginning:
 - Rules: 389
 - Rules from a cited source (observed_*): 264
 - Pattern rules (template_*): 125
-- Distinct ATT&CK techniques covered: 134
+- Distinct ATT&CK techniques covered: 135
 - Tactic groupings: 16
 ```
 

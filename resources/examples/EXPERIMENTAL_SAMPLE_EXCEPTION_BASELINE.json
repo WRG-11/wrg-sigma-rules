@@ -4,9 +4,9 @@
   "missing_experimental_samples": [
     "resources/examples/credential_access/template_t1005_mcp_db_sql_lfi_local_file_read.yml",
     "resources/examples/credential_access/template_t1552_005_mcp_db_sql_ssrf_internal_metadata_target.yml",
-    "resources/examples/defense_impairment/template_scanner_crash_t1027.yml",
-    "resources/examples/impact/template_t1565_mcp_db_sql_readonly_write_bypass.yml",
-    "resources/examples/stealth/template_audit_log_gap_t1070.yml",
-    "resources/examples/stealth/template_crypto_r2_mixer.yml"
+    "resources/examples/defense_impairment/template_audit_log_gap_t1685.yml",
+    "resources/examples/defense_impairment/template_scanner_crash_t1685.yml",
+    "resources/examples/impact/template_crypto_r2_mixer.yml",
+    "resources/examples/impact/template_t1565_001_mcp_db_sql_readonly_write_bypass.yml"
   ]
 }

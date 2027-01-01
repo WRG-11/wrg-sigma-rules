@@ -2,8 +2,8 @@
 Companion detection note covering four Sigma correlation rules for six unrelated named actors; one of
 the rules is shared by three of them (merged 2026-09-30 from single-actor files with identical logic):
 - resources/examples/collection/template_t1005_archive_or_powershell_on_user_documents_burst.yml
-- resources/examples/collection/template_t1213_sharepoint_or_confluence_request_burst.yml
-- resources/examples/command_and_control/template_t1071_application_layer_protocol_c2_over_http_https.yml
+- resources/examples/collection/template_t1213_002_sharepoint_or_confluence_request_burst.yml
+- resources/examples/command_and_control/template_t1071_001_script_host_repeated_web_connections.yml
 - resources/examples/initial_access/template_t1133_rdp_logon_burst_from_public_address.yml
 All four are Sigma correlation pairs (a base event-match rule + a `type: event_count`
 correlation document). This note closes out the last of 25 correlation-rule-shaped actor entries this
@@ -21,11 +21,11 @@ Detection/defense only, no exploit/PoC reproduced.
 > is the current one.
 >
 > - `template_t1005_archive_or_powershell_on_user_documents_burst`
-> - `template_t1071_application_layer_protocol_c2_over_http_https`
+> - `template_t1071_001_script_host_repeated_web_connections`
 > - `template_t1133_rdp_logon_burst_from_public_address`
-> - `template_t1213_sharepoint_or_confluence_request_burst`
+> - `template_t1213_002_sharepoint_or_confluence_request_burst`
 
-Six correlation-pair rules, closing out this corpus's full set of actor/campaign-tagged detections. Three (ShadowByt3, Shai-Hulud T1071, TeamPCP/UNC6780) had identical logic and since 2026-09-30 share one rule, `template_t1071_application_layer_protocol_c2_over_http_https.yml` (ShadowByt3 wrote the threshold as `gt: 30`, the others `gte: 31`: the same cutoff). The other three (Medusa, ShinyHunters, SafePay) are each genuinely distinct. The ShadowByt3 tag was removed on 2026-12-25: the sources that could be read describe no web-protocol command and control, and the Barricade Cyber report refused automated reading.
+Six correlation-pair rules, closing out this corpus's full set of actor/campaign-tagged detections. Three (ShadowByt3, Shai-Hulud T1071, TeamPCP/UNC6780) had identical logic and since 2026-09-30 share one rule, `template_t1071_001_script_host_repeated_web_connections.yml` (ShadowByt3 wrote the threshold as `gt: 30`, the others `gte: 31`: the same cutoff). The other three (Medusa, ShinyHunters, SafePay) are each genuinely distinct. The ShadowByt3 tag was removed on 2026-12-25: the sources that could be read describe no web-protocol command and control, and the Barricade Cyber report refused automated reading.
 
 ## What each rule actually detects
 

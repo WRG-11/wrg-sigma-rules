@@ -12,6 +12,7 @@ description: >-
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1595/002/
+- https://attack.mitre.org/techniques/T1595/003/
 author: WinstonRedGuard
 date: '2026-09-16'
 modified: '2027-01-01'
@@ -37,5 +38,6 @@ falsepositives:
 level: low
 tags:
 - attack.t1595.002
+- attack.t1595.003
 - wrg.template
 - wrg.tactic.reconnaissance

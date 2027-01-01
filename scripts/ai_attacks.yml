@@ -62,7 +62,7 @@ attacks:
       - maxkb_sendto_fastopen_sandbox_bypass_t1685
       - socks5_null_byte_egress_t1041
       - socks5_null_byte_egress_t1041_extension
-      - t1565_mcp_db_sql_readonly_write_bypass
+      - t1565_001_mcp_db_sql_readonly_write_bypass
     gap: Each rule knows one bypass of one product. No rule compares what an agent did with what it was allowed to do.
   Server that asks nobody who they are:
     about: >-

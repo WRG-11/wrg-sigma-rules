@@ -1,7 +1,7 @@
 <!--
 Companion detection note covering three Sigma correlation rules for six unrelated named actors; two
 of the rules are shared (merged 2026-09-30 from single-actor files with identical logic):
-- resources/examples/credential_access/template_t1003_os_credential_dumping_lsass_access_mimikatz.yml
+- resources/examples/credential_access/template_t1003_001_lsass_memory_repeated_opens.yml
 - resources/examples/credential_access/template_t1552_printer_credential_page_burst.yml
 - resources/examples/credential_access/template_t1110_brute_force_high_volume_failed_logons.yml
 All three are Sigma correlation pairs (a base event-match rule + a `type: event_count`
@@ -16,7 +16,7 @@ Detection/defense only, no exploit/PoC reproduced.
 > one of them, it tells why the rule was written, not what a hit proves. The `status` in the rule file
 > is the current one.
 >
-> - `template_t1003_os_credential_dumping_lsass_access_mimikatz`
+> - `template_t1003_001_lsass_memory_repeated_opens`
 > - `template_t1110_brute_force_high_volume_failed_logons`
 > - `template_t1552_printer_credential_page_burst`
 

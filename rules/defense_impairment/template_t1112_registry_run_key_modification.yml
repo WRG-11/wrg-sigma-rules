@@ -9,6 +9,7 @@ description: >-
   to your environment before deployment.
 references:
 - https://attack.mitre.org/techniques/T1112/
+- https://attack.mitre.org/techniques/T1547/001/
 author: WinstonRedGuard
 date: '2026-09-16'
 modified: '2027-01-01'
@@ -30,5 +31,6 @@ falsepositives:
 level: medium
 tags:
 - attack.t1112
+- attack.t1547.001
 - wrg.template
 - wrg.tactic.defense_impairment

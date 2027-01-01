@@ -35,7 +35,6 @@ description: >-
   ten minutes. It cites no incident and names no actor.
 references:
 - https://attack.mitre.org/techniques/T1133/
-- https://attack.mitre.org/techniques/T1486/
 author: WinstonRedGuard
 date: '2026-08-19'
 modified: '2027-01-01'
