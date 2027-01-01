@@ -6,8 +6,15 @@ description: Base event match for the ClawHavoc correlation below -- a Claude
   Code/Cursor-attributed process touching `.claude/skills/`/`SKILL.md`, on its
   own, is not the alert (an ordinary developer installing a legitimate skill
   looks identical).
+references:
+- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1059/001/
+- https://attack.mitre.org/techniques/T1552/001/
+- https://attack.mitre.org/techniques/T1564/
+- https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard -- sigma plugin observed rules (derived from Docker disclosure)
 date: '2026-05-24'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
@@ -40,8 +47,15 @@ description: Base event match for the ClawHavoc correlation below -- a
   post-install process touching credential locations, egressing via a
   bulk-POST-shaped command, or hiding its own artifacts, on its own, is not
   the alert.
+references:
+- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1059/001/
+- https://attack.mitre.org/techniques/T1552/001/
+- https://attack.mitre.org/techniques/T1564/
+- https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard -- sigma plugin observed rules (derived from Docker disclosure)
 date: '2026-05-24'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
@@ -149,7 +163,7 @@ references:
 - https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard -- sigma plugin observed rules (derived from Docker disclosure)
 date: '2026-05-24'
-modified: '2026-12-29'
+modified: '2027-01-01'
 correlation:
   type: temporal_ordered
   rules:
