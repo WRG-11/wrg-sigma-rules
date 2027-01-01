@@ -1,8 +1,8 @@
 <!--
 Companion detection note for the GPT-SoVITS webui shell-injection Sigma rule.
 Accuracy source: resources/examples/execution/observed_gpt_sovits_webui_shell_injection_t1059.yml
-Advisory sources: https://github.com/RVC-Boss/GPT-SoVITS/issues/2793 (fetched directly via
-`gh api repos/RVC-Boss/GPT-SoVITS/issues/2793`) + VulnCheck corroborating write-up.
+Advisory sources: RVC-Boss/GPT-SoVITS issue #2793 (read when this note was written; it returned 404 on
+2027-01-01) + VulnCheck corroborating write-up.
 Detection/defense only, no exploit/PoC reproduced beyond what the GitHub issue already published.
 -->
 
@@ -32,4 +32,4 @@ No patched version was confirmed at the time this rule and note were written —
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of a publicly reported, unpatched-at-authoring vulnerability. References: [RVC-Boss/GPT-SoVITS issue #2793](https://github.com/RVC-Boss/GPT-SoVITS/issues/2793), [VulnCheck corroborating write-up](https://www.vulncheck.com/advisories/gpt-sovits-20250606v2pro-os-command-injection-via-webui-py).*
+*Detection content from WinstonRedGuard (WRG-11). Defensive detection of a publicly reported, unpatched-at-authoring vulnerability. References: RVC-Boss/GPT-SoVITS issue #2793 (no longer available on 2027-01-01), [VulnCheck corroborating write-up](https://www.vulncheck.com/advisories/gpt-sovits-20250606v2pro-os-command-injection-via-webui-py).*

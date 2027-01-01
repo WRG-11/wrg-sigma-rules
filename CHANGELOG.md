@@ -13,6 +13,26 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Summary: what changes for you since 2.1.0
+
+The sections below have the details. Counts compare the rule files with the 2.1.0 release.
+
+- **Size.** 294 rule files became 389: 140 are new and 45 are gone.
+- **Removed rules.** 34 of the 45 were merged or replaced. The rule that took over lists the old id
+  under `related`. The other 11 have no successor: nine could not give a true alert, and two
+  searched domain names for made-up words. `docs/retired-rule-ids.json` has the ids that no rule
+  lists any more, with the reasons.
+- **Renamed rules.** 13 files from 2.1.0 have a new name and the same id. The tables are under
+  "33 generic rules are templates now" and "what `observed_*` means". Update any path you point to.
+- **Levels.** 118 rules have a lower `level` and two a higher one. If you only alert on `high` and
+  `critical`, some rules no longer reach you.
+- **Detection.** Most rules that stayed have a changed detection, correlation or log source. Convert
+  your queries again and compare them before you deploy.
+- **Actor tags.** Generic rules no longer carry `wrg.observed.actor.*` tags. A filter on them finds
+  fewer rules.
+- **Status.** 14 rules are `test`, each with a recorded event. The others are `experimental`.
+- **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
+
 ### Fixed: nine rules that did not fit the record they read
 
 Each was compared with the source or the advisory of its product. Seven missed the real record, and

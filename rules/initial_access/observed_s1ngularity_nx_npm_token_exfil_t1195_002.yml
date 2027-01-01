@@ -5,8 +5,15 @@ status: test
 description: Base event match for the s1ngularity Nx correlation below -- an npm
   install targeting the Nx package family, on its own, is not the alert (legitimate
   new-project bootstrap looks identical).
+references:
+- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1552/001/
+- https://attack.mitre.org/techniques/T1041/
+- https://attack.mitre.org/techniques/T1059/004/
+- https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard -- sigma plugin observed rules (derived from Docker disclosure)
 date: '2026-05-24'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
@@ -37,8 +44,15 @@ status: test
 description: Base event match for the s1ngularity Nx correlation below -- a
   post-install process touching known credential-file locations, OR egressing via
   a bulk-POST-shaped command, on its own, is not the alert.
+references:
+- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1552/001/
+- https://attack.mitre.org/techniques/T1041/
+- https://attack.mitre.org/techniques/T1059/004/
+- https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard -- sigma plugin observed rules (derived from Docker disclosure)
 date: '2026-05-24'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
@@ -127,7 +141,7 @@ references:
 - https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard -- sigma plugin observed rules (derived from Docker disclosure)
 date: '2026-05-24'
-modified: '2026-12-29'
+modified: '2027-01-01'
 correlation:
   type: temporal_ordered
   rules:

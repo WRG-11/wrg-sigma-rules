@@ -3,9 +3,19 @@ name: lapsus_t1621_mfa_request_failed_base
 id: 4b1f2d9c-8e35-5c70-a6d1-0f7b3a925e44
 status: experimental
 description: A sign-in whose MFA request failed. One event on its own is not the alert.
+references:
+- https://attack.mitre.org/techniques/T1621/
+- https://attack.mitre.org/groups/G1004/
+- https://www.microsoft.com/en-us/security/blog/2022/03/22/dev-0537-criminal-actor-targeting-organizations-for-data-exfiltration-and-destruction/
+- https://www.theregister.com/2022/03/24/police_lapsus_arrests
+- https://sec.okta.com/articles/2022/03/official-okta-statement-lapsus-claims/
+- https://www.bleepingcomputer.com/news/security/vodafone-portugal-4g-and-5g-services-down-after-cyberattack/
+- https://securityboulevard.com/2022/03/all-about-lapsus-what-we-know-about-the-extortionist-group/
+- https://twitter.com/AlvieriD
+- https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/azure/signin_logs/azure_mfa_interrupted.yml
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-05-10'
-modified: '2026-12-28'
+modified: '2027-01-01'
 logsource:
   product: azure
   service: signinlogs
@@ -37,7 +47,7 @@ references:
 - https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/azure/signin_logs/azure_mfa_interrupted.yml
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-05-10'
-modified: '2026-12-28'
+modified: '2027-01-01'
 correlation:
   type: event_count
   rules:
