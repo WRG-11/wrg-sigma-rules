@@ -37,6 +37,16 @@ The sections below have the details. Counts compare the rule files with the 2.1.
 - **Status.** 28 rules are `test`, each with a recorded event. The others are `experimental`.
 - **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
 
+### Changed: source reviews say who did them
+
+- Every record in `docs/source-reviews/` now has a `review_kind`. `comparison` means the rule was
+  compared with the text of its source; `human` means a human read the source. The ledger format is
+  now `schema_version: 2`, and a record without a kind is rejected.
+- `scripts/observed_evidence_inventory.py` counts compared and not compared rules separately. Only a
+  complete `human` record lowers `awaiting_human_source_review`.
+- The three records from 1.11.0 are marked `comparison`, because nothing in the repository shows that
+  a human read those sources. The count of rules waiting for a human review is now all 264.
+
 ### Changed: one form for titles and one author name
 
 - **Titles.** 360 titles changed. They no longer hold the ATT&CK technique number, which is in

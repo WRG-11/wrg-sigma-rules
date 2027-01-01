@@ -1,9 +1,10 @@
 # Source review for the three rules added with the Crypto24 and Doommageddon
 # detection note. Each record covers one rule and one of its references.
-schema_version: 1
+schema_version: 2
 reviews:
   - rule: resources/examples/persistence/observed_crypto24_t1543_003.yml
     source: https://www.trendmicro.com/en_us/research/25/h/crypto24-ransomware-stealth-attacks.html
+    review_kind: comparison
     reviewed_on: "2026-09-28"
     attribution_evidence:
       status: supported
@@ -16,6 +17,7 @@ reviews:
       quote: "sc create WinMainSvc type= share start= auto binPath= \"C:\\Windows\\System32\\scvhost.exe -k WinMainSvc\""
   - rule: resources/examples/impact/observed_crypto24_t1486.yml
     source: https://www.trendmicro.com/en_us/research/25/h/crypto24-ransomware-stealth-attacks.html
+    review_kind: comparison
     reviewed_on: "2026-09-28"
     attribution_evidence:
       status: supported
@@ -28,6 +30,7 @@ reviews:
       quote: "files are renamed during encryption by appending the .crypto24 extension to their original names"
   - rule: resources/examples/impact/observed_doommageddon_t1486.yml
     source: https://www.pcrisk.com/removal-guides/35523-doommageddon-ransomware
+    review_kind: comparison
     reviewed_on: "2026-09-28"
     attribution_evidence:
       status: supported
