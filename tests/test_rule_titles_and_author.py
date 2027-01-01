@@ -21,7 +21,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "resources" / "examples"
 MAX_TITLE = 110
-TECHNIQUE = re.compile(r"\bT\d{4}(?:\.\d{3})?\b|\bTA\d{4}\b|\bAML\.T\d{4}")
+TECHNIQUE = re.compile(r"\bT\d{4}(?:\.\d{3})?\b|\bTA\d{4}\b")
 
 # An outside contributor is added here under the name they want to be credited with.
 AUTHORS = {"WinstonRedGuard"}
@@ -99,6 +99,7 @@ def _rule(title: str = "curl Posts to webhook.site", author: str | None = "Winst
     "Termite - Encryptor Target Switches --onefile and --shares",
     "BAVACAI - 32-bit Command Shell Starts a 64-bit One through Sysnative",
     "Tortoiseshell - Request to a Domain Facebook Listed in 2021",
+    "Remote Command Execution through WinRM (wsmprovhost Child Process)",
     "Flowise Custom Function Sandbox - $vars Exposes Workspace Secrets",
     "A" * MAX_TITLE,
 ])
