@@ -6202,7 +6202,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "synthetic",
+    "origin": "documented",
     "recorded_events": 0
    },
    "clean_windows": {

@@ -197,3 +197,14 @@ def test_selection_shapes_with_a_missing_field() -> None:
     assert fires([{"cs-body": "x"}, {"cs-uri-stem": "/x"}])
     assert not fires({"cs-uri-stem": "/x", "cs-body": "x"})
     assert fires({"cs-body": None}), "an absent field equals null"
+
+
+def test_a_file_with_a_correlation_per_log_source_is_placed_by_the_last_one(tmp_path: Path) -> None:
+    web = {"name": "web", **_web({"a": {"cs-uri-stem": "/x"}, "condition": "a"})}
+    logon = {"name": "logon", **_security(4624)}
+    rule = tmp_path / "rule.yml"
+    for last, row in (("web", 0), ("logon", 1)):
+        first = "logon" if last == "web" else "web"
+        docs = [web, logon, *({"correlation": {"rules": [name]}} for name in (first, last))]
+        rule.write_text(yaml.safe_dump_all(docs), encoding="utf-8")
+        assert lt.place(rule, ROWS) == (row, False)

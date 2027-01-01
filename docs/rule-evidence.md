@@ -8,7 +8,7 @@ There is no score, because one number would hide which part is missing.
 |---|---|
 | Was it compared with the source it cites? | 263 of the 264 `observed_*` rules. 1 has a record that answers none of the three questions, 0 have no record. The other 125 are pattern rules, which claim no incident |
 | Did a human review that comparison? | 0 rules |
-| Where does the event it must match come from? | Recorded log: 31. Copied from a document: 5. Written by hand: 98. Origin not stated: 249. No such sample: 6 |
+| Where does the event it must match come from? | Recorded log: 31. Copied from a document: 6. Written by hand: 97. Origin not stated: 249. No such sample: 6 |
 | How many detections on clean Windows logs? | 422 from 17 rules. 136 rules had 0. 236 cannot be measured there, 0 not measured, 0 measured on an older version |
 | Does a stock installation write its log? | Yes: 88. Yes, but a field is missing: 29. Needs a setting or an agent: 238. No standard log: 34 |
 
@@ -334,7 +334,7 @@ There is no score, because one number would hide which part is missing.
 | [Marimo Terminal Socket Opened by a Client That Is Not a Browser](../resources/examples/initial_access/observed_marimo_terminal_socket_from_script_client_t1190.yml) | experimental, medium | yes / yes / yes | written by hand | cannot be measured: no webserver log | yes |
 | [mcp-pinot - Unauthenticated Access to the Pinot Cluster through a 0.0.0.0 Bind](../resources/examples/initial_access/observed_mcp_pinot_unauth_confused_deputy_t1190.yml) | experimental, medium | yes / yes / yes | origin not stated | cannot be measured: no webserver log | a field is missing |
 | [Megalodon - GitHub Actions Run Under a Campaign Workflow Name](../resources/examples/initial_access/observed_megalodon_github_actions_base64_payload_t1195_002.yml) | experimental, medium | yes / yes / yes | origin not stated | cannot be measured: no github audit log | needs a setting or an agent |
-| [Miasma npm Worm - Code Execution through Command Substitution in binding.gyp](../resources/examples/initial_access/observed_miasma_binding_gyp_command_substitution_t1195_002.yml) | experimental, medium | yes / yes / yes | written by hand | cannot be measured: never seen: bun.exe, node.exe | needs a setting or an agent |
+| [Miasma npm Worm - Code Execution through Command Substitution in binding.gyp](../resources/examples/initial_access/observed_miasma_binding_gyp_command_substitution_t1195_002.yml) | experimental, medium | yes / yes / yes | copied from a document | cannot be measured: never seen: bun.exe, node.exe | needs a setting or an agent |
 | [Microsoft APM - Symlinked Prompt or Agent File Followed Into Deploy Directories](../resources/examples/initial_access/observed_microsoft_apm_symlink_dereference_deploy_t1195_002.yml) | experimental, medium | yes / yes / no | origin not stated | cannot be measured: no linux process\_creation log | needs a setting or an agent |
 | [Network-AI MCP SSE Server - Authorization Bypass through an Empty Default Secret](../resources/examples/initial_access/observed_network_ai_empty_default_secret_t1190.yml) | experimental, medium | yes / open / yes | origin not stated | cannot be measured: no webserver log | a field is missing |
 | [NLTK pathsec urlopen - DNS Rebinding Defeats the SSRF Filter](../resources/examples/initial_access/observed_nltk_pathsec_dns_rebind_ssrf_bypass_t1190.yml) | experimental, medium | yes / open / no | written by hand | cannot be measured: no linux network\_connection log; no linux process\_creation log | needs a setting or an agent |

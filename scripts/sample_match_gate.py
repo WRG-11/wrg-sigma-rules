@@ -442,11 +442,18 @@ def _load_docs(path: Path) -> list[dict[str, Any]]:
 
 
 def _correlation_fires(docs: list[dict[str, Any]], events: list[dict[str, Any]]) -> bool:
-    """Evaluate the repository-supported correlation shapes over *events*."""
-    correlation_doc = next((doc for doc in reversed(docs) if "correlation" in doc), None)
-    if not correlation_doc:
+    """Evaluate the repository-supported correlation shapes over *events*.
+
+    A file may hold one correlation per log source. The sample fires when one of
+    them does; each is evaluated, so an unsupported one is never skipped.
+    """
+    correlations = [doc["correlation"] for doc in docs if "correlation" in doc]
+    if not correlations:
         raise EvaluatorError("correlation document not found")
-    correlation = correlation_doc["correlation"]
+    return any([_one_correlation_fires(docs, correlation, events) for correlation in correlations])
+
+
+def _one_correlation_fires(docs: list[dict[str, Any]], correlation: Any, events: list[dict[str, Any]]) -> bool:
     if not isinstance(correlation, dict):
         raise EvaluatorError("correlation must be an object")
     correlation_type = correlation.get("type")

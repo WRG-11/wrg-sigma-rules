@@ -67,6 +67,107 @@ level: informational
 tags:
 - attack.t1059.007
 ---
+title: Miasma npm Worm - gyp Rebuild Step on Linux (Base)
+name: miasma_binding_gyp_rebuild_linux_base
+id: 024a3e5e-0ab7-4b8d-b2af-b97a82a59ae8
+status: experimental
+description: Base event for the Linux correlation below. npm builds a native add-on with node-gyp. On its own
+  this is ordinary work and not the alert.
+references:
+- https://www.stepsecurity.io/blog/binding-gyp-npm-supply-chain-attack-spreads-like-worm
+- https://snyk.io/blog/node-gyp-supply-chain-compromise-self-propagating-npm-worm-binding-gyp/
+- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1059/007/
+author: WinstonRedGuard
+date: '2027-01-01'
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_gyp_rebuild:
+    CommandLine|contains:
+    - node-gyp rebuild
+    - node-gyp configure
+    - node-gyp.js rebuild
+    - node-gyp.js configure
+  condition: selection_gyp_rebuild
+level: informational
+tags:
+- attack.t1195.002
+---
+title: Miasma npm Worm - Bun Fetched Into a Temporary Folder on Linux (Base)
+name: miasma_binding_gyp_bun_fetch_linux_base
+id: 5f7c024f-1c41-443b-b285-35194c374999
+status: experimental
+description: Base event for the Linux correlation below. It matches the worm's command from binding.gyp, or
+  curl or wget saving a Bun release under `/tmp/b-`. The official Bun installer saves to `~/.bun` and does
+  not match.
+references:
+- https://www.stepsecurity.io/blog/binding-gyp-npm-supply-chain-attack-spreads-like-worm
+- https://snyk.io/blog/node-gyp-supply-chain-compromise-self-propagating-npm-worm-binding-gyp/
+- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1059/007/
+author: WinstonRedGuard
+date: '2027-01-01'
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_substituted_command:
+    CommandLine|contains|all:
+    - node index.js
+    - echo stub.c
+  selection_bun_tool:
+    Image|endswith:
+    - /curl
+    - /wget
+  selection_bun_download:
+    CommandLine|contains|all:
+    - oven-sh/bun/releases/download/
+    - bun-linux-
+    - /tmp/b-
+  condition: selection_substituted_command or (selection_bun_tool and selection_bun_download)
+level: informational
+tags:
+- attack.t1059.007
+---
+title: Miasma npm Worm - gyp Build Followed by Its Payload on Linux
+name: miasma_binding_gyp_linux
+id: 7096a5d0-bd56-49ff-a524-e632c7fb74ef
+status: experimental
+description: |
+  Linux form of the correlation at the end of this file. A node-gyp build is followed within five minutes by
+  the command that the worm puts in `binding.gyp`, or by curl or wget saving a Bun release under `/tmp/b-`.
+  StepSecurity printed both steps from a recorded install of `@vapi-ai/server-sdk` 1.2.2.
+
+  Limits: another file name, command or temporary folder is missed. So is a build where Bun is already
+  present and the command differs.
+references:
+- https://www.stepsecurity.io/blog/binding-gyp-npm-supply-chain-attack-spreads-like-worm
+- https://snyk.io/blog/node-gyp-supply-chain-compromise-self-propagating-npm-worm-binding-gyp/
+- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1059/007/
+author: WinstonRedGuard
+date: '2027-01-01'
+correlation:
+  type: temporal_ordered
+  rules:
+  - miasma_binding_gyp_rebuild_linux_base
+  - miasma_binding_gyp_bun_fetch_linux_base
+  group-by:
+  - Computer
+  timespan: 5m
+falsepositives:
+- A build script that saves a Bun release under `/tmp/b-` within five minutes of a node-gyp build on the same host
+level: medium
+tags:
+- attack.t1195.002
+- attack.t1059.007
+- wrg.observed.campaign.miasma_binding_gyp
+- wrg.observed
+- wrg.tactic.initial_access
+- wrg.correlation
+---
 title: Miasma npm Worm - Code Execution through Command Substitution in binding.gyp
 id: 0c9ed708-b102-4d0f-b1b2-053a69c315ca
 status: experimental
@@ -104,6 +205,9 @@ description: |
   window -- Bun has no legitimate reason to appear inside a `node-gyp
   rebuild` step, which is a native-addon compile action, not a JS runtime
   swap.
+
+  This correlation reads Windows events. The one before it in this file reads Linux events, because the
+  process list that StepSecurity recorded comes from a Linux runner.
 
   Sourced from two independent technical write-ups (StepSecurity primary
   disclosure, Snyk corroboration quoting the same 157-byte `binding.gyp`

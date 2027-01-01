@@ -37,6 +37,17 @@ The sections below have the details. Counts compare the rule files with the 2.1.
 - **Status.** 28 rules are `test`, each with a recorded event. The others are `experimental`.
 - **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
 
+### Fixed: the Miasma npm worm rule now reads Linux logs too
+
+`observed_miasma_binding_gyp_command_substitution_t1195_002` read Windows events only, but the process list that
+StepSecurity recorded comes from a Linux runner. The file now has a second correlation for Linux: a node-gyp build
+followed within five minutes by the worm's command from `binding.gyp`, or by curl or wget saving a Bun release under
+`/tmp/b-`. The recorded command lines are matching samples. An ordinary build and the official Bun installer do not
+match. The Windows part is the same.
+
+- `scripts/sample_match_gate.py` checks every correlation in a file, not only the last one.
+- `docs/log-sources.md` counts such a file once, under its last correlation.
+
 ### Changed: where the `observed_` samples come from
 
 We went through 220 `observed_` rules whose samples did not all say where they come from. A sample got an
