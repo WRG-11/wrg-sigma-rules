@@ -275,6 +275,18 @@ alert rate of a company network.
 - Three rules for npm and skill attacks had `status: test` on their base events without a recording.
   They say `experimental` now, like the rule that alerts.
 
+### Added: recorded samples for two more templates
+
+Seven rules matched a recorded attack but had no sample from one. Two have it now and are `test`:
+
+- `template_t1218_011_rundll32_user_writable_dll`: rundll32 opens a control panel file from
+  `C:\ProgramData`.
+- `template_t1620_dotnet_reflection_assembly_load`: PowerShell loads an assembly from memory. The
+  payload is cut out of the command line, and the sample says so.
+
+The other five matched for a different reason than the rule describes, so they got no sample. The
+SharePoint rule (CVE-2026-58644) matched an attack on Exchange.
+
 ### Changed: two discovery templates cover more tools
 
 - `template_t1046_nmap_network_service_discovery` now finds NetExec, masscan, Advanced IP Scanner and

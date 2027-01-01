@@ -1,6 +1,6 @@
 title: PowerShell .NET Reflection Assembly Load
 id: 39e96b25-7d32-4ac6-ae07-1f007a1bf8c2
-status: experimental
+status: test
 description: >-
   Detects PowerShell invoking .NET reflection assembly-loading methods, which
   can load managed code into memory without a conventional executable file.

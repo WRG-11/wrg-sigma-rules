@@ -8,7 +8,7 @@ There is no score, because one number would hide which part is missing.
 |---|---|
 | Was it compared with the source it cites? | 263 of the 264 `observed_*` rules. 1 has a record that answers none of the three questions, 0 have no record. The other 125 are pattern rules, which claim no incident |
 | Did a human review that comparison? | 0 rules |
-| Where does the event it must match come from? | Recorded log: 31. Copied from a document: 0. Written by hand: 52. Origin not stated: 300. No such sample: 6 |
+| Where does the event it must match come from? | Recorded log: 33. Copied from a document: 0. Written by hand: 52. Origin not stated: 298. No such sample: 6 |
 | How many detections on clean Windows logs? | 422 from 17 rules. 136 rules had 0. 236 cannot be measured there, 0 not measured, 0 measured on an older version |
 | Does a stock installation write its log? | Yes: 88. Yes, but a field is missing: 29. Needs a setting or an agent: 238. No standard log: 34 |
 
@@ -486,9 +486,9 @@ There is no score, because one number would hide which part is missing.
 | [User-Writable Process Injects Into LSASS](../resources/examples/stealth/template_t1055_user_writable_process_injection_lsass.yml) | experimental, high | pattern rule | origin not stated | 0 | needs a setting or an agent |
 | [Sensitive Security Artifacts Deleted from the Command Line](../resources/examples/stealth/template_t1070_004_sensitive_file_deletion.yml) | experimental, medium | pattern rule | origin not stated | 0 | needs a setting or an agent |
 | [Windows Security Event Log Cleared](../resources/examples/stealth/template_t1070_security_event_log_cleared.yml) | test, medium | pattern rule | recorded | 1 | yes |
-| [Rundll32 Loading a DLL from a User-Writable Path](../resources/examples/stealth/template_t1218_011_rundll32_user_writable_dll.yml) | experimental, medium | pattern rule | origin not stated | 0 | needs a setting or an agent |
+| [Rundll32 Loading a DLL from a User-Writable Path](../resources/examples/stealth/template_t1218_011_rundll32_user_writable_dll.yml) | test, medium | pattern rule | recorded | 0 | needs a setting or an agent |
 | [Unsigned DLL Loaded from a User-Writable Path](../resources/examples/stealth/template_t1574_hijack_execution_flow_dll_search_order_hijack_side_loading.yml) | experimental, low | pattern rule | origin not stated | 6 | needs a setting or an agent |
-| [PowerShell .NET Reflection Assembly Load](../resources/examples/stealth/template_t1620_dotnet_reflection_assembly_load.yml) | experimental, medium | pattern rule | origin not stated | 0 | needs a setting or an agent |
+| [PowerShell .NET Reflection Assembly Load](../resources/examples/stealth/template_t1620_dotnet_reflection_assembly_load.yml) | test, medium | pattern rule | recorded | 0 | needs a setting or an agent |
 | [Online Profile Edited with a Senior or Press Job Title](../resources/examples/stealth/template_t1684_001_impersonation_brand_or_personnel_profile_setup.yml) | experimental, medium | pattern rule | written by hand | cannot be measured: no proxy log | a field is missing |
 | [Persona or Fake-Profile Generator Run from a Script Host](../resources/examples/stealth/template_t1684_001_impersonation_persona_generation_tooling_on_host.yml) | experimental, medium | pattern rule | origin not stated | 0 | needs a setting or an agent |
 | [Repeated Profile Edits with a Senior or Press Job Title](../resources/examples/stealth/template_t1684_001_social_media_profile_edit_burst.yml) | experimental, medium | pattern rule | origin not stated | cannot be measured: no proxy log | a field is missing |

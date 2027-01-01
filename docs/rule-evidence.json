@@ -8987,14 +8987,14 @@
    "rule": "resources/examples/stealth/template_t1218_011_rundll32_user_writable_dll.yml",
    "id": "bfa09052-9fcb-58a6-9801-328bbb75c092",
    "title": "Rundll32 Loading a DLL from a User-Writable Path",
-   "status": "experimental",
+   "status": "test",
    "level": "medium",
    "source_comparison": {
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
+    "origin": "capture",
+    "recorded_events": 1
    },
    "clean_windows": {
     "result": "measured",
@@ -9027,14 +9027,14 @@
    "rule": "resources/examples/stealth/template_t1620_dotnet_reflection_assembly_load.yml",
    "id": "39e96b25-7d32-4ac6-ae07-1f007a1bf8c2",
    "title": "PowerShell .NET Reflection Assembly Load",
-   "status": "experimental",
+   "status": "test",
    "level": "medium",
    "source_comparison": {
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
+    "origin": "capture",
+    "recorded_events": 1
    },
    "clean_windows": {
     "result": "measured",
