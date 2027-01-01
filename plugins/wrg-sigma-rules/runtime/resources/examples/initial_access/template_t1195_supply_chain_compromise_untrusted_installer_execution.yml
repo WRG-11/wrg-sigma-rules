@@ -1,14 +1,28 @@
-title: Template -- Supply Chain Compromise (untrusted installer execution)
+title: Unsigned Executable Launched from Temp, Downloads or Installers
 id: 002bd902-f6ee-54dc-9693-235badec6aaf
-status: experimental
-description: Canonical sigma detection template for MITRE ATT&CK T1195 (Supply Chain Compromise (untrusted installer execution)).
-  Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
-  before deployment. Files in installer unpack folders under Temp are skipped unless a Windows program loads them, so an attacker who starts their own program from a folder with such a name is missed.
+status: test
+description: >-
+  Generic pattern for MITRE ATT&CK T1195. An unsigned program or library is loaded from a Temp,
+  Downloads or Installers folder. Files in installer unpack folders under Temp are skipped
+  unless a Windows program loads them, so an attacker who starts their own program from a folder
+  with such a name is missed. It cites no incident and names no actor. The id of the observed_
+  rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1195/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
-modified: '2026-12-25'
+modified: '2027-01-01'
+related:
+- id: a31fc9f4-13c6-57a1-9f9a-41e12740a46e
+  type: merged
+- id: c602c1d8-13aa-5b5c-a2e3-69632dbe2f45
+  type: merged
+- id: 212b9157-dfa0-5f93-985a-5518a727916d
+  type: merged
+- id: 45c99e9a-0546-5b8d-809d-151cd239d72e
+  type: merged
+- id: cc8b417f-0185-5026-98df-b99bfd056bed
+  type: merged
 logsource:
   category: image_load
   product: windows

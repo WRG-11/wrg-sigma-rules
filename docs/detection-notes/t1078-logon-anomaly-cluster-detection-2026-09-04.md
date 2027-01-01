@@ -3,13 +3,20 @@ Companion detection note covering ONE shared Sigma rule: a generic per-user cros
 logon-anomaly burst correlation attributed to three named actors. It was added 2026-09-04 from
 sigma_rule_farmer's queue as three single-actor files with identical logic, and merged into one
 rule on 2026-09-30 (its `related` field lists their ids):
-- resources/examples/initial_access/observed_shared_t1078_remote_logon_burst_per_account.yml (shared rule; merged 2026-09-30 from single-actor files)
-The rule is a Sigma correlation pair (a `status: test` base event-match rule + a `type: event_count`
+- resources/examples/initial_access/template_t1078_remote_logon_burst_per_account.yml
+The rule is a Sigma correlation pair (a base event-match rule + a `type: event_count`
 correlation document).
 Detection/defense only, no exploit/PoC reproduced.
 -->
 
 # One Shared Signature, Three Actors: Per-User Cross-Host Logon-Anomaly Burst
+
+> **Changed on 2027-01-01.** These rules are generic patterns. They lost the `observed_` prefix and the
+> tags and reports of threat actors; their detection is the same. Where this note names an actor for
+> one of them, it tells why the rule was written, not what a hit proves. The `status` in the rule file
+> is the current one.
+>
+> - `template_t1078_remote_logon_burst_per_account`
 
 Same shape as this corpus's other generic-template clusters (T1567, T1486, T1110, T1071 already documented in sibling notes) — the three single-actor files this rule replaced had the same `detection:` block, down to a shared inline authoring comment block, which the shared rule keeps. This is worth reading closely, though, because that comment block is unusually informative about how this specific filter came to exist — a rare, direct window into this corpus's own false-positive-fixing history.
 

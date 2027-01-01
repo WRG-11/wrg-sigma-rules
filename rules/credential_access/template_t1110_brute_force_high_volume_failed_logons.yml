@@ -1,0 +1,73 @@
+title: Burst of Failed Logons from One Source (base)
+name: t1110_brute_force_failed_logon_base
+id: ee155817-8757-517f-bae1-1fddbbf58e1e
+status: experimental
+description: Base event match for the T1110 brute-force burst correlation below --
+  a single failed logon, on its own, is not the alert.
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: 1498f971-de95-56be-a419-b0225c80209b
+  type: merged
+- id: 4045af4f-3b49-5c90-a5ee-d792b47c5b53
+  type: merged
+- id: 50cedc7c-d672-5c80-aaee-5f26a43386fb
+  type: merged
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_failed_logon:
+    EventID: 4625
+    LogonType:
+    - 2
+    - 3
+    - 10
+  condition: selection_failed_logon
+level: informational
+tags:
+- attack.t1110
+---
+title: Burst of Failed Logons from One Source
+id: 7db69aef-0d9d-5fc3-882e-3e683d7320bf
+status: experimental
+description: >-
+  Generic pattern for MITRE ATT&CK T1110. One source address causes more than ten failed logons
+  in ten minutes. It cites no incident and names no actor. The id of the observed_ rule that had
+  the same detection is listed under related.
+references:
+- https://attack.mitre.org/techniques/T1110/
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: b2c642e6-0bae-5c62-83d7-5ec39bbfabcc
+  type: merged
+- id: 96a68db8-63c1-5008-b747-08e457f97cc5
+  type: merged
+- id: 1ddbad82-a47e-50d4-80c2-19ca7f7ded83
+  type: merged
+- id: 2bd35f5e-b1da-5004-958f-b5f615190092
+  type: merged
+- id: b782545c-7b35-5e55-97fd-4f30d360c765
+  type: merged
+correlation:
+  type: event_count
+  rules:
+  - t1110_brute_force_failed_logon_base
+  group-by:
+  - IpAddress
+  timespan: 10m
+  condition:
+    gt: 10
+falsepositives:
+- A service account with a rotated password still configured in a scheduled task, retrying on every run
+- Shared egress (VPN concentrator, NAT gateway) putting many users behind one source address
+- A misconfigured client or mapped drive reconnecting in a tight loop after a password change
+level: medium
+tags:
+- attack.t1110
+- wrg.template
+- wrg.tactic.credential_access
+- wrg.correlation

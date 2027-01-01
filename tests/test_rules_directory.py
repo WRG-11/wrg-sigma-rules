@@ -50,7 +50,7 @@ def test_the_shipped_directory_equals_the_corpus() -> None:
     assert sync.rules_differences() == []
     corpus = {p.relative_to(ROOT / EXAMPLES) for p in (ROOT / EXAMPLES).rglob("*.yml")}
     left_out = sync.repeated_templates()
-    assert len(corpus) > 400 and left_out
+    assert len(corpus) > 350 and left_out
     assert {p.relative_to(ROOT / "rules") for p in (ROOT / "rules").rglob("*.yml")} == corpus - set(left_out)
 
 

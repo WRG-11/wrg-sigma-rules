@@ -1,4 +1,5 @@
 [
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/credential_access/host/cmd_psexec_lsa_secrets_dump.zip", "event": {"Image": "C:\\Windows\\PSEXESVC.exe", "CommandLine": "C:\\windows\\PSEXESVC.exe", "ParentImage": "C:\\Windows\\System32\\services.exe"}},
   {"expect_match": true, "event": {"Image": "C:\\Windows\\PSEXESVC.exe", "ParentImage": "C:\\Windows\\System32\\services.exe"}},
   {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\cmd.exe", "ParentImage": "C:\\Windows\\explorer.exe"}}
 ]

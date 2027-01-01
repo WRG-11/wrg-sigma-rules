@@ -13,6 +13,75 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed: 33 generic rules are templates now
+
+The `observed_` prefix says that a cited source describes what the rule looks for. 33 rules had that
+prefix, and 29 of them the tag of a threat actor, while their own description called the logic a
+generic pattern. No detection, level or id of a rule that stays has changed.
+
+- 23 of them had the same detection as a template, so the two are one rule now. The template stays,
+  takes over the clearer title and lists the old ids under `related`. If you deployed one of these
+  rules, replace it with the template.
+- Ten had no such template and were renamed. Their ids stay.
+- The tags and reports of threat actors are gone from these rules. If you filter on
+  `wrg.observed.actor.*`, they no longer appear.
+- The Quick Assist rule and the rule for ignored boot failures keep the prefix, because both of their
+  sources name what they look for. Their descriptions say so now.
+- A test fails when an `observed_*` rule calls itself generic or cites nothing besides an ATT&CK
+  technique page.
+
+Merged into a template:
+
+| Old rule | Template |
+|---|---|
+| `command_and_control/observed_shared_t1071_script_host_web_connection_burst` | `template_t1071_application_layer_protocol_c2_over_http_https` |
+| `credential_access/observed_dragonforce_t1003` | `template_t1003_os_credential_dumping_lsass_access_mimikatz` |
+| `credential_access/observed_shared_t1110_failed_logon_burst_per_source` | `template_t1110_brute_force_high_volume_failed_logons` |
+| `execution/observed_alphv_t1059_001` | `template_t1059_001_powershell_encoded_command_execution` |
+| `execution/observed_iran_nexus_tortoiseshell_t1204_001` | `template_t1204_001_user_execution_malicious_link_click_follow_through` |
+| `execution/observed_unknown_supply_chain_2026_05_t1059_006` | `template_t1059_006_python_scripting_interpreter_spawned_by_shell` |
+| `impact/observed_coinbase_cartel_t1657` | `template_t1657_financial_theft_extortion_crypto_mixer_payout` |
+| `impact/observed_nullsec_nigeria_t1491_defacement` | `template_t1491_defacement_web_root_content_modification` |
+| `impact/observed_shared_t1486_ransom_extension_write_burst` | `template_t1486_data_encrypted_for_impact_ransomware_extension_marker` |
+| `impact/observed_shared_t1490_shadow_copy_or_catalog_deletion` | `template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete` |
+| `initial_access/observed_blackwater_t1133` | `template_t1133_external_remote_services_anomalous_logontype_10` |
+| `initial_access/observed_inc_ransom_t1566_001` | `template_t1566_001_spearphishing_attachment_office_app_child_process` |
+| `initial_access/observed_interlock_t1189` | `template_t1189_drive_by_compromise_legacy_plugin_ua_payload_fetch` |
+| `initial_access/observed_iran_nexus_tortoiseshell_t1566_002` | `template_t1566_002_spearphishing_link_proxy_side_suspicious_link` |
+| `initial_access/observed_lapsus_t1199` | `template_t1199_trusted_relationship_third_party_contractor_pivot` |
+| `initial_access/observed_shared_t1078_network_or_rdp_logon` | `template_t1078_valid_accounts_anomalous_remote_interactive_logon` |
+| `initial_access/observed_shared_t1190_web_server_spawns_shell` | `template_t1190_exploit_public_facing_application_webshell_spawn` |
+| `initial_access/observed_shared_t1195_unsigned_binary_from_download_folders` | `template_t1195_supply_chain_compromise_untrusted_installer_execution` |
+| `lateral_movement/observed_shared_t1021_001_rdp_logon` | `template_t1021_001_remote_services_rdp_eventid_4624_logontype_10` |
+| `resource_development/observed_apt45_t1588` | `template_t1588_obtain_capabilities_threat_intel_lookup_dns` |
+| `resource_development/observed_iran_nexus_tortoiseshell_t1585` | `template_t1585_establish_accounts_anomalous_account_creation_burst` |
+| `stealth/observed_iran_nexus_tortoiseshell_t1684_001` | `template_t1684_001_impersonation_persona_generation_tooling_on_host` |
+| `stealth/observed_shared_t1027_encoded_powershell_or_long_base64_blob` | `template_t1027_obfuscated_files_or_information_encoded_payload` |
+
+Renamed:
+
+| Old name | New name |
+|---|---|
+| `collection/observed_medusa_t1005` | `template_t1005_archive_or_powershell_on_user_documents_burst` |
+| `collection/observed_shinyhunters_t1213` | `template_t1213_sharepoint_or_confluence_request_burst` |
+| `credential_access/observed_shared_t1552_printer_credential_page_burst` | `template_t1552_printer_credential_page_burst` |
+| `defense_impairment/observed_aurora_t1685` | `template_t1685_defender_protection_disabled_event` |
+| `exfiltration/observed_shared_t1567_file_sharing_host_burst` | `template_t1567_file_sharing_host_burst` |
+| `initial_access/observed_safepay_t1133` | `template_t1133_rdp_logon_burst_from_public_address` |
+| `initial_access/observed_shared_t1078_remote_logon_burst_per_account` | `template_t1078_remote_logon_burst_per_account` |
+| `resource_development/observed_iran_nexus_tortoiseshell_t1585_001` | `template_t1585_001_social_media_signup_burst` |
+| `stealth/observed_aurora_t1070` | `template_t1070_security_event_log_cleared` |
+| `stealth/observed_iran_nexus_tortoiseshell_profile_setup_t1684_001` | `template_t1684_001_social_media_profile_edit_burst` |
+
+### Changed: `status: test` needs a recorded event
+
+- 14 rules have that status, down from 38. Each has a sample with a field-by-field copy of an event
+  from a public recording: OTRF Security-Datasets, the regression data of SigmaHQ or the Nextron EVTX
+  baseline. The other rules are `experimental`, because no recording was found that shows what they
+  look for. `ORIGIN_UNKNOWN_BASELINE.json` is empty.
+- The LSASS rule is one of those. It stays silent on five recorded credential dumps, because it asks
+  for more than five opens. Its description says so.
+
 ### Added: a text-only plugin for the Claude plugin directory
 
 The directory accepts local MCP servers and scripts only from verified organizations, so it has
@@ -85,9 +154,9 @@ The ids and reasons are in `docs/retired-rule-ids.json`. T1563 has no rule now.
 
 ### Added: the rules in a directory called `rules/`
 
-- `rules/` holds a generated copy of 388 of the 412 rule files in `resources/examples/`, in the
-  same tactic directories and without the samples. The other 24 are templates that repeat the
-  detection of an `observed_*` rule and would report one event twice. At least one rule
+- `rules/` holds a generated copy of the rule files in `resources/examples/`, in the
+  same tactic directories and without the samples. It leaves out a template that repeats the
+  detection of an `observed_*` rule, because the two would report one event twice. At least one rule
   collector skips any path that has `examples` in it. No file under `resources/examples/` moved or changed.
 - `scripts/sync_codex_runtime.py` writes both generated copies and `--check` compares both. It
   stops without writing when a rule was put into `rules/` by hand.
@@ -134,7 +203,7 @@ The ids and reasons are in `docs/retired-rule-ids.json`. T1563 has no rule now.
 
 ### Added: reviewed rules and actor attributions
 
-Corpus 294 → 412 rules since 2.1.0, the batches below included.
+Corpus 294 → 389 rules since 2.1.0, the batches below included.
 
 - 28 rules from incident reports and seven Entra audit templates, each with a
   matching and a non-matching sample event. None has been run against production

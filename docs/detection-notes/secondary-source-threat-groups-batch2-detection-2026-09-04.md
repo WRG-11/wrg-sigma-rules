@@ -3,26 +3,36 @@ Companion detection note covering FOUR unrelated named-actor Sigma rules (batch 
 secondary-source cluster), grouped for authoring efficiency. Same caveat as batch 1: these are
 templated actor-attributed rules built on generic technique detections and secondary/aggregator
 sourcing, not vendor-confirmed CVE chains.
-- resources/examples/impact/observed_shared_t1490_shadow_copy_or_catalog_deletion.yml (shared rule; merged 2026-09-30 from single-actor files)
-- resources/examples/initial_access/observed_shared_t1078_network_or_rdp_logon.yml (shared rule; merged 2026-09-30 from single-actor files)
-- resources/examples/initial_access/observed_blackwater_t1133.yml
-- resources/examples/initial_access/observed_shared_t1190_web_server_spawns_shell.yml (shared rule; merged 2026-09-30 from single-actor files)
+- resources/examples/impact/template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete.yml
+- resources/examples/initial_access/template_t1078_valid_accounts_anomalous_remote_interactive_logon.yml
+- resources/examples/initial_access/template_t1133_external_remote_services_anomalous_logontype_10.yml
+- resources/examples/initial_access/template_t1190_exploit_public_facing_application_webshell_spawn.yml
 Detection/defense only, no exploit/PoC involved.
 -->
 
 # Four More Named-Actor Signatures: Stormous's Shadow-Copy Wipe, AuditTeam's Anomalous Logon, Blackwater's External RDP, KillSec's Webshell Spawn
 
+> **Changed on 2027-01-01.** These rules are generic patterns. They lost the `observed_` prefix and the
+> tags and reports of threat actors; their detection is the same. Where this note names an actor for
+> one of them, it tells why the rule was written, not what a hit proves. The `status` in the rule file
+> is the current one.
+>
+> - `template_t1078_valid_accounts_anomalous_remote_interactive_logon`
+> - `template_t1133_external_remote_services_anomalous_logontype_10`
+> - `template_t1190_exploit_public_facing_application_webshell_spawn`
+> - `template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete`
+
 Four more Sigma rules attributed to named actors/groups, continuing this corpus's secondary-source cluster (see `secondary-source-threat-groups-batch1-detection-2026-09-04.md` for the shared framing: generic technique detection, actor attribution via breach-catalog association rather than a unique behavioral fingerprint).
 
 ## What each rule actually detects
 
-**1. Stormous: the identical shadow-copy-deletion pattern as Dire Wolf (T1490).** Stormous's rule and Dire Wolf's had BYTE-IDENTICAL `detection:` blocks (`vssadmin`/`wmic`/`wbadmin` + `delete shadows`/`shadowcopy delete`/`delete catalog`); the only differences were metadata and `level: informational` instead of `medium`. On 2026-09-30 the two were merged into `observed_shared_t1490_shadow_copy_or_catalog_deletion.yml`, at the higher level (`medium`). The Stormous tag was removed from that rule on 2026-12-25: its cited source is an X.com search page and describes no technique. Sourcing is the weakest in this note: an X.com search query and a single ransomware.live catalog entry, no named technical write-up.
+**1. Stormous: the identical shadow-copy-deletion pattern as Dire Wolf (T1490).** Stormous's rule and Dire Wolf's had BYTE-IDENTICAL `detection:` blocks (`vssadmin`/`wmic`/`wbadmin` + `delete shadows`/`shadowcopy delete`/`delete catalog`); the only differences were metadata and `level: informational` instead of `medium`. On 2026-09-30 the two were merged into `template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete.yml`, at the higher level (`medium`). The Stormous tag was removed from that rule on 2026-12-25: its cited source is an X.com search page and describes no technique. Sourcing is the weakest in this note: an X.com search query and a single ransomware.live catalog entry, no named technical write-up.
 
 2. AuditTeam: anomalous interactive/RDP logon (T1078). Earlier versions excluded accounts by the `svc_` and `admin_` name prefixes. Both exclusions were removed on 2026-12-22 because a stolen account with such a name looks exactly like the excluded event. The AuditTeam tag was removed from the shared rule on 2026-12-25: none of its three cited sources describes how the group gets in or which accounts it uses. Statements elsewhere in this note about an AuditTeam signature have no source.
 
 **3. Blackwater — external-source RDP logon (T1133).** Sourced from a single incident report (a Shenzhen Gongjin Electronics breach write-up) plus secondary aggregators. The detection logic is a bare `EventID 4624 + LogonType 10` (successful interactive/RDP logon) excluding RFC1918 private-IP source ranges — this is the generic "external RDP logon" pattern, with no Blackwater-specific indicator at all.
 
-**4. KillSec — a shell process spawned from a webserver worker process (T1190).** The detection logic (`w3wp.exe`/`httpd.exe`/`nginx.exe` spawning `cmd.exe`/`powershell.exe`/`bash`/`sh`) is the textbook webshell-execution signature — and, as this note's companion batch-3 file documents, was BYTE-IDENTICAL to other actors' rules in this corpus; since 2026-09-30 all of them are one rule, `observed_shared_t1190_web_server_spawns_shell.yml`, that carries KillSec's tag among six. This is a generic web-shell IOC any of dozens of actors exploiting any web-facing vulnerability could produce, not evidence specific to KillSec.
+**4. KillSec — a shell process spawned from a webserver worker process (T1190).** The detection logic (`w3wp.exe`/`httpd.exe`/`nginx.exe` spawning `cmd.exe`/`powershell.exe`/`bash`/`sh`) is the textbook webshell-execution signature — and, as this note's companion batch-3 file documents, was BYTE-IDENTICAL to other actors' rules in this corpus; since 2026-09-30 all of them are one rule, `template_t1190_exploit_public_facing_application_webshell_spawn.yml`, that carries KillSec's tag among six. This is a generic web-shell IOC any of dozens of actors exploiting any web-facing vulnerability could produce, not evidence specific to KillSec.
 
 ## The detection signals
 

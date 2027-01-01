@@ -1,0 +1,62 @@
+title: Repeated archive or PowerShell commands on user documents (base)
+name: t1005_user_documents_command_base
+id: eec23eae-8ab5-51ca-ab6d-d2719e710732
+status: experimental
+description: >-
+  Base event of the correlation below. One event on its own is not the alert.
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-08-19'
+modified: '2027-01-01'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_archive_staging:
+    Image|endswith:
+    - \7z.exe
+    - \rar.exe
+    - \winrar.exe
+    - \powershell.exe
+    CommandLine|contains:
+    - \Users\
+    - \Documents\
+    - \Desktop\
+    - .pst
+    - .docx
+    - .xlsx
+    - .pdf
+  condition: selection_archive_staging
+level: informational
+tags:
+- attack.t1005
+---
+title: Repeated archive or PowerShell commands on user documents
+id: d956c59b-b168-5b1e-98bc-cd695e4c2383
+status: experimental
+description: >-
+  Generic pattern for MITRE ATT&CK T1005. One program runs more than five times in ten minutes
+  with a user folder or document type on its command line. Only archive tools and PowerShell
+  count. It cites no incident and names no actor.
+references:
+- https://attack.mitre.org/techniques/T1005/
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-08-19'
+modified: '2027-01-01'
+correlation:
+  type: event_count
+  rules:
+  - t1005_user_documents_command_base
+  group-by:
+  - Image
+  timespan: 10m
+  condition:
+    gt: 5
+falsepositives:
+- IT or backup staff running scheduled archive-and-backup jobs against user document
+  directories
+level: medium
+tags:
+- attack.t1005
+- wrg.correlation
+- wrg.tactic.collection
+- wrg.template

@@ -1,0 +1,49 @@
+title: Web page file written outside the web server process
+id: 7dd6c56e-020e-5cca-9473-fc8572ee2582
+status: experimental
+description: >-
+  Generic pattern for MITRE ATT&CK T1491. A process other than the web server writes a page file
+  under a web root. It cites no incident and names no actor. The id of the observed_ rule that
+  had the same detection is listed under related.
+references:
+- https://attack.mitre.org/techniques/T1491/
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: fba0f94c-dd9c-5547-a670-0c9e26aab827
+  type: merged
+logsource:
+  category: file_event
+detection:
+  selection_web_root_write:
+    TargetFilename|contains:
+    - \wwwroot\
+    - \htdocs\
+    - \public_html\
+    - /var/www/
+    - /usr/share/nginx/html/
+    TargetFilename|endswith:
+    - .html
+    - .htm
+    - .aspx
+    - .asp
+    - .jsp
+    - .php
+  filter_legit_webserver_writes:
+    Image|endswith:
+    - \w3wp.exe
+    - \httpd.exe
+    - \nginx.exe
+    - /nginx
+    - /apache2
+    - /httpd
+  condition: selection_web_root_write and not filter_legit_webserver_writes
+falsepositives:
+- A CI/CD pipeline deploying to the web root during a release
+- CMS updates and plugin installs rewriting files in place
+level: medium
+tags:
+- attack.t1491
+- wrg.template
+- wrg.tactic.impact

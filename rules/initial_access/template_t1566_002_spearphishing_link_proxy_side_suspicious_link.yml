@@ -1,0 +1,50 @@
+title: Account-warning e-mail with a verification link
+id: 47c1be88-2c30-54b6-93ed-61dd7049a167
+status: experimental
+description: >-
+  Generic pattern for MITRE ATT&CK T1566.002. An e-mail combines an account-warning subject with
+  a link that has a verification path. It cites no incident and names no actor. The id of the
+  observed_ rule that had the same detection is listed under related.
+references:
+- https://attack.mitre.org/techniques/T1566/002/
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: ab46b7fb-30b0-52c1-81c4-b34f4daf3450
+  type: merged
+logsource:
+  category: email
+detection:
+  selection_phish_link_indicator:
+    Subject|contains:
+    - verify your account
+    - password expir
+    - urgent action required
+    - security alert
+    - account suspended
+    - reset your password
+    URLs|contains:
+    - /verify/
+    - /reset/
+    - /secure/
+    - /confirm/
+    - /update-info/
+    - /auth/login\?next=
+  filter_known_safe_workflow:
+    Sender|endswith:
+    - '@docusign.net'
+    - '@adobesign.com'
+    - '@mailchimp.com'
+    - '@sendgrid.net'
+    - '@notifications.google.com'
+    - '@accounts.google.com'
+  condition: selection_phish_link_indicator and not filter_known_safe_workflow
+falsepositives:
+- Legitimate marketing mail and newsletters, which use tracking redirects that look structurally identical
+- Mail security products that rewrite every link, making benign and hostile URLs share a shape
+level: medium
+tags:
+- attack.t1566.002
+- wrg.template
+- wrg.tactic.initial_access

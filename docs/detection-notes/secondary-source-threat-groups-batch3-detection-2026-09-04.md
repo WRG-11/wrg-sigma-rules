@@ -5,21 +5,30 @@ templated actor-attributed rules built on generic technique detections and secon
 sourcing, not vendor-confirmed CVE chains. LAPSUS$ is the one partial exception -- it is
 linked to a real 2022 incident (Vodafone Portugal), although that link rests on the group's own
 reported Telegram claim rather than on an investigation.
-- resources/examples/initial_access/observed_shared_t1078_network_or_rdp_logon.yml (shared rule; LAPSUS$ merged 2026-12-22)
-- resources/examples/initial_access/observed_shared_t1190_web_server_spawns_shell.yml (shared rule; merged 2026-09-30 from single-actor files)
-- resources/examples/initial_access/observed_shared_t1195_unsigned_binary_from_download_folders.yml (shared rule; merged 2026-09-30 from single-actor files)
+- resources/examples/initial_access/template_t1078_valid_accounts_anomalous_remote_interactive_logon.yml
+- resources/examples/initial_access/template_t1190_exploit_public_facing_application_webshell_spawn.yml
+- resources/examples/initial_access/template_t1195_supply_chain_compromise_untrusted_installer_execution.yml
 Detection/defense only, no exploit/PoC involved.
 -->
 
 # Four More Named-Actor Signatures: LAPSUS$'s Anomalous Logon, NightSpire's and Nova's Webshell Spawn, Xpl0itrs's Unsigned Execution
 
+> **Changed on 2027-01-01.** These rules are generic patterns. They lost the `observed_` prefix and the
+> tags and reports of threat actors; their detection is the same. Where this note names an actor for
+> one of them, it tells why the rule was written, not what a hit proves. The `status` in the rule file
+> is the current one.
+>
+> - `template_t1078_valid_accounts_anomalous_remote_interactive_logon`
+> - `template_t1190_exploit_public_facing_application_webshell_spawn`
+> - `template_t1195_supply_chain_compromise_untrusted_installer_execution`
+
 The last four rules in this corpus's secondary-source actor cluster (see batch 1 and batch 2 notes for the shared framing).
 
 ## What each rule actually detects
 
-1. LAPSUS$: the shared remote-logon rule (T1078), with a real named incident behind the tag. LAPSUS$ is a MITRE-catalogued group (`G1004`); its references include the 2022 Vodafone Portugal cyberattack (BleepingComputer). The link to LAPSUS$ is weaker than the incident itself: Security Boulevard reports that LAPSUS$ admitted responsibility on its Telegram channel on 24 February 2022, while The Portugal News reported the same day that the group had not yet claimed the attack, so treat the attribution as an actor self-claim. LAPSUS$ had its own file with the same selection under `category: authentication`, which is not a Sigma log source; it is now a tag on `observed_shared_t1078_network_or_rdp_logon.yml`. That rule matches every network or RDP logon, so it is `level: low`.
+1. LAPSUS$: the shared remote-logon rule (T1078), with a real named incident behind the tag. LAPSUS$ is a MITRE-catalogued group (`G1004`); its references include the 2022 Vodafone Portugal cyberattack (BleepingComputer). The link to LAPSUS$ is weaker than the incident itself: Security Boulevard reports that LAPSUS$ admitted responsibility on its Telegram channel on 24 February 2022, while The Portugal News reported the same day that the group had not yet claimed the attack, so treat the attribution as an actor self-claim. LAPSUS$ had its own file with the same selection under `category: authentication`, which is not a Sigma log source; it is now a tag on `template_t1078_valid_accounts_anomalous_remote_interactive_logon.yml`. That rule matches every network or RDP logon, so it is `level: low`.
 
-2 and 3. NightSpire and Nova (T1190) use the same detection logic as KillSec. KillSec's rule (batch 2) and these two had the exact same `detection:` block, and since 2026-09-30 they are one rule, `observed_shared_t1190_web_server_spawns_shell.yml`, with Cl0p and Play as well: a shell process (`cmd.exe`/`powershell.exe`/`bash`/`sh`) spawned from a webserver worker process (`w3wp.exe`/`httpd.exe`/`nginx.exe`). NightSpire is documented (socradar, Picus Security, Barracuda) as an active 2026 ransomware group; Nova is documented (Xcitium, Cyjax) as a rebrand of the earlier RALord RaaS operation. The Nova tag was removed on 2026-12-26: Xcitium lists valid accounts, phishing and external remote services as its ways in, not an exploited application. Nothing in the detection LOGIC distinguishes one actor from another; before the merge the only differences between their files were the `tags:` actor label and the `falsepositives:` prose, not the detection mechanism.
+2 and 3. NightSpire and Nova (T1190) use the same detection logic as KillSec. KillSec's rule (batch 2) and these two had the exact same `detection:` block, and since 2026-09-30 they are one rule, `template_t1190_exploit_public_facing_application_webshell_spawn.yml`, with Cl0p and Play as well: a shell process (`cmd.exe`/`powershell.exe`/`bash`/`sh`) spawned from a webserver worker process (`w3wp.exe`/`httpd.exe`/`nginx.exe`). NightSpire is documented (socradar, Picus Security, Barracuda) as an active 2026 ransomware group; Nova is documented (Xcitium, Cyjax) as a rebrand of the earlier RALord RaaS operation. The Nova tag was removed on 2026-12-26: Xcitium lists valid accounts, phishing and external remote services as its ways in, not an exploited application. Nothing in the detection LOGIC distinguishes one actor from another; before the merge the only differences between their files were the `tags:` actor label and the `falsepositives:` prose, not the detection mechanism.
 
 **4. Xpl0itrs — unsigned executable/installer run from a staging directory (T1195, supply chain).** Xpl0itrs is sourced entirely from Dataminr intel briefs (three of them) documenting leak-site claims against Spotify, OpenAI, Treasury, Trustpilot, and RapidFort — claimed breaches, not independently confirmed by a second source in the material available. The detection logic (an unsigned `.exe`/`.msi`/`.dll` run from a Temp/Downloads/Installers path) is a reasonable generic supply-chain/unsigned-payload heuristic, unconnected to any Xpl0itrs-specific technical indicator.
 

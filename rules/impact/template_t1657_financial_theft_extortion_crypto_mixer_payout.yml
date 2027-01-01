@@ -1,0 +1,44 @@
+title: Connection to a cryptocurrency mixer, exchange or wallet site
+id: ed72a309-7043-5291-96af-9c4dd5c61345
+status: experimental
+description: >-
+  Generic pattern for MITRE ATT&CK T1657. A Windows host connects to a cryptocurrency mixer,
+  exchange or wallet site. It cites no incident and names no actor. The id of the observed_ rule
+  that had the same detection is listed under related.
+references:
+- https://attack.mitre.org/techniques/T1657/
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: 85de43e1-4d5b-54ca-b1ca-e10303321ce2
+  type: merged
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_crypto_payment_infrastructure:
+    DestinationHostname|contains:
+    - tornado.cash
+    - blender.io
+    - sinbad.io
+    - chipmixer.com
+    - wasabiwallet.io
+    - samourai-wallet.com
+    - joinmarket
+    - exch.cx
+    - fixedfloat.com
+    - exolix.com
+    - godex.io
+    - changenow.io
+    - xmrwallet.com
+    - mymonero.com
+  condition: selection_crypto_payment_infrastructure
+falsepositives:
+- Blockchain-analytics and research tooling querying mixer infrastructure as part of tracing work
+- Privacy-motivated but lawful personal use of the same services from a corporate network
+level: medium
+tags:
+- attack.t1657
+- wrg.template
+- wrg.tactic.impact

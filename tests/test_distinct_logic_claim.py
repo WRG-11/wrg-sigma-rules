@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from duplicate_rule_check import logic_key  # noqa: E402
 
 EXAMPLES = ROOT / "resources" / "examples"
-CLAIM = re.compile(r"hold\s+(\d+)\s+different\s+detections:\s+(\d+)\s+`observed_\*`\s+rules")
+CLAIM = re.compile(r"hold\s+(\d+)\s+different\s+detections:\s+(\d+)\s+`observed_\*`\s+rules?\b")
 
 
 def _groups():

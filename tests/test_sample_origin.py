@@ -1,8 +1,8 @@
 """A ``status: test`` rule needs a matching sample taken from a log or from its source.
 
 A sample that was written by hand to match the rule only shows that the rule matches itself.
-Rules that were ``test`` before the field existed are listed in ``ORIGIN_UNKNOWN_BASELINE.json``
-until someone reads their sources. That list may only get shorter.
+``ORIGIN_UNKNOWN_BASELINE.json`` held the rules that were ``test`` before the field existed. It has been
+empty since 2027-01-01 and stays empty.
 """
 from __future__ import annotations
 
@@ -20,50 +20,6 @@ import sample_match_gate as gate  # noqa: E402
 
 BASELINE = ROOT / "resources" / "examples" / "ORIGIN_UNKNOWN_BASELINE.json"
 REF = "https://example.org/report"
-#: The rules that had ``status: test`` on 2026-12-27, before samples could name an origin.
-#: Remove a name when its origin is found. Never add one.
-BEFORE_THE_FIELD = frozenset(
-    """
-resources/examples/collection/observed_medusa_t1005.yml
-resources/examples/collection/observed_shinyhunters_t1213.yml
-resources/examples/command_and_control/observed_shared_t1071_script_host_web_connection_burst.yml
-resources/examples/credential_access/observed_dragonforce_t1003.yml
-resources/examples/credential_access/observed_shared_t1110_failed_logon_burst_per_source.yml
-resources/examples/credential_access/observed_shared_t1552_printer_credential_page_burst.yml
-resources/examples/credential_access/template_t1056_001_keylogging_process_indicator.yml
-resources/examples/defense_impairment/observed_aurora_t1685.yml
-resources/examples/execution/observed_alphv_t1059_001.yml
-resources/examples/execution/observed_crypto24_t1569_002.yml
-resources/examples/execution/observed_gogs_rebase_rce_t1059.yml
-resources/examples/execution/observed_iran_nexus_tortoiseshell_t1204_001.yml
-resources/examples/execution/observed_unknown_supply_chain_2026_05_t1059_006.yml
-resources/examples/exfiltration/observed_shared_t1567_file_sharing_host_burst.yml
-resources/examples/impact/observed_coinbase_cartel_t1657.yml
-resources/examples/impact/observed_nullsec_nigeria_t1491_defacement.yml
-resources/examples/impact/observed_shared_t1486_ransom_extension_write_burst.yml
-resources/examples/impact/observed_shared_t1490_shadow_copy_or_catalog_deletion.yml
-resources/examples/impact/template_t1498_network_denial_of_service_ddos_mitigation_event.yml
-resources/examples/initial_access/observed_blackwater_t1133.yml
-resources/examples/initial_access/observed_inc_ransom_t1566_001.yml
-resources/examples/initial_access/observed_interlock_t1189.yml
-resources/examples/initial_access/observed_iran_nexus_tortoiseshell_t1566_002.yml
-resources/examples/initial_access/observed_lapsus_t1199.yml
-resources/examples/initial_access/observed_safepay_t1133.yml
-resources/examples/initial_access/observed_shared_t1078_network_or_rdp_logon.yml
-resources/examples/initial_access/observed_shared_t1078_remote_logon_burst_per_account.yml
-resources/examples/initial_access/observed_shared_t1190_web_server_spawns_shell.yml
-resources/examples/initial_access/observed_shared_t1195_unsigned_binary_from_download_folders.yml
-resources/examples/lateral_movement/observed_shared_t1021_001_rdp_logon.yml
-resources/examples/persistence/observed_photo_zip_nodejs_run_key_persistence_t1547_001.yml
-resources/examples/resource_development/observed_apt45_t1588.yml
-resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1585.yml
-resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1585_001.yml
-resources/examples/stealth/observed_aurora_t1070.yml
-resources/examples/stealth/observed_iran_nexus_tortoiseshell_profile_setup_t1684_001.yml
-resources/examples/stealth/observed_iran_nexus_tortoiseshell_t1684_001.yml
-resources/examples/stealth/observed_shared_t1027_encoded_powershell_or_long_base64_blob.yml
-""".split()
-)
 
 
 def _run(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, cases: list[dict], *,
@@ -196,10 +152,9 @@ def test_the_flag_needs_its_list() -> None:
     assert stop.value.code == 2
 
 
-def test_the_corpus_passes_and_the_list_only_shrinks() -> None:
+def test_the_corpus_passes_and_the_list_stays_empty() -> None:
     listed = json.loads(BASELINE.read_text(encoding="utf-8"))["origin_unknown"]
-    assert len(listed) == len(set(listed))
-    assert set(listed) <= BEFORE_THE_FIELD
+    assert listed == []
     assert gate.main(["--require-origin", "--origin-baseline", str(BASELINE)]) == 0
 
 

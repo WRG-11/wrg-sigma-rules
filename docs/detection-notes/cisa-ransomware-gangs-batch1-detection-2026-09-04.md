@@ -1,9 +1,9 @@
 <!--
 Companion detection note covering FIVE unrelated ransomware/RaaS-group Sigma rules, each sourced from
 a CISA #StopRansomware advisory (or equivalent CISA KEV listing) plus independent vendor corroboration:
-- resources/examples/initial_access/observed_shared_t1190_web_server_spawns_shell.yml (shared rule; merged 2026-09-30 from single-actor files)
-- resources/examples/lateral_movement/observed_shared_t1021_001_rdp_logon.yml (shared rule; merged 2026-09-30 from single-actor files)
-- resources/examples/initial_access/observed_shared_t1078_network_or_rdp_logon.yml (shared rule; merged 2026-09-30 from single-actor files)
+- resources/examples/initial_access/template_t1190_exploit_public_facing_application_webshell_spawn.yml
+- resources/examples/lateral_movement/template_t1021_001_remote_services_rdp_eventid_4624_logontype_10.yml
+- resources/examples/initial_access/template_t1078_valid_accounts_anomalous_remote_interactive_logon.yml
 Advisory sources: CISA AA23-158A (Cl0p/MOVEit) + Mandiant / CISA AA23-352A (Play) + FBI IC3 CSA
 231218 / CISA AA23-319A (Rhysida) / CISA AA24-109A (Akira) + Cisco Talos + FBI IC3 CSA 240418 /
 Unit42-Palo Alto (RansomHouse).
@@ -11,6 +11,15 @@ Detection/defense only, no exploit/PoC reproduced beyond what the advisories alr
 -->
 
 # Five CISA-Advisory Ransomware Groups: Two Shared Detection Shapes Across Five Different Actors
+
+> **Changed on 2027-01-01.** These rules are generic patterns. They lost the `observed_` prefix and the
+> tags and reports of threat actors; their detection is the same. Where this note names an actor for
+> one of them, it tells why the rule was written, not what a hit proves. The `status` in the rule file
+> is the current one.
+>
+> - `template_t1021_001_remote_services_rdp_eventid_4624_logontype_10`
+> - `template_t1078_valid_accounts_anomalous_remote_interactive_logon`
+> - `template_t1190_exploit_public_facing_application_webshell_spawn`
 
 Five distinct ransomware/RaaS operations, each with its own CISA #StopRansomware advisory or KEV listing plus independent vendor corroboration (Mandiant, Cisco Talos, FBI IC3, Unit42), but notice the detection LOGIC itself: three of these five actors (Cl0p, Play, Rhysida) had files with the exact same `detection:` block, and two more (Akira, RansomHouse) build on the same underlying RDP-logon signal. Since 2026-09-30 identical logic lives in one shared rule per logic, carrying every actor's tag (the header lists them). This is not an authoring shortcut to be suspicious of — it reflects a genuinely recurring, group-agnostic TTP (web-shell-from-IIS/webserver, and RDP-based lateral movement) that multiple unrelated actors independently converge on, which several CISA advisories cited below explicitly call out as common tradecraft rather than any one group's signature.
 
@@ -28,9 +37,9 @@ Five distinct ransomware/RaaS operations, each with its own CISA #StopRansomware
 
 ## The shared detection shapes
 
-- Cl0p and Play (one shared rule since 2026-09-30, `observed_shared_t1190_web_server_spawns_shell.yml`, with KillSec and NightSpire): a process attributed to a webserver/app-server parent (`w3wp.exe`, `httpd.exe`, `nginx.exe`) spawning a shell/interpreter child (`cmd.exe`, `powershell.exe`, `bash`, `sh`) - the generic "web shell got a shell" pattern that can follow an exploited web application, independent of which specific CVE or exposed application got them there.
-- Akira (`observed_shared_t1021_001_rdp_logon.yml`; the Anubis tag was removed on 2026-12-25, see the separate Anubis note): `EventID: 4624` + `LogonType: 10` (interactive/RDP logon): it flags ANY successful RDP logon, deliberately broad since the advisory's point is that Akira uses ordinary RDP, not a specific malicious binary.
-- RansomHouse (`observed_shared_t1078_network_or_rdp_logon.yml`; the AuditTeam tag was removed on 2026-12-25): `EventID: 4624 or 4625` (successful OR failed logon) with `LogonType: 3 or 10` (network or RDP), for every account except computer accounts with a source address and the local anonymous logon. Exclusions for `svc_`- and `admin_`-prefixed account names were removed on 2026-12-22: a stolen account with such a name looks exactly like the excluded event.
+- Cl0p and Play (one shared rule since 2026-09-30, `template_t1190_exploit_public_facing_application_webshell_spawn.yml`, with KillSec and NightSpire): a process attributed to a webserver/app-server parent (`w3wp.exe`, `httpd.exe`, `nginx.exe`) spawning a shell/interpreter child (`cmd.exe`, `powershell.exe`, `bash`, `sh`) - the generic "web shell got a shell" pattern that can follow an exploited web application, independent of which specific CVE or exposed application got them there.
+- Akira (`template_t1021_001_remote_services_rdp_eventid_4624_logontype_10.yml`; the Anubis tag was removed on 2026-12-25, see the separate Anubis note): `EventID: 4624` + `LogonType: 10` (interactive/RDP logon): it flags ANY successful RDP logon, deliberately broad since the advisory's point is that Akira uses ordinary RDP, not a specific malicious binary.
+- RansomHouse (`template_t1078_valid_accounts_anomalous_remote_interactive_logon.yml`; the AuditTeam tag was removed on 2026-12-25): `EventID: 4624 or 4625` (successful OR failed logon) with `LogonType: 3 or 10` (network or RDP), for every account except computer accounts with a source address and the local anonymous logon. Exclusions for `svc_`- and `admin_`-prefixed account names were removed on 2026-12-22: a stolen account with such a name looks exactly like the excluded event.
 
 ## Known limitations (per rule)
 
