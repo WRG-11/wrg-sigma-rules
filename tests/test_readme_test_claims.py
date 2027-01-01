@@ -39,6 +39,27 @@ def test_readme_counts_the_rules_with_a_recorded_event() -> None:
         if any(case.get("origin") == "capture" and case["expect_match"] for case in cases)
     ]
     assert int(claim[1]) == len(recorded)
+    printed = [
+        name
+        for name, cases in _samples().items()
+        if name not in recorded
+        and any(case.get("origin") == "documented" and case["expect_match"] for case in cases)
+    ]
+    claim = re.search(r"For (\d+) more, the cited source prints the command", README)
+    assert claim, "README no longer says how many samples are copied from a source"
+    assert int(claim[1]) == len(printed)
+
+
+def test_readme_credits_every_project_a_recorded_event_comes_from() -> None:
+    refs = {
+        case["origin_ref"]
+        for cases in _samples().values()
+        for case in cases
+        if case.get("origin") == "capture"
+    }
+    projects = {m[0] for ref in refs if (m := re.match(r"https://(?:github\.com/[^/]+/[^/]+|doi\.org/[^ ]+)", ref))}
+    assert projects, "no recorded sample names a project"
+    assert not {project for project in projects if project not in README}
 
 
 def test_readme_counts_the_rules_compared_with_a_source() -> None:

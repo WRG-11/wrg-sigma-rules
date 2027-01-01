@@ -63,7 +63,7 @@ A stock installation writes the log for 117 of the 389 rules. 29 of those read a
 |---|---|
 | Does each rule match an event it should? | A test checks every rule that has a sample event. 383 of the 389 rules have one |
 | Do the `observed_*` rules say what their source says? | 263 of the 264 were compared with the text of a source they cite, and the errors found were corrected. This was not a human review. The [records](docs/source-reviews/) say what each source supports |
-| Was the matching event recorded in a real log? | For 34 rules. The other samples were written by hand or do not say where they come from |
+| Was the matching event recorded in a real log? | For 34 rules. For 6 more, the cited source prints the command or request. The other samples were written by hand or do not say where they come from |
 | Do the Flowise and Open WebUI rules match what those programs log? | We sent harmless test requests to Flowise 3.0.13 and Open WebUI v0.9.5 on our own machine. 43 of the 47 rules were tried, and 42 matched every line they should. The [log settings](docs/application-log-fields.md) matter: by default some of these lines are not written |
 | How noisy are the rules on clean Windows machines? | 422 detections from 17 rules, all `low` or `medium`, in the logs of seven machines. 136 other rules stayed silent, and 236 could not be measured there. 230 detections come from one rule about unsigned programs in Temp, Downloads and Installers folders |
 | How noisy are they on Linux, web server, proxy, cloud or application logs? | Not measured. We have no clean recordings of these |
@@ -183,6 +183,7 @@ Recorded sample events come from these projects. Each sample names its source in
 - [CAM-LDS](https://doi.org/10.5281/zenodo.18861762) by M. Landauer et al., CC BY 4.0; log lines split
   into fields
 - [Nextron EVTX baseline](https://github.com/NextronSystems/evtx-baseline), Apache-2.0
+- [Splunk attack_data](https://github.com/splunk/attack_data), Apache-2.0
 - the regression data of [SigmaHQ](https://github.com/SigmaHQ/sigma)
 
 Related: [mcp-objauthz-lab](https://github.com/WRG-11/mcp-objauthz-lab) is a deliberately vulnerable MCP
