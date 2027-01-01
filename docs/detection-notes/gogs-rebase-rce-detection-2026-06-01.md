@@ -3,7 +3,7 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_gogs_rebase_rce_t1059](../../resources/examples/execution/observed_gogs_rebase_rce_t1059.yml) | `c1c6a4a7-9795-5282-80c7-11da044740ae` | high | T1059, T1190 |
+| [observed_gogs_rebase_rce_t1059_004](../../resources/examples/execution/observed_gogs_rebase_rce_t1059_004.yml) | `c1c6a4a7-9795-5282-80c7-11da044740ae` | high | T1059.004, T1190 |
 <!-- /NOTE-RULES -->
 
 Upgrade Gogs to 0.14.3 or later. Until then, and to look for earlier attacks, one process event shows the exploit: the Gogs server starts `git rebase` with an `--exec` flag. The flaw was published in May 2026 without a fix, and The Hacker News, citing Wiz, later reported that a cryptojacking campaign used it in June 2026.

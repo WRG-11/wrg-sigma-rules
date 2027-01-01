@@ -84,7 +84,7 @@ detection:
 
 - [`initial_access/template_t1195_001_package_script_lolbin_spawn.yml`](https://github.com/WRG-11/wrg-sigma-rules/blob/main/resources/examples/initial_access/template_t1195_001_package_script_lolbin_spawn.yml)
 - [`execution/observed_node_process_pipes_download_to_shell_t1059_004.yml`](https://github.com/WRG-11/wrg-sigma-rules/blob/main/resources/examples/execution/observed_node_process_pipes_download_to_shell_t1059_004.yml)
-- [`initial_access/observed_nx_console_t1195_002.yml`](https://github.com/WRG-11/wrg-sigma-rules/blob/main/resources/examples/initial_access/observed_nx_console_t1195_002.yml)
+- [`initial_access/observed_nx_console_t1195_001.yml`](https://github.com/WRG-11/wrg-sigma-rules/blob/main/resources/examples/initial_access/observed_nx_console_t1195_001.yml)
 
 ## Specialisations
 

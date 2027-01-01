@@ -3,7 +3,7 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_stable_diffusion_cpp_ckpt_model_load_t1059](../../resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059.yml) | `1c6e8f34-5a92-5d07-b4c8-7e21f9a3d650` | medium | T1059, T1005 |
+| [observed_stable_diffusion_cpp_ckpt_model_load_t1203](../../resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1203.yml) | `1c6e8f34-5a92-5d07-b4c8-7e21f9a3d650` | low | T1203 |
 <!-- /NOTE-RULES -->
 
 Two memory-corruption bugs and one out-of-bounds read (CVE-2026-47748) in the same

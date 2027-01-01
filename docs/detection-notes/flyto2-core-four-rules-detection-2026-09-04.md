@@ -5,13 +5,13 @@
 |---|---|---|---|
 | [observed_flyto2_image_download_arbitrary_file_write_t1105](../../resources/examples/command_and_control/observed_flyto2_image_download_arbitrary_file_write_t1105.yml) | `138c0966-8764-4279-8dc6-52ec65c33d19` | medium | T1105 |
 | [observed_flyto2_env_interpolation_denylist_bypass_t1552](../../resources/examples/credential_access/observed_flyto2_env_interpolation_denylist_bypass_t1552.yml) | `9962434e-e9d4-4334-8e51-e77c2227f1df` | medium | T1552 |
-| [observed_flyto2_http_redirect_ssrf_revalidation_gap_t1190](../../resources/examples/initial_access/observed_flyto2_http_redirect_ssrf_revalidation_gap_t1190.yml) | `1e1e13a9-d9cb-41a8-8323-8a538d87070d` | medium | T1190 |
+| [observed_flyto2_http_redirect_ssrf_revalidation_gap_t1190](../../resources/examples/initial_access/observed_flyto2_http_redirect_ssrf_revalidation_gap_t1190.yml) | `1e1e13a9-d9cb-41a8-8323-8a538d87070d` | low | T1190 |
 | [observed_flyto2_sibling_modules_missing_ssrf_guard_t1190](../../resources/examples/initial_access/observed_flyto2_sibling_modules_missing_ssrf_guard_t1190.yml) | `511e1f08-b378-4796-9ffe-ca46cf2f9523` | medium | T1190 |
 <!-- /NOTE-RULES -->
 
 Flyto2 Core (`flyto-core`) is a workflow engine reachable through both an API and an MCP agent surface — meaning the caller supplying attack input can be an LLM processing untrusted content, not necessarily a human operator. Four CVEs from the same disclosure batch share a pattern: a real security guard exists in the codebase, and each bug finds a specific way around it.
 
-All four are fixed in flyto-core 2.26.7. All four rules have level `medium`: the CVSS score rates the flaw, and the level rates what one hit tells you.
+All four are fixed in flyto-core 2.26.7. The redirect rule (#3) has level `low`, the other three `medium`: the CVSS score rates the flaw, and the level rates what one hit tells you.
 
 ## What each flaw actually does
 

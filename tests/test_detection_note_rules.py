@@ -91,6 +91,15 @@ def test_a_level_must_belong_to_the_rule_named_in_the_same_paragraph(
     assert "level high is not the level of template_beta_t1059" in capsys.readouterr().err
 
 
+def test_all_of_a_number_of_rules_must_have_the_level(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    _rule(repo, "execution", "template_beta_t1059", ID_B)
+    _append(repo, "\nAlso `template_beta_t1059`.\n\nAll two rules here are `high`. All three steps are `high`.\n")
+    assert notes.main([], repo) == 0
+    _rule(repo, "execution", "template_beta_t1059", ID_B, level="low")
+    assert notes.main([], repo) == 1
+    assert capsys.readouterr().err.splitlines() == ["a.md: not all two rules are high"]
+
+
 def test_a_changed_rule_makes_the_table_stale(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
     _rule(repo, "execution", "observed_alpha_t1059", level="low")
     assert notes.main(["--check"], repo) == 1

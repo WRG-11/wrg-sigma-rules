@@ -7,6 +7,7 @@ description: |
   content. The report does not print the audit event; the operation name comes from
   Microsoft's list. Check whether the site is a personal OneDrive and who made the change.
   Not measured on clean logs, and no recorded event of this action was available.
+  Administrators make the same change; the event does not show intent.
 references:
 - https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/
 - https://learn.microsoft.com/en-us/purview/audit-log-activities
@@ -23,7 +24,7 @@ detection:
 falsepositives:
 - Administrators taking over the OneDrive of someone who left.
 - New sites and routine changes of site owners.
-level: medium
+level: low
 tags:
 - attack.privilege-escalation
 - attack.persistence

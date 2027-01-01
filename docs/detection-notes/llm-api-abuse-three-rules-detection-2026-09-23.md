@@ -4,8 +4,8 @@
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
 | [observed_promptflux_honestcue_gemini_api_dns_scripting_host_t1102_002](../../resources/examples/command_and_control/observed_promptflux_honestcue_gemini_api_dns_scripting_host_t1102_002.yml) | `18100830-e9ec-4a11-b242-6cc2299c1736` | medium | T1102.002, T1071.001 |
-| [observed_promptflux_llm_self_regenerating_vbscript_t1027](../../resources/examples/stealth/observed_promptflux_llm_self_regenerating_vbscript_t1027.yml) | `e64e2a1d-3732-4ef9-8719-38ec1a44ffe6` | high | T1027, T1547.001 |
-| [observed_pliny_dataset_card_pretext_jailbreak_t1027](../../resources/examples/stealth/observed_pliny_dataset_card_pretext_jailbreak_t1027.yml) | `924c6c57-46f7-45d1-8647-758c395f1079` | medium | T1027 |
+| [observed_promptflux_llm_self_regenerating_vbscript_t1027_014](../../resources/examples/stealth/observed_promptflux_llm_self_regenerating_vbscript_t1027_014.yml) | `e64e2a1d-3732-4ef9-8719-38ec1a44ffe6` | high | T1027.014, T1547.001 |
+| [observed_pliny_dataset_card_pretext_jailbreak_t1588_007](../../resources/examples/resource_development/observed_pliny_dataset_card_pretext_jailbreak_t1588_007.yml) | `924c6c57-46f7-45d1-8647-758c395f1079` | medium | T1588.007 |
 <!-- /NOTE-RULES -->
 
 Two of these rules cover malware that uses a hosted LLM as a runtime capability instead of shipping its evasion logic statically. The third covers a prompt-side jailbreak framing seen in an LLM gateway log.

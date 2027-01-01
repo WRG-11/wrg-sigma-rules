@@ -11,7 +11,8 @@ Checked in the text around the table:
 * every ``observed_`` or ``template_`` name belongs to a rule file;
 * every ATT&CK technique number is a tag of a rule the note names;
 * every level in backticks (`` `medium` `` or `` `level: medium` ``) is the level of a
-  rule named in the same paragraph, or of any rule in the note when none is named there.
+  rule named in the same paragraph, or of any rule in the note when none is named there;
+* "all four ... `medium`" holds for every rule, when the note has that many rules.
 
 Addresses and the text of links to other sites are left out of those checks, because
 they are other people's names.
@@ -43,6 +44,8 @@ _NAME = re.compile(r"\b(?:observed|template)_[a-z0-9_]*[a-z0-9]")
 _TECHNIQUE = re.compile(r"\bT\d{4}(?:\.\d{3})?\b")
 _TAG = re.compile(r"attack\.(t\d{4}(?:\.\d{3})?)")
 _LEVEL = re.compile(r"`(?:level: )?(critical|high|medium|low|informational)`")
+_NUMBERS = {w: n for n, w in enumerate("two three four five six seven eight nine ten".split(), 2)}
+_ALL = re.compile(rf"\b[Aa]ll ({'|'.join(_NUMBERS)})\b[^.`]*{_LEVEL.pattern}")
 _EXTERNAL = re.compile(r"\[[^\]]*\]\(https?://[^)]*\)|https?://[^\s)>`]+")
 
 
@@ -121,6 +124,11 @@ def problems(text: str, corpus: dict[str, Rule]) -> list[str]:
             for level in dict.fromkeys(_LEVEL.findall(paragraph))
             if level not in {part for r in near for part in r.level.split(", ")}
         ]
+    found += [
+        f"not all {number} rules are {level}"
+        for number, level in _ALL.findall(body)
+        if _NUMBERS[number] == len(rules) and any(r.level != level for r in rules)
+    ]
     return found
 
 

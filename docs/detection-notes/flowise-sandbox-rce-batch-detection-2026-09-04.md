@@ -3,11 +3,11 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_flowise_mcp_npm_config_yes_env_bypass_t1685](../../resources/examples/defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1685.yml) | `92cdfe55-3f01-433f-880a-fdd413b3dd7d` | medium | T1685 |
-| [observed_flowise_python_validator_unicode_homoglyph_bypass_t1027](../../resources/examples/stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027.yml) | `5bff24e3-2065-4a42-b103-16b36d667037` | medium | T1027 |
-| [observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059](../../resources/examples/execution/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059.yml) | `338cc747-61fd-4426-8db6-6e1939e6e47d` | high | T1059 |
-| [observed_flowise_typeorm_datasource_entities_rce_t1059](../../resources/examples/execution/observed_flowise_typeorm_datasource_entities_rce_t1059.yml) | `9f9dcafa-d257-465d-9fe7-750400b377ac` | medium | T1059 |
-| [observed_flowise_nodevm_options_spread_sandbox_escape_t1611](../../resources/examples/privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1611.yml) | `14a11700-3cd6-4086-be70-c972d9920df2` | high | T1611 |
+| [observed_flowise_mcp_npm_config_yes_env_bypass_t1687](../../resources/examples/defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1687.yml) | `92cdfe55-3f01-433f-880a-fdd413b3dd7d` | medium | T1687 |
+| [observed_flowise_python_validator_unicode_homoglyph_bypass_t1027_010](../../resources/examples/stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027_010.yml) | `5bff24e3-2065-4a42-b103-16b36d667037` | medium | T1027.010 |
+| [observed_flowise_sqlite_recordmanager_database_path_override_rce_t1190](../../resources/examples/initial_access/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1190.yml) | `338cc747-61fd-4426-8db6-6e1939e6e47d` | high | T1190 |
+| [observed_flowise_typeorm_datasource_entities_rce_t1059_007](../../resources/examples/execution/observed_flowise_typeorm_datasource_entities_rce_t1059_007.yml) | `9f9dcafa-d257-465d-9fe7-750400b377ac` | medium | T1059.007 |
+| [observed_flowise_nodevm_options_spread_sandbox_escape_t1068](../../resources/examples/privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1068.yml) | `14a11700-3cd6-4086-be70-c972d9920df2` | high | T1068 |
 | [observed_flowise_ipv4_mapped_ipv6_ssrf_bypass_t1190](../../resources/examples/initial_access/observed_flowise_ipv4_mapped_ipv6_ssrf_bypass_t1190.yml) | `0b0b9c89-75b5-475a-8791-574714f808ab` | medium | T1190 |
 <!-- /NOTE-RULES -->
 

@@ -3,7 +3,7 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_ragflow_canvas_jinja2_ssti_t1059](../../resources/examples/execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml) | `4581f6a5-5f77-4eb6-a9e8-512c6d3ce9db` | high | T1059 |
+| [observed_ragflow_canvas_jinja2_ssti_t1059_006](../../resources/examples/execution/observed_ragflow_canvas_jinja2_ssti_t1059_006.yml) | `4581f6a5-5f77-4eb6-a9e8-512c6d3ce9db` | high | T1059.006 |
 <!-- /NOTE-RULES -->
 
 RAGFlow's citation-prompt generator renders a user-controlled field through an unsandboxed Jinja2 environment. Any authenticated user — including a brand-new, self-registered account on a default installation — can reach full remote code execution through it. The advisory lists no patched version. The source of 0.25.0 (2026-04-21) renders these prompts in a sandboxed environment; the source of 0.24.0 does not.
@@ -21,7 +21,7 @@ The advisory's own PoC payload, placed inside `<CITATION_GUIDELINES>` tags in th
 
 ## The detection signal
 
-The corpus rule (`execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml`) requires two things together: a request to `/v1/canvas/set` or `/v1/canvas/completion`, and a body containing one of Jinja2/Python's sandbox-escape idioms — `__globals__`, `__builtins__`, `__import__`, `__subclasses__`, `__mro__`. The payload above contains three of them. A payload that builds such a name from pieces, for example `'__glo' ~ 'bals__'`, does not contain it as text and is missed.
+The corpus rule (`execution/observed_ragflow_canvas_jinja2_ssti_t1059_006.yml`) requires two things together: a request to `/v1/canvas/set` or `/v1/canvas/completion`, and a body containing one of Jinja2/Python's sandbox-escape idioms — `__globals__`, `__builtins__`, `__import__`, `__subclasses__`, `__mro__`. The payload above contains three of them. A payload that builds such a name from pieces, for example `'__glo' ~ 'bals__'`, does not contain it as text and is missed.
 
 ## Known limitation
 

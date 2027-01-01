@@ -3,7 +3,7 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_iran_nexus_tortoiseshell_t1583_001](../../resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1583_001.yml) | `fcaa790d-ca3a-5f9a-be10-b0a1cca743ea` | medium | T1583.001 |
+| [observed_iran_nexus_tortoiseshell_t1566_002](../../resources/examples/initial_access/observed_iran_nexus_tortoiseshell_t1566_002.yml) | `fcaa790d-ca3a-5f9a-be10-b0a1cca743ea` | medium | T1566.002 |
 | [observed_ta456_lempo_run_key_t1547_001](../../resources/examples/persistence/observed_ta456_lempo_run_key_t1547_001.yml) | `0076280b-41d9-48e1-9151-9c2bf0410820` | high | T1547.001 |
 | [template_t1566_002_spearphishing_link_proxy_side_suspicious_link](../../resources/examples/initial_access/template_t1566_002_spearphishing_link_proxy_side_suspicious_link.yml) | `47c1be88-2c30-54b6-93ed-61dd7049a167` | medium | T1566.002 |
 | [template_t1204_001_user_execution_malicious_link_click_follow_through](../../resources/examples/execution/template_t1204_001_user_execution_malicious_link_click_follow_through.yml) | `116db48d-ac21-5299-9738-6847a0b1ded1` | medium | T1204.001 |
@@ -21,7 +21,7 @@ Facebook acted against the group in July 2021 and published 187 of its domains. 
 
 ## The two specific rules
 
-**Published domain (T1583.001, `medium`).** A proxy request whose `cs-host` is one of the 187 domains or a subdomain of one. Many imitate mail services, news sites, link shorteners and job sites. The list is from 2021: a domain may have lapsed and belong to somebody else now, and newer domains are not in it.
+**Published domain (T1566.002, `medium`).** A proxy request whose `cs-host` is one of the 187 domains or a subdomain of one. Many imitate mail services, news sites, link shorteners and job sites. The list is from 2021: a domain may have lapsed and belong to somebody else now, and newer domains are not in it.
 
 **LEMPO Run key (T1547.001, `high`).** A Run value named `Schedule` whose data contains `\AppData\Perflog\Schedule.vbs`, as Proofpoint describes it. The rule knows one file name and one folder, and has not been tried on a recorded infection.
 

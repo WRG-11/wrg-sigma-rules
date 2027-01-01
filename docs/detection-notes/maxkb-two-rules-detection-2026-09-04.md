@@ -4,7 +4,7 @@
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
 | [observed_maxkb_frame_introspection_result_spoofing_t1036](../../resources/examples/stealth/observed_maxkb_frame_introspection_result_spoofing_t1036.yml) | `9441f01c-1156-4adb-9ec3-32762c0bdb97` | medium | T1036 |
-| [observed_maxkb_sendto_fastopen_sandbox_bypass_t1685](../../resources/examples/defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1685.yml) | `793358d6-34e9-48f8-b678-141f2f95d7d7` | medium | T1685 |
+| [observed_maxkb_sendto_fastopen_sandbox_bypass_t1687](../../resources/examples/defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1687.yml) | `793358d6-34e9-48f8-b678-141f2f95d7d7` | medium | T1687 |
 <!-- /NOTE-RULES -->
 
 MaxKB's code sandbox enforces two different security properties — result integrity and network isolation — and both disclosed bugs work by finding a channel the enforcement mechanism didn't know to watch.

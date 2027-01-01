@@ -3,11 +3,11 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_open_webui_shared_chat_file_ownership_bypass_t1005](../../resources/examples/collection/observed_open_webui_shared_chat_file_ownership_bypass_t1005.yml) | `35f92a2b-b0c9-4961-ae72-b375563c0a44` | low | T1005 |
+| [observed_open_webui_shared_chat_file_ownership_bypass_t1213](../../resources/examples/collection/observed_open_webui_shared_chat_file_ownership_bypass_t1213.yml) | `35f92a2b-b0c9-4961-ae72-b375563c0a44` | low | T1213 |
 | [observed_open_webui_terminal_preview_iframe_sandbox_t1059_007](../../resources/examples/execution/observed_open_webui_terminal_preview_iframe_sandbox_t1059_007.yml) | `f81520b1-9849-4d51-a691-63fcacb1e603` | low | T1059.007 |
-| [observed_open_webui_oauth_token_exchange_audience_confusion_t1528](../../resources/examples/credential_access/observed_open_webui_oauth_token_exchange_audience_confusion_t1528.yml) | `32190c42-10a0-4aaf-bb83-bfda07e52f63` | low | T1528 |
+| [observed_open_webui_oauth_token_exchange_audience_confusion_t1550_001](../../resources/examples/lateral_movement/observed_open_webui_oauth_token_exchange_audience_confusion_t1550_001.yml) | `32190c42-10a0-4aaf-bb83-bfda07e52f63` | low | T1550.001 |
 | [observed_open_webui_folder_delete_ownership_bypass_t1485](../../resources/examples/impact/observed_open_webui_folder_delete_ownership_bypass_t1485.yml) | `6222440e-564d-40a6-9898-abfac69943db` | low | T1485 |
-| [observed_open_webui_cross_origin_postmessage_prompt_injection_t1059](../../resources/examples/execution/observed_open_webui_cross_origin_postmessage_prompt_injection_t1059.yml) | `b68d99aa-5819-40e4-80bb-62191e4f98ac` | medium | T1059 |
+| [observed_open_webui_cross_origin_postmessage_prompt_injection_t1189](../../resources/examples/initial_access/observed_open_webui_cross_origin_postmessage_prompt_injection_t1189.yml) | `b68d99aa-5819-40e4-80bb-62191e4f98ac` | low | T1189 |
 <!-- /NOTE-RULES -->
 
 Seven Open WebUI vulnerabilities, each in a different feature, share the same root shape: somewhere downstream, code trusts that a caller's claim (I own this file, this session_id is mine, this token was issued to me, this message came from my own origin) was already verified upstream — and in each case, it wasn't.

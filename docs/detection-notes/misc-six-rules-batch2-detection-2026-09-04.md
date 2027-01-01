@@ -4,11 +4,11 @@
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
 | [observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685](../../resources/examples/defense_impairment/observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685.yml) | `a213c435-4657-4089-b293-041b2c3d4e5f` | medium | T1685 |
-| [observed_banks_prompt_jinja2_ssti_t1059](../../resources/examples/execution/observed_banks_prompt_jinja2_ssti_t1059.yml) | `c0cce86f-87af-4b26-91e2-ff55ae453899` | high | T1059 |
-| [observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059](../../resources/examples/execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059.yml) | `9102b324-3546-4f78-a182-93041b2c3d4e` | medium | T1059 |
+| [observed_banks_prompt_jinja2_ssti_t1059_006](../../resources/examples/execution/observed_banks_prompt_jinja2_ssti_t1059_006.yml) | `c0cce86f-87af-4b26-91e2-ff55ae453899` | high | T1059.006 |
+| [observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059_004](../../resources/examples/execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059_004.yml) | `9102b324-3546-4f78-a182-93041b2c3d4e` | medium | T1059.004 |
 | [observed_fastgpt_sandbox_regex_bypass_import_t1059_007](../../resources/examples/execution/observed_fastgpt_sandbox_regex_bypass_import_t1059_007.yml) | `08dd8ad5-bf79-4ba4-b4a7-2bb914e0e957` | high | T1059.007 |
 | [observed_kong_konnect_mcp_indirect_prompt_injection_t1190](../../resources/examples/initial_access/observed_kong_konnect_mcp_indirect_prompt_injection_t1190.yml) | `b209d809-128b-4fa0-a3dd-c677af195f64` | medium | T1190 |
-| [observed_microsoft_apm_symlink_dereference_deploy_t1195_002](../../resources/examples/initial_access/observed_microsoft_apm_symlink_dereference_deploy_t1195_002.yml) | `65cf27c9-9c1a-47dd-b4a1-49cd8dedbbcd` | medium | T1195.002 |
+| [observed_microsoft_apm_symlink_dereference_deploy_t1195_001](../../resources/examples/initial_access/observed_microsoft_apm_symlink_dereference_deploy_t1195_001.yml) | `65cf27c9-9c1a-47dd-b4a1-49cd8dedbbcd` | medium | T1195.001 |
 <!-- /NOTE-RULES -->
 
 Six unrelated vulnerabilities across six projects, each distinct enough to stand alone.

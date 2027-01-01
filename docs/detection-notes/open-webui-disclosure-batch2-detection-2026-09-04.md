@@ -3,7 +3,7 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_open_webui_image_url_file_id_ocr_exfil_t1005](../../resources/examples/collection/observed_open_webui_image_url_file_id_ocr_exfil_t1005.yml) | `ebfea9e7-5c66-43b5-911e-60ad247335b4` | medium | T1005 |
+| [observed_open_webui_image_url_file_id_ocr_exfil_t1213](../../resources/examples/collection/observed_open_webui_image_url_file_id_ocr_exfil_t1213.yml) | `ebfea9e7-5c66-43b5-911e-60ad247335b4` | low | T1213 |
 | [observed_open_webui_tool_source_field_readmission_t1552](../../resources/examples/credential_access/observed_open_webui_tool_source_field_readmission_t1552.yml) | `5ee0593d-4e73-42ea-a462-210f1ccfc18f` | low | T1552 |
 | [observed_open_webui_cache_serve_prefix_traversal_t1005](../../resources/examples/collection/observed_open_webui_cache_serve_prefix_traversal_t1005.yml) | `f690c421-8839-4a1f-a2d2-f38eb543a14d` | medium | T1005 |
 <!-- /NOTE-RULES -->

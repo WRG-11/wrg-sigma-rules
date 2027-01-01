@@ -4,8 +4,8 @@
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
 | [observed_apostrophecms_apos_create_password_injection_t1059_004](../../resources/examples/execution/observed_apostrophecms_apos_create_password_injection_t1059_004.yml) | `409d0718-22bd-4afa-8bdd-4973a449a84d` | medium | T1059.004 |
-| [observed_mcp_kubernetes_log_injection_token_exfil_t1557](../../resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557.yml) | `056f1727-e3a8-4de1-8980-9cc0ca53ed0a` | medium | T1557 |
-| [observed_stable_diffusion_cpp_ckpt_model_load_t1059](../../resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059.yml) | `1c6e8f34-5a92-5d07-b4c8-7e21f9a3d650` | medium | T1059, T1005 |
+| [observed_mcp_kubernetes_log_injection_token_exfil_t1528](../../resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1528.yml) | `056f1727-e3a8-4de1-8980-9cc0ca53ed0a` | medium | T1528 |
+| [observed_stable_diffusion_cpp_ckpt_model_load_t1203](../../resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1203.yml) | `1c6e8f34-5a92-5d07-b4c8-7e21f9a3d650` | low | T1203 |
 | [observed_ragflow_agent_node_name_stored_xss_t1059_007](../../resources/examples/execution/observed_ragflow_agent_node_name_stored_xss_t1059_007.yml) | `1071eb98-4ddb-4d58-973d-73cbd1b4131d` | medium | T1059.007 |
 | [observed_gradio_file_fetch_ssrf_metadata_t1190](../../resources/examples/initial_access/observed_gradio_file_fetch_ssrf_metadata_t1190.yml) | `f80f52ec-4600-40ad-8cb4-d3e2b37d9821` | medium | T1190 |
 <!-- /NOTE-RULES -->

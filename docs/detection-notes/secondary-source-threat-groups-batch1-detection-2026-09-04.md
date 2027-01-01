@@ -3,7 +3,7 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_crpxo_t1204_002](../../resources/examples/execution/observed_crpxo_t1204_002.yml) | `204dd9b9-9e82-5185-b6a3-6ad1deebd834` | high | T1204.002 |
+| [observed_crpxo_t1059_005](../../resources/examples/execution/observed_crpxo_t1059_005.yml) | `204dd9b9-9e82-5185-b6a3-6ad1deebd834` | high | T1059.005, T1059.006 |
 | [template_t1657_financial_theft_extortion_crypto_mixer_payout](../../resources/examples/impact/template_t1657_financial_theft_extortion_crypto_mixer_payout.yml) | `ed72a309-7043-5291-96af-9c4dd5c61345` | low | T1657 |
 | [template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete](../../resources/examples/impact/template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete.yml) | `977c50e2-39a8-5ea9-bc63-693dd6bc7f9d` | medium | T1490 |
 | [template_t1491_defacement_web_root_content_modification](../../resources/examples/impact/template_t1491_defacement_web_root_content_modification.yml) | `7dd6c56e-020e-5cca-9473-fc8572ee2582` | low | T1491 |
@@ -13,7 +13,7 @@ One of these four rules, CRPx0, looks for something a vendor report describes. T
 
 ## What each rule looks for
 
-**1. CRPx0: a script started from the `sys32data` folder (T1204.002, `high`).** Aryaka describes the chain: a ZIP file with an OnlyFans lure holds a shortcut, the shortcut creates `%APPDATA%\sys32data`, saves `loader.vbs` there and runs it with `wscript`. Later Python stages use the same folder. The rule matches `wscript.exe`, `python.exe` or `pythonw.exe` with `\sys32data\` on the command line.
+**1. CRPx0: a script started from the `sys32data` folder (T1059.005 and T1059.006, `high`).** Aryaka describes the chain: a ZIP file with an OnlyFans lure holds a shortcut, the shortcut creates `%APPDATA%\sys32data`, saves `loader.vbs` there and runs it with `wscript`. Later Python stages use the same folder. The rule matches `wscript.exe`, `python.exe` or `pythonw.exe` with `\sys32data\` on the command line.
 
 **2. Connection to a mixer, exchange or wallet site (T1657, `low`).** The rule matches a Windows network connection whose `DestinationHostname` contains one of 14 names, for example `tornado.cash`, `chipmixer.com`, `changenow.io` or `mymonero.com`. Some of these are ordinary exchanges and wallets.
 

@@ -3,9 +3,9 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_vllm_structured_outputs_regex_redos_t1499](../../resources/examples/impact/observed_vllm_structured_outputs_regex_redos_t1499.yml) | `659af0cc-4803-4abe-9878-fb8167de5d74` | high | T1499 |
-| [observed_vllm_assert_security_check_optimized_mode_rce_t1195_002](../../resources/examples/initial_access/observed_vllm_assert_security_check_optimized_mode_rce_t1195_002.yml) | `9d6db84b-e169-47f4-9b90-468e1012a729` | medium | T1195.002 |
-| [observed_vllm_mrope_prompt_embeds_assertion_crash_t1499](../../resources/examples/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml) | `eb420530-eeed-4b45-a302-97b0bbd67a5b` | medium | T1499 |
+| [observed_vllm_structured_outputs_regex_redos_t1499_004](../../resources/examples/impact/observed_vllm_structured_outputs_regex_redos_t1499_004.yml) | `659af0cc-4803-4abe-9878-fb8167de5d74` | high | T1499.004 |
+| [observed_vllm_assert_security_check_optimized_mode_rce_t1203](../../resources/examples/execution/observed_vllm_assert_security_check_optimized_mode_rce_t1203.yml) | `9d6db84b-e169-47f4-9b90-468e1012a729` | low | T1203 |
+| [observed_vllm_mrope_prompt_embeds_assertion_crash_t1499_004](../../resources/examples/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499_004.yml) | `eb420530-eeed-4b45-a302-97b0bbd67a5b` | low | T1499.004 |
 <!-- /NOTE-RULES -->
 
 Five distinct vLLM CVEs, disclosed close together, share one shape worth naming: each is a case where an operator (or a prior fix) reasonably believed a specific protection was in place, and it silently wasn't. Read together because the lesson generalizes past vLLM.

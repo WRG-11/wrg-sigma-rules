@@ -3,7 +3,7 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_autogpt_redis_pickle_cache_poisoning_rce_t1059](../../resources/examples/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059.yml) | `dfa33719-b279-452b-89c1-d3f62c2801b8` | medium | T1059 |
+| [observed_autogpt_redis_pickle_cache_poisoning_rce_t1059_004](../../resources/examples/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059_004.yml) | `dfa33719-b279-452b-89c1-d3f62c2801b8` | medium | T1059.004 |
 <!-- /NOTE-RULES -->
 
 AutoGPT Platform's cache layer trusted its own Redis-stored bytes to be safe to deserialize with `pickle` — a design that turns any way of writing to that Redis key into remote code execution.

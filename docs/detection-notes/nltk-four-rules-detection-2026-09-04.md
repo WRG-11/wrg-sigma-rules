@@ -3,10 +3,10 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_nltk_pathsec_dns_rebind_ssrf_bypass_t1190](../../resources/examples/initial_access/observed_nltk_pathsec_dns_rebind_ssrf_bypass_t1190.yml) | `304e059b-eae4-4c07-be62-fee2ab900758` | medium | T1190 |
+| [observed_nltk_pathsec_dns_rebind_ssrf_bypass_t1190](../../resources/examples/initial_access/observed_nltk_pathsec_dns_rebind_ssrf_bypass_t1190.yml) | `304e059b-eae4-4c07-be62-fee2ab900758` | low | T1190 |
 | [observed_nltk_framenet_corpus_reader_path_traversal_t1005](../../resources/examples/collection/observed_nltk_framenet_corpus_reader_path_traversal_t1005.yml) | `e1eb6c7b-3ded-4482-ab82-328bebfd9d85` | medium | T1005 |
 | [observed_nltk_nkjp_corpus_reader_path_traversal_t1005](../../resources/examples/collection/observed_nltk_nkjp_corpus_reader_path_traversal_t1005.yml) | `5a8a9213-bce6-4feb-931b-54881140cf17` | medium | T1005 |
-| [observed_nltk_reviews_corpus_reader_redos_t1499](../../resources/examples/impact/observed_nltk_reviews_corpus_reader_redos_t1499.yml) | `89d03f76-ed74-4aa6-9731-f69bbd1aa685` | medium | T1499 |
+| [observed_nltk_reviews_corpus_reader_redos_t1499_004](../../resources/examples/impact/observed_nltk_reviews_corpus_reader_redos_t1499_004.yml) | `89d03f76-ed74-4aa6-9731-f69bbd1aa685` | medium | T1499.004 |
 <!-- /NOTE-RULES -->
 
 NLTK ships a documented security mechanism, `nltk.pathsec`, specifically so downstream applications can safely load corpora and data from less-trusted sources. Four CVEs disclosed together show the same failure repeated three different ways: the mechanism is real, it is documented, and specific code paths simply don't go through it.

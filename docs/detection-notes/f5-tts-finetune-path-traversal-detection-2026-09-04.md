@@ -3,7 +3,7 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_f5_tts_finetune_project_name_traversal_t1005](../../resources/examples/collection/observed_f5_tts_finetune_project_name_traversal_t1005.yml) | `cde84e76-a05f-4492-a06b-acbdd1fe3fd9` | medium | T1005 |
+| [observed_f5_tts_finetune_project_name_traversal_t1190](../../resources/examples/initial_access/observed_f5_tts_finetune_project_name_traversal_t1190.yml) | `cde84e76-a05f-4492-a06b-acbdd1fe3fd9` | medium | T1190 |
 <!-- /NOTE-RULES -->
 
 F5-TTS's finetune Gradio handlers passed a caller-supplied `project_name` straight into a path join with no containment check — a well-known Python footgun that let an unauthenticated caller write attacker-controlled directories anywhere the server process could reach.

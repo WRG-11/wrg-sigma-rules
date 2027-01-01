@@ -3,11 +3,11 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_tanstack_pwn_request_actions_cache_poisoning_t1195_002](../../resources/examples/initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_002.yml) | `b280d272-0d65-5b46-9a40-66a3382e006e` | low | T1195.002, T1552 |
+| [observed_tanstack_pwn_request_actions_cache_poisoning_t1195_001](../../resources/examples/initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_001.yml) | `b280d272-0d65-5b46-9a40-66a3382e006e` | low | T1195.001, T1677 |
 | [observed_ollama_windows_update_rce_startup_t1547_001](../../resources/examples/persistence/observed_ollama_windows_update_rce_startup_t1547_001.yml) | `cd663e01-802b-4922-a82f-b68655e21939` | high | T1547.001 |
-| [observed_storm_2949_azure_mgmt_plane_credential_harvest_t1552](../../resources/examples/credential_access/observed_storm_2949_azure_mgmt_plane_credential_harvest_t1552.yml) | `f6d00e7b-213f-51c7-b88d-40f044191e09` | medium | T1552, T1078.004 |
+| [observed_storm_2949_azure_mgmt_plane_credential_harvest_t1552](../../resources/examples/credential_access/observed_storm_2949_azure_mgmt_plane_credential_harvest_t1552.yml) | `f6d00e7b-213f-51c7-b88d-40f044191e09` | low | T1552, T1078.004 |
 | [observed_github_copilot_fetchpage_file_uri_exfil_t1005](../../resources/examples/collection/observed_github_copilot_fetchpage_file_uri_exfil_t1005.yml) | `6a740ee0-39d8-4364-9e41-c5599f297310` | medium | T1005 |
-| [observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572](../../resources/examples/command_and_control/observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572.yml) | `472b795a-cb43-57ef-b4c4-7cdb93d8b90b` | medium | T1572, T1190, T1036.005 |
+| [observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572](../../resources/examples/command_and_control/observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572.yml) | `472b795a-cb43-57ef-b4c4-7cdb93d8b90b` | medium | T1572, T1036.005 |
 <!-- /NOTE-RULES -->
 
 This note covers five unrelated disclosures. They are a vendor's own official postmortem, two chained CERT-coordinated CVEs, a named Microsoft threat-intelligence campaign, a cross-verified tool-scope bypass, and an RMM auth bypass. The last one is actively exploited and listed in CISA KEV. Each stands alone; they share no theme.
@@ -39,7 +39,7 @@ This note covers five unrelated disclosures. They are a vendor's own official po
 
 - #1 (github/audit logsource): a `workflows.created_workflow_run` event whose `event` is `pull_request_target`. The audit log does not record whether the pull request came from a fork (revised 2026-12-22).
 - #2 (file_event logsource): a new `.exe` file created inside a user's Startup folder (`...\Microsoft\Windows\Start Menu\Programs\Startup\`), attributed to a process image containing `ollama`.
-- #3 (azure activitylogs logsource): any single occurrence of the three named ARM operations (publish-profile retrieval, SQL firewall-rule write, storage-account key listing). The level is `medium`, because each is a real admin action on its own. The rule does not count: several operations by one caller in a short time is the pattern to look for by hand.
+- #3 (azure activitylogs logsource): any single occurrence of the three named ARM operations (publish-profile retrieval, SQL firewall-rule write, storage-account key listing). The level is `low`, because each is a real admin action on its own and the event does not show who was behind the account. The rule does not count: several operations by one caller in a short time is the pattern to look for by hand.
 - #4 (file_access logsource): a process named `Code.exe` reading a sensitive out-of-workspace path (`/etc/passwd`, `/etc/shadow`, `.ssh/id_`, `.aws/credentials`). File telemetry records the resolved path, so the `file://` scheme itself is not visible to the rule.
 - #5 (process_creation logsource): an image named `svchost.exe` running from a `\Documents\` path, or a `cloudflared` command line that sets up a service or is started by `services.exe`. Either one is enough.
 

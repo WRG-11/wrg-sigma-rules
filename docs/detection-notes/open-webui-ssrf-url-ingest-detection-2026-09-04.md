@@ -3,7 +3,7 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_open_webui_playwright_internal_connection_t1190](../../resources/examples/initial_access/observed_open_webui_playwright_internal_connection_t1190.yml) | `9d4f2c71-3b86-4e0a-8f5d-6a1b7c9e2d48` | medium | T1190 |
+| [observed_open_webui_playwright_internal_connection_t1190](../../resources/examples/initial_access/observed_open_webui_playwright_internal_connection_t1190.yml) | `9d4f2c71-3b86-4e0a-8f5d-6a1b7c9e2d48` | low | T1190 |
 | [observed_open_webui_nat64_ipv6_transition_ssrf_t1190](../../resources/examples/initial_access/observed_open_webui_nat64_ipv6_transition_ssrf_t1190.yml) | `1b7edf98-641b-4186-8d3d-10469ec86f74` | medium | T1190 |
 <!-- /NOTE-RULES -->
 

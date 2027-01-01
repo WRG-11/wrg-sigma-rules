@@ -3,12 +3,12 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059](../../resources/examples/execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059.yml) | `3d66875f-f9bc-4bc5-883a-f11d6966aad7` | medium | T1059 |
-| [observed_sglang_dumper_subsystem_sandbox_escape_t1059](../../resources/examples/execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059.yml) | `2d4f713e-d42b-45e5-b8aa-d0bed95303aa` | medium | T1059 |
-| [observed_sglang_weights_from_disk_pickle_rce_t1059](../../resources/examples/execution/observed_sglang_weights_from_disk_pickle_rce_t1059.yml) | `7b099f43-2ff1-4400-9d53-238db84358a1` | medium | T1059 |
+| [observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059_006](../../resources/examples/execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059_006.yml) | `3d66875f-f9bc-4bc5-883a-f11d6966aad7` | low | T1059.006 |
+| [observed_sglang_dumper_subsystem_sandbox_escape_t1059_006](../../resources/examples/execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059_006.yml) | `2d4f713e-d42b-45e5-b8aa-d0bed95303aa` | low | T1059.006 |
+| [observed_sglang_weights_from_disk_pickle_rce_t1059_006](../../resources/examples/execution/observed_sglang_weights_from_disk_pickle_rce_t1059_006.yml) | `7b099f43-2ff1-4400-9d53-238db84358a1` | low | T1059.006 |
 | [observed_sglang_expert_backup_zeromq_pull_rce_t1190](../../resources/examples/initial_access/observed_sglang_expert_backup_zeromq_pull_rce_t1190.yml) | `a907a710-ce67-41e7-82f7-529ccf4a66d8` | low | T1190 |
-| [observed_sglang_server_info_credential_leak_t1552](../../resources/examples/credential_access/observed_sglang_server_info_credential_leak_t1552.yml) | `493339cf-96e6-4648-80e9-dfc0fbaf1ea5` | medium | T1552 |
-| [observed_sglang_nccl_weight_broadcast_exfil_t1041](../../resources/examples/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041.yml) | `3fc3f65d-89ff-4f6f-bce8-b299c716d3a7` | medium | T1041 |
+| [observed_sglang_server_info_credential_leak_t1552](../../resources/examples/credential_access/observed_sglang_server_info_credential_leak_t1552.yml) | `493339cf-96e6-4648-80e9-dfc0fbaf1ea5` | low | T1552 |
+| [observed_sglang_nccl_weight_broadcast_exfil_t1048](../../resources/examples/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1048.yml) | `3fc3f65d-89ff-4f6f-bce8-b299c716d3a7` | low | T1048 |
 <!-- /NOTE-RULES -->
 
 SGLang, a high-performance LLM/VLM serving engine, shipped six distinct vulnerabilities disclosed in the same coordinated research window. Four are unauthenticated RCE paths sharing one root cause class: trusting Python's `pickle` module — or a denylist meant to restrict it — on network-reachable input, instead of avoiding `pickle` for that input entirely. The other two are credential-leak and exfiltration bugs from the SAME series, sharing the corpus's own cluster tag with the first four. This note covers all six together because the corpus rules themselves are written as siblings.

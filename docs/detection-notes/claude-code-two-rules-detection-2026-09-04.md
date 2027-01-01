@@ -3,8 +3,8 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_claude_code_action_mcp_json_pr_rce_t1195_002](../../resources/examples/initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_002.yml) | `0d248950-6a2f-4991-9e36-c0209dd23ae2` | medium | T1195.002 |
-| [observed_claude_code_copy_tmp_symlink_t1552](../../resources/examples/credential_access/observed_claude_code_copy_tmp_symlink_t1552.yml) | `2b70ee69-fdaf-439d-8c68-5996a364bd71` | medium | T1552 |
+| [observed_claude_code_action_mcp_json_pr_rce_t1195_001](../../resources/examples/initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_001.yml) | `0d248950-6a2f-4991-9e36-c0209dd23ae2` | low | T1195.001 |
+| [observed_claude_code_copy_tmp_symlink_t1068](../../resources/examples/privilege_escalation/observed_claude_code_copy_tmp_symlink_t1068.yml) | `2b70ee69-fdaf-439d-8c68-5996a364bd71` | medium | T1068 |
 <!-- /NOTE-RULES -->
 
 Two more vendor-disclosed vulnerabilities in Anthropic's own tooling (alongside this corpus's earlier worktree-confusion note) — different products, different bugs, same discipline applied: this corpus tracks vulnerabilities in the tools its own maintainers use, not only in third-party AI infrastructure.

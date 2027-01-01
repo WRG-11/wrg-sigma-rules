@@ -91,6 +91,7 @@ description: |
   GHSA and NVD, citing the exact function names, the two independent
   resolution code paths, and a runnable proof of concept with a
   loopback-only secret marker), fixed in NLTK 3.10.0 (PR #3582, verified via live GitHub changelog lookup, 2026-09-04 -- the rule's original authoring predates the vendor's patch release; this note corrects a stale claim, not the detection logic itself).
+  A Python process that loads NLTK data and then reaches an internal service matches too; the rule does not show a changed DNS answer.
 references:
 - https://github.com/nltk/nltk/security/advisories/GHSA-qvv7-cg9c-w4x3
 - https://attack.mitre.org/techniques/T1190/
@@ -119,7 +120,7 @@ falsepositives:
 - Review for environment-specific tuning before
   deployment; a script that downloads a corpus and also talks to a local
   service within the window matches this rule
-level: medium
+level: low
 tags:
 - attack.t1190
 - wrg.observed.cve.cve_2026_12075

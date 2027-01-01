@@ -3,9 +3,9 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_open_webui_automation_recurrence_dos_t1499](../../resources/examples/impact/observed_open_webui_automation_recurrence_dos_t1499.yml) | `d9396552-574d-426e-958d-776827964339` | medium | T1499 |
-| [observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499](../../resources/examples/impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499.yml) | `9c4d3e2f-7a1b-4c8e-9d6f-2b3a4c5d6e71` | medium | T1499 |
-| [observed_open_webui_skill_mention_regex_redos_t1499](../../resources/examples/impact/observed_open_webui_skill_mention_regex_redos_t1499.yml) | `2325e4c5-2663-4031-9945-59325016ad80` | medium | T1499 |
+| [observed_open_webui_automation_recurrence_dos_t1499_004](../../resources/examples/impact/observed_open_webui_automation_recurrence_dos_t1499_004.yml) | `d9396552-574d-426e-958d-776827964339` | low | T1499.004 |
+| [observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499_004](../../resources/examples/impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499_004.yml) | `9c4d3e2f-7a1b-4c8e-9d6f-2b3a4c5d6e71` | medium | T1499.004 |
+| [observed_open_webui_skill_mention_regex_redos_t1499_004](../../resources/examples/impact/observed_open_webui_skill_mention_regex_redos_t1499_004.yml) | `2325e4c5-2663-4031-9945-59325016ad80` | medium | T1499.004 |
 <!-- /NOTE-RULES -->
 
 Three Open WebUI vulnerabilities, all CVSS 6.5, share the same blast-radius property that makes them worth grouping regardless of their individually-moderate severity: none of them is a per-request DoS. Because Open WebUI's Python backend runs on a shared `asyncio` event loop, one crafted request from ANY authenticated user blocks the server for EVERY other user, not just the requester.

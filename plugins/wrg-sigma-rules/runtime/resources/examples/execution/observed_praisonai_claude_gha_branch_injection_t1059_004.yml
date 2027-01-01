@@ -87,9 +87,9 @@ description: |
   write`, and `id-token: write`.
 
   Same root shape as this corpus's existing GitHub Actions PR-content rules
-  (`observed_megalodon_github_actions_base64_payload_t1195_002`,
-  `observed_tanstack_pwn_request_actions_cache_poisoning_t1195_002`,
-  `observed_claude_code_action_mcp_json_pr_rce_t1195_002`) -- attacker PR
+  (`observed_megalodon_github_actions_base64_payload_t1195_001`,
+  `observed_tanstack_pwn_request_actions_cache_poisoning_t1195_001`,
+  `observed_claude_code_action_mcp_json_pr_rce_t1195_001`) -- attacker PR
   content reaching a privileged CI execution context -- but the specific
   injection vector here is the branch NAME itself rather than a file the PR
   ships, which is why it is filed under `execution` (T1059.004, command

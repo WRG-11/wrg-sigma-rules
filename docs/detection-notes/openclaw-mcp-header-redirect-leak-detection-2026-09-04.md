@@ -3,7 +3,7 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_openclaw_mcp_header_redirect_leak_t1567](../../resources/examples/exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml) | `953ea9e0-18a7-4858-b21f-a4112d0bddb0` | medium | T1567 |
+| [observed_openclaw_mcp_header_redirect_leak_t1528](../../resources/examples/credential_access/observed_openclaw_mcp_header_redirect_leak_t1528.yml) | `953ea9e0-18a7-4858-b21f-a4112d0bddb0` | medium | T1528 |
 <!-- /NOTE-RULES -->
 
 An OpenClaw MCP server configured with operator-set custom headers — the kind used to carry an API key or tenant-routing credential to a legitimate server — had those headers forwarded automatically across a redirect to a completely different origin.

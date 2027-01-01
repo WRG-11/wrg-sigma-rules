@@ -3,7 +3,7 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_gpt_sovits_webui_shell_injection_t1059](../../resources/examples/execution/observed_gpt_sovits_webui_shell_injection_t1059.yml) | `53c82bfe-38aa-4f89-9232-1188d89f4b69` | medium | T1059 |
+| [observed_gpt_sovits_webui_shell_injection_t1059_004](../../resources/examples/execution/observed_gpt_sovits_webui_shell_injection_t1059_004.yml) | `53c82bfe-38aa-4f89-9232-1188d89f4b69` | medium | T1059.004 |
 <!-- /NOTE-RULES -->
 
 GPT-SoVITS's training/preprocessing WebUI runs by default on `0.0.0.0` with no authentication, and four of its handlers build shell commands by string-interpolating path values a visitor types into a Gradio textbox.
@@ -16,7 +16,7 @@ Because the WebUI binds to every interface by default and requires no login, thi
 
 ## The detection signal
 
-The corpus rule (`execution/observed_gpt_sovits_webui_shell_injection_t1059.yml`) looks for a process spawned as a child of `webui.py` whose command line has a quoted argument immediately followed by a semicolon and more content, or a command substitution (`$(` or a backtick) inside a quoted argument. `clean_path()`'s incomplete filtering allows both. The process-lineage condition (parent is the webui process) is what keeps this from matching ordinary shell usage elsewhere on the host.
+The corpus rule (`execution/observed_gpt_sovits_webui_shell_injection_t1059_004.yml`) looks for a process spawned as a child of `webui.py` whose command line has a quoted argument immediately followed by a semicolon and more content, or a command substitution (`$(` or a backtick) inside a quoted argument. `clean_path()`'s incomplete filtering allows both. The process-lineage condition (parent is the webui process) is what keeps this from matching ordinary shell usage elsewhere on the host.
 
 ## Known limitation
 

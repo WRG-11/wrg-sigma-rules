@@ -3,14 +3,14 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548](../../resources/examples/privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548.yml) | `2a3b4c5d-6e7f-4890-9a1b-2c3d4e5f6071` | high | T1548 |
-| [observed_open_webui_url_idx_backend_bypass_t1548](../../resources/examples/privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1548.yml) | `726b87d3-4dd0-4f34-82df-5c17c05d32e1` | medium | T1548 |
-| [observed_open_webui_arena_task_endpoint_submodel_bypass_t1548](../../resources/examples/privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1548.yml) | `73793635-0700-495d-a11d-71ee39bb71de` | low | T1548 |
-| [observed_open_webui_chat_features_image_gen_permission_bypass_t1548](../../resources/examples/privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1548.yml) | `8b6e7f4a-1c2d-4e5a-9f3b-6a7c8d9e0f11` | low | T1548 |
-| [observed_open_webui_image_edit_permission_check_missing_t1548](../../resources/examples/privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1548.yml) | `0d9f8d5f-9303-4056-9bc9-0c7bda81fc3b` | low | T1548 |
+| [observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1068](../../resources/examples/privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1068.yml) | `2a3b4c5d-6e7f-4890-9a1b-2c3d4e5f6071` | high | T1068 |
+| [observed_open_webui_url_idx_backend_bypass_t1068](../../resources/examples/privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1068.yml) | `726b87d3-4dd0-4f34-82df-5c17c05d32e1` | low | T1068 |
+| [observed_open_webui_arena_task_endpoint_submodel_bypass_t1068](../../resources/examples/privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1068.yml) | `73793635-0700-495d-a11d-71ee39bb71de` | low | T1068 |
+| [observed_open_webui_chat_features_image_gen_permission_bypass_t1068](../../resources/examples/privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1068.yml) | `8b6e7f4a-1c2d-4e5a-9f3b-6a7c8d9e0f11` | low | T1068 |
+| [observed_open_webui_image_edit_permission_check_missing_t1068](../../resources/examples/privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1068.yml) | `0d9f8d5f-9303-4056-9bc9-0c7bda81fc3b` | low | T1068 |
 <!-- /NOTE-RULES -->
 
-Six Open WebUI vulnerabilities, all filed under T1548, share one shape: in every case, a properly-access-controlled feature has a SIBLING code path — a WebSocket variant, a task endpoint, an index parameter, a legacy mode — that reaches the identical privileged outcome without the same check.
+Six Open WebUI vulnerabilities, all filed under T1068, share one shape: in every case, a properly-access-controlled feature has a SIBLING code path — a WebSocket variant, a task endpoint, an index parameter, a legacy mode — that reaches the identical privileged outcome without the same check.
 
 ## What each flaw actually does
 

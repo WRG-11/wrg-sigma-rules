@@ -5,8 +5,8 @@
 |---|---|---|---|
 | [observed_open_webui_milvus_collection_name_injection_t1190](../../resources/examples/initial_access/observed_open_webui_milvus_collection_name_injection_t1190.yml) | `fc142bf8-d437-424b-8ca6-bdea71f52959` | medium | T1190 |
 | [observed_open_webui_signin_timing_account_enumeration_t1087](../../resources/examples/discovery/observed_open_webui_signin_timing_account_enumeration_t1087.yml) | `39cb81ff-e77b-461e-a182-7b09f4bb18f0` | low | T1087 |
-| [observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1027](../../resources/examples/stealth/observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1027.yml) | `1f2e3d4c-5b6a-4978-8c9d-0a1b2c3d4e51` | high | T1027 |
-| [observed_open_webui_realtime_revoked_jwt_accepted_t1550](../../resources/examples/lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550.yml) | `4c5d6e7f-8091-4a23-bc3d-4e5f60718293` | medium | T1550 |
+| [observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1190](../../resources/examples/initial_access/observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1190.yml) | `1f2e3d4c-5b6a-4978-8c9d-0a1b2c3d4e51` | high | T1190 |
+| [observed_open_webui_realtime_revoked_jwt_accepted_t1550_001](../../resources/examples/lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550_001.yml) | `4c5d6e7f-8091-4a23-bc3d-4e5f60718293` | low | T1550.001 |
 <!-- /NOTE-RULES -->
 
 Four Open WebUI vulnerabilities without one shared mechanism. Three of the four have the same shape: a PRIOR fix or a DIFFERENT surface got a control right, and this bug is where that control didn't reach.

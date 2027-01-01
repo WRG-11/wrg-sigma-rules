@@ -3,8 +3,8 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_socks5_null_byte_egress_t1041](../../resources/examples/exfiltration/observed_socks5_null_byte_egress_t1041.yml) | `a43d0a4a-1df5-4508-a6b8-cd41f54de685` | high | T1041, T1071 |
-| [observed_socks5_null_byte_egress_t1041_extension](../../resources/examples/exfiltration/observed_socks5_null_byte_egress_t1041_extension.yml) | `dbd90156-c30e-4f78-bab1-dda3aa403ead` | high | T1041, T1071 |
+| [observed_socks5_null_byte_egress_t1048](../../resources/examples/exfiltration/observed_socks5_null_byte_egress_t1048.yml) | `a43d0a4a-1df5-4508-a6b8-cd41f54de685` | high | T1048 |
+| [observed_socks5_null_byte_egress_t1048_extension](../../resources/examples/exfiltration/observed_socks5_null_byte_egress_t1048_extension.yml) | `dbd90156-c30e-4f78-bab1-dda3aa403ead` | high | T1048 |
 <!-- /NOTE-RULES -->
 
 Two sibling rules cover one disclosed vulnerability in two log-serialization forms. The flaw is a network sandbox bypass in Claude Code itself (from v2.0.24). Anthropic says the fix shipped in v2.1.88; the researcher says v2.1.90. There was no CVE, no GitHub Security Advisory, and no release-note mention.

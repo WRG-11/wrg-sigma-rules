@@ -3,8 +3,8 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_vllm_audio_decompression_bomb_t1499](../../resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499.yml) | `f4286f0f-0639-4c83-bd16-62e4a7006c21` | low | T1499 |
-| [observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499](../../resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml) | `b0de60f7-5dec-495b-913c-1675234a258d` | medium | T1499 |
+| [observed_vllm_audio_decompression_bomb_t1499_004](../../resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499_004.yml) | `f4286f0f-0639-4c83-bd16-62e4a7006c21` | low | T1499.004 |
+| [observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499_004](../../resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499_004.yml) | `b0de60f7-5dec-495b-913c-1675234a258d` | low | T1499.004 |
 <!-- /NOTE-RULES -->
 
 Two vLLM DoS vulnerabilities on the same audio-transcription routes, both reaching memory exhaustion but through mechanistically distinct paths — worth reading together because the two failure shapes are opposite ends of "the size check didn't work."

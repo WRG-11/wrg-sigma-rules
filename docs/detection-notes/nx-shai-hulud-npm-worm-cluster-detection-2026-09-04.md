@@ -3,13 +3,14 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_mini_shai_hulud_npm_supply_chain_c2_t1071](../../resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml) | `6d9183d6-562c-5445-987a-1df5f450f9af` | high | T1071, T1195.002, T1041 |
-| [observed_nx_console_t1195_002](../../resources/examples/initial_access/observed_nx_console_t1195_002.yml) | `e8b66877-6d6f-4fee-92a6-96248e91e242` | medium | T1195.002 |
-| [observed_clawhavoc_claude_skills_t1195_002](../../resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_002.yml) | `b0e7961a-f220-41ad-9d65-dab19c15239c` | medium | T1195.002, T1204.002 |
-| [observed_megalodon_github_actions_base64_payload_t1195_002](../../resources/examples/initial_access/observed_megalodon_github_actions_base64_payload_t1195_002.yml) | `4133ef67-73f3-4b48-94db-b5489422b0cc` | medium | T1195.002 |
-| [observed_shai_hulud_npm_worm_t1059](../../resources/examples/execution/observed_shai_hulud_npm_worm_t1059.yml) | `2163f040-cbb7-5941-bbde-f01c58800b2c` | high | T1059 |
+| [observed_mini_shai_hulud_npm_supply_chain_c2_t1071_001](../../resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071_001.yml) | `6d9183d6-562c-5445-987a-1df5f450f9af` | high | T1071.001 |
+| [observed_nx_console_t1195_001](../../resources/examples/initial_access/observed_nx_console_t1195_001.yml) | `e8b66877-6d6f-4fee-92a6-96248e91e242` | medium | T1195.001 |
+| [observed_clawhavoc_claude_skills_t1195_001](../../resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_001.yml) | `b0e7961a-f220-41ad-9d65-dab19c15239c` | medium | T1195.001, T1059.004 |
+| [observed_megalodon_github_actions_base64_payload_t1195_001](../../resources/examples/initial_access/observed_megalodon_github_actions_base64_payload_t1195_001.yml) | `4133ef67-73f3-4b48-94db-b5489422b0cc` | medium | T1195.001 |
+| [observed_shai_hulud_npm_worm_t1059_003](../../resources/examples/execution/observed_shai_hulud_npm_worm_t1059_003.yml) | `2163f040-cbb7-5941-bbde-f01c58800b2c` | high | T1059.003, T1485 |
 | [template_t1204_002_unsigned_executable_from_download_folder](../../resources/examples/execution/template_t1204_002_unsigned_executable_from_download_folder.yml) | `002bd902-f6ee-54dc-9693-235badec6aaf` | low | T1204.002 |
-| [observed_mini_shai_hulud_c2_address_t1071](../../resources/examples/command_and_control/observed_mini_shai_hulud_c2_address_t1071.yml) | `a46284f5-7e84-5400-9a1b-d4b920c3ce40` | medium | T1071, T1195.002 |
+| [observed_mini_shai_hulud_c2_address_t1071_001](../../resources/examples/command_and_control/observed_mini_shai_hulud_c2_address_t1071_001.yml) | `a46284f5-7e84-5400-9a1b-d4b920c3ce40` | medium | T1071.001 |
+| [template_t1059_command_and_scripting_interpreter_generic_shell_spawn](../../resources/examples/execution/template_t1059_command_and_scripting_interpreter_generic_shell_spawn.yml) | `f838962e-3d75-5544-a99a-5b84ac31d935` | medium | T1059 |
 <!-- /NOTE-RULES -->
 
 > **Corrected on 2027-01-01** after a comparison with the cited pages. This note used to present the first four attacks,
@@ -45,7 +46,7 @@ renamed copy is not detected; search repository content for it.
 ### What the rules look for
 
 - Mini Shai-Hulud: a DNS query for `m-kosche.com` or a name under it. The address is in the separate rule
-  `observed_mini_shai_hulud_c2_address_t1071.yml`.
+  `observed_mini_shai_hulud_c2_address_t1071_001.yml`.
 - nx-console: a command line with the malicious version, the commit `558b09d7`, or the backdoor file.
 - ClawHavoc: a ClawHub install, then within five minutes on the same Mac a command with `91.92.242.30` or a `curl`
   download piped to a shell.
@@ -60,12 +61,12 @@ renamed copy is not detected; search repository content for it.
 
 ## Part B: one narrow Shai-Hulud rule and one generic shared rule
 
-`observed_shai_hulud_npm_worm_t1059.yml` was a generic PowerShell download rule until
+`observed_shai_hulud_npm_worm_t1059_003.yml` was a generic PowerShell download rule until
 2026-12-26. The four technical reports it cited do not mention PowerShell or the strings it
 looked for, so a hit pointed readers to the wrong place. It now matches one command that
 Datadog published from the code of Shai-Hulud 2.0: on Windows the worm passes `cmd.exe` a line
 that deletes everything under the user profile and then runs `cipher /W:%USERPROFILE%`. The
-generic logic is still in the T1059 template.
+generic logic is in `template_t1059_command_and_scripting_interpreter_generic_shell_spawn`.
 
 The T1204.002 rule, `template_t1204_002_unsigned_executable_from_download_folder.yml`, is
 generic and `low`. It matches an unsigned `.exe` or `.dll` that is loaded from a Temp,
@@ -73,7 +74,7 @@ Downloads or Installers folder, and needs Sysmon event 7. A hit says nothing abo
 
 ### Known limitations (Part B)
 
-- The T1059 rule sees the last, destructive step only. It says nothing about the install
+- The wipe rule (T1059.003, T1485) sees the last, destructive step only. It says nothing about the install
   script, the stolen secrets or the published packages. By the time it fires, files are gone.
 - It covers Windows. On Linux and macOS the worm uses `find` and `shred`.
 - It expects `%USERPROFILE%` unexpanded, as in the published code. It has not been tried on a
@@ -89,7 +90,7 @@ Downloads or Installers folder, and needs Sysmon event 7. A hit says nothing abo
    replace every secret the machine could read.
 3. ClawHavoc: list the OpenClaw skills in use and who published them. No hit does not mean clean.
 4. Megalodon: a hit means that a workflow with a campaign name ran. Read the workflow file to confirm.
-5. Part B: treat a hit on the T1059 rule as an active wipe and isolate the machine. Treat a hit on the T1204.002 rule as
+5. Part B: treat a hit on the wipe rule as an active wipe and isolate the machine. Treat a hit on the T1204.002 rule as
    "an unsigned program ran from a download folder", not as Shai-Hulud.
 
 ---

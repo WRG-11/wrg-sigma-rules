@@ -121,6 +121,7 @@ Every rule:
       removed, delete its id there
 - [ ] `python scripts/detection_note_rules.py` run so the notes in `docs/detection-notes/` show the
       current name, level and techniques of the rule
+- [ ] `python scripts/upgrade_page.py` run so `docs/upgrade-from-2.1.0.md` lists the change
 - [ ] `python scripts/sync_codex_runtime.py` run so the Codex package and `rules/`
       carry the same corpus (CI fails when they differ)
 - [ ] `python -m pytest -q` green

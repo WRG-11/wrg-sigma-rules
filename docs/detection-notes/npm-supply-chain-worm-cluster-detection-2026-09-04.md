@@ -3,10 +3,10 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_keyv_cacheable_npm_worm_eth_c2_t1195_002](../../resources/examples/command_and_control/observed_keyv_cacheable_npm_worm_eth_c2_t1195_002.yml) | `64f7123f-193b-552e-8f42-f8738634b717` | high | T1195.002, T1071.001 |
-| [observed_unc1069_axios_waveshaper_t1195_002](../../resources/examples/command_and_control/observed_unc1069_axios_waveshaper_t1195_002.yml) | `1f6988d3-331b-5d42-a024-38291b29847b` | high | T1195.002, T1071.001, T1027 |
-| [observed_s1ngularity_nx_npm_token_exfil_t1195_002](../../resources/examples/initial_access/observed_s1ngularity_nx_npm_token_exfil_t1195_002.yml) | `b3a30935-4a3c-4844-ba8e-a39b1d750b9b` | medium | T1195.002, T1552.001 |
-| [observed_unc1069_axios_waveshaper_c2_address_t1071](../../resources/examples/command_and_control/observed_unc1069_axios_waveshaper_c2_address_t1071.yml) | `53558edb-bdaf-5a76-8684-ef899a234f15` | medium | T1071.001, T1195.002 |
+| [observed_keyv_cacheable_npm_worm_eth_c2_t1071_001](../../resources/examples/command_and_control/observed_keyv_cacheable_npm_worm_eth_c2_t1071_001.yml) | `64f7123f-193b-552e-8f42-f8738634b717` | high | T1071.001 |
+| [observed_unc1069_axios_waveshaper_t1071_001](../../resources/examples/command_and_control/observed_unc1069_axios_waveshaper_t1071_001.yml) | `1f6988d3-331b-5d42-a024-38291b29847b` | high | T1071.001 |
+| [observed_s1ngularity_nx_npm_token_exfil_t1195_001](../../resources/examples/initial_access/observed_s1ngularity_nx_npm_token_exfil_t1195_001.yml) | `b3a30935-4a3c-4844-ba8e-a39b1d750b9b` | medium | T1195.001, T1552.001 |
+| [observed_unc1069_axios_waveshaper_c2_address_t1071_001](../../resources/examples/command_and_control/observed_unc1069_axios_waveshaper_c2_address_t1071_001.yml) | `53558edb-bdaf-5a76-8684-ef899a234f15` | medium | T1071.001 |
 <!-- /NOTE-RULES -->
 
 > **Corrected on 2027-01-01** after a comparison with the cited pages. Neither page on axios describes two weeks of
@@ -31,7 +31,7 @@ In all three an install hook runs code before anyone looks at the package. A val
 ## The detection signals
 
 - #1 (dns_query logsource): a DNS query for `npm-cache.com`, `pypi-get.com`, `js-mirror.com` or `awqhnjewqjkl.icu`.
-- #2 (dns_query logsource, plus a network_connection rule): a DNS query for `sfrclak.com`; the connection to `142.11.206.73:8000` is the separate rule `observed_unc1069_axios_waveshaper_c2_address_t1071.yml`.
+- #2 (dns_query logsource, plus a network_connection rule): a DNS query for `sfrclak.com`; the connection to `142.11.206.73:8000` is the separate rule `observed_unc1069_axios_waveshaper_c2_address_t1071_001.yml`.
 - #3 (process_creation logsource): an npm, yarn, pnpm or bun command that installs Nx, followed within five minutes by an AI agent with one of the three switches, or by a command that names `s1ngularity-repository`.
 
 ## Known limitations (per rule)

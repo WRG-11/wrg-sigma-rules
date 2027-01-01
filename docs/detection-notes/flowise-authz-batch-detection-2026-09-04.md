@@ -3,14 +3,14 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_flowise_upsert_history_server_wide_disclosure_t1005](../../resources/examples/collection/observed_flowise_upsert_history_server_wide_disclosure_t1005.yml) | `5543b378-7692-4cb0-a12d-31035d38db55` | low | T1005 |
-| [observed_flowise_oauth2_credential_workspace_scoping_missing_t1552](../../resources/examples/credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1552.yml) | `ac15e91b-b8f2-43f9-9355-ec2ea61037d5` | low | T1552 |
+| [observed_flowise_upsert_history_server_wide_disclosure_t1213](../../resources/examples/collection/observed_flowise_upsert_history_server_wide_disclosure_t1213.yml) | `5543b378-7692-4cb0-a12d-31035d38db55` | low | T1213 |
+| [observed_flowise_oauth2_credential_workspace_scoping_missing_t1528](../../resources/examples/credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1528.yml) | `ac15e91b-b8f2-43f9-9355-ec2ea61037d5` | low | T1528 |
 | [observed_flowise_oauth2_refresh_whitelisted_token_leak_t1528](../../resources/examples/credential_access/observed_flowise_oauth2_refresh_whitelisted_token_leak_t1528.yml) | `f7ffd0c7-6505-43ca-9cc6-c5e5100400f9` | low | T1528 |
 | [observed_flowise_vars_injection_bypasses_permission_t1552](../../resources/examples/credential_access/observed_flowise_vars_injection_bypasses_permission_t1552.yml) | `6f8e56bf-e3a7-431c-9c46-23edbdc47f8e` | low | T1552 |
 | [observed_flowise_chatflow_delete_resource_type_confusion_t1485](../../resources/examples/impact/observed_flowise_chatflow_delete_resource_type_confusion_t1485.yml) | `d44a6e94-1293-442d-9fdc-9c4ee19a5a8d` | low | T1485 |
 | [observed_flowise_files_endpoint_missing_permission_check_t1485](../../resources/examples/impact/observed_flowise_files_endpoint_missing_permission_check_t1485.yml) | `9aebf1ca-b66c-4646-abf8-a3e2bbb23d11` | low | T1485 |
-| [observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001](../../resources/examples/impact/observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001.yml) | `fa4195ff-8d78-49b8-8523-193007c6bc01` | medium | T1565.001 |
-| [observed_flowise_stripe_subscription_idor_t1548](../../resources/examples/privilege_escalation/observed_flowise_stripe_subscription_idor_t1548.yml) | `0469d862-8142-4da8-b9f1-02a6bdf99e0f` | medium | T1548 |
+| [observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001](../../resources/examples/impact/observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001.yml) | `fa4195ff-8d78-49b8-8523-193007c6bc01` | low | T1565.001 |
+| [observed_flowise_stripe_subscription_idor_t1068](../../resources/examples/privilege_escalation/observed_flowise_stripe_subscription_idor_t1068.yml) | `0469d862-8142-4da8-b9f1-02a6bdf99e0f` | low | T1068 |
 <!-- /NOTE-RULES -->
 
 Eight Flowise vulnerabilities from the same disclosure round, unified by one theme: a workspace, organization, or resource-type boundary that should have scoped an operation didn't, in eight different endpoints.

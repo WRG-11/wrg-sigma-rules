@@ -3,7 +3,7 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_agno_clickhouse_metadata_sqli_t1059](../../resources/examples/execution/observed_agno_clickhouse_metadata_sqli_t1059.yml) | `9295f215-9f6d-47ad-a853-2f00af651f92` | medium | T1059 |
+| [observed_agno_clickhouse_metadata_sqli_t1190](../../resources/examples/initial_access/observed_agno_clickhouse_metadata_sqli_t1190.yml) | `9295f215-9f6d-47ad-a853-2f00af651f92` | medium | T1190 |
 <!-- /NOTE-RULES -->
 
 agno's ClickHouse vector-store backend built a `DELETE` statement's `WHERE` clause with unescaped f-string interpolation of caller-supplied metadata — a textbook SQL injection in an AI-agent framework's data layer.

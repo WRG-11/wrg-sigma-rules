@@ -3,7 +3,7 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_kali365_oauth_device_code_phishing_t1528](../../resources/examples/credential_access/observed_kali365_oauth_device_code_phishing_t1528.yml) | `a7b2c8d4-1e9f-4a3b-bc5e-d6f1a9b3c8e7` | medium | T1528, T1566, T1078 |
+| [observed_kali365_oauth_device_code_phishing_t1528](../../resources/examples/credential_access/observed_kali365_oauth_device_code_phishing_t1528.yml) | `a7b2c8d4-1e9f-4a3b-bc5e-d6f1a9b3c8e7` | low | T1528, T1078.004 |
 | [observed_lapsus_t1621](../../resources/examples/credential_access/observed_lapsus_t1621.yml) | `e7c05a1b-2f94-5d36-8b7a-63d8f1c4a059` | medium | T1621 |
 | [template_t1621_mfa_request_generation_prompt_burst](../../resources/examples/credential_access/template_t1621_mfa_request_generation_prompt_burst.yml) | `a2d94b0e-7c16-5a8b-b2f3-91c4e0d65b28` | medium | T1621 |
 | [template_t1078_004_aws_root_console_login_without_mfa](../../resources/examples/initial_access/template_t1078_004_aws_root_console_login_without_mfa.yml) | `7ea92052-1ca0-4b89-b1e5-3a94b125a748` | high | T1078.004 |

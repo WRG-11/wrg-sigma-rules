@@ -1,0 +1,66 @@
+title: SGLang Weight Transfer - Model Weights Read or Replaced without an API Key
+id: 3fc3f65d-89ff-4f6f-bce8-b299c716d3a7
+status: experimental
+description: |
+  Vendor-disclosed detection for CVE-2026-15978 (GHSA-cpqq-22v3-2wfm,
+  CVSS 7.5 HIGH), affecting SGLang.
+
+  When no API key is configured, SGLang exposes TWO endpoints that,
+  called in sequence by a remote caller, trigger DISTRIBUTED weight
+  broadcasting over NCCL (the GPU-to-GPU collective communication
+  library normally used internally for multi-GPU inference) and then
+  trigger a data transfer -- letting an attacker exfiltrate the entire
+  served model's weights over what is meant to be an internal,
+  trusted-cluster communication channel. This is a distinct failure mode
+  from the pickle-deserialization RCEs in the same disclosure series:
+  no deserialization bug is needed, only the absence of the API-key
+  gate that was meant to protect these two endpoints.
+
+  The SGLang advisory names three more endpoints with the same weakness:
+  `/init_weights_update_group`, `/update_weights_from_distributed` and
+  `/get_weights_by_name`. They read weights or replace them, so a caller can
+  also change what the model answers.
+
+  Detection logic flags every request to any of the five. It does not check
+  who the caller is or whether an API key is configured. A request from an
+  address outside the cluster is the one to look at first.
+
+  The three endpoints came with 0.4.0 and the two that broadcast with 0.5.3.
+  Version 1.0.0 refuses all five without the admin key. The SGLang advisory
+  and a write-up by one of the reporters describe the flaw.
+  A training setup that syncs weights sends the same requests; the rule does not show who receives the weights.
+references:
+- https://github.com/sgl-project/sglang/security/advisories/GHSA-cpqq-22v3-2wfm
+- https://thoughts.apoorvdayal.com/posts/sglang-disclosures/
+- https://attack.mitre.org/techniques/T1048/
+author: WinstonRedGuard
+date: '2026-08-11'
+modified: '2027-01-01'
+logsource:
+  category: webserver
+detection:
+  selection_weight_broadcast_endpoints:
+    cs-uri-stem|contains:
+    - /init_weights_send_group_for_remote_instance
+    - /send_weights_to_remote_instance
+    - /init_weights_update_group
+    - /update_weights_from_distributed
+    - /get_weights_by_name
+  condition: selection_weight_broadcast_endpoints
+falsepositives:
+- Reinforcement learning. A trainer that sends new weights to SGLang calls
+  `/init_weights_update_group` once and `/update_weights_from_distributed`
+  after each step, as the SGLang documentation describes
+- An operator's own SGLang instances that copy weights to each other. Exclude
+  the addresses of the trainer and the cluster nodes
+- A server on 1.0.0 or later, which answers 403 without the admin key
+level: low
+tags:
+- attack.t1048
+- wrg.observed.cve.cve_2026_15978
+- wrg.observed.source.sglang_ghsa_cpqq_22v3_2wfm
+- wrg.observed.source.apoorvdayal_disclosure_series
+- wrg.observed.vector.no_api_key_nccl_weight_exfil
+- wrg.observed.cluster.sglang_2026_08_disclosure_series
+- wrg.observed
+- wrg.tactic.exfiltration

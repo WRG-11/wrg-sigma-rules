@@ -3,7 +3,7 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_pgadmin_ai_assistant_readonly_bypass_t1059](../../resources/examples/execution/observed_pgadmin_ai_assistant_readonly_bypass_t1059.yml) | `a40210f2-82a8-40c8-b207-11a574907f7f` | high | T1059 |
+| [observed_pgadmin_ai_assistant_readonly_bypass_t1190](../../resources/examples/initial_access/observed_pgadmin_ai_assistant_readonly_bypass_t1190.yml) | `a40210f2-82a8-40c8-b207-11a574907f7f` | high | T1190 |
 <!-- /NOTE-RULES -->
 
 pgAdmin 4's AI Assistant wraps LLM-generated SQL in a `BEGIN TRANSACTION READ ONLY` block specifically so the model cannot modify data. Versions from 9.13 up to, but not including, 9.16 sent the query to the database as-is, which let one crafted multi-statement payload defeat that wrapper entirely.
@@ -16,7 +16,7 @@ The delivery mechanism is prompt injection: content the AI Assistant later reads
 
 ## The detection signal
 
-The corpus rule (`execution/observed_pgadmin_ai_assistant_readonly_bypass_t1059.yml`) flags a query containing a transaction-control keyword (`COMMIT;`, `END;`, `ROLLBACK;`, `ABORT;`) followed by a write verb (`INSERT`, `UPDATE`, `DELETE`, `COPY `, `DROP`, `ALTER`) in the same message — the specific shape the vulnerability needs to work, distinct from either keyword appearing alone in a legitimate query.
+The corpus rule (`initial_access/observed_pgadmin_ai_assistant_readonly_bypass_t1190.yml`) flags a query containing a transaction-control keyword (`COMMIT;`, `END;`, `ROLLBACK;`, `ABORT;`) followed by a write verb (`INSERT`, `UPDATE`, `DELETE`, `COPY `, `DROP`, `ALTER`) in the same message — the specific shape the vulnerability needs to work, distinct from either keyword appearing alone in a legitimate query.
 
 ## Known limitation
 

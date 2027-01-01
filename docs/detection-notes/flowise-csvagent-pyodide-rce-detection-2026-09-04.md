@@ -3,7 +3,7 @@
 <!-- NOTE-RULES -->
 | Rule | Id | Level | Techniques |
 |---|---|---|---|
-| [observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059](../../resources/examples/execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059.yml) | `cd144b51-3611-40fa-9274-c425155bf1a1` | high | T1059 |
+| [observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059_006](../../resources/examples/execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059_006.yml) | `cd144b51-3611-40fa-9274-c425155bf1a1` | high | T1059.006 |
 <!-- /NOTE-RULES -->
 
 Flowise's `CSVAgent` node interpolates an attacker-controlled fragment of a data URI directly into a Python source template, and that template runs inside Pyodide with the default `js` bridge enabled. The bridge is the whole problem: an attacker who can escape the Python string literal gets a `js.eval` call that reaches Node's `globalThis`, and from there dynamic `import('child_process')` is one line away from a shell on the Flowise host. The vendor rates it 9.4 Critical (CVSS 4.0). It is fixed in Flowise 3.1.3.
@@ -22,7 +22,7 @@ The part that makes this reachable by anyone, not just an insider: the trigger r
 
 ## The detection signal
 
-The corpus rule (`execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059.yml`) looks for the exact string shape the exploit needs to survive Flowise's own Python string interpolation: a logged request, such as the one that saves the chatflow, containing `csvFile`, together with both `";` (the string-literal terminator) and `import js` (the bridge import). All three must be in the same message. The rule does not check their order or whether they stand next to each other.
+The corpus rule (`execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059_006.yml`) looks for the exact string shape the exploit needs to survive Flowise's own Python string interpolation: a logged request, such as the one that saves the chatflow, containing `csvFile`, together with both `";` (the string-literal terminator) and `import js` (the bridge import). All three must be in the same message. The rule does not check their order or whether they stand next to each other.
 
 That specificity is deliberate. `";` alone is common in ordinary text; `import js` alone could appear in unrelated Python snippets a user pastes. The characters `"`, `;` and space are not in the base64 alphabet, so the content of a valid upload cannot contain either string.
 
