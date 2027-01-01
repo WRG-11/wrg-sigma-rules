@@ -1,4 +1,4 @@
-title: Template -- Establish Accounts (anomalous account creation burst) -- account creation (base)
+title: Burst of Windows accounts created by one user (base)
 name: t1585_anomalous_account_creation_base
 id: 555480a7-c3ce-5eaa-9d97-c72491f267d4
 status: experimental
@@ -6,6 +6,10 @@ description: Base event match for the T1585 anomalous-account-creation burst cor
   below -- a single account creation event, on its own, is not the alert.
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: 7b41f202-9401-532d-a625-2d86380623d5
+  type: merged
 logsource:
   product: windows
   service: security
@@ -18,17 +22,21 @@ level: informational
 tags:
 - attack.t1585
 ---
-title: Template -- Establish Accounts (anomalous account creation burst)
+title: Burst of Windows accounts created by one user
 id: feb5d2c9-944a-518f-ac82-03392c1f7769
 status: experimental
-description: Canonical sigma detection template for MITRE ATT&CK T1585 (Establish Accounts (anomalous account creation burst)).
-  Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
-  before deployment.
+description: >-
+  Generic pattern for MITRE ATT&CK T1585. One user creates more than five Windows accounts in an
+  hour. It cites no incident and names no actor. The id of the observed_ rule that had the same
+  detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1585/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
-modified: '2026-12-25'
+modified: '2027-01-01'
+related:
+- id: e58d08f5-d64b-5f6b-901a-fd1d7da12bf6
+  type: merged
 correlation:
   type: event_count
   rules:

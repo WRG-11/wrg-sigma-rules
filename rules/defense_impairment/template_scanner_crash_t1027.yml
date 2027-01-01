@@ -38,7 +38,7 @@ description: 'Detects malicious PR pattern designed to crash or
   covers payload obfuscation; this rule extends T1027 to cover
   scanner-evasion-via-crash as a defense-impairment sub-pattern. The related
   alphv T1027 obfuscation rule in the same category
-  (observed_shared_t1027_encoded_powershell_or_long_base64_blob.yml) covers payload-encoding form;
+  (template_t1027_obfuscated_files_or_information_encoded_payload.yml) covers payload-encoding form;
   this rule covers control-flow-disruption form.
 
   Cross-link: template_gh_pat_token_type_confusion_t1552 (this rule covers

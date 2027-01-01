@@ -1,13 +1,18 @@
-title: Template -- Impersonation (persona-generation tooling on host)
+title: Persona or fake-profile generator run from a script host
 id: 601b9767-137e-52c0-9886-88600e27383c
 status: experimental
-description: Canonical sigma detection template for MITRE ATT&CK T1684.001 (Impersonation (persona-generation tooling on host)).
-  Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
-  before deployment.
+description: >-
+  Generic pattern for MITRE ATT&CK T1684.001. A script host runs a tool that generates fake
+  people or portraits. It cites no incident and names no actor. The id of the observed_ rule
+  that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1684/001/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: e375afaf-fee4-5750-b973-645667117cb6
+  type: merged
 logsource:
   category: process_creation
   product: windows

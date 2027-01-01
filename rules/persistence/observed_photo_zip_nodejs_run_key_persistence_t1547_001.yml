@@ -1,6 +1,6 @@
 title: Photo ZIP campaign Node.js implant persistence via HKCU Run key -- T1547.001
 id: 67677963-fa59-43c3-ac46-a70db515e83a
-status: test
+status: experimental
 description: |
   Detects the persistence mechanism of the Photo ZIP campaign reported by
   Microsoft on 2026-06-25 (unattributed; hospitality-sector phishing that
@@ -23,7 +23,7 @@ references:
   - https://attack.mitre.org/techniques/T1059/007/
 author: WRG-11
 date: 2026-06-28
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: registry_set
   product: windows

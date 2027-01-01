@@ -1,0 +1,86 @@
+title: Burst of Network or RDP Logons for One Account (base)
+name: wrg_cbfc4deaf9fa5a47
+id: cbfc4dea-f9fa-5a47-b349-3ea823d02b44
+status: test
+description: >-
+  Base event of the correlation below. One event on its own is not the alert.
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-09-30'
+modified: '2027-01-01'
+related:
+- id: 541c9329-ea0d-5f4a-b8e2-5499a8402f15
+  type: merged
+- id: 74454a20-763d-5183-a70d-a9d1b14b398e
+  type: merged
+- id: 990e144c-4ea5-59a9-9785-83b779c562b5
+  type: merged
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_logon:
+    EventID:
+    - 4624
+    - 4625
+    LogonType:
+    - 3
+    - 10
+  # Computers log on to each other all the time. A computer logon without a
+  # source address stays in, because it cannot be told from a service account.
+  filter_computer_account:
+    TargetUserName|endswith: $
+  no_source_address:
+    IpAddress: '-'
+  # Windows logs this on its own host at start-up.
+  filter_local_anonymous:
+    TargetUserName: ANONYMOUS LOGON
+    IpAddress: '-'
+  condition: selection_logon and not (filter_computer_account and not no_source_address) and not filter_local_anonymous
+level: informational
+tags:
+- attack.t1078
+---
+title: Burst of Network or RDP Logons for One Account
+id: 7f5c87e2-ae14-56fd-b6f9-dd0c449f9a45
+status: test
+description: >-
+  Generic pattern for MITRE ATT&CK T1078. One account has four network or RDP logons in 15
+  minutes, successful or failed. A burst from a stolen computer account is missed. It cites no
+  incident and names no actor.
+references:
+- https://attack.mitre.org/techniques/T1078/
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-09-30'
+modified: '2027-01-01'
+related:
+- id: 7bfeedfd-c1fb-5811-a147-f62d012fa404
+  type: merged
+- id: e0c7a47e-b852-50da-b299-2b64fcbd2cd9
+  type: merged
+- id: fbe9abe4-bd77-551e-8e74-e4c7f2d13eb4
+  type: merged
+correlation:
+  type: event_count
+  rules:
+  - wrg_cbfc4deaf9fa5a47
+  group-by:
+  - TargetUserName
+  timespan: 15m
+  condition:
+    gte: 4
+falsepositives:
+- Approved vendor remote access, software supply-chain deployment, or account onboarding can
+  produce the same access telemetry.
+- An administrator working through several servers over RDP can pass the threshold; tune
+  by source address, not by account name.
+- A service account repeating network logons passes the threshold easily; tune by source
+  address or an exact account list, not by a name prefix.
+level: medium
+tags:
+- attack.initial-access
+- attack.persistence
+- attack.privilege-escalation
+- attack.stealth
+- attack.t1078
+- wrg.correlation
+- wrg.template

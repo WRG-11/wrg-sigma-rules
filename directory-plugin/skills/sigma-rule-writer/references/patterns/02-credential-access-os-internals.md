@@ -96,7 +96,6 @@ detection:
 - [`credential_access/template_t1110_brute_force_high_volume_failed_logons.yml`](https://github.com/WRG-11/wrg-sigma-rules/blob/main/resources/examples/credential_access/template_t1110_brute_force_high_volume_failed_logons.yml)
 - [`credential_access/template_t1555_credentials_from_password_stores_browser_cred_files.yml`](https://github.com/WRG-11/wrg-sigma-rules/blob/main/resources/examples/credential_access/template_t1555_credentials_from_password_stores_browser_cred_files.yml)
 - [`credential_access/template_t1621_mfa_request_generation_prompt_burst.yml`](https://github.com/WRG-11/wrg-sigma-rules/blob/main/resources/examples/credential_access/template_t1621_mfa_request_generation_prompt_burst.yml)
-- [`credential_access/observed_shared_t1110_failed_logon_burst_per_source.yml`](https://github.com/WRG-11/wrg-sigma-rules/blob/main/resources/examples/credential_access/observed_shared_t1110_failed_logon_burst_per_source.yml)
 
 ## Specialisations
 

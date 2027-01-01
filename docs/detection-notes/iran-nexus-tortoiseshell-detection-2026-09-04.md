@@ -3,12 +3,12 @@ Companion detection note covering EIGHT sibling Sigma rules for a single actor c
 Tortoiseshell / Imperial Kitten / TA456), each covering one stage of the same
 recruitment-deception attack chain:
 - resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1583_001.yml
-- resources/examples/stealth/observed_iran_nexus_tortoiseshell_t1684_001.yml
-- resources/examples/initial_access/observed_iran_nexus_tortoiseshell_t1566_002.yml
-- resources/examples/execution/observed_iran_nexus_tortoiseshell_t1204_001.yml
-- resources/examples/stealth/observed_iran_nexus_tortoiseshell_profile_setup_t1684_001.yml (base + correlation pair)
-- resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1585.yml (base + correlation pair)
-- resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1585_001.yml (base + correlation pair)
+- resources/examples/stealth/template_t1684_001_impersonation_persona_generation_tooling_on_host.yml
+- resources/examples/initial_access/template_t1566_002_spearphishing_link_proxy_side_suspicious_link.yml
+- resources/examples/execution/template_t1204_001_user_execution_malicious_link_click_follow_through.yml
+- resources/examples/stealth/template_t1684_001_social_media_profile_edit_burst.yml (base + correlation pair)
+- resources/examples/resource_development/template_t1585_establish_accounts_anomalous_account_creation_burst.yml (base + correlation pair)
+- resources/examples/resource_development/template_t1585_001_social_media_signup_burst.yml (base + correlation pair)
 - resources/examples/persistence/observed_ta456_lempo_run_key_t1547_001.yml
 Sources: Meta/Facebook's own 2021-07-08 official takedown disclosure ("Taking Action Against
 Hackers in Iran") + Proofpoint's independent TA456 technical writeup ("I Knew You Were Trouble"),
@@ -21,9 +21,21 @@ generic and say so in their description. Only the domain rule (T1583.001) and th
 
 # Detecting Tortoiseshell/TA456's Recruitment-Deception Chain: Fake Personas, Lookalike Domains, and Social-Platform Phishing
 
+> **Changed on 2027-01-01.** These rules are generic patterns. They lost the `observed_` prefix and the
+> tags and reports of threat actors; their detection is the same. Where this note names an actor for
+> one of them, it tells why the rule was written, not what a hit proves. The `status` in the rule file
+> is the current one.
+>
+> - `template_t1204_001_user_execution_malicious_link_click_follow_through`
+> - `template_t1566_002_spearphishing_link_proxy_side_suspicious_link`
+> - `template_t1585_001_social_media_signup_burst`
+> - `template_t1585_establish_accounts_anomalous_account_creation_burst`
+> - `template_t1684_001_impersonation_persona_generation_tooling_on_host`
+> - `template_t1684_001_social_media_profile_edit_burst`
+
 Eight Sigma rules covering stages and signals of a single social-engineering-led espionage campaign run by Tortoiseshell (also tracked as Imperial Kitten, TA456), an Iran-nexus threat actor. Unlike this corpus's vulnerability-driven rules, six of these rules match generic behavior around fake personas and phishing; a hit on them does not say who is responsible. Two match what the reports name: a published domain and the LEMPO Run key. Both Meta's 2021 takedown disclosure and Proofpoint's TA456 report describe the same core pattern: a long-running, patient social-engineering operation against defense-adjacent targets, using fabricated identities across several social platforms.
 
-Three of the eight (T1684.001 profile setup, T1585, T1585.001) are a structurally different rule shape worth calling out up front: each ships as a Sigma **correlation** pair, a `status: test` base rule doing a single-event match, referenced by a second `type: event_count` correlation document that only alerts once the base rule's pattern repeats past a threshold within a time window. This is notable because it is the CORRECT way to express "this single event is unremarkable on its own, but N of them in a short window is the actual signal", exactly the shape this corpus's `sample_match_gate.py` tool cannot mechanically verify (a correlation rule has no single-event `condition:` string for the evaluator to check), and exactly the shape three OTHER rules found and flagged as defects earlier in this same detection-note effort (`observed_miasma_binding_gyp_command_substitution_t1195_002`, `observed_s1ngularity_nx_npm_token_exfil_t1195_002`, `observed_clawhavoc_claude_skills_t1195_002`; see `rule-defects-found-by-sample-match-gate-2026-09-04.md`) SHOULD have used but instead expressed as a same-event `and` that can never fire on the actual multi-step attack chain they describe. These three Tortoiseshell rules are the corpus's own working reference implementation of the fix those three defective rules need.
+Three of the eight (T1684.001 profile setup, T1585, T1585.001) are a structurally different rule shape worth calling out up front: each ships as a Sigma **correlation** pair, a base rule doing a single-event match, referenced by a second `type: event_count` correlation document that only alerts once the base rule's pattern repeats past a threshold within a time window. This is notable because it is the CORRECT way to express "this single event is unremarkable on its own, but N of them in a short window is the actual signal", exactly the shape this corpus's `sample_match_gate.py` tool cannot mechanically verify (a correlation rule has no single-event `condition:` string for the evaluator to check), and exactly the shape three OTHER rules found and flagged as defects earlier in this same detection-note effort (`observed_miasma_binding_gyp_command_substitution_t1195_002`, `observed_s1ngularity_nx_npm_token_exfil_t1195_002`, `observed_clawhavoc_claude_skills_t1195_002`; see `rule-defects-found-by-sample-match-gate-2026-09-04.md`) SHOULD have used but instead expressed as a same-event `and` that can never fire on the actual multi-step attack chain they describe. These three Tortoiseshell rules are the corpus's own working reference implementation of the fix those three defective rules need.
 
 ## What each stage of the chain actually does
 
@@ -70,7 +82,7 @@ T1583.001 uses a list from 2021. A domain may have lapsed and been registered by
 
 T1684.001 profile setup, T1585 and T1585.001 (the correlation trio) share one structural limitation: none of the three can distinguish a genuinely malicious volume burst from a legitimate BULK operation by the same identity; a corporate social-media team batch-editing multiple managed brand profiles, an HR/IT team provisioning many accounts during onboarding, or a marketing team launching several campaign accounts at once could all cross a ≥6-in-window threshold. Each ships with a corresponding tooling-allowlist (T1684.001 profile setup/T1585.001 check `c-useragent` for known brand/HR/security tooling; T1585 has none, since Windows Security-log account-lifecycle events carry no user-agent field to filter on: an environment with legitimate high-volume account provisioning will need a different suppression mechanism for T1585 specifically, such as excluding known service/automation `SubjectUserName` values). The 6-in-30-minutes / 6-in-1-hour thresholds are also untuned defaults from the rule authors, not empirically derived from this specific campaign's actual operational tempo: treat them as a starting point for local calibration, not a validated cutoff.
 
-The T1583.001 and T1547.001 rules match published indicators and carry `status: experimental`; the other six carry `status: test`. None of the eight can rely on a "patched version" negative case, so a hit always needs human review.
+The T1583.001 and T1547.001 rules match published indicators; like the other six they carry `status: experimental`. None of the eight can rely on a "patched version" negative case, so a hit always needs human review.
 
 **Verification tooling note:** this corpus's `sample_match_gate.py` (single-event Sigma evaluator, written earlier in this same detection-note effort) cannot mechanically verify the three correlation rules — its `rule_fires()` explicitly raises `EvaluatorError("no single string 'condition'")` on any rule without one, by design (it does not silently treat an unsupported shape as a pass or a fail). Their base-rule single-event logic was verified by manual read against each rule's own YAML rather than the automated gate; no `.sample.json` sidecar was written for these three, since a JSON sidecar convention built for single-event matching cannot express "N of these across a time window" either. A real regression-test story for this corpus's correlation rules is a separate, not-yet-built piece of tooling.
 

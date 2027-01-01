@@ -1,0 +1,6 @@
+[
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/credential_access/host/cmd_psexec_lsa_secrets_dump.zip", "event": {"EventID": 1102, "Channel": "Security"}},
+  {"expect_match": true, "event": {"EventID": 1102}},
+  {"expect_match": false, "event": {"EventID": 1100}},
+  {"expect_match": false, "event": {"EventID": 4624}}
+]

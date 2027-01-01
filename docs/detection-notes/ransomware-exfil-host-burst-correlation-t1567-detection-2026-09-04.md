@@ -1,13 +1,13 @@
 <!--
 Companion detection note for ONE shared Sigma rule, merged from fourteen single-actor rules:
-- resources/examples/exfiltration/observed_shared_t1567_file_sharing_host_burst.yml (shared rule; merged 2026-09-30 from single-actor files)
+- resources/examples/exfiltration/template_t1567_file_sharing_host_burst.yml
 Until 2026-09-30 the same logic lived in fourteen single-actor files (observed_barracuda_t1567,
 observed_blackwater_t1567, observed_crpxo_t1567, observed_emperador_t1567, observed_genesis_t1567,
 observed_global_secret_group_t1567, observed_kairos_t1567_002, observed_krybit_t1567,
 observed_ms13_089_t1567, observed_panzer_t1567, observed_securotrop_t1567,
 observed_shai_hulud_npm_worm_t1567, observed_unknown_supply_chain_2025_03_t1567,
 observed_worldleaks_t1567). They were merged into the shared rule; its `related` field lists
-their ids with `type: merged`. The rule is a Sigma correlation pair (a `status: test` base
+their ids with `type: merged`. The rule is a Sigma correlation pair (a base
 event-match rule + a `type: event_count` correlation document). Sources vary per actor (see the
 per-actor list below); this note documents both the shared mechanism and each actor's own
 attribution basis honestly, rather than writing as if the rule encoded actor-specific tradecraft
@@ -16,6 +16,15 @@ Detection/defense only, no exploit/PoC reproduced.
 -->
 
 # One Shared Signature, Fourteen Actors: Known Exfil-Hostname Burst Detection
+
+> **Changed on 2027-01-01.** These rules are generic patterns. They lost the `observed_` prefix and the
+> tags and reports of threat actors; their detection is the same. Where this note names an actor for
+> one of them, it tells why the rule was written, not what a hit proves. The `status` in the rule file
+> is the current one.
+>
+> - `template_t1078_remote_logon_burst_per_account`
+> - `template_t1552_printer_credential_page_burst`
+> - `template_t1567_file_sharing_host_burst`
 
 This corpus used to ship this signature as fourteen single-actor rules whose `detection:` blocks were **identical, byte-for-byte**, down to the exact same five hostnames in the exact same order. On 2026-09-30 they were merged into one shared rule that carries all fourteen actor tags. What the rule encodes is ONE generic exfiltration signature, mechanically attributed to fourteen different ransomware/extortion actors because each actor has at least one documented breach in the corpus this rule set is derived from. The value here is not "this rule detects how Barracuda operates" — it's "this rule detects a common exfil channel, and fourteen named actors happen to be the ones with a citation attached."
 
@@ -38,7 +47,7 @@ The Global Secret Group and Kairos tags were removed on 2026-12-26. Their source
 ## Per-actor attribution (what each actor's references establish)
 
 - **Shai-Hulud (npm worm)** — this corpus's own well-documented npm supply-chain worm (see `nx-shai-hulud-npm-worm-cluster-detection-2026-09-04.md`); this specific rule is the campaign's exfiltration-stage signature, sharing the same generic host list as the other ten.
-- **Unknown (tj-actions/reviewdog GHA Supply-chain 2025-03)** (added 2026-09-04) — this rule shares an actor identity with two other techniques already in this corpus (`observed_shared_t1078_remote_logon_burst_per_account.yml`, `observed_shared_t1552_printer_credential_page_burst.yml`, both added the same day — see this note's own T1078 note and the credential-access quartet note). Sourced from Unit42, Wiz, CISA alert AA25-072A-equivalent, StepSecurity, and two GHSA advisories (`ghsa-mrrh-fwg8-r2c3`, `GHSA-qmg3-hpqr-gqvc`) covering the March 2025 `tj-actions/changed-files` GitHub Action supply-chain compromise (CVE-2025-30066) — one of the best-documented CI/CD supply-chain incidents in this corpus's citation set, unlike the "unknown"-named actor label might suggest.
+- **Unknown (tj-actions/reviewdog GHA Supply-chain 2025-03)** (added 2026-09-04) — this rule shares an actor identity with two other techniques already in this corpus (`template_t1078_remote_logon_burst_per_account.yml`, `template_t1552_printer_credential_page_burst.yml`, both added the same day — see this note's own T1078 note and the credential-access quartet note). Sourced from Unit42, Wiz, CISA alert AA25-072A-equivalent, StepSecurity, and two GHSA advisories (`ghsa-mrrh-fwg8-r2c3`, `GHSA-qmg3-hpqr-gqvc`) covering the March 2025 `tj-actions/changed-files` GitHub Action supply-chain compromise (CVE-2025-30066) — one of the best-documented CI/CD supply-chain incidents in this corpus's citation set, unlike the "unknown"-named actor label might suggest.
 
 ## Known limitations
 

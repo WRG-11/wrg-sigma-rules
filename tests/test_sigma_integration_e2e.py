@@ -118,7 +118,7 @@ def test_e2e_validate_corpus_rule_then_convert_splunk() -> None:
         / "resources"
         / "examples"
         / "execution"
-        / "observed_alphv_t1059_001.yml"
+        / "template_t1059_001_powershell_encoded_command_execution.yml"
     )
     yaml_content = corpus_rule_path.read_text(encoding="utf-8")
 
@@ -238,7 +238,7 @@ def test_e2e_redaction_flag_propagates_through_validate() -> None:
 def test_e2e_corpus_template_rule_convert_kibana() -> None:
     """Corpus observed rule: validate + convert via kibana backend.
 
-    Uses observed_alphv_t1059_001.yml (simple selection condition) instead of
+    Uses template_t1059_001_powershell_encoded_command_execution.yml (simple selection condition) instead of
     the LSASS template (aggregation pipe syntax) -- Kibana/Lucene backend does
     not support the deprecated pipe-aggregation condition syntax.
     Delta: pySigma Lucene backend rejects pipe-aggregation (count() by X > N
@@ -250,7 +250,7 @@ def test_e2e_corpus_template_rule_convert_kibana() -> None:
         / "resources"
         / "examples"
         / "execution"
-        / "observed_alphv_t1059_001.yml"
+        / "template_t1059_001_powershell_encoded_command_execution.yml"
     )
     yaml_content = corpus_rule_path.read_text(encoding="utf-8")
 

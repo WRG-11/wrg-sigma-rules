@@ -1,14 +1,18 @@
-title: Template -- Python Scripting (interpreter spawned by shell)
+title: Python started from a shell or with an inline base64 payload
 id: 22af9155-9f19-5832-b16a-d080f494ea99
-status: experimental
-description: Canonical sigma detection template for MITRE ATT&CK T1059.006 (Python Scripting (interpreter spawned by shell)).
-  Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
-  before deployment.
+status: test
+description: >-
+  Generic pattern for MITRE ATT&CK T1059.006. Python starts from a shell, or runs base64 text
+  that was passed on its command line. It cites no incident and names no actor. The id of the
+  observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1059/006/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
-modified: '2026-12-26'
+modified: '2027-01-01'
+related:
+- id: e2d087ab-7f3f-5527-bcf0-3f4c5cb0a872
+  type: merged
 logsource:
   category: process_creation
   product: windows

@@ -1,14 +1,23 @@
-title: Template -- Obfuscated Files or Information (encoded payload)
+title: PowerShell with an Encoded Command or Long Base64 Blob
 id: d735a2ed-439d-5a15-b31d-9c04955794cb
-status: experimental
-description: Canonical sigma detection template for MITRE ATT&CK T1027 (Obfuscated Files or Information (encoded payload)).
-  Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
-  before deployment.
+status: test
+description: >-
+  Generic pattern for MITRE ATT&CK T1027. PowerShell gets an encoded command, or a listed script
+  or decoding program gets a long base64 value. A renamed copy of such a program is missed. It
+  cites no incident and names no actor. The id of the observed_ rule that had the same detection
+  is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1027/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
-modified: '2026-12-24'
+modified: '2027-01-01'
+related:
+- id: c63c068e-58f0-5920-b556-acd1b4bb4563
+  type: merged
+- id: c4ec65bc-6e83-589a-932e-8180abb3f7e8
+  type: merged
+- id: eea38eb6-606c-5548-b0b1-36dfaf7b1c5d
+  type: merged
 logsource:
   category: process_creation
   product: windows
@@ -34,7 +43,6 @@ detection:
     - '\regsvr32.exe'
     - '\python.exe'
     CommandLine|re: '[A-Za-z0-9+/]{200,}={0,2}'
-  # Filter added to match observed_shared_t1027_encoded_powershell_or_long_base64_blob.
   # Legit SCCM / installer / management-context
   # PowerShell uses the `-NoProfile -EncodedCommand <short payload>`
   # combination for system-context execution; the selection_* blocks

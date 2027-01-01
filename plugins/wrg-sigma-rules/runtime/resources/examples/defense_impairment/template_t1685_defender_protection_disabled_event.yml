@@ -1,0 +1,30 @@
+title: Microsoft Defender Protection Disabled
+id: 35e8e218-ca43-5aaf-bf06-bae50fd51198
+status: test
+description: >-
+  Generic pattern for MITRE ATT&CK T1685. Microsoft Defender reports that real-time protection
+  or scanning was turned off. It cites no incident and names no actor.
+references:
+- https://attack.mitre.org/techniques/T1685/
+- https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-12-24'
+logsource:
+  product: windows
+  service: windefend
+detection:
+  selection_defender_disabled:
+    EventID:
+    - 5001
+    - 5010
+    - 5012
+  condition: selection_defender_disabled
+falsepositives:
+- A third-party antivirus install that turns Defender off. Covers Microsoft Defender
+  only, not other endpoint products.
+level: medium
+tags:
+- attack.t1685
+- attack.defense-impairment
+- wrg.template
+modified: '2027-01-01'
