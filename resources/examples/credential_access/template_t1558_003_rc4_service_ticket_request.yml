@@ -1,6 +1,6 @@
 title: Template -- RC4 Kerberos service ticket request
 id: 11c9d828-e70d-5a8d-848f-f7848fca4c76
-status: experimental
+status: test
 description: >-
   Canonical Sigma detection template for MITRE ATT&CK T1558.003 (Steal or Forge
   Kerberos Tickets: Kerberoasting). Detects a Kerberos service-ticket request
@@ -12,6 +12,7 @@ references:
 - https://attack.mitre.org/techniques/T1558/003/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-09-16'
+modified: '2027-01-01'
 logsource:
   service: security
   product: windows

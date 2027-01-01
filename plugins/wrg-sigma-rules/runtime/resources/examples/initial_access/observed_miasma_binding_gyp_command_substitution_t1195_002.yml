@@ -1,7 +1,7 @@
 title: Miasma npm worm -- T1195.002 gyp-rebuild step (base)
 name: miasma_binding_gyp_rebuild_base
 id: fbea7c04-a141-42e0-a05f-767eb67ac4da
-status: test
+status: experimental
 description: Base event match for the Miasma binding.gyp correlation below -- a
   node-gyp rebuild/configure step spawned by an npm-family package manager, on
   its own, is not the alert.
@@ -32,7 +32,7 @@ tags:
 title: Miasma npm worm -- T1195.002 Bun-runtime fetch/exec (base)
 name: miasma_binding_gyp_bun_fetch_base
 id: f7396a22-03d4-4e54-8869-62276964430d
-status: test
+status: experimental
 description: Base event match for the Miasma binding.gyp correlation below -- a
   Bun runtime binary being downloaded or executed, on its own, is not the alert
   (a developer's own legitimate use of Bun as a JS runtime looks identical in

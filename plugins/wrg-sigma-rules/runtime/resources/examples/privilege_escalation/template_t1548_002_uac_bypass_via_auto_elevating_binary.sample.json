@@ -1,4 +1,5 @@
 [
   {"expect_match": true, "event": {"ParentImage": "C:\\Windows\\System32\\fodhelper.exe", "Image": "C:\\Windows\\System32\\cmd.exe"}},
-  {"expect_match": false, "event": {"ParentImage": "C:\\Windows\\System32\\fodhelper.exe", "Image": "C:\\Windows\\System32\\notepad.exe"}}
+  {"expect_match": false, "event": {"ParentImage": "C:\\Windows\\System32\\fodhelper.exe", "Image": "C:\\Windows\\System32\\notepad.exe"}},
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip", "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoP -NonI -W Hidden -c $x=$((gp HKCU:Software\\Microsoft\\Windows Update).Update); powershell -NoP -NonI -W Hidden -enc $x", "ParentImage": "C:\\Windows\\System32\\fodhelper.exe"}}
 ]

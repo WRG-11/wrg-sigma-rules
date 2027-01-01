@@ -103,5 +103,9 @@
       "Image": "C:\\Windows\\System32\\findstr.exe",
       "CommandLine": "findstr /c:systeminfo inventory.txt"
     }
-  }
+  },
+  {"expect_match": false, "origin": "capture", "origin_ref": "https://github.com/NextronSystems/evtx-baseline/releases/tag/v0.8.5 (win7-x86.tgz, Sysmon operational log, record 97987)", "event": {"Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "C:\\Windows\\system32\\cmd.exe /d /s /c \"wmic OS GET SystemDrive /VALUE\"", "ParentImage": "C:\\Users\\evtx\\AppData\\Local\\Programs\\Evernote\\Evernote.exe"}},
+  {"expect_match": false, "origin": "capture", "origin_ref": "https://github.com/NextronSystems/evtx-baseline/releases/tag/v0.8.5 (win7-x86.tgz, Sysmon operational log, record 98027)", "event": {"Image": "C:\\Windows\\System32\\wbem\\WMIC.exe", "CommandLine": "wmic  OS GET SystemDrive /VALUE", "ParentImage": "C:\\Windows\\System32\\cmd.exe"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "C:\\Windows\\system32\\cmd.exe /d /s /c \"systeminfo & wmic OS GET SystemDrive /VALUE\""}},
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip (Security event 4688; NewProcessName and ParentProcessName are written as Image and ParentImage)", "event": {"Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "\"C:\\Windows\\System32\\cmd.exe\" /c systeminfo &gt;&gt; config\\osinfo.txt", "ParentImage": "C:\\Windows\\System32\\cscript.exe"}}
 ]

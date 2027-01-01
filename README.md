@@ -140,9 +140,15 @@ This corpus uses Sigma's `status:` field literally rather than aspirationally:
 
 | `status:` | Count | Meaning here |
 |---|---|---|
-| `test` | <!-- METRIC:status_test_count -->14<!-- /METRIC:status_test_count --> | Rules with a sample that matches an event from a recorded log. CI requires that sample, or the log example in the source, for every one. It shows that the log really has these fields and values, not how often the rule is wrong |
-| `experimental` | <!-- METRIC:status_experimental_count -->375<!-- /METRIC:status_experimental_count --> | Both `template_*` and `observed_*` rules; new ones need a sidecar sample, older ones may sit in a tracked exception baseline |
+| `test` | <!-- METRIC:status_test_count -->28<!-- /METRIC:status_test_count --> | Rules with a sample that matches an event from a recorded log. CI requires that sample, or the log example in the source, for every one. It shows that the log really has these fields and values, not how often the rule is wrong |
+| `experimental` | <!-- METRIC:status_experimental_count -->361<!-- /METRIC:status_experimental_count --> | Both `template_*` and `observed_*` rules; new ones need a sidecar sample, older ones may sit in a tracked exception baseline |
 | `stable` | <!-- METRIC:status_stable_count -->0<!-- /METRIC:status_stable_count --> | Unused, deliberately |
+
+The recorded samples are short excerpts from [OTRF Security-Datasets](https://github.com/OTRF/Security-Datasets)
+(MIT, Copyright (c) 2021 Open Threat Research Forge), [CAM-LDS](https://doi.org/10.5281/zenodo.18861762)
+by M. Landauer et al. (CC BY 4.0; log lines split into fields), the
+[Nextron EVTX baseline](https://github.com/NextronSystems/evtx-baseline) (Apache-2.0) and the
+regression data of [SigmaHQ](https://github.com/SigmaHQ/sigma). Each sample names its source in `origin_ref`.
 
 `stable` in the Sigma specification means a rule runs in production and is well
 tested. Nothing here has earned that, so nothing claims it. Treat every rule as a

@@ -38,5 +38,6 @@
       "CommandLine": "wscript.exe \"C:\\Users\\alex\\Documents\\report.vbs\"",
       "ParentImage": "C:\\Windows\\explorer.exe"
     }
-  }
+  },
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/defense_evasion/host/auditpol_system_user_auditpolicy_modification.zip", "event": {"Image": "C:\\Users\\pedro\\Downloads\\payload.exe", "CommandLine": "\"C:\\Users\\pedro\\Downloads\\payload.exe\" ", "ParentImage": "C:\\Windows\\explorer.exe"}}
 ]

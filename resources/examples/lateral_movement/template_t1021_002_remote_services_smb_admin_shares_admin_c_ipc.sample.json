@@ -1,4 +1,5 @@
 [
   {"expect_match": true, "event": {"EventID": 5140, "ShareName": "\\\\server\\ADMIN$", "SubjectUserName": "operator"}},
-  {"expect_match": false, "event": {"EventID": 5140, "ShareName": "\\\\server\\ADMIN$", "SubjectUserName": "SERVER$"}}
+  {"expect_match": false, "event": {"EventID": 5140, "ShareName": "\\\\server\\ADMIN$", "SubjectUserName": "SERVER$"}},
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/lateral_movement/host/covenant_copy_smb_CreateRequest.zip", "event": {"EventID": 5140, "ShareName": "\\\\*\\C$", "SubjectUserName": "pgustavo", "IpAddress": "172.18.39.5"}}
 ]

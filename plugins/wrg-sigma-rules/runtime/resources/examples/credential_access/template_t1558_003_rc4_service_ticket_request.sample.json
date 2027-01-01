@@ -1,5 +1,6 @@
 [
   {"expect_match": true, "event": {"EventID": 4769, "TicketEncryptionType": "0x17", "ServiceName": "MSSQLSvc", "TargetUserName": "alice@CORP.EXAMPLE"}},
   {"expect_match": false, "event": {"EventID": 4769, "TicketEncryptionType": "0x12", "ServiceName": "MSSQLSvc", "TargetUserName": "alice@CORP.EXAMPLE"}},
-  {"expect_match": false, "event": {"EventID": 4769, "TicketEncryptionType": "0x17", "ServiceName": "krbtgt", "TargetUserName": "alice@CORP.EXAMPLE"}}
+  {"expect_match": false, "event": {"EventID": 4769, "TicketEncryptionType": "0x17", "ServiceName": "krbtgt", "TargetUserName": "alice@CORP.EXAMPLE"}},
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/lateral_movement/host/purplesharp_ad_playbook_I.zip", "event": {"EventID": 4769, "TicketEncryptionType": "0x17", "ServiceName": "sysmonsvc", "TargetUserName": "pgustavo@THESHIRE.LOCAL", "IpAddress": "::ffff:172.18.39.5"}}
 ]
