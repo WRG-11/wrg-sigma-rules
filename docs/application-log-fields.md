@@ -2,8 +2,8 @@
 
 Many rules in this repository read the log of one application, or a part of a web request that no
 server logs by default. A collector does not know these fields. This page says which log to turn on
-and how its fields map to the rules. The table in the
-[README](../README.md#which-log-each-rule-needs) lists every log source, and the `definition` line
+and how its fields map to the rules. [Which log each
+rule needs](log-sources.md) lists every log source, and the `definition` line
 in a rule has the last word for that rule.
 
 ## Field names in the rules

@@ -107,7 +107,7 @@ Every rule:
       (`tests/test_sigma_spec_conformance.py`)
 - [ ] `python scripts/regenerate_index.py` run so `resources/examples/INDEX.json`
       lists the rule, and `python readme_stamp.py` run so the README counts match
-- [ ] `python scripts/logsource_table.py` run so the README log source table counts
+- [ ] `python scripts/logsource_table.py` run so the README and `docs/log-sources.md` count
       the change; a new source, event ID or field goes into `scripts/logsource_defaults.yml`
 - [ ] `python scripts/product_table.py` run so `docs/rules-by-product.md` lists the rule;
       a new product goes into `scripts/products.yml`
