@@ -59,7 +59,12 @@ matched with the rule. All samples are synthetic. No vulnerable product was run.
 - **Text only.** Fixed versions or facts in the RAGFlow, vLLM audio, Langflow, and three Open WebUI
   rules.
 
-The records are in `docs/source-reviews/2027-01-01-web-rules.yml`.
+The records are in `docs/source-reviews/2027-01-01-web-rules.yml`. Three sources did not open and were
+not read; the records of the three rules that cite them say so.
+
+The 17 template rules for web server and proxy logs went through the same nginx, without a source to
+compare. One changed: the SQL injection rule for sign-in pages now reads `+` as a space and an encoded
+form body.
 
 ### Changed: source reviews say who did them
 
