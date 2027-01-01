@@ -1,4 +1,4 @@
-"""Write the README table that says which log each rule needs.
+"""Write the page that says which log each rule needs, and the README line about it.
 
 The groups come from ``scripts/logsource_defaults.yml``. The counts come from the
 rule files, so a new rule changes the table and ``--check`` fails until it is
@@ -30,7 +30,9 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULTS = Path(__file__).resolve().parent / "logsource_defaults.yml"
 GROUPS = ("stock", "setting", "none")
-BLOCK = re.compile(r"(<!-- LOGSOURCES -->\n).*?(<!-- /LOGSOURCES -->)", re.DOTALL)
+SUMMARY = "LOGSOURCE-SUMMARY"
+TABLE = "LOGSOURCES"
+TARGETS = {"README.md": (SUMMARY,), "docs/log-sources.md": (SUMMARY, TABLE)}
 _NOT_SELECTIONS = {"condition", "timeframe"}
 
 
@@ -186,20 +188,21 @@ def count(examples: Path, rows: list[dict[str, Any]]) -> tuple[list[int], list[i
     return total, short
 
 
-def render(examples: Path, rows: list[dict[str, Any]]) -> str:
-    """Return the Markdown between the two README markers."""
+def render(examples: Path, rows: list[dict[str, Any]]) -> dict[str, str]:
+    """Return the summary sentence and the table, by the name of their marker."""
     total, short = count(examples, rows)
     by_group = {g: sum(n for n, row in zip(total, rows, strict=True) if row["group"] == g) for g in GROUPS}
     missing = sum(n for n, row in zip(short, rows, strict=True) if row["group"] == "stock")
     corpus = sum(total)
     label = {"stock": "yes", "setting": "no", "none": "no standard log"}
-    lines = [
+    summary = (
         f"A stock installation writes the log for {by_group['stock']} of the {corpus} rules. "
         f"{missing} of those read a field the default format leaves out, so "
         f"{by_group['stock'] - missing} rules can match without a change. "
         f"{by_group['setting']} need a setting or an agent, and {by_group['none']} read "
-        "records that have no standard log.",
-        "",
+        "records that have no standard log.\n"
+    )
+    lines = [
         "| Log | Rules | Written by default | What to turn on |",
         "|---|---|---|---|",
     ]
@@ -207,30 +210,38 @@ def render(examples: Path, rows: list[dict[str, Any]]) -> str:
         text = row["turn_on"].format(covered=rules - lacking, short=lacking).rstrip(".")
         links = ", ".join(f"[{name}]({url})" for name, url in row.get("docs", {}).items())
         lines.append(f"| {row['name']} | {rules} | {label[row['group']]} | {text}{f' ({links})' if links else ''} |")
-    return "\n".join(lines) + "\n"
+    return {SUMMARY: summary, TABLE: "\n".join(lines) + "\n"}
 
 
-def main(argv: list[str] | None = None, readme: Path = ROOT / "README.md") -> int:
-    parser = argparse.ArgumentParser(description="Write the log source table in README.md.")
+def main(argv: list[str] | None = None, root: Path | None = None) -> int:
+    root = root or ROOT
+    parser = argparse.ArgumentParser(description="Write docs/log-sources.md's table and the README line about it.")
     parser.add_argument("--check", action="store_true", help="exit 1 on drift, write nothing")
     args = parser.parse_args(argv)
     rows = yaml.safe_load(DEFAULTS.read_text(encoding="utf-8"))["rows"]
-    text = readme.read_text(encoding="utf-8")
     try:
-        table = render(ROOT / "resources" / "examples", rows)
+        blocks = render(root / "resources" / "examples", rows)
     except UnlistedError as error:
         print(f"error: {error}. Add it to {DEFAULTS.name}.", file=sys.stderr)
         return 2
-    new, found = BLOCK.subn(lambda match: match[1] + table + match[2], text)
-    if found != 1:
-        print(f"error: expected one LOGSOURCES block in {readme.name}, found {found}", file=sys.stderr)
-        return 2
-    if new == text:
-        return 0
-    if args.check:
-        print("the log source table in README.md is stale: run scripts/logsource_table.py", file=sys.stderr)
+    changed = {}
+    for name, markers in TARGETS.items():
+        path = root / name
+        old = new = path.read_text(encoding="utf-8")
+        for marker in markers:
+            block = re.compile(rf"(<!-- {marker} -->\n).*?(<!-- /{marker} -->)", re.DOTALL)
+            new, found = block.subn(lambda match, text=blocks[marker]: match[1] + text + match[2], new)
+            if found != 1:
+                print(f"error: expected one {marker} block in {name}, found {found}", file=sys.stderr)
+                return 2
+        if new != old:
+            changed[path] = new
+    if changed and args.check:
+        names = ", ".join(sorted(path.name for path in changed))
+        print(f"the log source counts are stale in {names}: run scripts/logsource_table.py", file=sys.stderr)
         return 1
-    readme.write_text(new, encoding="utf-8", newline="\n")
+    for path, text in changed.items():
+        path.write_text(text, encoding="utf-8", newline="\n")
     return 0
 
 

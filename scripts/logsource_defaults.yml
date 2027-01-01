@@ -1,6 +1,6 @@
 # Which log sources a stock installation writes, and what turns the others on.
 #
-# scripts/logsource_table.py reads this file and writes the table in README.md.
+# scripts/logsource_table.py reads this file and writes docs/log-sources.md.
 # It stops on a source, an event ID or a field that is not listed here, so a new
 # rule cannot land in a group nobody chose.
 #

@@ -1,4 +1,4 @@
-"""The README log source table is counted from the rules, and stops on what it does not know."""
+"""The log source table is counted from the rules, and stops on what it does not know."""
 from __future__ import annotations
 
 import copy
@@ -49,7 +49,7 @@ BODY_RULE = _web({"a": {"cs-body|contains": "x"}, "condition": "a"})
 NAMED_RULE = {"logsource": {"category": "email"}, "detection": {"a": {"b": 1}, "condition": "a"}}
 
 
-def test_the_readme_table_matches_the_corpus() -> None:
+def test_the_written_counts_match_the_corpus() -> None:
     assert lt.main(["--check"]) == 0
 
 
@@ -59,35 +59,56 @@ def test_every_rule_file_is_counted_once() -> None:
     assert sum(lt.count(examples, rows)[0]) == len(list(examples.rglob("*.yml")))
 
 
-def test_a_new_rule_makes_the_check_fail(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def _pages(root: Path) -> tuple[Path, Path]:
+    summary = "<!-- LOGSOURCE-SUMMARY -->\n<!-- /LOGSOURCE-SUMMARY -->\n"
+    readme, page = root / "README.md", root / "docs" / "log-sources.md"
+    page.parent.mkdir()
+    readme.write_text(f"before\n{summary}after\n", encoding="utf-8")
+    page.write_text(f"top\n{summary}<!-- LOGSOURCES -->\n<!-- /LOGSOURCES -->\nend\n", encoding="utf-8")
+    return readme, page
+
+
+def _repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     examples = tmp_path / "resources" / "examples"
     examples.mkdir(parents=True)
-    _corpus(examples, one=[PATH_RULE], named=[NAMED_RULE])
     defaults = tmp_path / "defaults.yml"
     defaults.write_text(yaml.safe_dump({"rows": ROWS}), encoding="utf-8")
-    readme = tmp_path / "README.md"
-    readme.write_text("before\n<!-- LOGSOURCES -->\n<!-- /LOGSOURCES -->\nafter\n", encoding="utf-8")
-    monkeypatch.setattr(lt, "ROOT", tmp_path)
     monkeypatch.setattr(lt, "DEFAULTS", defaults)
-    assert lt.main([], readme) == 0
-    assert lt.main(["--check"], readme) == 0
-    written = readme.read_text(encoding="utf-8")
-    assert written.startswith("before\n") and written.endswith("after\n")
-    assert "| Web | 1 | yes | 1 work, 0 do not |" in written
+    return _corpus(examples, one=[PATH_RULE], named=[NAMED_RULE])
+
+
+def test_a_new_rule_makes_the_check_fail(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    examples = _repo(tmp_path, monkeypatch)
+    readme, page = _pages(tmp_path)
+    assert lt.main(["--check"], tmp_path) == 1
+    assert lt.main([], tmp_path) == 0
+    assert lt.main(["--check"], tmp_path) == 0
+    written = [path.read_text(encoding="utf-8") for path in (readme, page)]
+    assert written[0].startswith("before\n") and written[0].endswith("after\n")
+    assert written[1].startswith("top\n") and written[1].endswith("end\n")
+    assert all("for 1 of the 2 rules" in text for text in written)
+    assert "| Web | 1 | yes | 1 work, 0 do not |" in written[1]
+    assert "| Web |" not in written[0]
 
     _corpus(examples, two=[BODY_RULE])
-    assert lt.main(["--check"], readme) == 1
-    assert readme.read_text(encoding="utf-8") == written, "--check must not write"
+    assert lt.main(["--check"], tmp_path) == 1
+    assert [path.read_text(encoding="utf-8") for path in (readme, page)] == written, "--check must not write"
 
     _corpus(examples, three=[{**PATH_RULE, "logsource": {"category": "new"}}])
-    assert lt.main([], readme) == 2
-    assert readme.read_text(encoding="utf-8") == written
+    assert lt.main([], tmp_path) == 2
+    assert [path.read_text(encoding="utf-8") for path in (readme, page)] == written
 
 
-def test_a_readme_without_the_block_is_an_error(tmp_path: Path) -> None:
-    readme = tmp_path / "README.md"
-    readme.write_text("no block\n", encoding="utf-8")
-    assert lt.main([], readme) == 2
+@pytest.mark.parametrize("broken", [0, 1])
+def test_a_page_without_its_block_is_an_error_and_nothing_is_written(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, broken: int
+) -> None:
+    _repo(tmp_path, monkeypatch)
+    pages = _pages(tmp_path)
+    pages[broken].write_text("no block\n", encoding="utf-8")
+    before = [path.read_text(encoding="utf-8") for path in pages]
+    assert lt.main([], tmp_path) == 2
+    assert [path.read_text(encoding="utf-8") for path in pages] == before
 
 
 @pytest.mark.parametrize(
