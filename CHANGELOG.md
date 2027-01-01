@@ -11,7 +11,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 > milestone — there is no PyPI artifact, and the detection logic is already
 > live on `main`.
 
-## [Unreleased]
+## [3.0.0] - 2027-01-02
 
 Corpus 294 → 389 rules since 2.1.0: 140 are new and 45 are gone.
 [Upgrade from 2.1.0](docs/upgrade-from-2.1.0.md) lists every rule that is gone or new, or that has another
@@ -2258,7 +2258,8 @@ README `sigma_rule_count` self-stamp are all in sync at **68**.
 [1.4.0]: https://github.com/WRG-11/wrg-sigma-rules/compare/v1.3.0...v1.4.0
 [1.5.0]: https://github.com/WRG-11/wrg-sigma-rules/compare/v1.4.0...v1.5.0
 [1.6.0]: https://github.com/WRG-11/wrg-sigma-rules/compare/v1.5.0...v1.6.0
-[Unreleased]: https://github.com/WRG-11/wrg-sigma-rules/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/WRG-11/wrg-sigma-rules/compare/v3.0.0...HEAD
+[3.0.0]: https://github.com/WRG-11/wrg-sigma-rules/compare/v2.1.0...v3.0.0
 [2.1.0]: https://github.com/WRG-11/wrg-sigma-rules/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/WRG-11/wrg-sigma-rules/compare/v1.11.0...v2.0.0
 [1.11.0]: https://github.com/WRG-11/wrg-sigma-rules/compare/v1.10.1...v1.11.0
