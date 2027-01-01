@@ -16,8 +16,9 @@ description: |
   one.
 
   Detection logic flags every POST or DELETE request whose path contains
-  both `/knowledge/` and `/sync`. It does not check which knowledge base
-  the ids in the body belong to, so an ordinary sync matches too.
+  both `/knowledge/` and `/sync/cleanup`. The step before it, `/sync/diff`, only
+  compares and does not match. The rule does not check which knowledge base
+  the ids in the body belong to, so the cleanup of an ordinary sync matches too.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD, citing the exact fix commit and PR), fixed in 0.11.0.
@@ -38,7 +39,7 @@ detection:
   selection_sync_cleanup_endpoint:
     cs-uri-stem|contains|all:
     - /knowledge/
-    - /sync
+    - /sync/cleanup
   selection_method_post_or_delete:
     cs-method:
     - POST

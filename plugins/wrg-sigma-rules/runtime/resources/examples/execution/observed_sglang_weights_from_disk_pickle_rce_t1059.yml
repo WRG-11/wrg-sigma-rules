@@ -20,8 +20,7 @@ description: |
   reached via a HuggingFace-repository weight-loading path rather than a
   direct tensor-upload or debug-port path.
 
-  Detection logic flags every POST to `/update_weights_from_disk` or
-  `/update_weights_from_huggingface`. It does not check the file extension
+  Detection logic flags every POST to `/update_weights_from_disk`. It does not check the file extension
   or the source repository, so an operator's own weight update matches
   too.
 
@@ -42,7 +41,6 @@ detection:
   selection_update_weights_endpoint:
     cs-uri-stem|contains:
     - /update_weights_from_disk
-    - /update_weights_from_huggingface
   selection_method_post:
     cs-method: POST
   condition: selection_update_weights_endpoint and selection_method_post

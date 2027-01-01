@@ -38,7 +38,7 @@ logsource:
   category: webserver
 detection:
   selection_indexed_ollama_route:
-    cs-uri-stem|re: '/ollama/api/(chat|generate|embed|embeddings|show)/\d+$'
+    cs-uri-stem|re: '/ollama/(api/(chat|generate|embed|embeddings|show)|v1/(chat/completions|completions|messages|responses))/\d+$'
   condition: selection_indexed_ollama_route
 falsepositives:
 - A deployment already upgraded to 0.9.6+, where

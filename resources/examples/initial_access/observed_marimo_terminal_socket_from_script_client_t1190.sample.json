@@ -38,5 +38,24 @@
       "cs-user-agent": "Python/3.12 websockets/13.1",
       "sc-status": 101
     }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "GET",
+      "cs-uri-stem": "/terminal/ws",
+      "cs-user-agent": "",
+      "sc-status": 101
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "GET",
+      "cs-uri-stem": "/terminal/ws",
+      "sc-status": 101
+    }
   }
 ]

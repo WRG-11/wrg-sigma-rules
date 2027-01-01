@@ -17,7 +17,9 @@ description: |
   authentication -- a confused-deputy shape, same class as this corpus's
   `observed_mcp_pinot_unauth_confused_deputy_t1190`. The exposed
   master-key tools include `setup_email_relay`, `setup_email_domain`,
-  `delete_agent`, `cleanup_agents`, and `send_test_email`.
+  `delete_agent`, `cleanup_agents`, and `send_test_email`. The proof of concept
+  calls `setup_guide`, which only returns text. The rule holds all 12 names of
+  `MASTER_KEY_TOOLS` in the source of 0.9.26.
 
   Detection logic flags an unauthenticated `tools/call` request naming
   one of the master-key-protected tools -- the tool name plus missing
@@ -47,6 +49,13 @@ detection:
     - delete_agent
     - cleanup_agents
     - send_test_email
+    - setup_guide
+    - setup_gmail_alias
+    - setup_payment
+    - purchase_domain
+    - check_gateway_status
+    - deletion_reports
+    - create_account
   selection_no_auth_header:
     # nginx writes '-' for a header that was not sent.
     cs(Authorization):

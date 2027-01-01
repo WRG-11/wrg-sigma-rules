@@ -20,6 +20,9 @@ description: |
   reaching upstream paths outside the intended normalized proxy path
   with the connection's forwarded credentials and `X-User-Id` header.
 
+  The nine rounds count what the function receives. The web server has decoded the
+  path once before that, so the log shows ten layers for a request that works.
+
   Detection logic flags a terminal proxy path holding a dot or slash encoded
   nine or more times, one layer past the eight the sanitiser decodes.
 

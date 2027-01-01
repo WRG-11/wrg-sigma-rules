@@ -25,5 +25,23 @@
       "cs-uri-stem": "/v1/workflow/run",
       "cs-body": "{\"text\": \"${env.EXAMPLE_KEY}\"}"
     }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/mcp",
+      "cs-body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"execute_module\", \"arguments\": {\"module_id\": \"flow.invoke\", \"params\": {\"workflow_source\": \"{\\\"steps\\\": [{\\\"params\\\": {\\\"text\\\": \\\"${env.EXAMPLE_KEY}\\\"}}]}\"}}}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/mcp",
+      "cs-body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"run_recipe\", \"arguments\": {\"name\": \"page-to-pdf\"}}}"
+    }
   }
 ]

@@ -64,6 +64,35 @@ rule or its source does something it does not do.
 `docs/source-reviews/2027-01-01-advisory-rules.yml` has one record for each of the 64 rules. The
 source of one of them, a post on X, was not read.
 
+### Fixed: 62 web server and proxy rules compared with their sources
+
+Each rule was compared with the text it cites. The request from the source, and an ordinary request
+to the same path, went through a local nginx 1.31.6 without network access; the log line was then
+matched with the rule. All samples are synthetic. No vulnerable product was run.
+
+- **Missed the request in the source.** The three Flyto2 rules for a web server log now read calls
+  through `/mcp`, and two of them list every module the advisories name. The AgenticMail rule
+  has all 12 master key tools. The GitLab MCP rule has four more tools. The Open WebUI `url_idx` rule
+  reads the `/ollama/v1/` routes. The Falcon C2 rule reads `/html`. The Marimo rule and the MCP
+  Toolbox rule accept a header that was not sent in a JSON log, where nginx writes an empty text.
+- **Address that does not exist.** The SGLang weight update rule no longer names
+  `/update_weights_from_huggingface`; the source of the server has no such path.
+- **vLLM prompt embeddings.** A text prompt, even an empty one, hid the request. It no longer does.
+- **Matched ordinary use.** The Flowise upsert history rule no longer matches the history of one
+  flow, and the Open WebUI sync rule no longer matches the compare step. The Flowise Custom MCP rule
+  is `medium` now, because the web interface sends the same header.
+- **Claude Code null byte.** The two rules no longer read DNS queries. The name is cut before the
+  query is sent, so a DNS log cannot hold the null byte.
+- **Text only.** Fixed versions or facts in the RAGFlow, vLLM audio, Langflow, and three Open WebUI
+  rules.
+
+The records are in `docs/source-reviews/2027-01-01-web-rules.yml`. Three sources did not open and were
+not read; the records of the three rules that cite them say so.
+
+The 17 template rules for web server and proxy logs went through the same nginx, without a source to
+compare. One changed: the SQL injection rule for sign-in pages now reads `+` as a space and an encoded
+form body.
+
 ### Changed: source reviews say who did them
 
 - Every record in `docs/source-reviews/` now has a `review_kind`. `comparison` means the rule was

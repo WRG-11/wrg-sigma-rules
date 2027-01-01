@@ -272,7 +272,7 @@ One request uses up the memory, time or engine of a model server or chat applica
 | [Open WebUI Skill Mention Parsing - Regex Backtracking on an Unclosed \<$](../resources/examples/impact/observed_open_webui_skill_mention_regex_redos_t1499.yml) | open\_webui / application | origin not recorded |
 | [vLLM Audio Transcription - Size Limit Ignores the Decoded Audio](../resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499.yml) | webserver | origin not recorded |
 | [vLLM Audio Transcription Upload - File Held in Memory Before the Size Check](../resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml) | webserver | origin not recorded |
-| [vLLM Completions - Request with Only Prompt Embeddings Crashes EngineCore on an M-RoPE Model](../resources/examples/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml) | webserver | origin not recorded |
+| [vLLM Completions - Request with Prompt Embeddings Crashes EngineCore on an M-RoPE Model](../resources/examples/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml) | webserver | origin not recorded |
 | [vLLM structured\_outputs.regex - Adversarial Regex Hangs an Inference Worker](../resources/examples/impact/observed_vllm_structured_outputs_regex_redos_t1499.yml) | vllm / application | written by hand |
 
 ## Left out

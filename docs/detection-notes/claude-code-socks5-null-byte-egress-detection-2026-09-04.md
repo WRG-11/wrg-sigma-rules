@@ -6,14 +6,14 @@ the same underlying bypass:
 - resources/examples/exfiltration/observed_socks5_null_byte_egress_t1041_extension.yml (backslash-escape form)
 Sources: HackerOne report #3646509 (researcher Aonan Guan, closed as duplicate) + multi-outlet
 technical coverage (Cyber Security News, TheRegister, SecurityWeek, ThaiCERT, Cybernews).
-No CVE assigned; Anthropic silently fixed the issue at Claude Code v2.1.90 (2026-04-01) with no
-GitHub Security Advisory or release-note mention.
+No CVE assigned. Anthropic says Claude Code v2.1.88 (2026-03-31) holds the fix, the researcher says
+v2.1.90. No GitHub Security Advisory or release-note mention.
 Detection/defense only, no exploit/PoC reproduced beyond what the public disclosure already published.
 -->
 
 # Claude Code's SOCKS5 Egress Filter Bypass: A Null Byte Between Trust and Resolution (No CVE, Silent Fix)
 
-Two sibling rules cover one disclosed vulnerability in two log-serialization forms. The flaw is a network sandbox bypass in Claude Code itself (v2.0.24 through v2.1.89). It was silently fixed at v2.1.90 with no CVE, no GitHub Security Advisory, and no release-note mention.
+Two sibling rules cover one disclosed vulnerability in two log-serialization forms. The flaw is a network sandbox bypass in Claude Code itself (from v2.0.24). Anthropic says the fix shipped in v2.1.88; the researcher says v2.1.90. There was no CVE, no GitHub Security Advisory, and no release-note mention.
 
 ## What the flaw actually does
 
@@ -37,12 +37,12 @@ A literal null byte cannot be written safely in a Sigma detection string, becaus
 
 ## The detection signals
 
-- **Base rule:** the condition is `1 of selection_*`, so any one of these four selections is enough:
-  - a DNS query whose hostname contains `%00` or `%2500`;
-  - a SOCKS5 CONNECT request whose target hostname contains one of them;
-  - a `.com`/`.net`/`.org`/`.io` domain immediately followed by `%00` and a second suffix, the "double-suffix" pattern of this exploit;
+- **Base rule:** the condition is `1 of selection_*`, so either of these two selections is enough:
+  - a SOCKS5 CONNECT request whose target hostname contains `%00` or `%2500`;
   - a SOCKS5 CONNECT to port 1080 whose request host contains `%00`.
-- **Extension rule:** the same four selection shapes, but matching `\x00`/`\\x00` and `\u0000`/`\\u0000` instead of the percent-encoded forms.
+- **Extension rule:** the same two selections, but matching `\x00`/`\\x00` and `\u0000`/`\\u0000` instead of the percent-encoded forms.
+
+Neither rule reads DNS logs. The name is cut at the null byte before the query is sent, so the query holds only the attacker host. The sources show the hostname but no log line of a proxy, so the exact text in your log is not confirmed.
 
 Both rules need SOCKS5-level proxy logging (`product: zeek`, typically port 1080 CONNECT payload) as the primary detection surface. The disclosure's own attack chain notes that HTTP-level egress logs miss the bypass by design, because they only see the benign trailing suffix. A deployment that logs only HTTP-layer egress cannot detect this at all, whichever rule it uses.
 
@@ -50,20 +50,20 @@ Both rules need SOCKS5-level proxy logging (`product: zeek`, typically port 1080
 
 Both rules share the same false-positive classes:
 
-- Resolver telemetry that escapes null bytes from test harnesses, not attack traffic. Correlate with downstream connection-success indicators to filter it.
+- Proxy telemetry that escapes null bytes from test harnesses, not attack traffic. Correlate with downstream connection-success indicators to filter it.
 - Penetration-testing harnesses that craft null-byte hostnames to evaluate sandbox bypasses, including red teams that replicate the Aonan Guan disclosure PoC. Exclude known internal test infrastructure.
 - Custom application protocols that embed binary markers in hostname fields on purpose. These are rare and usually proprietary internal tooling. Allow them by source application identity.
 
-Neither rule replaces the fix. An environment that runs Claude Code v2.1.90 or later is not affected by the bypass, whether or not either rule is deployed. The rules are for environments that were active during the vulnerable window and want retrospective or ongoing coverage. Per the source material, that window runs from the disclosure on 2025-10-20 to the fix on 2026-04-01. They also help where you cannot immediately confirm that every agent instance has updated.
+Neither rule replaces the fix. An environment that runs Claude Code v2.1.90 or later is not affected by the bypass, whether or not either rule is deployed. The rules are for environments that were active during the vulnerable window and want retrospective or ongoing coverage. Per the source material, that window runs from the release of the sandbox on 2025-10-20 to the fix. They also help where you cannot immediately confirm that every agent instance has updated.
 
 ## How the disclosure went
 
-According to the source material, there was a gap of roughly 5.5 months. Anthropic knew of the bypass and fixed it silently at v2.1.90 (2026-04-01). The fix became public knowledge through third-party reporting, not through Anthropic's own disclosure channels: there was no CVE, no GHSA, and no release-note mention. HackerOne report #3646509 was closed as a duplicate and did not lead to a public advisory. Other notes in this corpus report silently patched or unfixed vulnerabilities the same way, whichever vendor is involved.
+According to the source material, there was a gap of roughly 5.5 months. Anthropic knew of the bypass and fixed it without an announcement. The fix became public knowledge through third-party reporting, not through Anthropic's own disclosure channels: there was no CVE, no GHSA, and no release-note mention. HackerOne report #3646509 was closed as a duplicate and did not lead to a public advisory. Other notes in this corpus report silently patched or unfixed vulnerabilities the same way, whichever vendor is involved.
 
 ## What to do right now
 
 1. **Confirm your Claude Code deployment is on v2.1.90 or later** — this is the actual fix; the two detection rules are a compensating/retrospective control, not a substitute.
-2. **If your environment was active during the vulnerable window** (any Claude Code instance between v2.0.24 and v2.1.89, active before 2026-04-01), rotate credentials. The disclosure recommends this as defense-in-depth for any Anthropic API keys and GitHub OAuth credentials that were reachable from that environment. The exfiltration path targets credential material an agent might have access to.
+2. **If your environment was active during the vulnerable window** (any Claude Code instance between v2.0.24 and v2.1.89), rotate credentials. The disclosure recommends this as defense-in-depth for any Anthropic API keys and GitHub OAuth credentials that were reachable from that environment. The exfiltration path targets credential material an agent might have access to.
 3. **If your logging only captures HTTP-level egress** (not raw SOCKS5/proxy-level traffic), neither rule can fire for you. The bypass is invisible at the HTTP log layer by design. Either rule needs SOCKS5-level or Zeek-equivalent proxy logging to provide real coverage.
 4. Deploy both rules together — pairing the percent-encoded and backslash-escape forms is required for coverage across different log-serialization pipelines; deploying only one leaves the other serialization form's traffic unmonitored.
 5. **General lesson for any agentic tool with an egress allowlist**: make sure your filter compares the same representation that the network stack will actually resolve. A string check in JS, or in any high-level language, can disagree with a libc-layer resolution call about where a hostname string ends. This bug shows exactly that.

@@ -30,7 +30,7 @@ The `image.download` rule (CVE-2026-67429) originally carried a description stat
 
 ## What each flaw actually does
 
-**1. `image.download` — the validation base is caller-controlled too (CVE-2026-67429, CVSS 10.0 — see note above).** Most Flyto2 file-writing modules use a central `validate_path_with_env_config()` guard confining writes to `FLYTO_SANDBOX_DIR`. `image.download` instead checks its target path against `output_dir` — a parameter the SAME caller also controls. Setting `output_dir` to `/` makes `os.path.commonpath()` accept any absolute target: the caller chooses both the value being validated and the base it's validated against, so the check is self-defeating. The HTTP response body — fully attacker-controlled bytes, since the source URL is only SSRF-checked, not content-checked — is written verbatim to the resulting path. Several sibling modules (`image.convert`, `document.excel_write`, `document.pdf_fill_form`) share the pattern, though their content is format-constrained; `image.download` is the strongest because the written bytes are arbitrary.
+**1. `image.download` — the validation base is caller-controlled too (CVE-2026-67429, CVSS 10.0 — see note above).** Most Flyto2 file-writing modules use a central `validate_path_with_env_config()` guard confining writes to `FLYTO_SANDBOX_DIR`. `image.download` instead checks its target path against `output_dir` — a parameter the SAME caller also controls. Setting `output_dir` to `/` makes `os.path.commonpath()` accept any absolute target: the caller chooses both the value being validated and the base it's validated against, so the check is self-defeating. The HTTP response body — fully attacker-controlled bytes, since the source URL is only SSRF-checked, not content-checked — is written verbatim to the resulting path. Twelve sibling modules (`image.convert`, `excel.write`, `pdf.fill_form` and others) write to a caller-supplied path with no check at all, though their content is format-constrained; `image.download` is the strongest because the written bytes are arbitrary.
 
 **2. `${env.VAR}` interpolation bypasses the module denylist entirely (CVE-2026-67427, CVSS 8.6).** Flyto2 denies the `env.get` module by default specifically because it reads arbitrary host environment variables. But `VariableResolver` expands `${env.VAR}` template syntax for ANY variable with no allowlist and no policy check — the interpolation happens earlier in the engine than the module-policy enforcement, so it is never subject to the denylist at all. A workflow parameter containing `${env.AWS_SECRET_ACCESS_KEY}` resolves to the live secret in plaintext.
 
@@ -46,8 +46,8 @@ None of these four is "no SSRF/path guard exists." Three of the four (#1, #3, #4
 
 Each rule targets its specific module/parameter shape:
 
-- **#1 (application logsource):** an `image.download` or sibling file-writing module call whose `output_dir` targets a filesystem root or escapes with `..`.
-- **#2 (application logsource):** a workflow-run request whose step parameter contains the literal `${env.` interpolation syntax.
+- **#1 (application logsource):** an `image.download` or sibling file-writing module call whose output path targets a filesystem root, `/etc`, `/home` or `/root`, or escapes with `..`. Like #2 and #4 it also reads calls made through the MCP endpoint `/mcp`.
+- **#2 (application logsource):** a workflow-run or MCP request whose body contains the literal `${env.` interpolation syntax.
 - **#3 (network-connection logsource):** an outbound Flyto2 HTTP-module call that receives a 3xx redirect whose destination is a private/loopback/metadata address.
 - **#4 (application logsource):** an invocation of one of the advisory's named unguarded modules whose URL parameter targets the cloud metadata address or a private range directly (no redirect needed).
 
@@ -63,7 +63,7 @@ Each rule targets its specific module/parameter shape:
 
 ## What to do right now
 
-Because none of the four has a confirmed patch, the near-term mitigations are operational:
+Upgrade to flyto-core 2.26.7 or later. Until then, the mitigations are operational:
 
 1. **Treat `image.download` and its file-writing siblings as unsandboxed** until a fix ships — do not rely on `output_dir`-based confinement for anything security-relevant.
 2. **Audit workflow content reaching Flyto2 for `${env.` syntax** before it executes, especially content originating from the MCP agent surface (untrusted-content-to-LLM-to-workflow is the realistic attack path the advisory itself calls out).
@@ -73,4 +73,4 @@ Because none of the four has a confirmed patch, the near-term mitigations are op
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of four vendor-disclosed, currently unpatched vulnerabilities. References: [GHSA-2956-977x-2w3r](https://github.com/advisories/GHSA-2956-977x-2w3r), [GHSA-hr7p-wg7r-hg9m](https://github.com/advisories/GHSA-hr7p-wg7r-hg9m), [GHSA-c9hr-64h3-gxpc](https://github.com/advisories/GHSA-c9hr-64h3-gxpc), [GHSA-pgwh-4jj4-qm8v](https://github.com/advisories/GHSA-pgwh-4jj4-qm8v).*
+*Detection content from WinstonRedGuard (WRG-11). Defensive detection of four vendor-disclosed vulnerabilities, fixed in 2.26.7. References: [GHSA-2956-977x-2w3r](https://github.com/advisories/GHSA-2956-977x-2w3r), [GHSA-hr7p-wg7r-hg9m](https://github.com/advisories/GHSA-hr7p-wg7r-hg9m), [GHSA-c9hr-64h3-gxpc](https://github.com/advisories/GHSA-c9hr-64h3-gxpc), [GHSA-pgwh-4jj4-qm8v](https://github.com/advisories/GHSA-pgwh-4jj4-qm8v).*

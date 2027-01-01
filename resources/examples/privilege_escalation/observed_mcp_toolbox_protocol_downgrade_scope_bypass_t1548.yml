@@ -36,9 +36,10 @@ description: |
   is not there.
 
   Aggregated from 1 first-party vendor disclosure (Google/googleapis, via
-  the merged fix PRs), fixed in v1.3.0 (2026-05-21) and a follow-up field-
-  shadowing correction (PR #3335).
+  the merged fix PRs), fixed in v1.3.0 (2026-05-21). PR #3335, which
+  the CVE record also cites, moved the check to one place in v1.4.0.
 references:
+- https://nvd.nist.gov/vuln/detail/CVE-2026-11719
 - https://github.com/googleapis/mcp-toolbox/pull/3049
 - https://github.com/googleapis/mcp-toolbox/pull/3335
 - https://attack.mitre.org/techniques/T1548/
@@ -55,10 +56,11 @@ detection:
     - '2025-03-26'
     - '2024-11-05'
   selection_missing_protocol_header:
-    # nginx writes '-' for a header that was not sent.
+    # For a header that was not sent nginx writes '-', or an empty text in a JSON log.
     cs(MCP-Protocol-Version):
     - null
     - '-'
+    - ''
   selection_tool_call:
     cs-body|contains: tools/call
   selection_admin_tool_name:
