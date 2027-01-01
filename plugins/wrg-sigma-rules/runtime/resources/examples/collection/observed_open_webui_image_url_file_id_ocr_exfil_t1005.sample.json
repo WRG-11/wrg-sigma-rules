@@ -24,5 +24,19 @@
     "event": {
       "Message": "{\"verb\": \"POST\", \"request_uri\": \"/api/chat/completions\", \"request_object\": \"{\\\"messages\\\": [{\\\"content\\\": [{\\\"type\\\": \\\"image_url\\\", \\\"image_url\\\": {\\\"url\\\": \\\"https://example.com/img.png\\\"}}]}]}\"}"
     }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"id\": \"ac635d2f-d496-4984-b5f8-6b29fec15e25\", \"timestamp\": 1798819296, \"user\": {\"id\": \"3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\", \"email\": \"user@example.com\", \"role\": \"user\", \"name\": \"Trial user\"}, \"audit_level\": \"REQUEST\", \"verb\": \"POST\", \"request_uri\": \"http://chat.example/api/chat/completions\", \"response_status_code\": null, \"source_ip\": \"192.0.2.10\", \"user_agent\": null, \"request_object\": \"{\\\"model\\\": \\\"wrg-marker\\\", \\\"messages\\\": [{\\\"role\\\": \\\"user\\\", \\\"content\\\": [{\\\"type\\\": \\\"image_url\\\", \\\"image_url\\\": {\\\"url\\\": \\\"3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\\\"}}]}]}\", \"response_object\": \"\", \"extra\": {}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"id\": \"8b4d185e-85b7-4346-94ba-64b0ac799474\", \"timestamp\": 1798819296, \"user\": {\"id\": \"3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\", \"email\": \"user@example.com\", \"role\": \"user\", \"name\": \"Trial user\"}, \"audit_level\": \"REQUEST\", \"verb\": \"POST\", \"request_uri\": \"http://chat.example/api/chat/completions\", \"response_status_code\": null, \"source_ip\": \"192.0.2.10\", \"user_agent\": null, \"request_object\": \"{\\\"model\\\": \\\"wrg-marker\\\", \\\"messages\\\": [{\\\"role\\\": \\\"user\\\", \\\"content\\\": [{\\\"type\\\": \\\"image_url\\\", \\\"image_url\\\": {\\\"url\\\": \\\"data:image/png;base64,QQ==\\\"}}]}]}\", \"response_object\": \"\", \"extra\": {}}"
+    }
   }
 ]

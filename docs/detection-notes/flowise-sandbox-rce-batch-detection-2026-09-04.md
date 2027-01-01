@@ -40,7 +40,7 @@ Four of these six (#1, #2, #4-as-sibling-of-#3, #6) are explicitly SECOND attemp
 ## The detection signals
 
 - **#1 (application logsource):** MCP server config whose `env` sets `npm_config_yes` or five sibling bypass variables.
-- **#2 (application logsource):** Python source to CSVAgent/AirtableAgent containing a dunder identifier with a non-ASCII character.
+- **#2 (application logsource):** Python source to CSVAgent/AirtableAgent containing a dunder identifier with a non-ASCII character, written as it is or as a `\u` escape. The flow is saved as JSON text, so the client chooses between the two.
 - **#3 (application logsource):** SQLite Record Manager config whose `additionalConfig` sets `database` to a system path (`/etc/...`).
 - **#4 (application logsource):** Record Manager/Agent Memory config setting `entities`, `subscribers`, or `migrations`.
 - **#5 (application logsource):** custom-function request referencing the utils module path together with `nodeVMOptions` and `builtin`.

@@ -26,7 +26,7 @@ Two more Open WebUI SSRF vulnerabilities, extending this corpus's existing SSRF/
 ## The detection signals
 
 - #1 (dns_query logsource, `temporal_ordered` correlation): a public DNS answer followed within 5 minutes by a private, loopback or link-local answer for the same name, in an Open WebUI process context.
-- #2 (application logsource): a chat message containing a `vega`/`vega-lite` fenced block with a private/loopback/link-local address or `localhost`, or with an image mark that loads an absolute URL. A chart that only loads `data.url` from a public host does not match, because ordinary charts do that.
+- #2 (application logsource): a chat message containing a `vega`/`vega-lite` fenced block that loads from a private/loopback/link-local address or `localhost`, or with an image mark that loads an absolute URL. A chart that only loads `data.url` from a public host does not match, because ordinary charts do that. The address of the Open WebUI server itself, which every audit line carries, does not count.
 
 ## Known limitations (per rule)
 

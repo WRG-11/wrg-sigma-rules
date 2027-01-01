@@ -46,5 +46,27 @@
     "event": {
       "Message": "{\"level\":\"info\",\"message\":\"🖊 PUT /api/v1/chatflows/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"package\":\"server\",\"request\":{\"method\":\"PUT\",\"url\":\"/api/v1/chatflows/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"params\":{},\"body\":{\"name\":\"Support\",\"flowData\":\"{\\\"nodes\\\":[{\\\"id\\\":\\\"chatOpenAI_0\\\",\\\"data\\\":{\\\"name\\\":\\\"chatOpenAI\\\",\\\"inputs\\\":{\\\"systemMessage\\\":\\\"().__cl𝐚ss__.__b𝐚se__\\\"}}}],\\\"edges\\\":[]}\"},\"query\":{},\"headers\":{\"host\":\"flowise.example\",\"content-type\":\"application/json\"}},\"timestamp\":\"2026-08-11 09:12:44\"}"
     }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/chatflows\",\"package\":\"server\",\"request\":{\"body\":{\"flowData\":\"{\\\"nodes\\\": [{\\\"id\\\": \\\"csvAgent_0\\\", \\\"type\\\": \\\"customNode\\\", \\\"data\\\": {\\\"id\\\": \\\"csvAgent_0\\\", \\\"name\\\": \\\"csvAgent\\\", \\\"label\\\": \\\"csvAgent\\\", \\\"inputs\\\": {\\\"customReadCSV\\\": \\\"__m\\\\u0430rker__\\\"}}}], \\\"edges\\\": []}\",\"name\":\"Trial\",\"type\":\"CHATFLOW\"},\"headers\":{\"accept\":\"*/*\",\"content-length\":\"273\",\"content-type\":\"application/json\",\"host\":\"flowise.example\",\"user-agent\":\"curl/8.17.0\"},\"method\":\"POST\",\"params\":{},\"query\":{},\"url\":\"/api/v1/chatflows\"},\"timestamp\":\"2027-01-01 15:56:35\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "capture",
+    "origin_ref": "Local trial of the image flowiseai/flowise:3.0.13, ordinary request sent by the author",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/chatflows\",\"package\":\"server\",\"request\":{\"body\":{\"flowData\":\"{\\\"nodes\\\": [{\\\"id\\\": \\\"csvAgent_0\\\", \\\"type\\\": \\\"customNode\\\", \\\"data\\\": {\\\"id\\\": \\\"csvAgent_0\\\", \\\"name\\\": \\\"csvAgent\\\", \\\"label\\\": \\\"csvAgent\\\", \\\"inputs\\\": {\\\"customReadCSV\\\": \\\"__marker__ \\\\u00e7ay\\\"}}}], \\\"edges\\\": []}\",\"name\":\"Trial\",\"type\":\"CHATFLOW\"},\"headers\":{\"accept\":\"*/*\",\"content-length\":\"277\",\"content-type\":\"application/json\",\"host\":\"flowise.example\",\"user-agent\":\"curl/8.17.0\"},\"method\":\"POST\",\"params\":{},\"query\":{},\"url\":\"/api/v1/chatflows\"},\"timestamp\":\"2027-01-01 15:56:36\"}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/chatflows\",\"package\":\"server\",\"request\":{\"body\":{\"flowData\":\"{\\\"nodes\\\":[{\\\"data\\\":{\\\"name\\\":\\\"csvAgent\\\",\\\"inputs\\\":{\\\"customReadCSV\\\":\\\"__mаrker__\\\"}}}]}\",\"name\":\"Trial\",\"type\":\"CHATFLOW\"},\"headers\":{\"accept\":\"*/*\",\"content-length\":\"148\",\"content-type\":\"application/json\",\"host\":\"flowise.example\",\"user-agent\":\"curl/8.17.0\"},\"method\":\"POST\",\"params\":{},\"query\":{},\"url\":\"/api/v1/chatflows\"},\"timestamp\":\"2027-01-01 15:57:37\"}"
+    }
   }
 ]

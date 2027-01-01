@@ -54,5 +54,20 @@
     "event": {
       "Message": "{\"level\":\"info\",\"message\":\"🖊 PUT /api/v1/chatflows/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"package\":\"server\",\"request\":{\"method\":\"PUT\",\"url\":\"/api/v1/chatflows/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"params\":{},\"body\":{\"name\":\"Support\",\"flowData\":\"{\\\"nodes\\\":[{\\\"id\\\":\\\"chatOpenAI_0\\\",\\\"data\\\":{\\\"name\\\":\\\"chatOpenAI\\\",\\\"inputs\\\":{\\\"additionalConfig\\\":\\\"{\\\\\\\"database\\\\\\\":\\\\\\\"/etc/app.sqlite\\\\\\\"}\\\"}}}],\\\"edges\\\":[]}\"},\"query\":{},\"headers\":{\"host\":\"flowise.example\",\"content-type\":\"application/json\"}},\"timestamp\":\"2026-08-11 09:12:44\"}"
     }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/chatflows\",\"package\":\"server\",\"request\":{\"body\":{\"flowData\":\"{\\\"nodes\\\": [{\\\"id\\\": \\\"SQLiteRecordManager_0\\\", \\\"type\\\": \\\"customNode\\\", \\\"data\\\": {\\\"id\\\": \\\"SQLiteRecordManager_0\\\", \\\"name\\\": \\\"SQLiteRecordManager\\\", \\\"label\\\": \\\"SQLiteRecordManager\\\", \\\"inputs\\\": {\\\"additionalConfig\\\": \\\"{\\\\\\\"database\\\\\\\": \\\\\\\"/etc/wrg-marker\\\\\\\"}\\\"}}}], \\\"edges\\\": []}\",\"name\":\"Trial\",\"type\":\"CHATFLOW\"},\"headers\":{\"accept\":\"*/*\",\"content-length\":\"347\",\"content-type\":\"application/json\",\"host\":\"flowise.example\",\"user-agent\":\"curl/8.17.0\"},\"method\":\"POST\",\"params\":{},\"query\":{},\"url\":\"/api/v1/chatflows\"},\"timestamp\":\"2027-01-01 15:56:22\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "capture",
+    "origin_ref": "Local trial of the image flowiseai/flowise:3.0.13, ordinary request sent by the author",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/chatflows\",\"package\":\"server\",\"request\":{\"body\":{\"flowData\":\"{\\\"nodes\\\": [{\\\"id\\\": \\\"SQLiteRecordManager_0\\\", \\\"type\\\": \\\"customNode\\\", \\\"data\\\": {\\\"id\\\": \\\"SQLiteRecordManager_0\\\", \\\"name\\\": \\\"SQLiteRecordManager\\\", \\\"label\\\": \\\"SQLiteRecordManager\\\", \\\"inputs\\\": {\\\"additionalConfig\\\": \\\"{\\\\\\\"busyTimeout\\\\\\\": 100}\\\"}}}], \\\"edges\\\": []}\",\"name\":\"Trial\",\"type\":\"CHATFLOW\"},\"headers\":{\"accept\":\"*/*\",\"content-length\":\"330\",\"content-type\":\"application/json\",\"host\":\"flowise.example\",\"user-agent\":\"curl/8.17.0\"},\"method\":\"POST\",\"params\":{},\"query\":{},\"url\":\"/api/v1/chatflows\"},\"timestamp\":\"2027-01-01 15:56:23\"}"
+    }
   }
 ]

@@ -12,7 +12,7 @@ modified: '2027-01-01'
 logsource:
   category: application
   product: open_webui
-  definition: Needs Open WebUI request and Socket.IO connection records carrying the user id as user_id and a timestamp; match the two records on user_id.
+  definition: Needs Open WebUI request and Socket.IO connection records carrying the user id as user_id and a timestamp; match the two records on user_id. In v0.9.5 the audit log has the sign-out with ENABLE_AUDIT_GET_REQUESTS=true, but the line for a WebSocket names no user.
 detection:
   selection_signout_event:
     Message|contains: /api/v1/auths/signout
@@ -35,7 +35,7 @@ modified: '2027-01-01'
 logsource:
   category: application
   product: open_webui
-  definition: Needs Open WebUI request and Socket.IO connection records carrying the user id as user_id and a timestamp; match the two records on user_id.
+  definition: Needs Open WebUI request and Socket.IO connection records carrying the user id as user_id and a timestamp; match the two records on user_id. In v0.9.5 the audit log has the sign-out with ENABLE_AUDIT_GET_REQUESTS=true, but the line for a WebSocket names no user.
 detection:
   selection_realtime_connect_event:
     Message|contains:

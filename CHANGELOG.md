@@ -37,6 +37,23 @@ The sections below have the details. Counts compare the rule files with the 2.1.
 - **Status.** 28 rules are `test`, each with a recorded event. The others are `experimental`.
 - **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
 
+### Fixed: Flowise and Open WebUI rules run against the real logs
+
+Flowise 3.0.13 and Open WebUI v0.9.5 ran on one computer without internet access. The requests the rules
+look for were sent with harmless text in place of an attack, and the lines the applications wrote were
+matched with the rules. Two rules have a changed detection. Convert these queries again:
+
+| Rule | What the real log shows | What the rule does now |
+|---|---|---|
+| `observed_open_webui_vega_resource_loader_ssrf_t1190` | `request_uri` holds the address of the server itself | No longer matches every chart when that address is internal or `localhost` |
+| `observed_flowise_python_validator_unicode_homoglyph_bypass_t1027` | A saved flow can carry the letter as a `\u` escape | Also matches the escape |
+
+`observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548` needs one more setting. With the
+defaults, Open WebUI v0.9.5 writes no line for a WebSocket.
+
+`docs/application-log-fields.md` has a new Flowise section. In the Open WebUI part,
+`AUDIT_EXCLUDED_PATHS` is now `/none`: the old value `/folders` left out folder deletes.
+
 ### Fixed: 21 advisory rules that did not match their source
 
 64 rules built on a security advisory were compared with it. 21 had an error.
