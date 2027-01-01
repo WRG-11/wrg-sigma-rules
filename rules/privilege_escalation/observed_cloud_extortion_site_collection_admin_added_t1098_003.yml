@@ -28,5 +28,4 @@ tags:
 - attack.persistence
 - attack.t1098.003
 - wrg.observed
-- wrg.severity.medium
 - wrg.tactic.privilege_escalation

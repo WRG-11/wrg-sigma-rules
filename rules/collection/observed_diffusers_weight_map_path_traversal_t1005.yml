@@ -60,7 +60,6 @@ tags:
   - wrg.observed.cve.cve_2026_65920_diffusers_weight_map_traversal
   - wrg.observed.vector.sharded_checkpoint_index_path_escape
   - wrg.observed.source.diffusers_fix_commit_cee298c
-  - wrg.severity.medium
 logsource:
   category: file_access
 detection:

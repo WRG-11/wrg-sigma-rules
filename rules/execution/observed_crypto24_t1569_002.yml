@@ -28,5 +28,4 @@ tags:
 - attack.t1569.002
 - wrg.observed
 - wrg.observed.actor.crypto24
-- wrg.severity.medium
 - attack.execution

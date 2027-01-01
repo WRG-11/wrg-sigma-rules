@@ -24,6 +24,5 @@ tags:
 - attack.t1027
 - wrg.ai_fingerprint
 - wrg.detector.docstring_density
-- wrg.severity.low
 - wrg.observed
 - wrg.tactic.code_review

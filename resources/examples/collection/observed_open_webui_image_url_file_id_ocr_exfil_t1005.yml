@@ -63,6 +63,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_wch8_mhj5_9frg
 - wrg.observed.vector.ambiguous_url_vs_file_id_parsing
 - wrg.observed.vector.llm_mediated_exfiltration
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.collection

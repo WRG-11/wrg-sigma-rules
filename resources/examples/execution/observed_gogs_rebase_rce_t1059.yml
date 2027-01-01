@@ -53,5 +53,4 @@ tags:
 - attack.t1190
 - wrg.observed
 - wrg.observed.campaign.gogs_rebase_rce
-- wrg.severity.critical
 - wrg.tactic.execution

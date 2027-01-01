@@ -62,6 +62,5 @@ tags:
 - wrg.observed.source.anthropic_ghsa_7835_87q9_rgvv
 - wrg.observed.vector.git_worktree_directory_confusion
 - wrg.observed.vector.prompt_injection_chained
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.persistence

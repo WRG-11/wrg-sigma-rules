@@ -64,6 +64,5 @@ tags:
 - wrg.observed.source.gradio_app_pr_13437_vulncheck
 - wrg.observed.vector.os_path_join_prefix_discard
 - wrg.observed.vector.dot_dot_traversal
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.collection

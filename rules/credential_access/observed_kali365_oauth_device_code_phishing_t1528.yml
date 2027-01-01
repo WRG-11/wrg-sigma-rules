@@ -60,6 +60,5 @@ tags:
 - wrg.observed.source.fbi_psa_1_052126_2026_05_21
 - wrg.observed.vector.oauth_device_code_phishing
 - wrg.observed.tactic.credential_access_token_theft
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.credential_access

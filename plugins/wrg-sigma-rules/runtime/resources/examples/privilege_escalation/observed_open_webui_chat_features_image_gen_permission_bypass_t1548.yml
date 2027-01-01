@@ -67,6 +67,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_g423_grf7_98rv
 - wrg.observed.vector.client_supplied_flag_as_authorization
 - wrg.observed.vector.legacy_path_missing_recheck
-- wrg.severity.low
 - wrg.observed
 - wrg.tactic.privilege_escalation

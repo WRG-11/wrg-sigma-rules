@@ -73,6 +73,5 @@ tags:
 - wrg.observed.source.ollama_pr_14406
 - wrg.observed.vector.heap_overread_via_untrusted_tensor_metadata
 - wrg.observed.vector.model_artifact_exfiltration_channel
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.collection

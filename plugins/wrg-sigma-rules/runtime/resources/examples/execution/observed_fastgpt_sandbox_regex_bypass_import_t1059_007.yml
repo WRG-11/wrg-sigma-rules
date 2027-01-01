@@ -66,6 +66,5 @@ tags:
 - wrg.observed.source.labring_ghsa_f5mq_qxm4_5mvc
 - wrg.observed.vector.regex_filter_bypass
 - wrg.observed.vector.sandbox_escape_dynamic_import
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.execution

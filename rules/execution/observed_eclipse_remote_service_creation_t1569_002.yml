@@ -30,5 +30,4 @@ tags:
 - attack.t1569.002
 - wrg.observed
 - wrg.observed.actor.eclipse
-- wrg.severity.high
 - wrg.tactic.execution

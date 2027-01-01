@@ -63,6 +63,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_rffm_9q57_q649
 - wrg.observed.vector.unrestricted_vega_resource_loader
 - wrg.observed.vector.stored_victim_executed_ssrf
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.initial_access

@@ -22,4 +22,3 @@ tags:
 - attack.execution
 - attack.t1059
 - wrg.observed
-- wrg.severity.medium

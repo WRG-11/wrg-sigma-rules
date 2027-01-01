@@ -61,6 +61,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_rqj7_6wrp_6g2g
 - wrg.observed.vector.verified_account_only_gate
 - wrg.observed.vector.provider_credential_reuse_bypass
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.privilege_escalation

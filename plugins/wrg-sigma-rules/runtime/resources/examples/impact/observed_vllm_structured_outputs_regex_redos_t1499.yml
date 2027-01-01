@@ -73,6 +73,5 @@ tags:
 - wrg.observed.source.vllm_ghsa_rwxx_mrjm_wc2m
 - wrg.observed.vector.uncompiled_timeout_redos
 - wrg.observed.vector.structural_check_bypasses_complexity
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.impact

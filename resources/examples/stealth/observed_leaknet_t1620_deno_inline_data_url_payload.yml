@@ -28,5 +28,4 @@ tags:
 - attack.t1027
 - wrg.observed
 - wrg.observed.actor.leaknet
-- wrg.severity.high
 - wrg.tactic.stealth

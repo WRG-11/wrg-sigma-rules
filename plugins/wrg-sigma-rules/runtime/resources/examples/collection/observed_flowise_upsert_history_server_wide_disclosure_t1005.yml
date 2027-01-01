@@ -62,6 +62,5 @@ tags:
 - wrg.observed.source.flowise_ghsa_fr6g_7cq8_fg82
 - wrg.observed.vector.missing_tenant_scoping
 - wrg.observed.vector.unpaginated_bulk_disclosure
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.collection

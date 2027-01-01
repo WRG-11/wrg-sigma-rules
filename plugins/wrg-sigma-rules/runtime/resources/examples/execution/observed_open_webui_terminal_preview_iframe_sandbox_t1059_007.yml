@@ -50,6 +50,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_3xpf_xq7r_v8c5
 - wrg.observed.vector.iframe_sandbox_same_origin_plus_scripts
 - wrg.observed.vector.terminal_preview_origin_takeover
-- wrg.severity.low
 - wrg.observed
 - wrg.tactic.execution

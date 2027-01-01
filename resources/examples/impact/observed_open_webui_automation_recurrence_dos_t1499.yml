@@ -62,6 +62,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_73cq_mcgh_379c
 - wrg.observed.vector.fixed_epoch_recurrence_walk
 - wrg.observed.vector.event_loop_blocking_dos
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.impact

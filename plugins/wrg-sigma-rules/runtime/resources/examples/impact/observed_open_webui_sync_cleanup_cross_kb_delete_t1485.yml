@@ -62,6 +62,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_jxc9_xmc4_gr23
 - wrg.observed.vector.url_authz_body_object_mismatch
 - wrg.observed.vector.cross_knowledge_base_deletion
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.impact

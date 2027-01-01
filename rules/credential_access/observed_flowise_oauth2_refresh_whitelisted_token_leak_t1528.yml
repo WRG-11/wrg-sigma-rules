@@ -66,6 +66,5 @@ tags:
 - wrg.observed.source.flowise_ghsa_qgvm_j2hm_6m38
 - wrg.observed.vector.whitelisted_route_returns_secret
 - wrg.observed.vector.token_in_response_body
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.credential_access

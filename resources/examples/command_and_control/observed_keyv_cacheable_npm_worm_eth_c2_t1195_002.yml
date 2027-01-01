@@ -63,6 +63,5 @@ tags:
 - wrg.observed.ioc.eth_c2_0xe1f2395ee43e45a1556ec6438a88c31b83493103
 - wrg.observed.vector.npm_maintainer_account_compromise
 - wrg.observed.vector.malicious_release_valid_provenance
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.command_and_control

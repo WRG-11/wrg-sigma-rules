@@ -67,6 +67,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_8x5v_cpv7_8jjp
 - wrg.observed.vector.nat64_transition_encoding_bypass
 - wrg.observed.vector.literal_check_vs_unwrapped_target
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access

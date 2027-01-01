@@ -26,6 +26,5 @@ tags:
 - attack.t1059.001
 - wrg.ai_fingerprint
 - wrg.detector.prompt_artifacts
-- wrg.severity.high
 - wrg.template
 - wrg.tactic.code_review

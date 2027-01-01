@@ -59,6 +59,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_v2qm_5wxj_qhj7
 - wrg.observed.vector.missing_validator_on_sibling_field
 - wrg.observed.vector.svg_xss_navigate_to_execute
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.execution

@@ -74,6 +74,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_x2ff_v5v8_m75m
 - wrg.observed.vector.ownership_check_skipped_on_prefix
 - wrg.observed.vector.unchecked_primary_key_write
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.impact

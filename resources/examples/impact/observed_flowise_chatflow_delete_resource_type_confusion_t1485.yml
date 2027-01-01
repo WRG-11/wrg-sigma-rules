@@ -59,6 +59,5 @@ tags:
 - wrg.observed.source.flowise_ghsa_p5w8_m249_4r4v
 - wrg.observed.vector.permission_domain_not_bound_to_resource_type
 - wrg.observed.vector.either_permission_grants_full_delete
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.impact

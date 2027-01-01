@@ -58,6 +58,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_f3g7_59qc_pqg6
 - wrg.observed.vector.unchecked_destination_field
 - wrg.observed.vector.sibling_endpoint_inconsistent_authz
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.impact

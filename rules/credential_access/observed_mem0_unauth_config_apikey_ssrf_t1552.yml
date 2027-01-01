@@ -94,6 +94,5 @@ tags:
 - wrg.observed.source.mem0ai_vulncheck
 - wrg.observed.vector.unauth_config_secret_disclosure
 - wrg.observed.vector.ssrf_via_configurable_backend_url
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.credential_access

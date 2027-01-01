@@ -52,6 +52,5 @@ tags:
 - wrg.observed.ioc.ip_142_11_206_73
 - wrg.observed.vector.npm_supply_chain_postinstall_dropper
 - wrg.observed.social_engineering.ai_deepfake_maintainer_trust
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.command_and_control

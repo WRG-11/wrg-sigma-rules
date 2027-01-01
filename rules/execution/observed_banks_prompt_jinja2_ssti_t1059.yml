@@ -79,6 +79,5 @@ tags:
 - wrg.observed.source.masci_ghsa_gphh_9q3h_jgpp
 - wrg.observed.vector.unsandboxed_jinja2_ssti
 - wrg.observed.cluster.jinja2_ssti_llm_prompt_libraries
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.execution

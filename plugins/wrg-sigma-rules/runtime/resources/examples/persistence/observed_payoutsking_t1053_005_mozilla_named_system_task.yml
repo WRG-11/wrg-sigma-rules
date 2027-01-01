@@ -31,5 +31,4 @@ tags:
 - attack.t1053.005
 - wrg.observed
 - wrg.observed.actor.payoutsking
-- wrg.severity.high
 - wrg.tactic.persistence

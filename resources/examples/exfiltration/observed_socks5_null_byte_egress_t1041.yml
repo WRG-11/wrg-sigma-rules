@@ -90,6 +90,5 @@ tags:
 - wrg.observed.sister_extension.observed_socks5_null_byte_egress_t1041_extension
 - wrg.observed.disclosure.silent_fix_v2_1_90_2026_04_01
 - wrg.observed.transparency_gap.anthropic_self_5_5_month_window
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.exfiltration

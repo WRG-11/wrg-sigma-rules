@@ -25,5 +25,4 @@ tags:
 - attack.t1685
 - wrg.observed
 - wrg.observed.actor.osiris
-- wrg.severity.critical
 - wrg.tactic.defense_impairment

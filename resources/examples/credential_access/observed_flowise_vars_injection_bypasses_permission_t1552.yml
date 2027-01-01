@@ -69,6 +69,5 @@ tags:
 - wrg.observed.source.flowise_ghsa_8r8h_6vcc_xhrv
 - wrg.observed.vector.permission_check_missing_at_injection_site
 - wrg.observed.vector.runtime_variable_env_resolution
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.credential_access

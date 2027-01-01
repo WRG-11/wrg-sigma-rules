@@ -62,5 +62,4 @@ tags:
   - wrg.observed
   - wrg.observed.actor.pliny_the_liberator
   - wrg.observed.novel.dataset_card_pretext_jailbreak
-  - wrg.severity.medium
   - wrg.tactic.stealth

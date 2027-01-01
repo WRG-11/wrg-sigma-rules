@@ -73,6 +73,5 @@ tags:
 - wrg.observed.source.flowise_ghsa_4j8x_x6v7_w9rq
 - wrg.observed.vector.template_string_interpolation_injection
 - wrg.observed.vector.pyodide_js_bridge_sandbox_escape
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.execution

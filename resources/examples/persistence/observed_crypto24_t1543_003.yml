@@ -38,5 +38,4 @@ tags:
 - attack.t1543.003
 - wrg.observed
 - wrg.observed.actor.crypto24
-- wrg.severity.high
 - wrg.tactic.persistence

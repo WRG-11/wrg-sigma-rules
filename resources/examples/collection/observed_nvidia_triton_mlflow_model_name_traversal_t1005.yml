@@ -54,6 +54,5 @@ tags:
 - wrg.observed.source.nvidia_product_security_bulletin_5860
 - wrg.observed.vector.model_name_path_traversal
 - wrg.observed.vector.model_repository_escape
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.collection

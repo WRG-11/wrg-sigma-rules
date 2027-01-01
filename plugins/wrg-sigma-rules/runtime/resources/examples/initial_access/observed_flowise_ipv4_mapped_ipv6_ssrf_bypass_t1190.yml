@@ -69,6 +69,5 @@ tags:
 - wrg.observed.source.flowise_ghsa_c6xh_wv4j_ppv5
 - wrg.observed.vector.ipaddr_kind_mismatch
 - wrg.observed.vector.ipv4_mapped_ipv6_deny_list_bypass
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access

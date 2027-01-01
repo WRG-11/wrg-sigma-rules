@@ -92,6 +92,5 @@ tags:
 - wrg.observed.source.stepsecurity_2026_05_18
 - wrg.observed.vector.vscode_extension_compromise
 - wrg.observed.novel.sigstore_provenance_bypass
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access

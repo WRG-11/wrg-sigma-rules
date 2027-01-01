@@ -64,6 +64,5 @@ tags:
 - wrg.observed.source.flowise_ghsa_wp74_f5hh_5f3r
 - wrg.observed.vector.feature_gate_without_permission_check
 - wrg.observed.vector.workspace_id_unused_for_authorization
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.impact

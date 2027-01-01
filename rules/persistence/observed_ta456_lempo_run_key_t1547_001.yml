@@ -22,5 +22,4 @@ tags:
 - attack.t1547.001
 - wrg.observed
 - wrg.observed.actor.iran_nexus_tortoiseshell
-- wrg.severity.high
 - wrg.tactic.persistence

@@ -60,6 +60,5 @@ tags:
 - wrg.observed.source.flowise_ghsa_gmmw_qg98_6j6p
 - wrg.observed.vector.client_supplied_billing_identifier
 - wrg.observed.vector.missing_tenant_ownership_check
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.privilege_escalation

@@ -101,6 +101,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_855v_hq7w_jmjw
 - wrg.observed.vector.revocation_check_missing_on_realtime_path
 - wrg.observed.vector.http_only_defense
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.lateral_movement

@@ -26,4 +26,3 @@ tags:
 - attack.t1059
 - wrg.observed
 - wrg.observed.actor.shai_hulud_npm_worm
-- wrg.severity.high

@@ -13,6 +13,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Removed: the severity tag from 265 rules
+
+`wrg.severity.*` recorded how bad the incident was, and `level` says what a match proves. A reader saw two
+answers in one rule: in 103 of these rules they differed. No script or test read the tag. If you filter on
+it, use `level`. No detection changed.
+
+One rule (T1583.001) carried the date of the incident as its own date. It now has the day it joined the corpus.
+
 ### Added: a text-only plugin for the Claude plugin directory
 
 The directory accepts local MCP servers and scripts only from verified organizations, so it has

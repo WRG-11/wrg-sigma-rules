@@ -68,6 +68,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_2f54_p244_32q6
 - wrg.observed.vector.catastrophic_backtracking_regex
 - wrg.observed.vector.unbounded_tool_search_event_loop_block
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.impact

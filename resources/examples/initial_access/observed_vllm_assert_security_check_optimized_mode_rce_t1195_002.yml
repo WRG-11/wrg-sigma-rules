@@ -59,6 +59,5 @@ tags:
 - wrg.observed.source.vllm_ghsa_q8gq_377p_jq3r
 - wrg.observed.source.huntr_bounty_dcb05b04
 - wrg.observed.vector.assert_stripped_by_optimized_mode
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access

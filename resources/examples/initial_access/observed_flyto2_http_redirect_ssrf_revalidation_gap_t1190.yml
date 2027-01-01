@@ -72,6 +72,5 @@ tags:
 - wrg.observed.source.flyto_core_ghsa_c9hr_64h3_gxpc
 - wrg.observed.vector.ssrf_guard_initial_url_only
 - wrg.observed.vector.redirect_revalidation_gap
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.initial_access

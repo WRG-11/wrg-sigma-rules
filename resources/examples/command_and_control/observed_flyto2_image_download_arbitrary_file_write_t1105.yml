@@ -84,6 +84,5 @@ tags:
 - wrg.observed.source.flyto_core_ghsa_2956_977x_2w3r
 - wrg.observed.vector.caller_controlled_validation_base
 - wrg.observed.vector.arbitrary_file_write_outside_sandbox
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.command_and_control

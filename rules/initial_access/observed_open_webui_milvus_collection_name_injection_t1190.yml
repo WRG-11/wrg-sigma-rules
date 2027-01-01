@@ -65,6 +65,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_p5cp_r7rg_qpxc
 - wrg.observed.vector.incomplete_prior_fix
 - wrg.observed.vector.vector_db_expression_injection
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.initial_access

@@ -6,7 +6,7 @@ references:
 - https://attack.mitre.org/techniques/T1583/001/
 - https://about.fb.com/news/2021/07/taking-action-against-hackers-in-iran/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
-date: '2021-07-08'
+date: '2026-08-23'
 modified: '2026-12-26'
 logsource:
   category: proxy
@@ -397,4 +397,3 @@ tags:
 - attack.t1583.001
 - wrg.observed
 - wrg.observed.actor.iran_nexus_tortoiseshell
-- wrg.severity.medium

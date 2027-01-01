@@ -30,5 +30,4 @@ tags:
 - attack.privilege-escalation
 - attack.t1611
 - wrg.observed
-- wrg.severity.high
 - wrg.tactic.privilege_escalation

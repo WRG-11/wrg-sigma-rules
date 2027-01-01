@@ -72,6 +72,5 @@ tags:
 - wrg.observed.vector.zeromq_pull_no_auth
 - wrg.observed.vector.pickle_deserialization_rce
 - wrg.observed.cluster.sglang_2026_08_disclosure_series
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.initial_access

@@ -28,5 +28,4 @@ tags:
 - attack.t1482
 - wrg.observed
 - wrg.observed.actor.everest
-- wrg.severity.medium
 - wrg.tactic.discovery

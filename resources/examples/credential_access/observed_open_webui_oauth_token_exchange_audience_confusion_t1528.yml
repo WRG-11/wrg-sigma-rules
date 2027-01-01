@@ -62,6 +62,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_rq84_p6rr_vf89
 - wrg.observed.vector.oauth_audience_confusion
 - wrg.observed.vector.cross_client_token_reuse
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.credential_access

@@ -94,6 +94,5 @@ tags:
 - wrg.observed.source.startreedata_ghsa_73cv_556c_w3g6
 - wrg.observed.vector.mcp_confused_deputy_server_credential
 - wrg.observed.vector.oauth_disabled_by_default
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.initial_access

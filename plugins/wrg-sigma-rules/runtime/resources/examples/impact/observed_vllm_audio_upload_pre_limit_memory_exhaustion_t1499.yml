@@ -65,6 +65,5 @@ tags:
 - wrg.observed.cve.cve_2026_55646
 - wrg.observed.source.vllm_ghsa_v82g_2437_67m2
 - wrg.observed.vector.check_after_buffer_not_before
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.impact

@@ -50,5 +50,4 @@ tags:
   - wrg.observed
   - wrg.observed.campaign.photo_zip_nodejs_implant
   - wrg.observed.novel.nodejs_userspace_run_key_persistence
-  - wrg.severity.high
   - wrg.tactic.persistence

@@ -128,7 +128,6 @@ tags:
 - wrg.observed.source.stepsecurity_snyk_2026_06
 - wrg.observed.vector.npm_gyp_command_substitution
 - wrg.observed.technique.bun_runtime_evasion
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access
 - wrg.correlation

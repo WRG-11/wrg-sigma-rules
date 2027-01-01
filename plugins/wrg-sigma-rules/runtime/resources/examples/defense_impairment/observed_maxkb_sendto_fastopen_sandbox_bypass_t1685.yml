@@ -58,6 +58,5 @@ tags:
 - wrg.observed.source.1panel_dev_ghsa_w9g4_q3gm_6q6w
 - wrg.observed.vector.ld_preload_hook_bypass
 - wrg.observed.vector.tcp_fast_open_syscall_evasion
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.defense_impairment

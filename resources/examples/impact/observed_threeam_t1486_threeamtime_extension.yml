@@ -24,5 +24,4 @@ tags:
 - attack.t1486
 - wrg.observed
 - wrg.observed.actor.threeam
-- wrg.severity.high
 - wrg.tactic.impact

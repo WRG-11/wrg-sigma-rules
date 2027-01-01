@@ -29,6 +29,5 @@ tags:
 - attack.t1036
 - wrg.ai_fingerprint
 - wrg.detector.unicode_watermark
-- wrg.severity.medium
 - wrg.template
 - wrg.tactic.code_review

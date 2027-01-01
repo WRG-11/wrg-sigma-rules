@@ -87,6 +87,5 @@ tags:
 - wrg.observed.source.googleapis_mcp_toolbox_pr_3049_3335
 - wrg.observed.vector.protocol_version_downgrade
 - wrg.observed.vector.mcp_scope_enforcement_gap
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.privilege_escalation

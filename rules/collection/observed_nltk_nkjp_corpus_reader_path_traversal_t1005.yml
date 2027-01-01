@@ -65,6 +65,5 @@ tags:
 - wrg.observed.source.nltk_ghsa_6hm5_jgcp_p838
 - wrg.observed.vector.builtin_open_bypasses_sandbox
 - wrg.observed.vector.string_concat_no_containment_check
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.collection

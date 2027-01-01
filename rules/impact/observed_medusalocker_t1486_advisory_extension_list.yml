@@ -40,5 +40,4 @@ tags:
 - attack.t1486
 - wrg.observed
 - wrg.observed.actor.medusalocker
-- wrg.severity.high
 - wrg.tactic.impact

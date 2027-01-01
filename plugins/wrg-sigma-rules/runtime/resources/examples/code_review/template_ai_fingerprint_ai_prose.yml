@@ -31,6 +31,5 @@ tags:
 - attack.t1027
 - wrg.ai_fingerprint
 - wrg.detector.ai_prose
-- wrg.severity.low
 - wrg.template
 - wrg.tactic.code_review

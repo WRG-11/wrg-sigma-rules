@@ -58,6 +58,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_ffpj_xv5c_p3gw
 - wrg.observed.vector.overlapping_quantifier_redos
 - wrg.observed.vector.shared_event_loop_blocking
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.impact

@@ -67,6 +67,5 @@ tags:
 - wrg.observed.source.apoorvdayal_disclosure_series
 - wrg.observed.vector.optin_debug_feature_sandbox_escape
 - wrg.observed.cluster.sglang_2026_08_disclosure_series
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.execution

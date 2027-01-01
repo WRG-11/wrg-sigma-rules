@@ -32,5 +32,4 @@ tags:
 - attack.t1490
 - wrg.observed
 - wrg.observed.actor.gunra
-- wrg.severity.medium
 - wrg.tactic.impact

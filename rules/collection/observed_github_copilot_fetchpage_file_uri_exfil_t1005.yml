@@ -78,6 +78,5 @@ tags:
 - wrg.observed.source.blindcyber_writeup
 - wrg.observed.vector.file_uri_tool_scope_bypass
 - wrg.observed.vector.json_schema_exfiltration
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.collection

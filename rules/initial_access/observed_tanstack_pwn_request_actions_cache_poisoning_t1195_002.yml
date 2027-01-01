@@ -49,6 +49,5 @@ tags:
 - wrg.observed.vector.github_actions_pull_request_target
 - wrg.observed.vector.actions_cache_poisoning
 - wrg.observed.vector.oidc_token_memory_extraction
-- wrg.severity.low
 - wrg.observed
 - wrg.tactic.initial_access

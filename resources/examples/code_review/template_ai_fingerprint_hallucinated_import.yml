@@ -30,6 +30,5 @@ tags:
 - attack.t1195.002
 - wrg.ai_fingerprint
 - wrg.detector.hallucinated_import
-- wrg.severity.high
 - wrg.template
 - wrg.tactic.code_review

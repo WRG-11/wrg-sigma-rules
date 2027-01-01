@@ -67,6 +67,5 @@ tags:
 - wrg.observed.source.vllm_ghsa_33cg_gxv8_3p8g
 - wrg.observed.vector.unguarded_engine_assertion
 - wrg.observed.vector.single_request_full_outage
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.impact

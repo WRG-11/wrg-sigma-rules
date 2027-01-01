@@ -73,6 +73,5 @@ tags:
 - wrg.observed.source.flowise_ghsa_52fh_8v99_63c2
 - wrg.observed.vector.ascii_only_word_boundary_regex
 - wrg.observed.vector.nfkc_identifier_normalization
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.stealth

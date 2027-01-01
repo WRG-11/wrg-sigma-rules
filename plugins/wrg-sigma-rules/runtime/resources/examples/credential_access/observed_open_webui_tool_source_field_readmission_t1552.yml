@@ -49,6 +49,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_3r7g_q6cg_q2vx
 - wrg.observed.vector.response_model_field_readmission
 - wrg.observed.vector.tool_source_embedded_credentials
-- wrg.severity.low
 - wrg.observed
 - wrg.tactic.credential_access

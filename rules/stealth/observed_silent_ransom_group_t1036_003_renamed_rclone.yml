@@ -30,4 +30,3 @@ tags:
 - attack.exfiltration
 - wrg.observed
 - wrg.observed.actor.silent_ransom_group
-- wrg.severity.medium

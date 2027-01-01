@@ -82,6 +82,5 @@ tags:
 - wrg.observed.source.anthropic_ghsa_8q5r_mmjf_575q
 - wrg.observed.vector.mcp_json_pr_head_branch_rce
 - wrg.observed.cluster.github_actions_pr_content_supply_chain
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.initial_access

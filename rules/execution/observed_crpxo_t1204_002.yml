@@ -27,6 +27,5 @@ level: high
 tags:
 - attack.t1204.002
 - wrg.observed.actor.crpxo
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.execution

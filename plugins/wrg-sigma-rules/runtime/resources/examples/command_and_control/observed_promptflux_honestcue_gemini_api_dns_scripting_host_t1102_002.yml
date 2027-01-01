@@ -62,5 +62,4 @@ tags:
   - wrg.observed.family.honestcue
   - wrg.observed.ioc.generativelanguage_googleapis_com
   - wrg.observed.novel.llm_api_as_malware_capability
-  - wrg.severity.medium
   - wrg.tactic.command_and_control

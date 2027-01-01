@@ -53,6 +53,5 @@ tags:
 - wrg.observed.ioc.m_kosche_com_domain_family
 - wrg.observed.ioc.ip_185_95_159_32
 - wrg.observed.vector.npm_supply_chain_bun_preinstall_hook
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.command_and_control

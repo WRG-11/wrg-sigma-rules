@@ -59,6 +59,5 @@ tags:
 - wrg.observed.cve.cve_2026_59217
 - wrg.observed.source.open_webui_ghsa_7r7x_gjvr_448g
 - wrg.observed.vector.alternate_path_missing_authz_check
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.collection

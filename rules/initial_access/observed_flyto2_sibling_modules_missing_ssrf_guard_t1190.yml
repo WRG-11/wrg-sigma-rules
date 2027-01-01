@@ -76,6 +76,5 @@ tags:
 - wrg.observed.source.flyto_core_ghsa_pgwh_4jj4_qm8v
 - wrg.observed.vector.inert_metadata_tag_no_enforcement
 - wrg.observed.vector.per_module_guard_coverage_gap
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access

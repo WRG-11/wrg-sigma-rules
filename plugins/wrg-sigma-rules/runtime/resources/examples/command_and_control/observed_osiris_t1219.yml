@@ -21,5 +21,4 @@ tags:
 - attack.t1219
 - wrg.observed
 - wrg.observed.actor.osiris
-- wrg.severity.high
 - attack.command-and-control
