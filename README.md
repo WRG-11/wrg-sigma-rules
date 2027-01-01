@@ -42,8 +42,11 @@ event.
 
 To scan Windows event log files, use a tool that reads a rule's `logsource`.
 [Zircolite's rule packages](https://github.com/wagga40/Zircolite-Rules-v2) already include our Windows
-and Linux rules. Do not point Hayabusa at `rules/`: Hayabusa 4.6.1 ignores `logsource` and runs a rule
-on other events too. On the clean logs described below, that caused 7,680 of 8,102 detections.
+and Linux rules. Hayabusa does not read `logsource`, so do not point it at `rules/` directly: version
+4.6.1 ran our rules on other events too, and that caused 7,680 of 8,102 detections on the clean logs
+described below. Hayabusa's authors have a
+[converter](https://github.com/Yamato-Security/sigma-to-hayabusa-converter) for this. We have not tried
+it on these rules.
 
 ### Turn on the log first
 
@@ -57,7 +60,7 @@ A stock installation writes the log for 117 of the 389 rules. 29 of those read a
 
 | Question | Answer |
 |---|---|
-| Does each rule match an event it should? | A test checks every rule that has a sample event. 382 of the 389 rules have one |
+| Does each rule match an event it should? | A test checks every rule that has a sample event. 383 of the 389 rules have one |
 | Was the event recorded in a real log? | For 32 rules. The other samples were written by hand or do not say where they come from |
 | How noisy are the rules on clean Windows machines? | 422 detections from 17 rules, all `low` or `medium`, in the logs of seven machines. 230 come from one rule about unsigned programs in Temp, Downloads and Installers folders |
 | How noisy are they on Linux, web server, proxy, cloud or application logs? | Not measured. We have no clean recordings of these |

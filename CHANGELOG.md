@@ -103,6 +103,15 @@ form body.
 - The three records from 1.11.0 are marked `comparison`, because nothing in the repository shows that
   a human read those sources. The count of rules waiting for a human review is now all 264.
 
+### Changed: a shorter README
+
+- The README starts with how to find and use a rule, and has a table of what was tested and what was
+  not. The log table moved to `docs/log-sources.md`.
+- It no longer tells you to run Hayabusa on `rules/`. Hayabusa 4.6.1 does not read `logsource`, so it
+  runs a rule on events the rule was not written for. On seven clean Windows machines, 7,680 of 8,102
+  detections came from that. The other 422 are the number our own evaluator finds.
+- Tests now compare the sample counts and the sigma-cli example with the repository.
+
 ### Changed: one form for titles and one author name
 
 - **Titles.** 360 titles changed. They no longer hold the ATT&CK technique number, which is in
