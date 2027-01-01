@@ -32,6 +32,7 @@
   },
   {
     "expect_match": false,
+    "origin": "synthetic",
     "event": {
       "cs-method": "PUT",
       "cs-uri-stem": "/api/v1/config/mem0/llm",

@@ -1909,7 +1909,7 @@
   },
   "fbea7c04-a141-42e0-a05f-767eb67ac4da": {
    "counted_on": "2027-01-01",
-   "detection_sha256": "4e409c70576d21f0b728b61679abf79f6a13224e5132d87ea0e9689e6c521e08",
+   "detection_sha256": "26440bf40c89f38d9a7c5bbafc71c94e7ddb3280a9ae8e29b0ddf526212323e5",
    "cannot_be_measured": "never seen: bun.exe, node.exe"
   },
   "fc0a4037-8e28-5227-8e9d-fa07d3e02d81": {

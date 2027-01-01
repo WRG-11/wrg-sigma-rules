@@ -87,6 +87,8 @@ Every rule:
       need `origin_ref`, the address of the source or the name of the log
       package; do not add the log itself. Entries you wrote by hand say
       `synthetic`; a rule with only those stays `experimental`
+- [ ] Every new or changed entry in a `.sample.json` has an `origin`, also for an experimental rule. CI
+      rejects one without it; `UNLABELLED_SAMPLE_BASELINE.json` lists the older ones and only gets shorter
 - [ ] ATT&CK technique in `tags:` (e.g. `attack.t1071`); the coverage
       resource ignores rules without one
 - [ ] The title says what the rule finds, as `Subject - What Happens` or only the second half: at most

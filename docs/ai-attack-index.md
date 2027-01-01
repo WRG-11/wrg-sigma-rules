@@ -28,9 +28,9 @@ A test in this repository checks that a rule matches its sample event. That show
 | Basis of the sample | Rules |
 |---|---|
 | recorded log | 0 |
-| log example in the source | 0 |
-| origin not recorded | 88 |
-| written by hand | 36 |
+| log example in the source | 1 |
+| origin not recorded | 74 |
+| written by hand | 49 |
 | no sample | 3 |
 
 A rule can be about a flaw that nobody has been seen using. Its description says which one it is, and its `falsepositives:` block says what else can match.
@@ -45,11 +45,11 @@ Text from a user, a web page or a log steers the model.
 
 | Rule | Log source | Basis of the sample |
 |---|---|---|
-| [Dataset Card Pretext Jailbreak in an LLM Gateway Prompt](../resources/examples/stealth/observed_pliny_dataset_card_pretext_jailbreak_t1027.yml) | llm\_gateway / application / prompt\_log | origin not recorded |
+| [Dataset Card Pretext Jailbreak in an LLM Gateway Prompt](../resources/examples/stealth/observed_pliny_dataset_card_pretext_jailbreak_t1027.yml) | llm\_gateway / application / prompt\_log | written by hand |
 | [Kong Konnect MCP Server - Indirect Prompt Injection in Analytics Metadata and Path Manipulation](../resources/examples/initial_access/observed_kong_konnect_mcp_indirect_prompt_injection_t1190.yml) | webserver | written by hand |
 | [Langroid SQLChatAgent - RCE through LLM-Generated COPY FROM PROGRAM SQL](../resources/examples/execution/observed_langroid_sqlchatagent_llm_rce_t1059.yml) | database / application | origin not recorded |
-| [mcp-server-kubernetes - Instruction Planted in a Log Sends Out the Bearer Token](../resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557.yml) | linux / process\_creation | origin not recorded |
-| [Open WebUI Chat Listener - Cross-Origin postMessage Submits a Prompt in the Victim Session](../resources/examples/execution/observed_open_webui_cross_origin_postmessage_prompt_injection_t1059.yml) | webserver | origin not recorded |
+| [mcp-server-kubernetes - Instruction Planted in a Log Sends Out the Bearer Token](../resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557.yml) | linux / process\_creation | written by hand |
+| [Open WebUI Chat Listener - Cross-Origin postMessage Submits a Prompt in the Victim Session](../resources/examples/execution/observed_open_webui_cross_origin_postmessage_prompt_injection_t1059.yml) | webserver | written by hand |
 | [pgAdmin 4 AI Assistant - Multi-Statement Bypass of the READ ONLY Transaction](../resources/examples/execution/observed_pgadmin_ai_assistant_readonly_bypass_t1059.yml) | postgresql / application | origin not recorded |
 
 ## Instructions hidden in a tool description
@@ -64,14 +64,14 @@ A repository, skill, model folder or package brings a file that the agent loads 
 
 | Rule | Log source | Basis of the sample |
 |---|---|---|
-| [Claude Code Action - RCE through .mcp.json from a Pull Request Head Branch](../resources/examples/initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_002.yml) | github / application | origin not recorded |
+| [Claude Code Action - RCE through .mcp.json from a Pull Request Head Branch](../resources/examples/initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_002.yml) | github / application | written by hand |
 | [Claude Code Worktree Named .git - Shell Configuration Overwritten Outside the Sandbox](../resources/examples/persistence/observed_claude_code_worktree_git_confusion_t1546_004.yml) | macos / process\_creation | origin not recorded |
 | [ClawHavoc - OpenClaw Skill Install Followed by a Download Piped to a Shell](../resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_002.yml) | macos / process\_creation | written by hand |
 | [cook.pth Written Into a Python Library Directory](../resources/examples/persistence/observed_litellm_cook_pth_in_site_packages_t1546.yml) | linux / file\_event | origin not recorded |
-| [LM Studio Writes an MCP Bridge Configuration](../resources/examples/persistence/observed_lmstudio_writes_mcp_bridge_config_t1546.yml) | file\_event | origin not recorded |
+| [LM Studio Writes an MCP Bridge Configuration](../resources/examples/persistence/observed_lmstudio_writes_mcp_bridge_config_t1546.yml) | file\_event | written by hand |
 | [Miasma npm Worm - Configuration Poisoning of AI-Assisted IDEs](../resources/examples/persistence/observed_miasma_ai_ide_config_poisoning_t1546.yml) | windows / file\_event | origin not recorded |
 | [Microsoft APM - Symlinked Prompt or Agent File Followed Into Deploy Directories](../resources/examples/initial_access/observed_microsoft_apm_symlink_dereference_deploy_t1195_002.yml) | linux / process\_creation | origin not recorded |
-| [PraisonAI Claude GitHub Action - Command Injection through an Unquoted Branch Name](../resources/examples/execution/observed_praisonai_claude_gha_branch_injection_t1059_004.yml) | linux / process\_creation | origin not recorded |
+| [PraisonAI Claude GitHub Action - Command Injection through an Unquoted Branch Name](../resources/examples/execution/observed_praisonai_claude_gha_branch_injection_t1059_004.yml) | linux / process\_creation | written by hand |
 
 ## Poisoned training data, memory or search index
 
@@ -155,8 +155,8 @@ The server trusts a header, a token for another service or a session that has en
 | [Flowise Custom MCP - Unsandboxed RCE through a Spoofed x-request-from Header](../resources/examples/execution/observed_flowise_custom_mcp_header_spoof_rce_t1059.yml) | webserver | origin not recorded |
 | [MCP OAuth Authorize Request with an Unlisted Redirect Address](../resources/examples/credential_access/template_t1528_mcp_oauth_authorize_unlisted_redirect.yml) | webserver | written by hand |
 | [Open WebUI OAuth Token Exchange - Provider Token Accepted without an Audience Check](../resources/examples/credential_access/observed_open_webui_oauth_token_exchange_audience_confusion_t1528.yml) | webserver | origin not recorded |
-| [Open WebUI Realtime Auth - Revoked JWT Still Opens Socket.IO or Terminal Connections](../resources/examples/lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550.yml) | open\_webui / application | origin not recorded |
-| [Open WebUI Sign-in - Response Timing Reveals Registered E-mail Addresses](../resources/examples/discovery/observed_open_webui_signin_timing_account_enumeration_t1087.yml) | open\_webui / authentication | origin not recorded |
+| [Open WebUI Realtime Auth - Revoked JWT Still Opens Socket.IO or Terminal Connections](../resources/examples/lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550.yml) | open\_webui / application | written by hand |
+| [Open WebUI Sign-in - Response Timing Reveals Registered E-mail Addresses](../resources/examples/discovery/observed_open_webui_signin_timing_account_enumeration_t1087.yml) | open\_webui / authentication | written by hand |
 | [Open WebUI Terminal Proxy - Identity Spoofing through session\_id Query Injection](../resources/examples/privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548.yml) | open\_webui / application | origin not recorded |
 
 ## Secrets and model weights that leave the server
@@ -167,7 +167,7 @@ An answer, redirect or transfer carries API keys, tokens or weights to somebody 
 |---|---|---|
 | [Flowise OAuth2 Credential Refresh - Unauthenticated Endpoint Returns the access\_token](../resources/examples/credential_access/observed_flowise_oauth2_refresh_whitelisted_token_leak_t1528.yml) | webserver | written by hand |
 | [Open WebUI Tools API - Response Leaks Tool Source and Embedded Credentials](../resources/examples/credential_access/observed_open_webui_tool_source_field_readmission_t1552.yml) | webserver | origin not recorded |
-| [OpenClaw MCP - Custom Headers Forwarded Across a Cross-Origin Redirect](../resources/examples/exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml) | proxy | origin not recorded |
+| [OpenClaw MCP - Custom Headers Forwarded Across a Cross-Origin Redirect](../resources/examples/exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml) | proxy | written by hand |
 | [SGLang /server\_info - API Keys and SSL Keyfile Paths Returned](../resources/examples/credential_access/observed_sglang_server_info_credential_leak_t1552.yml) | webserver | written by hand |
 | [SGLang Weight Transfer - Model Weights Read or Replaced without an API Key](../resources/examples/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041.yml) | webserver | written by hand |
 
@@ -241,12 +241,12 @@ The server fetches an address that the caller chose, such as a cloud metadata se
 | [Flyto2 Core Sibling Modules - HTTP Requests Sent without an SSRF Guard](../resources/examples/initial_access/observed_flyto2_sibling_modules_missing_ssrf_guard_t1190.yml) | webserver | written by hand |
 | [Gradio file\_fetch - Unvalidated Redirect Reaches Cloud Instance Metadata](../resources/examples/initial_access/observed_gradio_file_fetch_ssrf_metadata_t1190.yml) | webserver | origin not recorded |
 | [MCP Database Server SQL Abuse - SSRF to Internal or Cloud Metadata Target through DuckDB httpfs](../resources/examples/credential_access/template_t1552_005_mcp_db_sql_ssrf_internal_metadata_target.yml) | mcp\_db\_server / application | no sample |
-| [NLTK pathsec urlopen - DNS Rebinding Defeats the SSRF Filter](../resources/examples/initial_access/observed_nltk_pathsec_dns_rebind_ssrf_bypass_t1190.yml) | linux / process\_creation | origin not recorded |
+| [NLTK pathsec urlopen - DNS Rebinding Defeats the SSRF Filter](../resources/examples/initial_access/observed_nltk_pathsec_dns_rebind_ssrf_bypass_t1190.yml) | linux / process\_creation | written by hand |
 | [Open WebUI Playwright Web Loader - Browser Connects to an Internal Address](../resources/examples/initial_access/observed_open_webui_playwright_internal_connection_t1190.yml) | linux / network\_connection | origin not recorded |
-| [Open WebUI URL Ingest - DNS Rebinding Reaches Metadata or Loopback After Validation](../resources/examples/initial_access/observed_open_webui_dns_rebind_toctou_ssrf_t1190.yml) | dns\_query | origin not recorded |
+| [Open WebUI URL Ingest - DNS Rebinding Reaches Metadata or Loopback After Validation](../resources/examples/initial_access/observed_open_webui_dns_rebind_toctou_ssrf_t1190.yml) | dns\_query | written by hand |
 | [Open WebUI URL Ingest - NAT64-Wrapped IPv4 Address Bypasses the SSRF Filter](../resources/examples/initial_access/observed_open_webui_nat64_ipv6_transition_ssrf_t1190.yml) | webserver | origin not recorded |
 | [Open WebUI Vega Chart Rendering - Attacker-Chosen GET through the Resource Loader](../resources/examples/initial_access/observed_open_webui_vega_resource_loader_ssrf_t1190.yml) | open\_webui / application | written by hand |
-| [SGLang Bootstrap Route Request at a Web Server](../resources/examples/initial_access/observed_sglang_bootstrap_route_probe_t1190.yml) | webserver | origin not recorded |
+| [SGLang Bootstrap Route Request at a Web Server](../resources/examples/initial_access/observed_sglang_bootstrap_route_probe_t1190.yml) | webserver | log example in the source |
 
 ## Script in the chat interface
 
@@ -255,9 +255,9 @@ A message, model picture or preview runs script in another user's browser.
 | Rule | Log source | Basis of the sample |
 |---|---|---|
 | [Open WebUI KatexRenderer - Stack Overflow Fallback Renders Math Source as HTML](../resources/examples/execution/observed_open_webui_katex_stack_overflow_xss_t1059_007.yml) | open\_webui / application | origin not recorded |
-| [Open WebUI Mermaid Preview - Loose Security Level Renders Attacker SVG or JS](../resources/examples/execution/observed_open_webui_mermaid_loose_security_xss_t1059_007.yml) | open\_webui / application | origin not recorded |
+| [Open WebUI Mermaid Preview - Loose Security Level Renders Attacker SVG or JS](../resources/examples/execution/observed_open_webui_mermaid_loose_security_xss_t1059_007.yml) | open\_webui / application | written by hand |
 | [Open WebUI Model Profile Image - Unchecked SVG Enables Account Takeover](../resources/examples/execution/observed_open_webui_model_profile_svg_xss_takeover_t1059_007.yml) | open\_webui / application | origin not recorded |
-| [Open WebUI Terminal File Preview - Iframe Allows Scripts and Same Origin](../resources/examples/execution/observed_open_webui_terminal_preview_iframe_sandbox_t1059_007.yml) | webserver | origin not recorded |
+| [Open WebUI Terminal File Preview - Iframe Allows Scripts and Same Origin](../resources/examples/execution/observed_open_webui_terminal_preview_iframe_sandbox_t1059_007.yml) | webserver | written by hand |
 | [RAGFlow Agent Pipeline - Stored XSS through a DSL Node Name](../resources/examples/execution/observed_ragflow_agent_node_name_stored_xss_t1059_007.yml) | webserver | written by hand |
 
 ## Denial of service

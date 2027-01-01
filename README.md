@@ -63,7 +63,7 @@ A stock installation writes the log for 117 of the 389 rules. 29 of those read a
 |---|---|
 | Does each rule match an event it should? | A test checks every rule that has a sample event. 383 of the 389 rules have one |
 | Do the `observed_*` rules say what their source says? | 263 of the 264 were compared with the text of a source they cite, and the errors found were corrected. This was not a human review. The [records](docs/source-reviews/) say what each source supports |
-| Was the matching event recorded in a real log? | For 31 rules. The other samples were written by hand or do not say where they come from |
+| Was the matching event recorded in a real log? | For 34 rules. The other samples were written by hand or do not say where they come from |
 | Do the Flowise and Open WebUI rules match what those programs log? | We sent harmless test requests to Flowise 3.0.13 and Open WebUI v0.9.5 on our own machine. 43 of the 47 rules were tried, and 42 matched every line they should. The [log settings](docs/application-log-fields.md) matter: by default some of these lines are not written |
 | How noisy are the rules on clean Windows machines? | 422 detections from 17 rules, all `low` or `medium`, in the logs of seven machines. 136 other rules stayed silent, and 236 could not be measured there. 230 detections come from one rule about unsigned programs in Temp, Downloads and Installers folders |
 | How noisy are they on Linux, web server, proxy, cloud or application logs? | Not measured. We have no clean recordings of these |
@@ -79,8 +79,8 @@ removed detections on the wrong event type.
 
 | `status` | Rules | What it means here |
 |---|---|---|
-| `test` | <!-- METRIC:status_test_count -->28<!-- /METRIC:status_test_count --> | The rule matches an event from a recorded log. That shows the log has these fields and values, not how often the rule is wrong |
-| `experimental` | <!-- METRIC:status_experimental_count -->361<!-- /METRIC:status_experimental_count --> | Everything else |
+| `test` | <!-- METRIC:status_test_count -->31<!-- /METRIC:status_test_count --> | The rule matches an event from a recorded log. That shows the log has these fields and values, not how often the rule is wrong |
+| `experimental` | <!-- METRIC:status_experimental_count -->358<!-- /METRIC:status_experimental_count --> | Everything else |
 | `stable` | <!-- METRIC:status_stable_count -->0<!-- /METRIC:status_stable_count --> | Not used. In Sigma it means the rule runs in production, and we have no proof of that |
 
 ## How the rules are organized

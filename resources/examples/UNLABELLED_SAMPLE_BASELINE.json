@@ -1,0 +1,1360 @@
+{
+ "about": "Samples written before every sample had to say where it comes from. This list only gets shorter.",
+ "samples": {
+  "resources/examples/collection/observed_cinder_t1213_002.yml": [
+   "0683c8bd09584262",
+   "ade5e976c582cd0d",
+   "ee7d6347503a674f"
+  ],
+  "resources/examples/collection/observed_diffusers_weight_map_path_traversal_t1005.yml": [
+   "1954f50d4e6c4d43",
+   "8b2fbff99814bc94",
+   "b0e7b81e24b9d1be"
+  ],
+  "resources/examples/collection/observed_f5_tts_finetune_project_name_traversal_t1005.yml": [
+   "348b692f20cbd37c",
+   "512ca3ecca85784b",
+   "a17ffc3e7099d0aa",
+   "b8a45e641f1aa717"
+  ],
+  "resources/examples/collection/observed_flowise_upsert_history_server_wide_disclosure_t1005.yml": [
+   "1294f4b9be7b3b6c",
+   "b20b059efaa2c227"
+  ],
+  "resources/examples/collection/observed_github_copilot_fetchpage_file_uri_exfil_t1005.yml": [
+   "a648eb76986bf029",
+   "d0a239f6f854fcb1",
+   "d8c34c57fd8bfa57",
+   "fe76be60c561da64"
+  ],
+  "resources/examples/collection/observed_gradio_fileexplorer_path_traversal_t1005.yml": [
+   "17e689a6f921b6b7",
+   "3b8dff6b19beff7b",
+   "838357c6495fe136",
+   "8506a8b62f1fd9aa"
+  ],
+  "resources/examples/collection/observed_keydrift_vdaemon_files_t1560.yml": [
+   "7950e2b9220c1835",
+   "ac14ec1077bbf820"
+  ],
+  "resources/examples/collection/observed_nltk_framenet_corpus_reader_path_traversal_t1005.yml": [
+   "8ef8c6f3cc50e226",
+   "dfd680cd514fe7a6"
+  ],
+  "resources/examples/collection/observed_nltk_nkjp_corpus_reader_path_traversal_t1005.yml": [
+   "18170119f228b0ed",
+   "4c3aa3ed2beb51aa"
+  ],
+  "resources/examples/collection/observed_nvidia_triton_mlflow_model_name_traversal_t1005.yml": [
+   "537c4e40582157ab",
+   "b26f2848e479bf9d"
+  ],
+  "resources/examples/collection/observed_ollama_gguf_heap_overread_exfil_t1005.yml": [
+   "16c0d9bd8a690414",
+   "85b2af4d94154aa7"
+  ],
+  "resources/examples/collection/observed_open_webui_cache_serve_prefix_traversal_t1005.yml": [
+   "1c7a493073cf8ee5",
+   "b76dee297697f8cd",
+   "ba0bf0f88bf63f39"
+  ],
+  "resources/examples/collection/observed_open_webui_image_url_file_id_ocr_exfil_t1005.yml": [
+   "bdeee048568cf72e"
+  ],
+  "resources/examples/collection/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1005.yml": [
+   "3df59e4f7636f9a6",
+   "c7336dba6d8832ee"
+  ],
+  "resources/examples/collection/observed_vortex_t1530.yml": [
+   "288c566980f297d3",
+   "2e5b3f7d166b38f5",
+   "49b2d00a5c7cc78c"
+  ],
+  "resources/examples/collection/observed_whatsapp_mcp_bridge_path_traversal_t1005.yml": [
+   "1146e0a8689aa62a",
+   "1304aa514162632f",
+   "371035922cce9054",
+   "85149e59ad4afc63",
+   "e03ac444834d312b"
+  ],
+  "resources/examples/collection/template_t1005_data_from_local_system_archive_utility_staging.yml": [
+   "a80ad3b09fb972a7",
+   "c886ee0957f8b507"
+  ],
+  "resources/examples/collection/template_t1114_001_local_email_collection_ost_pst_access.yml": [
+   "749c807bf013a33f",
+   "7ae36161e816bd4a"
+  ],
+  "resources/examples/collection/template_t1213_data_from_information_repositories_sharepoint_access.yml": [
+   "26c953bc2befe4aa",
+   "5d8f555f915595e3"
+  ],
+  "resources/examples/collection/template_t1213_sharepoint_or_confluence_request_burst.yml": [
+   "449661c7146d8d53",
+   "53bc760f9e6de8b2"
+  ],
+  "resources/examples/collection/template_t1560_archive_collection_command_line.yml": [
+   "5ca47cb169317027",
+   "ed0d593960a2de57"
+  ],
+  "resources/examples/command_and_control/observed_ai_espionage_linux_domains_t1071_004.yml": [
+   "98f96fd222efde30"
+  ],
+  "resources/examples/command_and_control/observed_blinder_tunnel_domains_t1071_004.yml": [
+   "ddad716eb7d83d9f"
+  ],
+  "resources/examples/command_and_control/observed_chaos_msarat_workers_c2_t1102.yml": [
+   "2c5e773dfadf93d6",
+   "a872233d771bc03f"
+  ],
+  "resources/examples/command_and_control/observed_clickfix_pdfviewer_domains_t1071_004.yml": [
+   "d44a1137deb4b654"
+  ],
+  "resources/examples/command_and_control/observed_commodity_loader_infrastructure_t1071_004.yml": [
+   "2f2bc750a4ab24c6"
+  ],
+  "resources/examples/command_and_control/observed_gsocket_staging_in_shared_memory_t1105.yml": [
+   "205f1cb0c0793aca",
+   "f64c85050af7dabe"
+  ],
+  "resources/examples/command_and_control/observed_keyv_cacheable_npm_worm_eth_c2_t1195_002.yml": [
+   "1a27c394a3b0d391",
+   "620490d8bc843842",
+   "f0b7e00e19440143"
+  ],
+  "resources/examples/command_and_control/observed_latam_mdoxa_duckdns_c2_t1071_004.yml": [
+   "0764464a30cbb65c"
+  ],
+  "resources/examples/command_and_control/observed_mini_shai_hulud_c2_address_t1071.yml": [
+   "5a45e8c73a689522",
+   "8d0f620703778a72"
+  ],
+  "resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml": [
+   "1a27c394a3b0d391",
+   "e9cb6a1362cd4844"
+  ],
+  "resources/examples/command_and_control/observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572.yml": [
+   "08e8d9d86627f7e2",
+   "5f0d95fae743b94d",
+   "88d17d919fdfdfbf",
+   "8f562cc48be849a3"
+  ],
+  "resources/examples/command_and_control/observed_nikc2_server_domain_t1071_004.yml": [
+   "2693d28777f74bec"
+  ],
+  "resources/examples/command_and_control/observed_openvsx_solidity_extensions_t1105.yml": [
+   "d02684dd1e88d931",
+   "da0aec17f13aacfe"
+  ],
+  "resources/examples/command_and_control/observed_osiris_t1219.yml": [
+   "4521064632a4656e",
+   "c457b2d4331313b1"
+  ],
+  "resources/examples/command_and_control/observed_sckit_dynamic_dns_names_t1071_004.yml": [
+   "88680e054f8e7dec"
+  ],
+  "resources/examples/command_and_control/observed_shared_t1219_quick_assist_started.yml": [
+   "09acd73c8bfbd31e",
+   "8407333b0ff692ba"
+  ],
+  "resources/examples/command_and_control/observed_terminalfix_tunnel_domain_t1572.yml": [
+   "5d3605e8030cc76b",
+   "d8bff0aa59340808"
+  ],
+  "resources/examples/command_and_control/observed_turla_shadowwraith_c2_t1071_001.yml": [
+   "1d7158402c9260b5",
+   "96eafd384050906e"
+  ],
+  "resources/examples/command_and_control/observed_uat12643_mpcmdrun_download_t1105.yml": [
+   "da1a856417271d7f"
+  ],
+  "resources/examples/command_and_control/observed_unc1069_axios_waveshaper_c2_address_t1071.yml": [
+   "a5d956427d71d3c7",
+   "dec659b1ac2c0716"
+  ],
+  "resources/examples/command_and_control/observed_unc1069_axios_waveshaper_t1195_002.yml": [
+   "1a27c394a3b0d391",
+   "5203b45f0a77fa00"
+  ],
+  "resources/examples/command_and_control/template_t1071_application_layer_protocol_c2_over_http_https.yml": [
+   "1d105015256fe4d5",
+   "280f9417c41070a2",
+   "869feb12d1c902ed",
+   "c6187f107bfb508d",
+   "c72b77cd69caa536",
+   "e71ee5944c2b733c"
+  ],
+  "resources/examples/command_and_control/template_t1090_netsh_portproxy_configuration.yml": [
+   "328eaabdcf34726b",
+   "49686ac3ea8917d9",
+   "93b82437036eb8d4",
+   "d3ba0c6d2c95045f",
+   "f8590d3ea9b30682"
+  ],
+  "resources/examples/command_and_control/template_t1102_powershell_web_service_retrieval.yml": [
+   "11ca8695eeca2868",
+   "17961d65631ff082"
+  ],
+  "resources/examples/command_and_control/template_t1219_remote_access_software_execution.yml": [
+   "31352c7558e9d793",
+   "371b86d32658fd16",
+   "b65ae0a0d43f9052"
+  ],
+  "resources/examples/credential_access/observed_claude_code_copy_tmp_symlink_t1552.yml": [
+   "3fc8990ec64640bb",
+   "4243bde7ca2ff86f"
+  ],
+  "resources/examples/credential_access/observed_crypto24_t1056_001.yml": [
+   "646ce7eea7f4679e",
+   "a7c79aef4c17dbc7"
+  ],
+  "resources/examples/credential_access/observed_falcon_t1557.yml": [
+   "da7a19da0f6ae646",
+   "fe55a144adff4844"
+  ],
+  "resources/examples/credential_access/observed_kali365_oauth_device_code_phishing_t1528.yml": [
+   "5883ae828d83e00e",
+   "aa8d72cdf5a35dcd",
+   "bde99ef07a40e3a1",
+   "c6ccbc9f13427de8"
+  ],
+  "resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557.yml": [
+   "16ca63cf0ef0efc7"
+  ],
+  "resources/examples/credential_access/observed_mem0_unauth_config_apikey_ssrf_t1552.yml": [
+   "5d82fbc85b0fd4ea",
+   "af0bc84db1d603fe",
+   "e1c099a2aa4345e5",
+   "f9cf021f85214679"
+  ],
+  "resources/examples/credential_access/observed_n0n_t1539.yml": [
+   "22095ba5a041b5bf",
+   "5384b7e03fc5c7e9"
+  ],
+  "resources/examples/credential_access/observed_open_webui_oauth_token_exchange_audience_confusion_t1528.yml": [
+   "c03dfa83e5804a3a",
+   "c9aa79dd2b1ebb4b"
+  ],
+  "resources/examples/credential_access/observed_open_webui_tool_source_field_readmission_t1552.yml": [
+   "2943049b2cbcca3b",
+   "35e5a6a461cae3bc",
+   "cf1bcc0844234504"
+  ],
+  "resources/examples/credential_access/observed_qilin_t1555.yml": [
+   "11a77b417651010a",
+   "1320ce553ed64790",
+   "60f909217600343d",
+   "7944bf915e21d765",
+   "e19b492f34564b55"
+  ],
+  "resources/examples/credential_access/observed_storm_2949_azure_mgmt_plane_credential_harvest_t1552.yml": [
+   "289425f878feb4df",
+   "9fe9dd4ec064960f",
+   "f8d94298d244af22"
+  ],
+  "resources/examples/credential_access/observed_uat11985_aitm_password_check_request_t1557.yml": [
+   "d1695294d4107b2f"
+  ],
+  "resources/examples/credential_access/template_t1003_001_lsass_memory_single_open_narrow_access.yml": [
+   "1a8cc771fec7abfc",
+   "620ed5f507901f25",
+   "7ce78b35e1aa7ae0",
+   "bf41ce4d9235bffc",
+   "d67113dcf44520d7",
+   "f031a9c818d67eaa"
+  ],
+  "resources/examples/credential_access/template_t1003_os_credential_dumping_lsass_access_mimikatz.yml": [
+   "aafe20c5168a14cd",
+   "dbde43094138f90a",
+   "fa121cba0b8869e4"
+  ],
+  "resources/examples/credential_access/template_t1056_001_keylogging_process_indicator.yml": [
+   "c6f68ddf0f598c43",
+   "fd195c765a9a1e75"
+  ],
+  "resources/examples/credential_access/template_t1187_webdav_forced_authentication.yml": [
+   "2b89b056c4ebf381",
+   "d69ca6e266889d6c"
+  ],
+  "resources/examples/credential_access/template_t1528_mcp_oauth_authorize_unlisted_redirect.yml": [
+   "28cb7fc99f9bffc5"
+  ],
+  "resources/examples/credential_access/template_t1552_004_unsecured_credentials_private_keys_key_file_access.yml": [
+   "043f33cad6559b52",
+   "3d6c5408a1632766",
+   "54e33ab7eb792665",
+   "5a6dc34f47f976a2",
+   "742778f0f5475dcc",
+   "d448485acf02783d",
+   "e845be24ae320f14",
+   "fd7087d03010780d"
+  ],
+  "resources/examples/credential_access/template_t1558_003_rc4_service_ticket_request.yml": [
+   "a06632304c076fc8",
+   "a69afedfb68d5b16",
+   "ea6d59ec45f4e87d"
+  ],
+  "resources/examples/credential_access/template_t1649_certificate_private_key_export.yml": [
+   "109168ad5470e817",
+   "438d15e65941ceca",
+   "f1ee290a1c3de562",
+   "f21161c794806ba2"
+  ],
+  "resources/examples/defense_impairment/observed_brain_cipher_t1685_001_event_log_channel_disabled.yml": [
+   "5c805d4fee9bc731",
+   "790b52906056e3f1",
+   "8b44d4f4320b3005",
+   "8f9ad5f376c2c09a"
+  ],
+  "resources/examples/defense_impairment/observed_brain_cipher_t1685_security_service_delete_flag.yml": [
+   "2b2d1626bc4f04e0",
+   "3bec310788da7c39",
+   "d08690dde121e0c9",
+   "e6e5b74f35eefd32"
+  ],
+  "resources/examples/defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1685.yml": [
+   "38bddc37a046977f",
+   "8a24f565ef17a26a",
+   "f8d111a08dce28e0"
+  ],
+  "resources/examples/defense_impairment/template_entra_audit_conditional_access_change_t1556_009.yml": [
+   "1ce85c5934311065",
+   "97589a69f291992c"
+  ],
+  "resources/examples/defense_impairment/template_t1112_registry_run_key_modification.yml": [
+   "b4f26a6679fd62f1",
+   "e93541ce80537321"
+  ],
+  "resources/examples/defense_impairment/template_t1685_005_clear_windows_event_logs.yml": [
+   "66f38eaa11ae3d08",
+   "bf17fd5f8ddb7e6e",
+   "e0b8b40d1ac91903",
+   "fa33b0751bc0cb99"
+  ],
+  "resources/examples/defense_impairment/template_t1685_defender_protection_disabled_event.yml": [
+   "043396a59389f4e2",
+   "1752e264722c4704",
+   "71bf8d07477f78f7",
+   "aa1faa851196473d"
+  ],
+  "resources/examples/defense_impairment/template_t1685_defender_realtime_protection_disabled.yml": [
+   "2721bceb551524ff",
+   "7754ceee7ff49cd0",
+   "ea008af24bfbeac0",
+   "fced0dcb55342651"
+  ],
+  "resources/examples/discovery/observed_everest_t1018_public_downloads_scan_output.yml": [
+   "09f9ae4eae6d976f",
+   "464f8453b67b4244"
+  ],
+  "resources/examples/discovery/template_t1018_remote_system_discovery_commands.yml": [
+   "54247cfd5d68665e",
+   "7d8aa500fd1d8cab",
+   "d7dc94f05f34675c"
+  ],
+  "resources/examples/discovery/template_t1046_nmap_network_service_discovery.yml": [
+   "039d939521adb74f",
+   "1c87f9652a59e820",
+   "50e2979ae9b3873c",
+   "7305f47792551341"
+  ],
+  "resources/examples/discovery/template_t1057_process_discovery_commands.yml": [
+   "68fd9d50ca72150d",
+   "7ff396aa88cc650a",
+   "c325399f8fdc7b38",
+   "d09e89a6695c3e8f",
+   "d6a930e66b554ddf"
+  ],
+  "resources/examples/discovery/template_t1082_system_information_discovery_recon_commands.yml": [
+   "02a99903d8f791c6",
+   "19ebc9f9900fdf56",
+   "2cb94a6f36dc4e02",
+   "46248b38ae64330c",
+   "761a8d9f831e4683",
+   "7d3e0abd7b63f2c7",
+   "952bb3e4b69ed276",
+   "aa144e731ffb6c28",
+   "aef0e7b0f2101749",
+   "bcd27178113c5802",
+   "c1a804cf2582de30",
+   "d10fac8974a50700",
+   "d410b135935b05e3",
+   "e1c23fdb12ce4cbc",
+   "f89c1b7d9855dee8"
+  ],
+  "resources/examples/discovery/template_t1083_file_and_directory_discovery_recon_commands.yml": [
+   "87c555672aeb97a7",
+   "987ec78e1c003036",
+   "c2747e7cd5ada1e0",
+   "c315c9ae7f85c89d"
+  ],
+  "resources/examples/discovery/template_t1482_domain_trust_discovery.yml": [
+   "57404e3d39f06645",
+   "6be2c18de6454ff3",
+   "85e0ae33fce7bbba"
+  ],
+  "resources/examples/execution/observed_agno_clickhouse_metadata_sqli_t1059.yml": [
+   "b756d4f546ec2414",
+   "c9e930de6d6059e6"
+  ],
+  "resources/examples/execution/observed_apostrophecms_apos_create_password_injection_t1059_004.yml": [
+   "44acf1068f55446c",
+   "ec6e36fffdbe312a"
+  ],
+  "resources/examples/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059.yml": [
+   "2a9dcb2ed9bf3e92",
+   "509f512eb778a1b8"
+  ],
+  "resources/examples/execution/observed_bavacai_t1059_003_sysnative_shell_chain.yml": [
+   "38ca03c5b8d690a9",
+   "5addf0bac86dd33a",
+   "7455d5326c929dea"
+  ],
+  "resources/examples/execution/observed_code_runner_mcp_unauth_run_code_t1059.yml": [
+   "6210c384d07393d1",
+   "971567df1cc04187",
+   "c1f63ccdb394c682",
+   "decbbfc29a7cb238"
+  ],
+  "resources/examples/execution/observed_counterfeit_installer_public_random_exe_t1204.yml": [
+   "470c5eeb0b59c9d1",
+   "ad3102d6b6a07e52"
+  ],
+  "resources/examples/execution/observed_crpxo_t1204_002.yml": [
+   "273ea134f605b33a",
+   "3c7b43fd3bfa6536",
+   "94c808fdb5a17b62",
+   "9cb7a02628f2be07",
+   "b19e5e8c86838066",
+   "f3ee1c5ecbbe42c7"
+  ],
+  "resources/examples/execution/observed_crypto24_t1569_002.yml": [
+   "3b6f2d7af2820790",
+   "875f20de7f8b35a5"
+  ],
+  "resources/examples/execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059.yml": [
+   "a057ed5bf81c67a5",
+   "a0d7116a93b922a8"
+  ],
+  "resources/examples/execution/observed_flowise_custom_mcp_header_spoof_rce_t1059.yml": [
+   "2582c98cfd771d0f",
+   "6172c0afcd0c06ca"
+  ],
+  "resources/examples/execution/observed_gogs_rebase_rce_t1059.yml": [
+   "0bc7fe938c1e1b09",
+   "6646dbd1461ecafd",
+   "dbacad3ab08906bd"
+  ],
+  "resources/examples/execution/observed_gpt_sovits_webui_shell_injection_t1059.yml": [
+   "05d51e1064e00f62",
+   "bf99bfbfd67eb6a7"
+  ],
+  "resources/examples/execution/observed_gsocket_install_fetch_t1059_004.yml": [
+   "08e3f9c412999b35"
+  ],
+  "resources/examples/execution/observed_langroid_sqlchatagent_llm_rce_t1059.yml": [
+   "40b17ef240e6ac2b",
+   "691fe8f75b192afa"
+  ],
+  "resources/examples/execution/observed_lazarus_t1204_002_tradertraitor_alticgo_installer.yml": [
+   "cf4df3faac70a756"
+  ],
+  "resources/examples/execution/observed_open_webui_katex_stack_overflow_xss_t1059_007.yml": [
+   "8368b20acc691dd7",
+   "dc783e4a61a880d9"
+  ],
+  "resources/examples/execution/observed_open_webui_mermaid_loose_security_xss_t1059_007.yml": [
+   "e68e1dbe8adc25ed"
+  ],
+  "resources/examples/execution/observed_open_webui_model_profile_svg_xss_takeover_t1059_007.yml": [
+   "f19558cabccdb909"
+  ],
+  "resources/examples/execution/observed_pgadmin_ai_assistant_readonly_bypass_t1059.yml": [
+   "6b4ab66f959cdae0",
+   "8b8a23b51add7966",
+   "99c111e86aaf9966",
+   "a8b4868b3b30745c"
+  ],
+  "resources/examples/execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml": [
+   "4f4fdfcf72c8cca3",
+   "6c8d16f6c7ee6acb"
+  ],
+  "resources/examples/execution/observed_sglang_dumper_configure_eval_t1059.yml": [
+   "0610367dffb14015",
+   "8b757bda1cfd2856"
+  ],
+  "resources/examples/execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059.yml": [
+   "85c7019887c7a00f",
+   "917022d25e429650"
+  ],
+  "resources/examples/execution/observed_sglang_weights_from_disk_pickle_rce_t1059.yml": [
+   "5cee510e99765746",
+   "8b757bda1cfd2856"
+  ],
+  "resources/examples/execution/observed_shai_hulud_npm_worm_t1059.yml": [
+   "1b0fba3f5e3168cd",
+   "6869314ed5bde619",
+   "a18387ada2af93f6",
+   "ffec766c84832c80"
+  ],
+  "resources/examples/execution/observed_silent_lynx_shortcut_github_script_t1059_001.yml": [
+   "00554f5180572fa3",
+   "e2acc19f0bcf071a"
+  ],
+  "resources/examples/execution/observed_softwareok_devicesync_python_t1059_006.yml": [
+   "71a7074d99f7afda",
+   "cb73b7803b8ee896"
+  ],
+  "resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059.yml": [
+   "6085d8ceaf4153bb",
+   "9256483a9b54ac03",
+   "9fbfbc871d5961e6"
+  ],
+  "resources/examples/execution/observed_teams_itsupport_node_from_appdata_t1059_007.yml": [
+   "c72ae30954c4f104"
+  ],
+  "resources/examples/execution/observed_windows_mcp_wildcard_cors_powershell_t1059_001.yml": [
+   "695f756d074eb9ff",
+   "b47c9c579f255069",
+   "dca676839f8d5e9f"
+  ],
+  "resources/examples/execution/template_t1047_wmic_remote_process_create.yml": [
+   "03b333183c30408f",
+   "05bb9556a35dde8f",
+   "eedbd8a82617f495"
+  ],
+  "resources/examples/execution/template_t1059_001_powershell_encoded_command_execution.yml": [
+   "0dae51b3d209e1e7",
+   "1dc9172126d621e5",
+   "402bc92561f64a7c",
+   "4ef6e67c1ebb092f",
+   "59ea7a057fb52adf",
+   "7dca19243d60dc98",
+   "9e834d614c447063",
+   "a4f5e1479d82292d",
+   "ac77c371ffd76b1b",
+   "ba476bc8fca2019b",
+   "d86ff5804886c4ba",
+   "f2e29e4fc3e4a829",
+   "f999f09162effb69"
+  ],
+  "resources/examples/execution/template_t1059_006_python_scripting_interpreter_spawned_by_shell.yml": [
+   "02022dd0ef957efa",
+   "05d3f8ad1bbcc6c0",
+   "162b7f24abf88986",
+   "4c1d1c9c1e03ee8e",
+   "66a67d6bd037c6b3",
+   "685019105a342d1e",
+   "7f606d9fce88fa0b",
+   "8ab28c5042aacef1",
+   "c281ba079ed7e433",
+   "cf538ae7fd850039",
+   "efd1566f8309abc3"
+  ],
+  "resources/examples/execution/template_t1072_sccm_script_interpreter_spawn.yml": [
+   "3b191c250f483026",
+   "43f2720e47f43063",
+   "834751396860b438",
+   "fbf9d0a1bb168858"
+  ],
+  "resources/examples/execution/template_t1204_001_user_execution_malicious_link_click_follow_through.yml": [
+   "4a62ef95079f5c87",
+   "585580ab00117a17",
+   "85fd6bfb389779ed"
+  ],
+  "resources/examples/execution/template_t1569_002_service_execution_commands.yml": [
+   "04fff7d4694a9519",
+   "3e50b956d1012516",
+   "48b591b09eafb9b0",
+   "5bce8d0572ac99dc",
+   "5fe1ad2cd09d70c6",
+   "63cde9beb39c205b",
+   "65e68057ffbfe50d",
+   "778ed50e038c7449",
+   "9ad80df516b388a8",
+   "aaa11566d8cb237f"
+  ],
+  "resources/examples/exfiltration/observed_agentic_swarm_curl_webhook_site_t1567.yml": [
+   "4aa12183c15984ad"
+  ],
+  "resources/examples/exfiltration/observed_ai_framework_ntfy_upload_t1567.yml": [
+   "2e4190a46afbf042",
+   "5c4720c1f6079c03"
+  ],
+  "resources/examples/exfiltration/observed_eclipse_t1567_002.yml": [
+   "0b5d007e79bda15b",
+   "4203e763c52dbd19",
+   "673bb7c3d826c1e7"
+  ],
+  "resources/examples/exfiltration/observed_miasma_github_graphql_exfil_t1567_001.yml": [
+   "11e451195dd6b48a",
+   "263dbef05c77dc37",
+   "3c25ede4088b6725",
+   "7a758362ef889035"
+  ],
+  "resources/examples/exfiltration/observed_socks5_null_byte_egress_t1041.yml": [
+   "08c0f8b4d2c58f44",
+   "7490a13b8ab12fea",
+   "8bca20e1661f00e2",
+   "f0c8eafdd0d38836"
+  ],
+  "resources/examples/exfiltration/observed_socks5_null_byte_egress_t1041_extension.yml": [
+   "08c0f8b4d2c58f44",
+   "71b84721bc1eee35",
+   "8bca20e1661f00e2",
+   "dba6e2b1128d5e6a"
+  ],
+  "resources/examples/exfiltration/template_t1567_001_exfiltration_to_cloud_storage.yml": [
+   "a2b33e39483a30cd"
+  ],
+  "resources/examples/exfiltration/template_t1567_exfiltration_over_web_service_mega_anonfiles_host.yml": [
+   "c9d1394d9a1bbc78"
+  ],
+  "resources/examples/exfiltration/template_t1567_file_sharing_host_burst.yml": [
+   "1f3e6472aba77a1d",
+   "57d53d306c60b438",
+   "5e543e0abe4ed62d",
+   "85bdae6fca4722cf",
+   "a7d4c3532330980f",
+   "cf7dd12d28738076",
+   "ea332b38c567e237",
+   "fbfc51f9c96b05c8"
+  ],
+  "resources/examples/impact/observed_ai_gateway_callback_and_pool_domains_t1496.yml": [
+   "4baa7ef83cc2a0d7",
+   "580e2640590b3005"
+  ],
+  "resources/examples/impact/observed_aoqin_t1486.yml": [
+   "136b0cb64079b800",
+   "35a3c42a58b9127a",
+   "487be6317e760b20",
+   "afc28de7ecf2664c"
+  ],
+  "resources/examples/impact/observed_aoqin_t1490_powershell_starts_mrt.yml": [
+   "9b50dc37de961ffe",
+   "f13450d40c77f092",
+   "f1a86a016c0feea3"
+  ],
+  "resources/examples/impact/observed_aurora_t1486_esxi_ransom_note.yml": [
+   "0226f388e000d0cd",
+   "1f6b82eb4b248288"
+  ],
+  "resources/examples/impact/observed_bavacai_t1486_paidmemes_registry_key.yml": [
+   "0da78b696d7f5a42",
+   "ce90d34eecc7f9d1"
+  ],
+  "resources/examples/impact/observed_blacknevas_t1486_dash_encrypted_extension.yml": [
+   "3088b7c9287552d5",
+   "7b289fbbc5d15d98"
+  ],
+  "resources/examples/impact/observed_booba_project_t1486.yml": [
+   "20ea60a07252ce96",
+   "35a3c42a58b9127a",
+   "7457aa1c18a2868d",
+   "b8dab43107d97f6c"
+  ],
+  "resources/examples/impact/observed_bravox_t1486_recovery_notes_ransom_note.yml": [
+   "593240d5c7aa0731",
+   "ace5fdaaf141eeca"
+  ],
+  "resources/examples/impact/observed_chaos_t1486_encryptor_lkey_encrypt_step_arguments.yml": [
+   "2a3389fe66aa91cf",
+   "ee26d77e6e8d6294"
+  ],
+  "resources/examples/impact/observed_deadlock_t1486_dlock_extension_icon_registry.yml": [
+   "00c9c077f6c0d48e",
+   "d5d71bff9e16604a"
+  ],
+  "resources/examples/impact/observed_eclipse_t1486.yml": [
+   "309cfe2287f6fa5f",
+   "a3303958b9eb3a62",
+   "e3b74cd598880087"
+  ],
+  "resources/examples/impact/observed_gunra_t1490_wmic_shadowcopy_delete_by_id.yml": [
+   "258ea601a7f1f324"
+  ],
+  "resources/examples/impact/observed_hyflock_t1486_locked_identifier_extension.yml": [
+   "21e7e5eb9781807a",
+   "387950a4d52445c8",
+   "ee315a3eb9491f11"
+  ],
+  "resources/examples/impact/observed_medusalocker_t1486_advisory_extension_list.yml": [
+   "1bf50f5253ab43e2",
+   "34c4a47b74d5e116",
+   "5084ac73e5952887"
+  ],
+  "resources/examples/impact/observed_metaencryptor_t1485_format_through_psexec.yml": [
+   "0e2b0c98045adfa1",
+   "1edbaed6113adfdf",
+   "c3bd518e2b70c38f",
+   "d259c6cc458feb9d",
+   "dc20eaa27e7d87aa",
+   "f36d8654e1820d42"
+  ],
+  "resources/examples/impact/observed_metaencryptor_t1486_encryptor_switches.yml": [
+   "3e0fd21daf3495ad",
+   "8af33b6681ca86d9",
+   "ed1599b24d2e8b01",
+   "efa60f48602d8722"
+  ],
+  "resources/examples/impact/observed_nltk_reviews_corpus_reader_redos_t1499.yml": [
+   "3aab5ea6f05f4605",
+   "41d051a1a53fe5cf"
+  ],
+  "resources/examples/impact/observed_open_webui_automation_recurrence_dos_t1499.yml": [
+   "02de5f2f0e9a642b",
+   "0a74b6b89cb273a8"
+  ],
+  "resources/examples/impact/observed_open_webui_calendar_event_destination_bypass_t1565_001.yml": [
+   "2ae2840bfb6422e4",
+   "64dc88d55e9161f5"
+  ],
+  "resources/examples/impact/observed_open_webui_channel_message_cross_channel_overwrite_t1565_001.yml": [
+   "4ca76219566fb02d",
+   "4d1fc256a877947c"
+  ],
+  "resources/examples/impact/observed_open_webui_folder_delete_ownership_bypass_t1485.yml": [
+   "1aace3564732522a",
+   "2ae4e0fa89a1c080"
+  ],
+  "resources/examples/impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499.yml": [
+   "4da5a5230acad4d2",
+   "f874b6357ea8abdd"
+  ],
+  "resources/examples/impact/observed_open_webui_skill_mention_regex_redos_t1499.yml": [
+   "542c3bb4ab51df49",
+   "cc3ccca61b385d8a"
+  ],
+  "resources/examples/impact/observed_open_webui_sync_cleanup_cross_kb_delete_t1485.yml": [
+   "0cba13e8f938d40e",
+   "1f553f3cf53e2c8c",
+   "af3f48f036bca2b9"
+  ],
+  "resources/examples/impact/observed_osiris_t1486.yml": [
+   "4ee9e92a8bcc72d2",
+   "5e3069306be3574a"
+  ],
+  "resources/examples/impact/observed_payload_t1486_recover_payload_ransom_note.yml": [
+   "153104ce751d79ab",
+   "5b0678f57f8ee94e"
+  ],
+  "resources/examples/impact/observed_sglang_router_ha_shutdown_t1489.yml": [
+   "c2a8d7eb5d1d53ae",
+   "ed00621bf477a96f"
+  ],
+  "resources/examples/impact/observed_shared_t1490_boot_failures_ignored.yml": [
+   "e3344d5dc6f4770f",
+   "e40c500930c58b3b"
+  ],
+  "resources/examples/impact/observed_sigma_rule_lazarus.yml": [
+   "16042402e51fa6a3",
+   "6bb0590bd7e37847",
+   "b96ce6f82b323a81"
+  ],
+  "resources/examples/impact/observed_termite_t1486_encryptor_target_switches.yml": [
+   "8d3d0d3298a0f8ea",
+   "96b6e093dabe5be2"
+  ],
+  "resources/examples/impact/observed_threeam_t1486_threeamtime_extension.yml": [
+   "b0b0a0542a8a79c2",
+   "dcc0d4433473a751"
+  ],
+  "resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499.yml": [
+   "84638dcc5df7fb4b",
+   "9dba12b6eda98faf",
+   "bc187394d8270089"
+  ],
+  "resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml": [
+   "0539b6f4fc3fb1fb",
+   "778af1aa3915c9dd"
+  ],
+  "resources/examples/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml": [
+   "5c633814c7952763",
+   "71f10af87d9cbbfc",
+   "9ba5197ba6813589",
+   "9cb827e9f298b92e"
+  ],
+  "resources/examples/impact/template_t1485_data_destruction_secure_wipe_tooling_mass_deletion.yml": [
+   "3791ce37f0f7ba1e",
+   "7c7354f771b3ff97",
+   "c8ce2c96f7bdcefd"
+  ],
+  "resources/examples/impact/template_t1486_data_encrypted_for_impact_ransomware_extension_marker.yml": [
+   "19f6e4ee1d8e82e1",
+   "371a80dbf0394651",
+   "97c413a5bad020ea"
+  ],
+  "resources/examples/impact/template_t1489_security_service_stop.yml": [
+   "0ce8348c5245beb1",
+   "83a1c96329cbe632",
+   "958a9a42a640ff92",
+   "e667dbf0d3df73d5"
+  ],
+  "resources/examples/impact/template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete.yml": [
+   "24ed2dcefdc3991b",
+   "36ade3f7d364e19c",
+   "3e77163d501e3627",
+   "507eb0387a7f4a44",
+   "57fc651ea051ff7b",
+   "6cfbc45808a005c0",
+   "6d76b7e0fe659df2",
+   "86a7a13743df814a",
+   "9d2fc8695f7cea8c",
+   "9ea821caadd26bd3",
+   "a211f86a476e4ed5",
+   "c347527814787421",
+   "c3da2cfb29c22d1c",
+   "d9e2c5d047bc1c08",
+   "db62897cbe0c8f91",
+   "ea63114b3906a7d6",
+   "f37f02c6a6f87a6c",
+   "fe72fe0e3d175e05",
+   "febc035868385abe"
+  ],
+  "resources/examples/impact/template_t1491_defacement_web_root_content_modification.yml": [
+   "4223b5902008b4a2",
+   "5123ef2b212b2363",
+   "85268cb85f6cdd5e",
+   "f0bf952e529385bd"
+  ],
+  "resources/examples/impact/template_t1498_network_denial_of_service_ddos_mitigation_event.yml": [
+   "69d332a3ee4b109b",
+   "9420ea56bcb73af0"
+  ],
+  "resources/examples/impact/template_t1657_financial_theft_extortion_crypto_mixer_payout.yml": [
+   "3c98d57191d187b0",
+   "7262dc535d828ff4",
+   "924fd291b964d105"
+  ],
+  "resources/examples/initial_access/observed_agenticmail_mcp_http_unauth_masterkey_tools_t1190.yml": [
+   "20f7e36c7e829ded",
+   "3b537547168c7ff2",
+   "a3504f15ea42f512"
+  ],
+  "resources/examples/initial_access/observed_aws_compromised_key_quarantine_attached_t1078_004.yml": [
+   "4a67878338ec452f",
+   "ea0a4b42b71130bd"
+  ],
+  "resources/examples/initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_002.yml": [
+   "686b5d57e180dd26"
+  ],
+  "resources/examples/initial_access/observed_counterfeit_installer_site_t1189.yml": [
+   "6cc6c5fe51f35688"
+  ],
+  "resources/examples/initial_access/observed_deutz_updater_writes_scripts_t1195_002.yml": [
+   "2afa42f6b9c50961",
+   "2d0acaa2c452a915"
+  ],
+  "resources/examples/initial_access/observed_exec_impersonation_invoice_domains_t1566.yml": [
+   "036eafd9da47b99f"
+  ],
+  "resources/examples/initial_access/observed_flowise_ipv4_mapped_ipv6_ssrf_bypass_t1190.yml": [
+   "5f3a16ccf59948f4",
+   "7d706034b58582d5",
+   "a41511496d838289",
+   "c8daf818701aff94"
+  ],
+  "resources/examples/initial_access/observed_flyto2_http_redirect_ssrf_revalidation_gap_t1190.yml": [
+   "c2793e1c8774eea3",
+   "d033a41a4ae5b3bf"
+  ],
+  "resources/examples/initial_access/observed_gitlab_mcp_server_unauth_pat_abuse_t1190.yml": [
+   "5c5b851a619fa183",
+   "9fee1a6a193a098e",
+   "a5a0fe2716011e2b"
+  ],
+  "resources/examples/initial_access/observed_gradio_file_fetch_ssrf_metadata_t1190.yml": [
+   "3bb175f85275b44f",
+   "83c678a2e943353f"
+  ],
+  "resources/examples/initial_access/observed_iis_nemesiis_worker_certutil_download_t1190.yml": [
+   "16a703935ebf6bfc",
+   "c14e1ae5aed186e5"
+  ],
+  "resources/examples/initial_access/observed_jellyfin_ffmpeg_arg_injection_lfi_t1190.yml": [
+   "513d94568febb787",
+   "d17c009d950211fe",
+   "dee05594c8c9ef44"
+  ],
+  "resources/examples/initial_access/observed_mcp_pinot_unauth_confused_deputy_t1190.yml": [
+   "1142bd6e13f04651",
+   "8e0f1fcb392401a5",
+   "aa84afb8414a2040"
+  ],
+  "resources/examples/initial_access/observed_megalodon_github_actions_base64_payload_t1195_002.yml": [
+   "0256660b72b94144",
+   "38dbe8a9ca5b5de8",
+   "453432b11c1d4e59",
+   "8b224708526e549d"
+  ],
+  "resources/examples/initial_access/observed_microsoft_apm_symlink_dereference_deploy_t1195_002.yml": [
+   "13fff5d360c299dc",
+   "816809e8b864cbaa",
+   "e40edfb2d4180330",
+   "ea88db1df21b7a16"
+  ],
+  "resources/examples/initial_access/observed_network_ai_empty_default_secret_t1190.yml": [
+   "17b5a012a1e7bb71",
+   "2184addefacadb0e",
+   "6ac62e5c6e0070ea",
+   "70215b67b86f87ad"
+  ],
+  "resources/examples/initial_access/observed_ollama_write_under_library_dir_t1190.yml": [
+   "c1b3b9cf89ad9532",
+   "e5f085f3f8b638a6"
+  ],
+  "resources/examples/initial_access/observed_open_webui_milvus_collection_name_injection_t1190.yml": [
+   "28ae20bc16eaad7d",
+   "84320656e2cf45f6",
+   "97425f5a2540bdf8",
+   "a9e773d028437821",
+   "e81f9aaffe1e0e98"
+  ],
+  "resources/examples/initial_access/observed_open_webui_nat64_ipv6_transition_ssrf_t1190.yml": [
+   "ec9b421542a4933b"
+  ],
+  "resources/examples/initial_access/observed_open_webui_playwright_internal_connection_t1190.yml": [
+   "41981abfb373d289",
+   "ab3ca1d4184996ef",
+   "fdb009279d8e7dc7"
+  ],
+  "resources/examples/initial_access/observed_ruflo_mcp_bridge_unauth_terminal_execute_t1190.yml": [
+   "5599f1a294b66255",
+   "b7e9ad49a50af3fa",
+   "ed0de464dcf4bf00"
+  ],
+  "resources/examples/initial_access/observed_sglang_bootstrap_route_probe_t1190.yml": [
+   "93c4c242dccb68fa",
+   "dac5fe6f7b08d3d4"
+  ],
+  "resources/examples/initial_access/observed_sharepoint_cve_2026_58644_w3wp_shell_spawn_t1190.yml": [
+   "37a1ce80e6b6a528",
+   "a600d6eb442ca54d",
+   "c056bafcc1dbaca4",
+   "f6814657e47d2c8a"
+  ],
+  "resources/examples/initial_access/observed_springring_helpdesk_tenant_message_t1566.yml": [
+   "50d4deadb1a691a3"
+  ],
+  "resources/examples/initial_access/observed_storm3429_service_principal_addresses_t1078_004.yml": [
+   "5f350b79c1f1d9e4"
+  ],
+  "resources/examples/initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_002.yml": [
+   "4ef5e82c805f9640",
+   "6fa66beaf9acdd42",
+   "d0c837ff238bf7fa"
+  ],
+  "resources/examples/initial_access/observed_thecom_it_help_domain_t1566.yml": [
+   "222601afa2e4538b"
+  ],
+  "resources/examples/initial_access/observed_uat11587_fake_installer_domains_t1583.yml": [
+   "295ce7eada7e5f92"
+  ],
+  "resources/examples/initial_access/observed_vllm_assert_security_check_optimized_mode_rce_t1195_002.yml": [
+   "5b644a569dedaeb3",
+   "c0f1438a7f63927f",
+   "c92e058c47a43a5a"
+  ],
+  "resources/examples/initial_access/observed_vllm_image_decoder_spawns_ghostscript_t1190.yml": [
+   "0c0f8bc34669d246",
+   "c4bad745e2f7d784"
+  ],
+  "resources/examples/initial_access/template_t1078_002_domain_account_exploitation_nopac_cve_2021_42278_42287.yml": [
+   "6643f41d8c32701c",
+   "775320931358cf89",
+   "c5be25db2c4a28da"
+  ],
+  "resources/examples/initial_access/template_t1078_004_aws_root_console_login_without_mfa.yml": [
+   "2e7b8ae5564bfa48",
+   "472bf39b2bf6568f",
+   "79ee901e6fcd886f"
+  ],
+  "resources/examples/initial_access/template_t1078_remote_logon_burst_per_account.yml": [
+   "4ea4e42ca077229d",
+   "649f4746c15bf1bd",
+   "a26900c29d57267e",
+   "ad4c50b90fc5e807",
+   "b0d262756df44059",
+   "c61951a8e29b0874",
+   "e4dd9d9c0f3daf81"
+  ],
+  "resources/examples/initial_access/template_t1078_valid_accounts_anomalous_remote_interactive_logon.yml": [
+   "022cdbd587d2a9ad",
+   "28c3474030343be5",
+   "294299617faa0675",
+   "443fe9defa66e685",
+   "480d864fd5d55667",
+   "4baaf980923e5289",
+   "840b1cef08987a9a",
+   "86808c8c73e638e4",
+   "9c1e882709a4dff5",
+   "9ddf5b01c40f3526",
+   "a6c26b5e564ad4ad",
+   "b4fb6e5d87b16f79",
+   "cefc0c5792cb8a11",
+   "ed9c7a981dde73c3"
+  ],
+  "resources/examples/initial_access/template_t1133_external_remote_services_anomalous_logontype_10.yml": [
+   "25bd92e69e6a08a6",
+   "26244338f8ae30ea"
+  ],
+  "resources/examples/initial_access/template_t1189_drive_by_compromise_legacy_plugin_ua_payload_fetch.yml": [
+   "3e653b73b74b177e",
+   "b5e001b0772ae6ff",
+   "bc4a827ea19ed0f0",
+   "d1c9825bdee52d72"
+  ],
+  "resources/examples/initial_access/template_t1190_exploit_public_facing_application_webshell_spawn.yml": [
+   "24d8f2ceb5b3cabf",
+   "379f958fb83f15cf",
+   "39308fb830162d44",
+   "6cbf41ff478b243f",
+   "7840271503ae1652",
+   "875f20de7f8b35a5",
+   "971abe608a4ba4d3",
+   "a600d6eb442ca54d",
+   "c4410a330b031f1f",
+   "c702b1161e634f30",
+   "cbe50799cd0c1419"
+  ],
+  "resources/examples/initial_access/template_t1195_supply_chain_compromise_untrusted_installer_execution.yml": [
+   "1522cbca7374087e",
+   "16c51277caabf64c",
+   "18fdc2f31ce28ca7",
+   "1c5bfd4bb59b3b33",
+   "3262a7e4edc2c29e",
+   "41fdbd4ab51b9492",
+   "508b6ed223c65e44",
+   "556ec2937586db6e",
+   "6021731a8d6a817a",
+   "803d8015fd30e266",
+   "923f0c7c6f91faef",
+   "a76f3ff48924057c",
+   "a7819b7c2bab1f3c",
+   "ac19e70de8ea3a37",
+   "d318bb09a8c2968b",
+   "e2e2ceb847453b6a",
+   "f627abce7cc72021",
+   "f92529efa6f14057",
+   "f97a9857dce03459",
+   "fd3bfd29de0b88f4"
+  ],
+  "resources/examples/initial_access/template_t1199_trusted_relationship_third_party_contractor_pivot.yml": [
+   "4acf44b1ea13ea8d",
+   "5aaac88905909b92",
+   "6dfb64affc5d03e8",
+   "c64abcfb7c680015",
+   "d3ed7b76b70323b5"
+  ],
+  "resources/examples/initial_access/template_t1566_001_spearphishing_attachment_office_app_child_process.yml": [
+   "203c7c6dc751aae2",
+   "3ba3ae91b58bdfcd",
+   "8e10538df4fb0b36"
+  ],
+  "resources/examples/initial_access/template_t1566_002_spearphishing_link_proxy_side_suspicious_link.yml": [
+   "c5c7b7c154f52cd2"
+  ],
+  "resources/examples/lateral_movement/observed_play_t1021_002.yml": [
+   "2e49d121ae602fe3"
+  ],
+  "resources/examples/lateral_movement/template_t1021_001_remote_services_rdp_eventid_4624_logontype_10.yml": [
+   "022cdbd587d2a9ad",
+   "4637c60aba53c8dc",
+   "518777eb4fbc0987",
+   "5caa3fb7bcc762f1",
+   "7a90da51fb40a40e",
+   "7b5d5303f2662a4f",
+   "a0814df0df7ac174"
+  ],
+  "resources/examples/lateral_movement/template_t1021_002_remote_services_smb_admin_shares_admin_c_ipc.yml": [
+   "50ecad04442c31c3",
+   "c09743367a4875bb"
+  ],
+  "resources/examples/lateral_movement/template_t1021_006_remote_services_winrm_remote_command_execution.yml": [
+   "2ef4f05064ae5fb9",
+   "cedc3d8ca0ba5ac6"
+  ],
+  "resources/examples/lateral_movement/template_t1570_admin_share_file_transfer.yml": [
+   "85372ecc118f66e3",
+   "868639db27bd26f4",
+   "9d5cc6c6e8a455d2",
+   "afe171403bf9486f",
+   "c1926b7db351ed08"
+  ],
+  "resources/examples/persistence/observed_claude_code_worktree_git_confusion_t1546_004.yml": [
+   "03c86784c6c8bd12",
+   "5bb10cd0d8e47d8c"
+  ],
+  "resources/examples/persistence/observed_clickfix_pdfviewer_task_runner_t1053_005.yml": [
+   "19bc59e577b90c78",
+   "6b169db2048f64e4"
+  ],
+  "resources/examples/persistence/observed_commodity_loader_adblock_dll_temp_t1176.yml": [
+   "ff075e31ac2928f3"
+  ],
+  "resources/examples/persistence/observed_crypto24_t1543_003.yml": [
+   "726a2888c01a0134",
+   "b265bd31f28987fc",
+   "d3e7139c787d56d0"
+  ],
+  "resources/examples/persistence/observed_linux_web_server_shell_recon_or_download_t1505_003.yml": [
+   "1f0ba4b5e2689524",
+   "3b9ad764c5b92f19"
+  ],
+  "resources/examples/persistence/observed_litellm_cook_pth_in_site_packages_t1546.yml": [
+   "a36e409be2d53555",
+   "ec8b453866518ffb"
+  ],
+  "resources/examples/persistence/observed_miasma_ai_ide_config_poisoning_t1546.yml": [
+   "91660b82a90a215d",
+   "d5589af06388ed03",
+   "eb57e09cb5a6ba19",
+   "f4ddc71b157cfdbb"
+  ],
+  "resources/examples/persistence/observed_nikc2_systemlock_run_key_t1547_001.yml": [
+   "20997377c74cb20b",
+   "6fad0b67e0cd5c48"
+  ],
+  "resources/examples/persistence/observed_ollama_windows_update_rce_startup_t1547_001.yml": [
+   "1d713ec8cde07570",
+   "353121507da15654",
+   "9ee18b7b4c084915"
+  ],
+  "resources/examples/persistence/observed_payoutsking_t1053_005_mozilla_named_system_task.yml": [
+   "1608c949a8563324",
+   "f8e3af985b9dd3c4"
+  ],
+  "resources/examples/persistence/observed_photo_zip_nodejs_run_key_persistence_t1547_001.yml": [
+   "411dd581631030f5",
+   "72e9a548b5e0abcb",
+   "ff31cfd5ffb338e7"
+  ],
+  "resources/examples/persistence/observed_vortex_t1098_005.yml": [
+   "e17ec3b87b830827",
+   "f71848c7674d3454"
+  ],
+  "resources/examples/persistence/observed_worldproxypool_scheduled_tasks_t1053_005.yml": [
+   "d10012127214fe83",
+   "fd700e61a3e1d1c4"
+  ],
+  "resources/examples/persistence/template_entra_audit_app_permission_consent_t1098_003.yml": [
+   "8cde51af406cf268",
+   "d1a41ed754b9a2ca"
+  ],
+  "resources/examples/persistence/template_entra_audit_federation_trust_change_t1484_002.yml": [
+   "4355f0c62b0b248c",
+   "90b4efa2faeb5127"
+  ],
+  "resources/examples/persistence/template_entra_audit_mfa_method_change_t1556_006.yml": [
+   "12647e0b48aaa443",
+   "84691dfcb3337ece"
+  ],
+  "resources/examples/persistence/template_entra_audit_service_principal_credential_t1098_001.yml": [
+   "3c91f93f9ea7bb47",
+   "423dd668a0368f26",
+   "79cf526ea76aee48",
+   "c6897f0c9efa1ad3",
+   "ddc3228335b1e21c",
+   "f34aeb093d07a336"
+  ],
+  "resources/examples/persistence/template_t1053_005_scheduled_task_creation_from_scripting_host.yml": [
+   "2e10a2f22552494c",
+   "c9e03637f9b1e531"
+  ],
+  "resources/examples/persistence/template_t1136_windows_account_created.yml": [
+   "866cd096e3c429f3",
+   "e0b0a982ed2e734a"
+  ],
+  "resources/examples/persistence/template_t1543_003_service_created_user_writable_binary.yml": [
+   "07d6b254e013a081",
+   "2409cf8fb7ce3ae0",
+   "39274754f0139858",
+   "457a2d9838883d9d",
+   "791dd941aaaeed6c",
+   "80f0db36ffd28378",
+   "f86a8176ee59e524"
+  ],
+  "resources/examples/persistence/template_t1546_event_triggered_execution_ifeo_debugger_key_persistence.yml": [
+   "7ab28faa678ba2fa",
+   "a12a7e07b9fa42f1"
+  ],
+  "resources/examples/privilege_escalation/observed_mcp_toolbox_protocol_downgrade_scope_bypass_t1548.yml": [
+   "0cee360e930eed4c",
+   "47a276f1415de77c",
+   "7b7e63a89b1d276d",
+   "b41710e92579b568",
+   "f84cc8c557023970"
+  ],
+  "resources/examples/privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1548.yml": [
+   "a1d08a9efc599e54",
+   "e2196ddc31575959"
+  ],
+  "resources/examples/privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1548.yml": [
+   "25fbd93e6c839584",
+   "397dfbf03b779f1d"
+  ],
+  "resources/examples/privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1548.yml": [
+   "663e0579dbf2db17",
+   "75a96cc55a10e365"
+  ],
+  "resources/examples/privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548.yml": [
+   "6a8b40cf975af4a9",
+   "8fa7f034ae28d8da"
+  ],
+  "resources/examples/privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1548.yml": [
+   "603d96b0a07f7232",
+   "ba9d320cdc875041"
+  ],
+  "resources/examples/privilege_escalation/template_entra_audit_privileged_role_assignment_t1098_003.yml": [
+   "295637d563a2d7a9",
+   "36033c73c9294259"
+  ],
+  "resources/examples/privilege_escalation/template_t1098_local_administrators_group_add.yml": [
+   "3390001c7c8004ae",
+   "57a520852b036c7a"
+  ],
+  "resources/examples/privilege_escalation/template_t1548_002_uac_bypass_via_auto_elevating_binary.yml": [
+   "125e39d60fddf77f",
+   "43313bc6f1a80464"
+  ],
+  "resources/examples/reconnaissance/observed_cairn_autonomous_attack_addresses_t1595.yml": [
+   "f6a6a07d25d80090"
+  ],
+  "resources/examples/reconnaissance/template_t1595_002_web_scanner_user_agent.yml": [
+   "ca41373716fff37e",
+   "f2daa80638f4246d",
+   "f478c3776efc33f8"
+  ],
+  "resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1583_001.yml": [
+   "29395d0deebe38bc",
+   "4d96317ea4f2bbac",
+   "4fafc414664d552c",
+   "7687d0a92f8dbb85",
+   "ba390e9a170059c2"
+  ],
+  "resources/examples/resource_development/template_t1583_001_acquire_infrastructure_domains_lookalike_domain.yml": [
+   "0531d5537356c40f",
+   "43a21cd4eba8f619",
+   "6ef538872862835c"
+  ],
+  "resources/examples/resource_development/template_t1585_001_establish_accounts_social_media_signup_hosts.yml": [
+   "8bdda5fab553fa12",
+   "dd989d826441a5ca"
+  ],
+  "resources/examples/resource_development/template_t1588_obtain_capabilities_threat_intel_lookup_dns.yml": [
+   "222f7cfb29c567bb",
+   "6dfb64affc5d03e8",
+   "abf13a79e55b1be6",
+   "b21cdac894a0331e"
+  ],
+  "resources/examples/stealth/observed_ai_gateway_tmp_python3_supervisord_t1036.yml": [
+   "be3251e3b78e48e1",
+   "e378701a7b664e10"
+  ],
+  "resources/examples/stealth/observed_blinder_tunnel_blackwood_sideload_t1574.yml": [
+   "263cd017a6a9f194",
+   "7fe8fb370a5da92d"
+  ],
+  "resources/examples/stealth/observed_hyflock_t1036_005_edgeupdate_staging.yml": [
+   "0d416ec52d676f48",
+   "9de82ccb58dae76e",
+   "ac3efe0e45798f59",
+   "d41cb6cc49077edc",
+   "d8b30c413d80fdff"
+  ],
+  "resources/examples/stealth/observed_m3rx_t1070_004_powershell_self_overwrite.yml": [
+   "0de2c666c36ccd2f",
+   "1dfc8f222085f5a8",
+   "bd95935a840631c3"
+  ],
+  "resources/examples/stealth/observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1027.yml": [
+   "651e15d4d89b6d32",
+   "9940b71e2b7da29f"
+  ],
+  "resources/examples/stealth/observed_silent_ransom_group_t1036_003_renamed_rclone.yml": [
+   "2395f8ec6c4eda5d",
+   "303bbd6dc389ff32",
+   "c68fa29107922203"
+  ],
+  "resources/examples/stealth/observed_terminalfix_dui70_sideload_t1574.yml": [
+   "39351e21039032c1",
+   "fcb6144a0d0ad5f2"
+  ],
+  "resources/examples/stealth/observed_uat11587_slc_dll_sideload_t1574.yml": [
+   "4113d264db7871f0",
+   "7462088927aff970"
+  ],
+  "resources/examples/stealth/observed_unknown_supply_chain_2026_05_t1036_005.yml": [
+   "22e1b47cc4c5b11b",
+   "3a8f06c587768d3a",
+   "606a3d4988b3d4d2",
+   "68a965537e871fbb",
+   "6e06ab2c515ba6c3"
+  ],
+  "resources/examples/stealth/observed_zimbra_fake_systemd_resolved_in_shm_t1036.yml": [
+   "7dca6eb04596be69",
+   "ec3361b1fe1b0392"
+  ],
+  "resources/examples/stealth/template_t1027_obfuscated_files_or_information_encoded_payload.yml": [
+   "0dae51b3d209e1e7",
+   "103708b9387fb40f",
+   "167d8cdd48e3974b",
+   "29f5a3e668e299ef",
+   "4888d9a8ba29ebf0",
+   "4ef6e67c1ebb092f",
+   "b4a794783ec39631",
+   "ba476bc8fca2019b",
+   "d6ebfb74f49d02b4",
+   "f999f09162effb69",
+   "fa25d0ab92211e14",
+   "fce73b090d810409"
+  ],
+  "resources/examples/stealth/template_t1036_005_masquerading_match_legitimate_name_anomalous_path.yml": [
+   "2395f8ec6c4eda5d",
+   "39d54ae1927e3516",
+   "884eac40d6c5a1ba",
+   "9b47fdcd1954f6ba",
+   "bb5af041980cf8f9",
+   "c5a3ba835c54787b",
+   "ddd83bf426961081",
+   "df1713aa5bb322cb",
+   "e4cd45225d5b39bf"
+  ],
+  "resources/examples/stealth/template_t1070_004_sensitive_file_deletion.yml": [
+   "53e02038d16372a9",
+   "901e3f5be056eb62",
+   "a05eff75a3ab540d",
+   "bda80594a1c09394"
+  ],
+  "resources/examples/stealth/template_t1070_security_event_log_cleared.yml": [
+   "86e8ad2ac3bb6f18",
+   "9dcb1b693787e5c6",
+   "c854c57fc4762a40"
+  ],
+  "resources/examples/stealth/template_t1218_011_rundll32_user_writable_dll.yml": [
+   "a69b28573679deb0",
+   "afefd3d106bb1e36"
+  ],
+  "resources/examples/stealth/template_t1574_hijack_execution_flow_dll_search_order_hijack_side_loading.yml": [
+   "1522cbca7374087e",
+   "3262a7e4edc2c29e",
+   "508b6ed223c65e44",
+   "556ec2937586db6e",
+   "a7819b7c2bab1f3c",
+   "d318bb09a8c2968b",
+   "e2e2ceb847453b6a",
+   "f627abce7cc72021"
+  ],
+  "resources/examples/stealth/template_t1620_dotnet_reflection_assembly_load.yml": [
+   "2fd2195d503e2f2c",
+   "41a51a27a1367b46",
+   "520a356c60369fd9",
+   "59d08f3aff5e47f5"
+  ],
+  "resources/examples/stealth/template_t1684_001_impersonation_persona_generation_tooling_on_host.yml": [
+   "50ec485010e0afe3",
+   "683e944ea0240c4c",
+   "84c6c78dbeaad5c0"
+  ]
+ }
+}

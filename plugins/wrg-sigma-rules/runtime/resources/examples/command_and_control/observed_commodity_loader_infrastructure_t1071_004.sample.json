@@ -1,6 +1,6 @@
 [
   {"expect_match": true, "event": {"QueryName": "zephyrhall.cfd"}},
-  {"expect_match": false, "event": {"QueryName": "www.example.org"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"QueryName": "www.example.org"}},
   {"expect_match": true, "event": {"QueryName": "aa.amazingshield.xyz"}, "origin": "synthetic"},
   {"expect_match": true, "event": {"QueryName": "stryper.info"}, "origin": "synthetic"},
   {"expect_match": true, "event": {"QueryName": "crowdstri.com"}, "origin": "synthetic"},

@@ -7,6 +7,7 @@
   },
   {
     "expect_match": false,
+    "origin": "synthetic",
     "event": {
       "Message": "chat completions body {\"image_url\":{\"url\":\"https://example.com/img.png\"}}"
     }

@@ -1,4 +1,4 @@
 [
   {"expect_match": true, "event": {"UserId": "helpdesk@itprotectiondepartment.onmicrosoft.com"}},
-  {"expect_match": false, "event": {"UserId": "user@contoso.onmicrosoft.com"}}
+  {"expect_match": false, "origin": "synthetic", "event": {"UserId": "user@contoso.onmicrosoft.com"}}
 ]

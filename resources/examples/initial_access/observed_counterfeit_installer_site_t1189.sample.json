@@ -1,6 +1,6 @@
 [
   {"expect_match": true, "event": {"QueryName": "baidu-pan.com.cn"}},
-  {"expect_match": false, "event": {"QueryName": "www.example.org"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"QueryName": "www.example.org"}},
   {"expect_match": true, "event": {"QueryName": "pc-razerzone.com.cn"}, "origin": "synthetic"},
   {"expect_match": true, "event": {"QueryName": "app-microsoft-edge.com.cn"}, "origin": "synthetic"},
   {"expect_match": true, "event": {"QueryName": "kaspersky-lab.hl.cn"}, "origin": "synthetic"},

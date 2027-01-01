@@ -1,4 +1,4 @@
 [
-  {"expect_match": true, "event": {"TargetObject": "HKU\\S-1-5-21\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\SystemHelper"}},
-  {"expect_match": false, "event": {"TargetObject": "HKU\\S-1-5-21\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\OneDrive"}}
+  {"expect_match": true, "origin": "synthetic", "event": {"TargetObject": "HKU\\S-1-5-21\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\SystemHelper"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"TargetObject": "HKU\\S-1-5-21\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\OneDrive"}}
 ]

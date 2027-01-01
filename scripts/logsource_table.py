@@ -168,8 +168,14 @@ def row_for(name: str, document: dict[str, Any], rows: list[dict[str, Any]]) -> 
 
 
 def place(path: Path, rows: list[dict[str, Any]]) -> tuple[int, bool]:
-    """Return the row of one rule file, and whether the rule needs more than its fields."""
-    documents = [d for d in yaml.safe_load_all(path.read_text(encoding="utf-8")) if d and "detection" in d]
+    """Return the row of one rule file, and whether the rule needs more than its fields.
+
+    A file with a correlation per log source is counted once, under the last one.
+    """
+    everything = [d for d in yaml.safe_load_all(path.read_text(encoding="utf-8")) if d]
+    documents = [d for d in everything if "detection" in d]
+    used = (everything[-1].get("correlation") or {}).get("rules", []) if everything else []
+    documents = [d for d in documents if d.get("name") in used] or documents
     if not documents:
         raise UnlistedError(f"{path.name}: no detection to read")
     placed = [row_for(path.stem, document, rows) for document in documents]

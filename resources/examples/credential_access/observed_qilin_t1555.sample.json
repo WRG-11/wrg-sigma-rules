@@ -1,6 +1,6 @@
 [
   {"expect_match": true, "event": {"Image": "System", "TargetFilename": "C:\\Windows\\SYSVOL\\domain\\scripts\\WS-014\\LD"}},
-  {"expect_match": true, "event": {"Image": "C:\\Windows\\explorer.exe", "TargetFilename": "C:\\Windows\\SYSVOL\\sysvol\\example.test\\scripts\\tmp\\IPScanner.ps1"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Windows\\explorer.exe", "TargetFilename": "C:\\Windows\\SYSVOL\\sysvol\\example.test\\scripts\\tmp\\IPScanner.ps1"}},
   {"expect_match": false, "event": {"Image": "C:\\Tools\\build.exe", "TargetFilename": "C:\\Users\\dev\\project\\bin\\LD"}},
   {"expect_match": false, "event": {"Image": "C:\\Windows\\explorer.exe", "TargetFilename": "C:\\Tools\\IPScanner.ps1"}},
   {"expect_match": false, "event": {"Image": "System", "TargetFilename": "C:\\Windows\\SYSVOL\\domain\\scripts\\OLD"}},

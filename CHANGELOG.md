@@ -27,15 +27,47 @@ The sections below have the details. Counts compare the rule files with the 2.1.
   rule, now `template_t1136_windows_account_creation_burst`. Update any path you point to.
 - **Titles and author.** Most titles changed and `author` is the same in every rule. Look rules up
   by `id`.
-- **Levels.** 128 rules have a lower `level` and two a higher one. If you only alert on `high` and
+- **Levels.** 129 rules have a lower `level` and two a higher one. If you only alert on `high` and
   `critical`, some rules no longer reach you.
 - **Detection.** Most rules that stayed have a changed detection, correlation or log source. Convert
   your queries again and compare them before you deploy.
 - **Actor tags.** Generic rules no longer carry `wrg.observed.actor.*` tags. A filter on them finds
   fewer rules.
 - **Severity tag.** `wrg.severity.*` is gone. Filter on `level` instead.
-- **Status.** 28 rules are `test`, each with a recorded event. The others are `experimental`.
+- **Status.** 31 rules are `test`, each with a recorded event. The others are `experimental`.
 - **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
+
+### Fixed: the Miasma npm worm rule now reads Linux logs too
+
+`observed_miasma_binding_gyp_command_substitution_t1195_002` read Windows events only, but the process list that
+StepSecurity recorded comes from a Linux runner. The file now has a second correlation for Linux: a node-gyp build
+followed within five minutes by the worm's command from `binding.gyp`, or by curl or wget saving a Bun release under
+`/tmp/b-`. The recorded command lines are matching samples. An ordinary build and the official Bun installer do not
+match. The Windows part is the same.
+
+- `scripts/sample_match_gate.py` checks every correlation in a file, not only the last one.
+- `docs/log-sources.md` counts such a file once, under its last correlation.
+
+### Added: a new sample must say where it comes from
+
+CI rejects a new or changed entry in a `.sample.json` file that has no `origin`. The older ones without it are listed in
+`resources/examples/UNLABELLED_SAMPLE_BASELINE.json`. That list can only get shorter: a sample that gets an origin has to
+leave it, and `--prune-sample-origin-baseline` takes it out.
+
+### Changed: where the `observed_` samples come from
+
+We went through 220 `observed_` rules whose samples did not all say where they come from. A sample got an
+`origin` only when something shows it:
+
+- **`synthetic`, 161 samples.** A detection note says the samples were written from the report, or the event
+  holds a value no real system logs: a reserved name such as `example.org`, a documentation address, a cut-off
+  hash or user id, or a made-up user name.
+- **`documented`, 7 samples for five rules.** The source prints the command or request in full and says it ran
+  or was received. Three of these samples are new. A command with a placeholder does not count. Where the source does not print the program path, we added it
+  and `origin_ref` says so.
+- **No origin, 447 samples.** Nothing shows whether they were recorded or written by hand.
+
+No existing event changed and no rule changed.
 
 ### Changed: the AI application server rule covers the attacks Wiz recorded
 
@@ -483,9 +515,9 @@ Renamed:
 
 ### Changed: `status: test` needs a recorded event
 
-- 28 rules have that status, down from 38. Each has a sample with a field-by-field copy of an event
-  from a public recording: OTRF Security-Datasets, CAM-LDS, the regression data of SigmaHQ or the
-  Nextron EVTX baseline. The other rules are `experimental`. For most of them no recording was found
+- 31 rules have that status, down from 38. Each has a sample with a field-by-field copy of an event
+  from a public recording: OTRF Security-Datasets, CAM-LDS, the regression data of SigmaHQ, the
+  Nextron EVTX baseline or Splunk attack_data. The other rules are `experimental`. For most of them no recording was found
   that shows what they look for. `ORIGIN_UNKNOWN_BASELINE.json` is empty.
 - The LSASS rule is one of those. It stays silent on five recorded credential dumps, because it asks
   for more than five opens. Its description says so.

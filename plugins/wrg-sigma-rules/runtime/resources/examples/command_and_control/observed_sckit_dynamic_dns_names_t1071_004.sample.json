@@ -1,4 +1,4 @@
 [
   {"expect_match": true, "event": {"QueryName": "soxnewwork.homedns.org"}},
-  {"expect_match": false, "event": {"QueryName": "www.example.org"}}
+  {"expect_match": false, "origin": "synthetic", "event": {"QueryName": "www.example.org"}}
 ]

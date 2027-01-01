@@ -23,12 +23,15 @@ Three Sigma rules covering three stages of a single self-propagating npm worm ("
 ## The detection signals
 
 - Stage 1: a `node-gyp rebuild`/`configure` command started by Node or Bun, followed within five minutes by a Bun runtime download or execution on the same host. npm is a batch file on Windows, so the process that starts the command is `node.exe`.
+  The file holds a second correlation for Linux, written from the process list that StepSecurity recorded. The build must be followed by the command from `binding.gyp`, or by curl or wget saving a Bun release under `/tmp/b-`.
 - Stage 2: a command started by Node or Bun, or through the `cmd /d /s /c` script shell, that carries the `createCommitOnBranch` mutation name or the exfil path or repository naming pattern.
 - Stage 3: creation of any of the six AI-IDE auto-executing config paths by a `node.exe`, `bun.exe` or `pnpm.exe` process, not by an editor.
 
 ## Known limitations (per rule)
 
 **Stage 1** cannot fully rule out a developer legitimately using Bun as their primary JS runtime where a native-addon build and a Bun invocation happen to occur close together for unrelated reasons — correlate with a preceding `binding.gyp`-triggered `node-gyp` step from a freshly-installed package, not a long-lived project's own build pipeline.
+
+On Linux the second step is narrow on purpose: an ordinary node-gyp build and the official Bun installer do not match. Another file name, command or folder is missed. The number of false alerts on real Linux logs is not measured.
 
 **Stage 2**'s naming-pattern selection is inherently weaker than its GraphQL-mutation-name selection; do not escalate on a naming-only hit without either the mutation-name signal or external corroboration.
 
