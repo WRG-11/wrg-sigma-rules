@@ -32,14 +32,20 @@ Set these for the Open WebUI process and restart it:
 
 ```bash
 AUDIT_LOG_LEVEL=REQUEST
-AUDIT_EXCLUDED_PATHS=/folders
+AUDIT_EXCLUDED_PATHS=/none
 MAX_BODY_LOG_SIZE=65536
 ```
 
 - `AUDIT_LOG_LEVEL` is `NONE` by default. `METADATA` leaves out the body that most rules read.
-- `AUDIT_EXCLUDED_PATHS` is `/chats,/chat,/folders` by default, so chat requests are missing.
+- `AUDIT_EXCLUDED_PATHS` is `/chats,/chat,/folders` by default, so chat requests and folder deletes are
+  missing. `/none` matches no address. **Do not leave the value empty:** v0.9.5 then skips almost every
+  request. In a local trial it logged 4 of 61
+  requests, and 46 with `/none`.
 - `MAX_BODY_LOG_SIZE` is 2048 bytes by default. A long chat pushes the part a rule reads past that.
-- Requests that only read are left out. `ENABLE_AUDIT_GET_REQUESTS=true` adds them, and many lines.
+- Requests that only read are left out. `ENABLE_AUDIT_GET_REQUESTS=true` adds them, and many lines. The
+  sign-out is such a request in v0.9.5.
+- A request with neither an `Authorization` header nor a `token` cookie is left out. Sign-in and sign-up
+  are always written.
 
 The log is `audit.log` in the data directory, with one JSON object per line. `AUDIT_LOGS_FILE_PATH`
 moves it.
@@ -60,6 +66,9 @@ chat. Restrict who can read the file, keep it for a short time, and tell your us
 | `cs-user-agent` | `user_agent` |
 | `src_ip`, `c-ip` | `source_ip` |
 | `user_id` | `user.id` |
+
+`response_status_code` is empty unless `AUDIT_LOG_LEVEL` is `REQUEST_RESPONSE`. That level also writes the
+answers, and an answer can hold a sign-in token.
 
 [`open-webui-audit-log.yml`](../resources/pipelines/open-webui-audit-log.yml) does this mapping. It is
 a pySigma processing pipeline, and `convert_rule` knows it as `open-webui`.
@@ -98,22 +107,60 @@ Before you deploy the query:
 - In Elasticsearch, give `request_uri` and `request_object` the
   [`wildcard` type](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/keyword).
   The patterns start and end with `*`, which an analyzed `text` field does not match reliably.
-- The mapping was checked against synthetic records. It was not run on a live Open WebUI or SIEM.
+- The mapping was checked against the audit log of a local Open WebUI v0.9.5. It was not run in a SIEM.
 
 ### What the audit log cannot show
 
 - **WebSocket connections.** The terminal rule
   (`observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548`) reads the standard output
-  instead. Put the whole line in `Message` and convert that rule without the pipeline.
+  instead. Start Open WebUI with `AUDIT_UVICORN_LOGGER_NAMES=uvicorn.access,uvicorn.error`; without it
+  v0.9.5 writes no WebSocket line. Put the whole line in `Message` and convert that rule without the
+  pipeline.
 - **Request headers.** `observed_open_webui_cross_origin_postmessage_prompt_injection_t1059` needs a
   reverse proxy log. The pipeline refuses it.
 - **The address in a sign-in request**, from v0.12.0 on. The sign-in rule needs it as `email`; before
   that version it is inside `request_object`.
-- **Tool calls and realtime events.** The knowledge search and the sign-out rule need records that
-  Open WebUI does not write.
+- **Tool calls.** The knowledge search rule needs records that Open WebUI does not write.
+- **Who opened a realtime connection.** The sign-out rule needs the user in both records. The audit log
+  names the user who signs out, but the WebSocket line has only an address.
 
 Four rules are written for a web server log that records bodies, and the audit log can serve them
 too: calendar events, Milvus collection names, NAT64 addresses and knowledge uploads.
+
+The address in `request_uri` is decoded once: `%2e%2e%2f` in the request is `../` in the log.
+
+## Flowise
+
+### Turn on the request log
+
+Set these for the Flowise process and restart it:
+
+```bash
+DEBUG=true
+LOG_LEVEL=debug
+LOG_SANITIZE_HEADER_FIELDS=authorization,x-api-key,x-auth-token,cookie
+LOG_SANITIZE_BODY_FIELDS=password,pwd,pass,secret,token,apikey,api_key,credential,credentials
+```
+
+- `DEBUG=true` adds the body, the query and the headers. Without it every rule that reads a body is blind,
+  whatever `LOG_LEVEL` says.
+- `LOG_LEVEL=debug` adds requests that only read. By default the log has no `GET` request at all.
+- **Without the two `LOG_SANITIZE` lines this log holds passwords and session cookies in plain text.**
+  With them, Flowise 3.0.13 masks only the fields at the top of the body. The password a user sets at
+  registration is one level deeper and stays readable. The same lines go to the standard output. Restrict
+  who can read both.
+
+The log is `server-requests.log.jsonl` in the directory `LOG_PATH` names, with one JSON object per line.
+Put the whole line in `Message`.
+
+### What the request log cannot show
+
+- **A saved flow that holds both an `@` and a dot.** Flowise replaces text around the `@` with stars, and
+  a flow is one long text. In a local trial, an npm package name such as `@scope/server` and one dot
+  hid the whole flow.
+- **Whether the request was allowed.** The line is written before the sign-in check and has no status.
+- **Outgoing connections.** `observed_flowise_ipv4_mapped_ipv6_ssrf_bypass_t1190` needs network
+  connection records from the host.
 
 ## Web servers and reverse proxies
 
@@ -191,15 +238,20 @@ audit log above instead of the proxy.
 
 | Subject | How |
 |---|---|
-| Open WebUI settings and fields | Read in the source of v0.9.5, v0.12.0, v0.13.1 and v0.14.3 |
-| The WebSocket line | Written by uvicorn 0.41.0, the version Open WebUI v0.9.5 installs |
+| Open WebUI settings and fields | Read in the source of v0.9.5, v0.12.0, v0.13.1 and v0.14.3; run in v0.9.5 |
+| The WebSocket line | Written by Open WebUI v0.9.5, with and without the setting above |
+| Flowise settings and fields | Read in the source of 3.0.13 and run in that version |
 | The nginx formats | Run in nginx 1.31.6 with synthetic requests |
 | The Apache settings | Read in the manual, not run |
 | The field mapping | `tests/test_open_webui_pipeline.py`, with synthetic audit records |
 
+The two applications ran on one computer without internet access. Every request was sent by the author,
+with harmless text in place of an attack. No line comes from a real attack.
+
 Sources: Open WebUI [settings](https://docs.openwebui.com/reference/env-configuration),
 [audit middleware](https://github.com/open-webui/open-webui/blob/v0.14.3/backend/open_webui/utils/audit.py)
 and [log format](https://github.com/open-webui/open-webui/blob/v0.14.3/backend/open_webui/utils/logger.py);
+Flowise [logger](https://github.com/FlowiseAI/Flowise/blob/flowise%403.0.13/packages/server/src/utils/logger.ts);
 nginx [log module](https://nginx.org/en/docs/http/ngx_http_log_module.html) and
 [variables](https://nginx.org/en/docs/http/ngx_http_core_module.html#var_request_body);
 Apache [mod_log_config](https://httpd.apache.org/docs/2.4/mod/mod_log_config.html),

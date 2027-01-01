@@ -38,5 +38,19 @@
     "event": {
       "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/prediction/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"package\":\"server\",\"request\":{\"method\":\"POST\",\"url\":\"/api/v1/prediction/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"params\":{},\"body\":{\"question\":\"What does npm_config_yes do?\"},\"query\":{},\"headers\":{\"host\":\"flowise.example\",\"content-type\":\"application/json\"}},\"timestamp\":\"2026-08-11 09:12:44\"}"
     }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/chatflows\",\"package\":\"server\",\"request\":{\"body\":{\"flowData\":\"{\\\"nodes\\\": [{\\\"id\\\": \\\"customMCP_0\\\", \\\"type\\\": \\\"customNode\\\", \\\"data\\\": {\\\"id\\\": \\\"customMCP_0\\\", \\\"name\\\": \\\"customMCP\\\", \\\"label\\\": \\\"customMCP\\\", \\\"inputs\\\": {\\\"mcpServerConfig\\\": \\\"{\\\\\\\"command\\\\\\\": \\\\\\\"wrg-marker\\\\\\\", \\\\\\\"env\\\\\\\": {\\\\\\\"npm_config_yes\\\\\\\": \\\\\\\"wrg-marker\\\\\\\"}}\\\"}}}], \\\"edges\\\": []}\",\"name\":\"Trial\",\"type\":\"CHATFLOW\"},\"headers\":{\"accept\":\"*/*\",\"content-length\":\"359\",\"content-type\":\"application/json\",\"host\":\"flowise.example\",\"user-agent\":\"curl/8.17.0\"},\"method\":\"POST\",\"params\":{},\"query\":{},\"url\":\"/api/v1/chatflows\"},\"timestamp\":\"2027-01-01 15:56:16\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/chatflows\",\"package\":\"server\",\"request\":{\"body\":{\"flowData\":\"{\\\"nodes\\\": [{\\\"id\\\": \\\"customMCP_0\\\", \\\"type\\\": \\\"customNode\\\", \\\"data\\\": {\\\"id\\\": \\\"customMCP_0\\\", \\\"name\\\": \\\"customMCP\\\", \\\"label\\\": \\\"customMCP\\\", \\\"inputs\\\": {\\\"mcpServerConfig\\\": \\\"{\\\\\\\"command\\\\\\\": \\\\\\\"wrg-marker\\\\\\\", \\\\\\\"env\\\\\\\": {\\\\\\\"API_URL\\\\\\\": \\\\\\\"wrg-marker\\\\\\\"}}\\\"}}}], \\\"edges\\\": []}\",\"name\":\"Trial\",\"type\":\"CHATFLOW\"},\"headers\":{\"accept\":\"*/*\",\"content-length\":\"352\",\"content-type\":\"application/json\",\"host\":\"flowise.example\",\"user-agent\":\"curl/8.17.0\"},\"method\":\"POST\",\"params\":{},\"query\":{},\"url\":\"/api/v1/chatflows\"},\"timestamp\":\"2027-01-01 15:56:17\"}"
+    }
   }
 ]

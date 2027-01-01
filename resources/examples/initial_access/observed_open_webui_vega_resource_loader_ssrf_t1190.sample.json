@@ -33,5 +33,27 @@
   },
   {"expect_match": true, "origin": "synthetic", "event": {"Message": "{\"request_object\": \"{\\\"content\\\": \\\"```vega-lite\\\\n{\\\\\\\"data\\\\\\\": {\\\\\\\"values\\\\\\\": [{\\\\\\\"x\\\\\\\": 1}]}, \\\\\\\"mark\\\\\\\": {\\\\\\\"type\\\\\\\": \\\\\\\"image\\\\\\\", \\\\\\\"url\\\\\\\": \\\\\\\"http://attacker.example/beacon.png\\\\\\\"}}\\\\n```\\\"}\"}"}},
   {"expect_match": true, "origin": "synthetic", "event": {"Message": "```vega-lite\n{\"data\":{\"url\":\"http://localhost:11434/api/tags\"},\"mark\":\"point\"}\n```"}},
-  {"expect_match": false, "origin": "synthetic", "event": {"Message": "```vega-lite\n{\"data\":{\"url\":\"https://vega.github.io/data/image.csv\"},\"mark\":{\"type\":\"point\"}}\n```"}}
+  {"expect_match": false, "origin": "synthetic", "event": {"Message": "```vega-lite\n{\"data\":{\"url\":\"https://vega.github.io/data/image.csv\"},\"mark\":{\"type\":\"point\"}}\n```"}},
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"id\": \"bc3811a4-236f-4b10-a5f4-c35d4d40a3b5\", \"timestamp\": 1798819304, \"user\": {\"id\": \"3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\", \"email\": \"user@example.com\", \"role\": \"user\", \"name\": \"Trial user\"}, \"audit_level\": \"REQUEST\", \"verb\": \"POST\", \"request_uri\": \"http://chat.example/api/chat/completions\", \"response_status_code\": null, \"source_ip\": \"192.0.2.10\", \"user_agent\": null, \"request_object\": \"{\\\"model\\\": \\\"wrg-marker\\\", \\\"messages\\\": [{\\\"role\\\": \\\"user\\\", \\\"content\\\": \\\"```vega\\\\n{\\\\\\\"data\\\\\\\":{\\\\\\\"url\\\\\\\":\\\\\\\"http://192.168.0.1/wrg-marker\\\\\\\"}}\\\\n```\\\"}]}\", \"response_object\": \"\", \"extra\": {}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"id\": \"67d1ef61-d68b-4d53-a6f9-5c5011ebfe7e\", \"timestamp\": 1798819305, \"user\": {\"id\": \"3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\", \"email\": \"user@example.com\", \"role\": \"user\", \"name\": \"Trial user\"}, \"audit_level\": \"REQUEST\", \"verb\": \"POST\", \"request_uri\": \"http://chat.example/api/chat/completions\", \"response_status_code\": null, \"source_ip\": \"192.0.2.10\", \"user_agent\": null, \"request_object\": \"{\\\"model\\\": \\\"wrg-marker\\\", \\\"messages\\\": [{\\\"role\\\": \\\"user\\\", \\\"content\\\": \\\"```vega-lite\\\\n{\\\\\\\"data\\\\\\\":{\\\\\\\"values\\\\\\\":[1]}}\\\\n```\\\"}]}\", \"response_object\": \"\", \"extra\": {}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"id\": \"67d1ef61-d68b-4d53-a6f9-5c5011ebfe7e\", \"timestamp\": 1798819305, \"user\": {\"id\": \"3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\", \"email\": \"user@example.com\", \"role\": \"user\", \"name\": \"Trial user\"}, \"audit_level\": \"REQUEST\", \"verb\": \"POST\", \"request_uri\": \"http://192.168.1.5:8080/api/chat/completions\", \"response_status_code\": null, \"source_ip\": \"192.168.1.20\", \"user_agent\": null, \"request_object\": \"{\\\"model\\\": \\\"wrg-marker\\\", \\\"messages\\\": [{\\\"role\\\": \\\"user\\\", \\\"content\\\": \\\"```vega-lite\\\\n{\\\\\\\"data\\\\\\\":{\\\\\\\"values\\\\\\\":[1]}}\\\\n```\\\"}]}\", \"response_object\": \"\", \"extra\": {}}"
+    }
+  },
+  {"expect_match": false, "origin": "synthetic", "event": {"Message": "{\"id\": \"67d1ef61-d68b-4d53-a6f9-5c5011ebfe7e\", \"timestamp\": 1798819305, \"user\": {\"id\": \"3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\", \"email\": \"user@example.com\", \"role\": \"user\", \"name\": \"Trial user\"}, \"audit_level\": \"REQUEST\", \"verb\": \"POST\", \"request_uri\": \"http://localhost:8080/api/chat/completions\", \"response_status_code\": null, \"source_ip\": \"127.0.0.1\", \"user_agent\": null, \"request_object\": \"{\\\"model\\\": \\\"wrg-marker\\\", \\\"messages\\\": [{\\\"role\\\": \\\"user\\\", \\\"content\\\": \\\"```vega-lite\\\\n{\\\\\\\"data\\\\\\\":{\\\\\\\"values\\\\\\\":[1]}}\\\\n```\\\"}]}\", \"response_object\": \"\", \"extra\": {}}"}}
 ]

@@ -5,5 +5,7 @@
   {"expect_match": false, "origin": "synthetic", "event": {"Message": "127.0.0.1:52841 - \"WebSocket /api/v1/terminals/s1/api/terminals/abc123\" [accepted]"}},
   {"expect_match": true, "origin": "synthetic", "event": {"Message": "127.0.0.1:52842 - \"WebSocket /api/v1/terminals/s1/api/terminals/abc%253Fuser_id%253Dvictim\" [accepted]"}},
   {"expect_match": true, "origin": "synthetic", "event": {"Message": "127.0.0.1:52843 - \"WebSocket /api/v1/terminals/s1/api/terminals/abc%2526user_id%253Dvictim\" [accepted]"}},
-  {"expect_match": false, "origin": "synthetic", "event": {"Message": "127.0.0.1:52844 - \"WebSocket /api/v1/terminals/s1/api/terminals/a%2520b\" [accepted]"}}
+  {"expect_match": false, "origin": "synthetic", "event": {"Message": "127.0.0.1:52844 - \"WebSocket /api/v1/terminals/s1/api/terminals/a%2520b\" [accepted]"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Message": "2027-01-01 16:05:32.465 | INFO     | uvicorn.protocols.websockets.websockets_impl:asgi_send:270 - 127.0.0.1:59048 - \"WebSocket /api/v1/terminals/s1/api/terminals/abc%3Fuser_id%3Dwrg-marker\" [accepted]"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"Message": "2027-01-01 16:05:32.467 | INFO     | uvicorn.protocols.websockets.websockets_impl:asgi_send:270 - 127.0.0.1:59062 - \"WebSocket /api/v1/terminals/s1/api/terminals/abc\" [accepted]"}}
 ]

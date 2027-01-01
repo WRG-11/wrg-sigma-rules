@@ -42,7 +42,7 @@ modified: '2027-01-01'
 logsource:
   category: application
   product: open_webui
-  definition: Needs the standard output of Open WebUI, where its web server uvicorn writes one line per accepted WebSocket with the encoded path, at the default INFO level. The audit log does not cover WebSocket connections (read in v0.9.5; the line was checked with uvicorn 0.41.0).
+  definition: Needs the standard output of Open WebUI, started with AUDIT_UVICORN_LOGGER_NAMES=uvicorn.access,uvicorn.error. Its web server uvicorn then writes one line per accepted WebSocket with the encoded path; with the default value the line is missing. The audit log does not cover WebSocket connections (both seen in a local v0.9.5).
 detection:
   selection_terminal_ws_session_path:
     Message|contains: /api/terminals/

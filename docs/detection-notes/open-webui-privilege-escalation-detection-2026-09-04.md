@@ -55,7 +55,7 @@ Every single one of these six is the same audit failure in a different feature: 
 
 #3, #4, and #6 flag every request to their endpoint rather than confirmed unauthorized access: access logs typically cannot determine the caller's actual permission grants, the arena-resolved submodel, or the target backend's admin-disabled status. Application-level access-control logs are needed to confirm an actual violation.
 
-**#1** needs application-level logging of terminal WebSocket connect parameters specifically, and its impact additionally depends on the upstream terminal server actually trusting the unsigned identity it receives — a deployment using signed claims or non-`user_id`-scoped containers is unaffected regardless of the injection succeeding.
+**#1** needs the line uvicorn writes for a WebSocket. Open WebUI v0.9.5 writes it only with `AUDIT_UVICORN_LOGGER_NAMES=uvicorn.access,uvicorn.error` (see `docs/application-log-fields.md`). Also, its impact additionally depends on the upstream terminal server actually trusting the unsigned identity it receives — a deployment using signed claims or non-`user_id`-scoped containers is unaffected regardless of the injection succeeding.
 
 **#5** misses 0.9.x and earlier, where legacy was the default and the request does not name it. It flags every legacy-mode request carrying the flag, including from users who genuinely hold the permission — correlate against the account's actual permission grant.
 

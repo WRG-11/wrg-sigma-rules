@@ -43,9 +43,10 @@ detection:
     - '```vega'
     - '```vega-lite'
   selection_internal_data_url:
-    Message|re: '(^|[^0-9.])((10|127)\.[0-9]{1,3}|169\.254|192\.168|172\.(1[6-9]|2[0-9]|3[01]))\.[0-9]{1,3}\.[0-9]{1,3}([^0-9]|$)'
+    # The address has to be in the chat text. The server's own address in request_uri does not count.
+    Message|re: '(\\"|"url"\s*:\s*")(https?:)?//((10|127)\.[0-9]{1,3}|169\.254|192\.168|172\.(1[6-9]|2[0-9]|3[01]))\.[0-9]{1,3}\.[0-9]{1,3}([^0-9]|$)'
   selection_localhost_url:
-    Message|re: 'https?://localhost([:/"\\]|$)'
+    Message|re: '(\\"|"url"\s*:\s*")(https?:)?//localhost([:/"\\]|$)'
   selection_image_mark_url:
     Message|re: '"image\\*"[^{}]*"url\\*"\s*:\s*\\*"https?://|"url\\*"\s*:\s*\\*"https?://[^{}]*"image\\*"'
   condition: selection_vega_fenced_block and (selection_internal_data_url or selection_localhost_url or selection_image_mark_url)
