@@ -37,6 +37,20 @@ The sections below have the details. Counts compare the rule files with the 2.1.
 - **Status.** 28 rules are `test`, each with a recorded event. The others are `experimental`.
 - **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
 
+### Changed: the AI application server rule covers the attacks Wiz recorded
+
+`observed_ai_app_server_shell_recon_or_download_t1059_004` missed the attacks in a Wiz report of
+27 August 2026. Convert its query again.
+
+- **Four new signs.** Python code that downloads with `urlretrieve`, a command that names an `oast.*`
+  callback domain, base64 text decoded into a shell, and a program started from a `.claude` folder.
+- **Three more servers.** Flowise, Node-RED and Open WebUI, for these four signs only. `id`, `whoami`,
+  `curl`, `wget` and `/etc/passwd` are still looked for in Langflow, LiteLLM and n8n only.
+- **New title.** "AI Application Server Runs Reconnaissance, a Download or a Hidden Command". The file
+  name and the id are the same.
+
+The samples are written by hand. The number of false alerts on a real server is not measured.
+
 ### Fixed: Flowise and Open WebUI rules run against the real logs
 
 Flowise 3.0.13 and Open WebUI v0.9.5 ran on one computer without internet access. The requests the rules

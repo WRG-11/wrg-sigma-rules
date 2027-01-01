@@ -33,7 +33,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 | [Kestra](#kestra) | 1 |
 | [Kong Konnect MCP Server](#kong-konnect-mcp-server) | 1 |
 | [Langflow](#langflow) | 2 |
-| [Langflow, LiteLLM and n8n (server process)](#langflow-litellm-and-n8n-server-process) | 1 |
+| [Langflow, LiteLLM, n8n, Flowise, Node-RED and Open WebUI (server process)](#langflow-litellm-n8n-flowise-node-red-and-open-webui-server-process) | 1 |
 | [Langroid](#langroid) | 1 |
 | [LiteLLM](#litellm) | 2 |
 | [LM Studio](#lm-studio) | 1 |
@@ -227,11 +227,11 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 | CVE-2025-3248, CVE-2026-0770, CVE-2026-9198 | [Langflow Code Check Called by a Client That Is Not a Browser](https://github.com/WRG-11/wrg-sigma-rules/blob/main/rules/initial_access/observed_langflow_validate_code_from_script_client_t1190.yml) | webserver |
 | CVE-2026-33017 | [Langflow Public Flow Built from a Definition Sent by a Script](https://github.com/WRG-11/wrg-sigma-rules/blob/main/rules/initial_access/observed_langflow_public_build_with_flow_definition_t1190.yml) | webserver |
 
-## Langflow, LiteLLM and n8n (server process)
+## Langflow, LiteLLM, n8n, Flowise, Node-RED and Open WebUI (server process)
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| none | [Langflow, LiteLLM or n8n Server Runs Reconnaissance or a Download](https://github.com/WRG-11/wrg-sigma-rules/blob/main/rules/execution/observed_ai_app_server_shell_recon_or_download_t1059_004.yml) | linux / process\_creation |
+| none | [AI Application Server Runs Reconnaissance, a Download or a Hidden Command](https://github.com/WRG-11/wrg-sigma-rules/blob/main/rules/execution/observed_ai_app_server_shell_recon_or_download_t1059_004.yml) | linux / process\_creation |
 
 ## Langroid
 

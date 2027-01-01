@@ -184,13 +184,13 @@ A template, flow setting, form field or query part runs as code or SQL.
 | Rule | Log source | Basis of the sample |
 |---|---|---|
 | [agno ClickHouse Vector Store - SQL Injection in delete\_by\_metadata](../resources/examples/execution/observed_agno_clickhouse_metadata_sqli_t1059.yml) | clickhouse / application | origin not recorded |
+| [AI Application Server Runs Reconnaissance, a Download or a Hidden Command](../resources/examples/execution/observed_ai_app_server_shell_recon_or_download_t1059_004.yml) | linux / process\_creation | written by hand |
 | [AutoGPT Platform - RCE through Pickle Deserialization from the Redis Cache](../resources/examples/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059.yml) | linux / process\_creation | origin not recorded |
 | [banks Prompt Templating - Unsandboxed Jinja2 SSTI to RCE](../resources/examples/execution/observed_banks_prompt_jinja2_ssti_t1059.yml) | python / application | written by hand |
 | [Flowise CSVAgent - Data URI Segment Escapes a Python String and Reaches the Pyodide js Bridge](../resources/examples/execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059.yml) | application | origin not recorded |
 | [Flowise Record Manager and Memory Nodes - additionalConfig Loads Arbitrary JS through TypeORM](../resources/examples/execution/observed_flowise_typeorm_datasource_entities_rce_t1059.yml) | application | written by hand |
 | [Flowise SQLite Record Manager - RCE through a Database Path Set in additionalConfig](../resources/examples/execution/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059.yml) | application | written by hand |
 | [GPT-SoVITS WebUI - Command Injection through a Gradio Textbox](../resources/examples/execution/observed_gpt_sovits_webui_shell_injection_t1059.yml) | linux / process\_creation | origin not recorded |
-| [Langflow, LiteLLM or n8n Server Runs Reconnaissance or a Download](../resources/examples/execution/observed_ai_app_server_shell_recon_or_download_t1059_004.yml) | linux / process\_creation | written by hand |
 | [LiteLLM Key Lookup with Added SQL in the PostgreSQL Log](../resources/examples/initial_access/observed_litellm_key_lookup_carries_added_sql_t1190.yml) | postgresql / application | written by hand |
 | [RAGFlow Canvas - Unsandboxed Jinja2 SSTI in the Citation Prompt Generator](../resources/examples/execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml) | webserver | origin not recorded |
 | [SGLang Dumper Configure Endpoint Called](../resources/examples/execution/observed_sglang_dumper_configure_eval_t1059.yml) | webserver | origin not recorded |

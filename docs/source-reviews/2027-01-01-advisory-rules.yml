@@ -320,9 +320,9 @@ reviews:
     telemetry_manifestation_evidence:
       status: not_supported
       quote: "`self.client.command(f\"DELETE FROM ... WHERE {where_clause}\")`"
-  # Known gap, rule not changed: it looks for id, whoami, curl and wget. An attack on
-  # LiteLLM in https://www.wiz.io/blog/ai-infrastructure-honeypot (27 August 2026)
-  # downloads with urllib inside python3 -c, and this rule does not match it.
+  # Also compared with https://www.wiz.io/blog/ai-infrastructure-honeypot (27 August 2026).
+  # The rule has four parts from it: urlretrieve inside python3 -c, an oast.* callback
+  # domain, base64 decoded into a shell, and a program in a .claude folder.
   - rule: resources/examples/execution/observed_ai_app_server_shell_recon_or_download_t1059_004.yml
     source: https://www.sysdig.com/blog/cve-2026-33017-how-attackers-compromised-langflow-ai-pipelines-in-20-hours
     review_kind: comparison

@@ -1,13 +1,19 @@
 # Not verified against the log source documentation: CommandLine, ParentCommandLine, ParentImage
-title: Langflow, LiteLLM or n8n Server Runs Reconnaissance or a Download
+title: AI Application Server Runs Reconnaissance, a Download or a Hidden Command
 id: 2d6c8e17-b5f3-4a08-9d72-64e0a1b9f35c
 status: experimental
 description: |
-  The server process of Langflow, LiteLLM or n8n starts id, whoami, curl or wget, or a command that
-  reads /etc/passwd. This is what attackers do first after running code through one of the flaws in
-  these products. It shows the step after a break-in, not which flaw was used.
+  The server process of an AI application starts a command that attackers run after a break-in. It shows
+  the step after the break-in, not which flaw was used.
+  In Langflow, LiteLLM, n8n, Flowise, Node-RED and Open WebUI it looks for four things: Python code
+  that downloads a file with urlretrieve, a command that names an oast.* callback domain, base64 text
+  that is decoded into a shell, and a program started from a .claude folder.
+  In Langflow, LiteLLM and n8n it also looks for id, whoami, curl, wget and /etc/passwd. The other
+  three are left out there, because a Node-RED or Flowise flow can run curl in normal use.
   Code that stays inside the server, such as reading its environment variables, leaves no such trace.
 references:
+- https://www.wiz.io/blog/ai-infrastructure-honeypot
+- https://github.com/projectdiscovery/interactsh
 - https://www.sysdig.com/blog/cve-2026-33017-how-attackers-compromised-langflow-ai-pipelines-in-20-hours
 - https://github.com/n8n-io/n8n/security/advisories/GHSA-v98v-ff95-f3cp
 - https://github.com/BerriAI/litellm/security/advisories/GHSA-v4p8-mg3p-g94g
@@ -21,14 +27,37 @@ detection:
   selection_server:
     ParentImage|re: '/(python|node)[0-9.]*$'
     ParentCommandLine|re: '(^|[/@\s])(langflow|litellm|n8n)([/.\s]|$)'
+  selection_other_server:
+    # Node-RED renames its process to node-red when it has started.
+    ParentImage|re: '/(python|node)[0-9.]*$'
+    ParentCommandLine|re: '((^|[/\s])(flowise|open-webui|node-red)(\s|$)|/node-red/red\.js|\sopen_webui\.main:app)'
   selection_command:
     # The program has to stand where a command starts, not among the arguments.
     CommandLine|re: '(^|-c\s+|[;|&(`]\s*)["'']?(/\S*/)?(id|whoami|curl|wget)([\s;|&)"''`]|$)'
   selection_accounts:
     CommandLine|contains: '/etc/passwd'
-  condition: selection_server and (selection_command or selection_accounts)
+  selection_attack_python_download:
+    CommandLine|re: 'python[0-9.]*\s+(-[A-Za-z]+\s+)?-c\s'
+    CommandLine|contains: 'urlretrieve('
+  selection_attack_callback:
+    # Domains of the public Interactsh servers.
+    CommandLine|contains:
+    - '.oast.fun'
+    - '.oast.live'
+    - '.oast.me'
+    - '.oast.online'
+    - '.oast.pro'
+    - '.oast.site'
+  selection_attack_base64_shell:
+    CommandLine|re: 'base64\s+(-d|--decode)\s*\|\s*(/\S*/)?(ba|da)?sh([\s;|&)"''`]|$)'
+  selection_attack_claude_folder:
+    # A program directly in the folder. Claude Code can be installed below it, in .claude/local/.
+    CommandLine|re: '(^|-c\s+|[;|&(`]\s*)["'']?[~/.]([^\s"'']*/)?\.claude/[^/\s"''`;|&)]+([\s;|&)"''`]|$)'
+  condition: (selection_server and (selection_command or selection_accounts)) or ((selection_server or selection_other_server) and 1 of selection_attack_*)
 falsepositives:
 - 'An n8n Execute Command node, or a tool configured in Langflow or LiteLLM, that runs one of these programs on purpose; list its command lines and filter them.'
+- 'A security test of the server that uses an Interactsh domain.'
+- 'A script that somebody keeps in a .claude folder and runs from a flow.'
 level: medium
 tags:
 - attack.execution
