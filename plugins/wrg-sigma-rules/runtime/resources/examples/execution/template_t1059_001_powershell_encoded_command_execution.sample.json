@@ -46,5 +46,7 @@
   {"expect_match": false, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -ep bypass -File C:\\tools\\report.ps1"}},
   {"expect_match": false, "origin": "synthetic", "event": {"Image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe", "CommandLine": "pwsh.exe -ExecutionPolicy RemoteSigned -File C:\\tools\\report.ps1"}},
   {"expect_match": false, "origin": "synthetic", "event": {"Image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe", "CommandLine": "pwsh.exe -EncodedArguments SGVsbG8= -File C:\\tools\\report.ps1"}},
-  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\conhost.exe", "CommandLine": "conhost.exe --headless pwsh.exe -File C:\\Users\\Public\\job.ps1"}}
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\conhost.exe", "CommandLine": "conhost.exe --headless pwsh.exe -File C:\\Users\\Public\\job.ps1"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -NoProfile -EncodedCommand VABlAHMAdAA=", "ParentImage": "C:\\Users\\Public\\CcmExec.exe"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -NoProfile -EncodedCommand VABlAHMAdAA=", "ParentImage": "C:\\Program Files\\SMS_CCM\\CcmExec.exe"}}
 ]

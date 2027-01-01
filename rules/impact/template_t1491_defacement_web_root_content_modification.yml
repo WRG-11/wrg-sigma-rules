@@ -5,6 +5,7 @@ description: >-
   Generic pattern for MITRE ATT&CK T1491. A process other than the web server writes a page file
   under a web root. It cites no incident and names no actor. The id of the observed_ rule that
   had the same detection is listed under related.
+  On Windows, a program that someone names httpd.exe or nginx.exe is missed.
   Installing a web application matches once for each page; one XAMPP installation gave 100 events.
 references:
 - https://attack.mitre.org/techniques/T1491/
@@ -31,16 +32,25 @@ detection:
     - .asp
     - .jsp
     - .php
-  filter_legit_webserver_writes:
+  # Apache and nginx have no fixed folder on Windows, so only the name can be checked.
+  filter_windows_webserver_name:
     Image|endswith:
-    - \w3wp.exe
     - \httpd.exe
     - \nginx.exe
-    - /nginx
-    - /apache2
-    - /httpd
-  condition: selection_web_root_write and not filter_legit_webserver_writes
+  filter_iis:
+    Image:
+    - C:\Windows\System32\inetsrv\w3wp.exe
+    - C:\Windows\SysWOW64\inetsrv\w3wp.exe
+  filter_linux_webserver:
+    Image:
+    - /usr/sbin/nginx
+    - /usr/sbin/apache2
+    - /usr/sbin/httpd
+    - /usr/local/nginx/sbin/nginx
+    - /usr/local/apache2/bin/httpd
+  condition: selection_web_root_write and not 1 of filter_*
 falsepositives:
+- A Linux web server installed in another folder
 - A CI/CD pipeline deploying to the web root during a release
 - CMS updates and plugin installs rewriting files in place
 level: low

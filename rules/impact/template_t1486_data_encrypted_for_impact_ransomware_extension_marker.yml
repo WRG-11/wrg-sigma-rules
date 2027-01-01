@@ -38,10 +38,10 @@ detection:
     - .alphv
     - .akira
     - .clop
-  # Tcl, which ships with Python, stores its character tables as .enc files.
+  # Tcl, which ships with Python, stores its character tables as .enc files. An encrypted
+  # document keeps its first extension (report.docx.enc) and is not skipped.
   filter_tcl_encodings:
-    TargetFilename|contains: \tcl8
-    TargetFilename|endswith: .enc
+    TargetFilename|re|i: '\\tcl8\.\d\\encoding\\[^\\.]+\.enc$'
   condition: selection_extension and not filter_tcl_encodings
 level: informational
 tags:

@@ -7,6 +7,7 @@ references:
 - https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion/
 author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: image_load
   product: windows
@@ -15,7 +16,10 @@ detection:
     Image|endswith: '\LockScreenContentServer.exe'
     ImageLoaded|endswith: '\dui70.dll'
   filter_windows:
-    ImageLoaded|startswith: 'C:\Windows\'
+    # Not all of C:\Windows: every user can write to some folders in it, such as Temp.
+    ImageLoaded:
+    - 'C:\Windows\System32\dui70.dll'
+    - 'C:\Windows\SysWOW64\dui70.dll'
   condition: selection and not filter_windows
 falsepositives:
 - 'None known: the Windows program loads the system copy.'

@@ -37,6 +37,24 @@ The sections below have the details. Counts compare the rule files with the 2.1.
 - **Status.** 28 rules are `test`, each with a recorded event. The others are `experimental`.
 - **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
 
+### Fixed: 12 rules that a file name could silence
+
+These rules skip a known program, but they looked only at its file name or at a folder that anyone can
+write to. An attacker who gave a program that name was missed. The rules now check the full path. Convert
+these queries again. If you install one of these programs elsewhere, add your path to the filter.
+
+| Rule | What is skipped now |
+|---|---|
+| `template_t1114_001_local_email_collection_ost_pst_access` | Outlook under `Program Files\Microsoft Office`, and Windows Search in the system folders |
+| `template_t1552_004_unsecured_credentials_private_keys_key_file_access` | `msiexec.exe` in the system folders |
+| `template_t1555_credentials_from_password_stores_browser_cred_files` | Chrome, Edge and Firefox under `Program Files` |
+| `template_t1588_obtain_capabilities_threat_intel_lookup_dns` | The same, and the folders Chrome and Firefox use when installed for one user |
+| `observed_brain_cipher_t1685_001_event_log_channel_disabled` | `wevtutil.exe` in the system folders |
+| `template_t1059_001_powershell_encoded_command_execution`, `template_t1027_obfuscated_files_or_information_encoded_payload` | `CcmExec.exe` in `C:\Windows\CCM` and `C:\Program Files\SMS_CCM` |
+| `template_t1486_data_encrypted_for_impact_ransomware_extension_marker`, `template_t1486_t1490_ransomware_chain_temporal` | Files in a Tcl `encoding` folder with no other extension before `.enc` |
+| `template_t1491_defacement_web_root_content_modification` | IIS and the Linux web servers by path. On Windows, Apache and nginx still only by name |
+| `observed_terminalfix_dui70_sideload_t1574`, `observed_uat11587_slc_dll_sideload_t1574` | The library in the two system folders, not in all of `C:\Windows` |
+
 ### Fixed: Flowise and Open WebUI rules run against the real logs
 
 Flowise 3.0.13 and Open WebUI v0.9.5 ran on one computer without internet access. The requests the rules

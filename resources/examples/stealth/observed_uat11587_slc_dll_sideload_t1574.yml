@@ -16,7 +16,10 @@ detection:
     Image|endswith: '\GatherOsState.exe'
     ImageLoaded|endswith: '\slc.dll'
   filter_windows:
-    ImageLoaded|startswith: 'C:\Windows\'
+    # Not all of C:\Windows: every user can write to some folders in it, such as Temp.
+    ImageLoaded:
+    - 'C:\Windows\System32\slc.dll'
+    - 'C:\Windows\SysWOW64\slc.dll'
   condition: selection and not filter_windows
 falsepositives:
 - 'None known: the signed program loads the system copy.'

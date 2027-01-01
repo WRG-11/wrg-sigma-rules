@@ -1,4 +1,6 @@
 [
   {"expect_match": true, "event": {"Image": "C:\\ProgramData\\f47f2a8c21c9df4e\\LockScreenContentServer.exe", "ImageLoaded": "C:\\ProgramData\\f47f2a8c21c9df4e\\dui70.dll"}},
-  {"expect_match": false, "event": {"Image": "C:\\Windows\\SystemApps\\x\\LockScreenContentServer.exe", "ImageLoaded": "C:\\Windows\\System32\\dui70.dll"}}
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\SystemApps\\x\\LockScreenContentServer.exe", "ImageLoaded": "C:\\Windows\\System32\\dui70.dll"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Windows\\Temp\\LockScreenContentServer.exe", "ImageLoaded": "C:\\Windows\\Temp\\dui70.dll"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"Image": "C:\\Windows\\Temp\\LockScreenContentServer.exe", "ImageLoaded": "C:\\Windows\\SysWOW64\\dui70.dll"}}
 ]

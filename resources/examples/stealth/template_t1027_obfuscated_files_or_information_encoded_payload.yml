@@ -85,7 +85,10 @@ detection:
   # selection_long_base64_blob (200+ char payload) from the filter
   # closes that gap.
   filter_legit_sccm_installer_encoded_ps:
-    ParentImage|endswith: \CcmExec.exe
+    # The client folder and the management point folder. A client installed elsewhere needs its own path here.
+    ParentImage:
+    - C:\Windows\CCM\CcmExec.exe
+    - C:\Program Files\SMS_CCM\CcmExec.exe
     CommandLine|contains: ' -NoProfile -EncodedCommand '
   condition: (selection_encoded_powershell or selection_long_base64_blob) and not filter_legit_sccm_installer_encoded_ps
 falsepositives:
