@@ -5,7 +5,7 @@ description: A page on another site opened Open WebUI; not an alert on its own.
 status: experimental
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-3vv5-8xxp-4f55
-- https://attack.mitre.org/techniques/T1059/
+- https://attack.mitre.org/techniques/T1189/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -20,7 +20,7 @@ detection:
   condition: selection_cross_site_navigation
 level: informational
 tags:
-- attack.t1059
+- attack.t1189
 ---
 title: Open WebUI postMessage - Chat Completion Request (Base)
 name: open_webui_chat_completion_base
@@ -29,7 +29,7 @@ description: A prompt was submitted; not an alert on its own.
 status: experimental
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-3vv5-8xxp-4f55
-- https://attack.mitre.org/techniques/T1059/
+- https://attack.mitre.org/techniques/T1189/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -43,7 +43,7 @@ detection:
   condition: selection_chat_completion
 level: informational
 tags:
-- attack.t1059
+- attack.t1189
 ---
 title: Open WebUI Chat Listener - Cross-Origin postMessage Submits a Prompt in the Victim Session
 id: b68d99aa-5819-40e4-80bb-62191e4f98ac
@@ -76,7 +76,7 @@ description: |
   attacker-page validation), fixed in 0.9.6.
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-3vv5-8xxp-4f55
-- https://attack.mitre.org/techniques/T1059/
+- https://attack.mitre.org/techniques/T1189/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -93,7 +93,7 @@ falsepositives:
 - A deployment already upgraded to 0.9.6, where the posted message is ignored
 level: medium
 tags:
-- attack.t1059
+- attack.t1189
 - wrg.observed.cve.cve_2026_54007
 - wrg.observed.source.open_webui_ghsa_3vv5_8xxp_4f55
 - wrg.observed.vector.postmessage_missing_origin_check

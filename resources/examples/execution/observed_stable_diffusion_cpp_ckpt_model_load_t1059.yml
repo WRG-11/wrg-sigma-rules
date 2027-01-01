@@ -32,8 +32,7 @@ references:
 - https://github.com/leejet/stable-diffusion.cpp/pull/1443
 - https://github.com/leejet/stable-diffusion.cpp/security/advisories/GHSA-v37x-jwp7-mcvc
 - https://github.com/leejet/stable-diffusion.cpp/security/advisories/GHSA-rx4w-x86j-vx57
-- https://attack.mitre.org/techniques/T1059/
-- https://attack.mitre.org/techniques/T1005/
+- https://attack.mitre.org/techniques/T1203/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -54,7 +53,7 @@ falsepositives:
 - Another program installed under the name sd (a text-replacement tool uses it) run against a .ckpt path
 level: medium
 tags:
-- attack.t1059
+- attack.t1203
 - wrg.observed.cve.cve_2026_47749
 - wrg.observed.source.leejet_ghsa_2c29_5hxg_fv9g
 - wrg.observed.vector.pickle_opcode_sign_confusion
@@ -65,7 +64,6 @@ tags:
 - wrg.observed.source.leejet_ghsa_v37x_jwp7_mcvc
 - wrg.observed.vector.pickle_opcode_missing_newline_validation
 - wrg.observed.cluster.stable_diffusion_cpp_ckpt_parser_bugs
-- attack.t1005
 - wrg.observed.cve.cve_2026_47748
 - wrg.observed.source.leejet_ghsa_rx4w_x86j_vx57
 - wrg.observed.vector.missing_bounds_check_opcode_advance

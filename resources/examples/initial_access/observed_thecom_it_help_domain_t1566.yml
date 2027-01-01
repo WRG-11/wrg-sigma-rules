@@ -21,6 +21,6 @@ falsepositives:
 - 'Analysis tools resolving the indicators.'
 level: high
 tags:
-- attack.initial-access
-- attack.t1566.002
+- attack.command-and-control
+- attack.t1071.001
 - wrg.observed

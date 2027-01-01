@@ -74,7 +74,7 @@ which actor, if any, is responsible.
 
 ### Known limitations (Part B)
 
-- The T1059 rule sees the last, destructive step only. It says nothing about the install
+- The wipe rule (T1059.003, T1485) sees the last, destructive step only. It says nothing about the install
   script, the stolen secrets or the published packages. By the time it fires, files are gone.
 - It covers Windows. On Linux and macOS the worm uses `find` and `shred`.
 - It expects `%USERPROFILE%` unexpanded, as in the published code. It has not been tried on a
@@ -88,7 +88,7 @@ which actor, if any, is responsible.
    replace every secret the machine could read.
 3. ClawHavoc: list the OpenClaw skills in use and who published them. No hit does not mean clean.
 4. Megalodon: a hit means that a workflow with a campaign name ran. Read the workflow file to confirm.
-5. Part B: treat a hit on the T1059 rule as an active wipe and isolate the machine. Treat a hit on the T1195 rule as
+5. Part B: treat a hit on the wipe rule as an active wipe and isolate the machine. Treat a hit on the T1195 rule as
    "an unsigned program ran from a download folder", not as Shai-Hulud.
 
 ---

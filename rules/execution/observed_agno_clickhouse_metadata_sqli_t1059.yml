@@ -34,7 +34,7 @@ references:
 - https://github.com/agno-agi/agno/issues/7866
 - https://github.com/agno-agi/agno/pull/7883
 - https://www.vulncheck.com/advisories/agno-sql-injection-via-clickhouse-delete-by-metadata
-- https://attack.mitre.org/techniques/T1059/
+- https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -66,7 +66,7 @@ falsepositives:
   which many infrastructure log sources do not capture by default
 level: medium
 tags:
-- attack.t1059
+- attack.t1190
 - wrg.observed.cve.cve_2026_10105
 - wrg.observed.source.agno_agi_issue_7866_vulncheck
 - wrg.observed.vector.unsafe_fstring_sql_interpolation

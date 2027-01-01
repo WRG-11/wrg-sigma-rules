@@ -31,7 +31,7 @@ references:
 - https://github.com/vllm-project/vllm/security/advisories/GHSA-v82g-2437-67m2
 - https://github.com/vllm-project/vllm/commit/b997071ec493765abbed990c65843ed05e4708a8
 - https://github.com/vllm-project/vllm/pull/45510
-- https://attack.mitre.org/techniques/T1499/
+- https://attack.mitre.org/techniques/T1499/004/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -61,7 +61,7 @@ falsepositives:
   `VLLM_MAX_AUDIO_CLIP_FILESIZE_MB` value
 level: medium
 tags:
-- attack.t1499
+- attack.t1499.004
 - wrg.observed.cve.cve_2026_55646
 - wrg.observed.source.vllm_ghsa_v82g_2437_67m2
 - wrg.observed.vector.check_after_buffer_not_before

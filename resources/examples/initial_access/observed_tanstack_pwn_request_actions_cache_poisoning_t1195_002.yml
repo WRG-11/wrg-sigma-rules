@@ -24,8 +24,8 @@ description: 'Real npm supply chain compromise, first published by TanStack''s o
 references:
 - https://tanstack.com/blog/npm-supply-chain-compromise-postmortem
 - https://orca.security/resources/blog/tanstack-npm-supply-chain-worm/
-- https://attack.mitre.org/techniques/T1195/002/
-- https://attack.mitre.org/techniques/T1552/
+- https://attack.mitre.org/techniques/T1195/001/
+- https://attack.mitre.org/techniques/T1677/
 author: WinstonRedGuard
 date: '2026-08-05'
 modified: '2027-01-01'
@@ -43,8 +43,8 @@ falsepositives:
   workflows that never check out fork code
 level: low
 tags:
-- attack.t1195.002
-- attack.t1552
+- attack.t1195.001
+- attack.t1677
 - wrg.observed.campaign.tanstack_pwn_request
 - wrg.observed.vector.github_actions_pull_request_target
 - wrg.observed.vector.actions_cache_poisoning

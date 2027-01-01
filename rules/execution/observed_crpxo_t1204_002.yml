@@ -3,7 +3,8 @@ id: 204dd9b9-9e82-5185-b6a3-6ad1deebd834
 status: experimental
 description: "The CRPx0 lure is a shortcut that creates the folder sys32data under the user's AppData Roaming folder and starts loader.vbs from it with wscript, as Aryaka described. Later stages keep their scripts in the same folder. Before 2026-12-26 this rule matched any downloaded program started by a browser; that logic is still in the T1204.002 template. A build that uses another folder name is missed. The rule has not been tried on a recorded infection."
 references:
-- https://attack.mitre.org/techniques/T1204/002/
+- https://attack.mitre.org/techniques/T1059/005/
+- https://attack.mitre.org/techniques/T1059/006/
 - https://www.aryaka.com/blog/crpx0-ransomware-multi-stage-attack/
 - https://www.aryaka.com/docs/reports/crpx0-ransomware-operations-report.pdf
 author: WinstonRedGuard
@@ -25,7 +26,8 @@ falsepositives:
 - None known. The folder name imitates a system folder but Windows does not create it.
 level: high
 tags:
-- attack.t1204.002
+- attack.t1059.005
+- attack.t1059.006
 - wrg.observed.actor.crpxo
 - wrg.observed
 - wrg.tactic.execution

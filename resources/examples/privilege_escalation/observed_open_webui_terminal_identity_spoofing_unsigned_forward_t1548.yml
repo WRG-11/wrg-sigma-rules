@@ -35,7 +35,7 @@ description: |
   corrects a stale claim, not the detection logic itself).
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-j657-m4c4-24jq
-- https://attack.mitre.org/techniques/T1548/
+- https://attack.mitre.org/techniques/T1068/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -64,7 +64,7 @@ falsepositives:
   requires the upstream to trust the unsigned identity it receives
 level: high
 tags:
-- attack.t1548
+- attack.t1068
 - wrg.observed.cve.cve_2026_59224
 - wrg.observed.source.open_webui_ghsa_j657_m4c4_24jq
 - wrg.observed.vector.unsigned_identity_forwarding

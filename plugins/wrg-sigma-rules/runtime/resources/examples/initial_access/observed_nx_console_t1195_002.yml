@@ -15,7 +15,7 @@ description: >-
   that name GitHub or a credential file, and every cosign signing command. Ordinary work does all
   three, and the source describes none of them as a command of the malware.
 references:
-- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1195/001/
 - https://www.stepsecurity.io/blog/nx-console-vs-code-extension-compromised
 author: WinstonRedGuard
 date: '2026-05-24'
@@ -37,7 +37,7 @@ falsepositives:
 - An analyst who fetches the malicious version or commit on purpose
 level: medium
 tags:
-- attack.t1195.002
+- attack.t1195.001
 - wrg.observed.campaign.nx_console_supply_chain
 - wrg.observed
 - wrg.tactic.initial_access

@@ -5,7 +5,7 @@ status: experimental
 description: A user shared a chat or changed who can read it; not an alert on its own.
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-vrhc-3fr6-pc3c
-- https://attack.mitre.org/techniques/T1005/
+- https://attack.mitre.org/techniques/T1213/
 author: WinstonRedGuard
 date: '2027-01-01'
 logsource:
@@ -18,7 +18,7 @@ detection:
   condition: selection_share_or_grant
 level: informational
 tags:
-- attack.t1005
+- attack.t1213
 ---
 title: Open WebUI Shared Chat - File Requested by ID (Base)
 name: open_webui_file_by_id_base
@@ -27,7 +27,7 @@ status: experimental
 description: A request for one stored file; not an alert on its own.
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-vrhc-3fr6-pc3c
-- https://attack.mitre.org/techniques/T1005/
+- https://attack.mitre.org/techniques/T1213/
 author: WinstonRedGuard
 date: '2027-01-01'
 logsource:
@@ -40,7 +40,7 @@ detection:
   condition: selection_file_by_id
 level: informational
 tags:
-- attack.t1005
+- attack.t1213
 ---
 title: Open WebUI Shared Chat - User Shares a Chat Then Requests a Stored File
 id: 35f92a2b-b0c9-4961-ae72-b375563c0a44
@@ -77,7 +77,7 @@ description: |
   installed version and the source of the request.
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-vrhc-3fr6-pc3c
-- https://attack.mitre.org/techniques/T1005/
+- https://attack.mitre.org/techniques/T1213/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -97,7 +97,7 @@ falsepositives:
   requires read access to it
 level: low
 tags:
-- attack.t1005
+- attack.t1213
 - wrg.observed.cve.cve_2026_54010
 - wrg.observed.source.open_webui_ghsa_vrhc_3fr6_pc3c
 - wrg.observed.vector.unchecked_file_attachment

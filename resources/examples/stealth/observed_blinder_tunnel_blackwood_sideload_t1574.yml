@@ -19,6 +19,6 @@ falsepositives:
 - 'None known.'
 level: high
 tags:
-- attack.persistence
-- attack.t1574
+- attack.stealth
+- attack.t1574.001
 - wrg.observed

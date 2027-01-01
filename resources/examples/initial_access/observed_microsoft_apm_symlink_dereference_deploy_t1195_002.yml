@@ -40,7 +40,7 @@ description: |
   `f.is_symlink()`/`f.stat().st_nlink > 1` before reading).
 references:
 - https://github.com/microsoft/apm/security/advisories/GHSA-q5pp-gvjg-h7v4
-- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1195/001/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -71,7 +71,7 @@ falsepositives:
   and the later dereference into the deploy directory is not observed
 level: medium
 tags:
-- attack.t1195.002
+- attack.t1195.001
 - wrg.observed.cve.cve_2026_45539
 - wrg.observed.source.microsoft_ghsa_q5pp_gvjg_h7v4
 - wrg.observed.vector.symlink_dereference_on_read_text

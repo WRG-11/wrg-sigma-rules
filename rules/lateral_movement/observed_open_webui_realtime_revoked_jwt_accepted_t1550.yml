@@ -5,7 +5,7 @@ description: A sign-out request; not an alert on its own.
 status: experimental
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-855v-hq7w-jmjw
-- https://attack.mitre.org/techniques/T1550/
+- https://attack.mitre.org/techniques/T1550/001/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -19,7 +19,7 @@ detection:
   condition: selection_signout_event
 level: informational
 tags:
-- attack.t1550
+- attack.t1550.001
 ---
 title: Open WebUI Realtime Auth - Realtime Connection (Base)
 name: open_webui_realtime_connect_base
@@ -28,7 +28,7 @@ description: A Socket.IO or terminal WebSocket connection; not an alert on its o
 status: experimental
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-855v-hq7w-jmjw
-- https://attack.mitre.org/techniques/T1550/
+- https://attack.mitre.org/techniques/T1550/001/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -47,7 +47,7 @@ detection:
   condition: selection_realtime_connect_event
 level: informational
 tags:
-- attack.t1550
+- attack.t1550.001
 ---
 title: Open WebUI Realtime Auth - Revoked JWT Still Opens Socket.IO or Terminal Connections
 id: 4c5d6e7f-8091-4a23-bc3d-4e5f60718293
@@ -85,7 +85,7 @@ description: |
   v0.10.0.
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-855v-hq7w-jmjw
-- https://attack.mitre.org/techniques/T1550/
+- https://attack.mitre.org/techniques/T1550/001/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -102,7 +102,7 @@ falsepositives:
 - A deployment already upgraded to v0.10.0 or later, where a revoked token is rejected
 level: medium
 tags:
-- attack.t1550
+- attack.t1550.001
 - wrg.observed.cve.cve_2026_59219
 - wrg.observed.source.open_webui_ghsa_855v_hq7w_jmjw
 - wrg.observed.vector.revocation_check_missing_on_realtime_path

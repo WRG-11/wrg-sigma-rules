@@ -18,7 +18,6 @@ description: >-
 references:
 - https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
 - https://www.tenable.com/blog/faq-about-the-axios-npm-supply-chain-attack-by-north-korea-nexus-threat-actor-unc1069
-- https://attack.mitre.org/techniques/T1195/002/
 - https://attack.mitre.org/techniques/T1071/001/
 author: WinstonRedGuard
 date: '2026-08-05'
@@ -35,9 +34,7 @@ falsepositives:
 - The security team's own verification lookups after this rule fires
 level: high
 tags:
-- attack.t1195.002
 - attack.t1071.001
-- attack.t1027
 - wrg.observed.campaign.axios_npm_waveshaper
 - wrg.observed.actor.unc1069
 - wrg.observed.ioc.sfrclak_com_domain

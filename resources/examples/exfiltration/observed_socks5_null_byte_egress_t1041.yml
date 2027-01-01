@@ -48,8 +48,7 @@ description: 'Tool-bound sigma detection for the SOCKS5 hostname null-byte injec
   backslash-u textual representations); pair both rules for full coverage
   across log-serialization forms.'
 references:
-- https://attack.mitre.org/techniques/T1041/
-- https://attack.mitre.org/techniques/T1071/
+- https://attack.mitre.org/techniques/T1048/
 - https://nvd.nist.gov/vuln/detail/CVE-2025-66479
 - https://cybersecuritynews.com/claude-codes-network-sandbox-vulnerability/
 - https://www.securityweek.com/anthropic-silently-patches-claude-code-sandbox-bypass/
@@ -79,8 +78,7 @@ falsepositives:
 - Review for environment-specific tuning before deployment; environment-specific backslash-x or backslash-u serialization forms require additional detection entries
 level: high
 tags:
-- attack.t1041
-- attack.t1071
+- attack.t1048
 - wrg.observed.tool.claude_code_socks5_bypass
 - wrg.observed.cve.cve_2025_66479_sister
 - wrg.observed.vector.socks5_hostname_null_byte_injection

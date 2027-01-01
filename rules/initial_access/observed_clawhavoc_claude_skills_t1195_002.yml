@@ -6,7 +6,7 @@ description: >-
   A skill for the OpenClaw agent is installed from the ClawHub registry. One event on its own is
   not the alert: every skill is installed this way.
 references:
-- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1195/001/
 - https://attack.mitre.org/techniques/T1204/002/
 - https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard
@@ -24,7 +24,7 @@ detection:
   condition: selection_clawhub_install
 level: informational
 tags:
-- attack.t1195.002
+- attack.t1195.001
 ---
 title: ClawHavoc - Setup Command Downloads and Runs a Payload (Base)
 name: clawhavoc_post_install_suspicious_base
@@ -35,7 +35,7 @@ description: >-
   event on its own is not the alert.
 references:
 - https://attack.mitre.org/techniques/T1195/002/
-- https://attack.mitre.org/techniques/T1204/002/
+- https://attack.mitre.org/techniques/T1059/004/
 - https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard
 date: '2026-05-24'
@@ -59,7 +59,7 @@ detection:
   condition: selection_c2_address or (selection_download and selection_pipe_to_shell)
 level: informational
 tags:
-- attack.t1204.002
+- attack.t1059.004
 ---
 title: ClawHavoc - OpenClaw Skill Install Followed by a Download Piped to a Shell
 id: b0e7961a-f220-41ad-9d65-dab19c15239c
@@ -78,8 +78,8 @@ description: >-
   Until 2027-01-01 this rule looked for Claude Code on Windows and for reads of credential files.
   The source describes neither.
 references:
-- https://attack.mitre.org/techniques/T1195/002/
-- https://attack.mitre.org/techniques/T1204/002/
+- https://attack.mitre.org/techniques/T1195/001/
+- https://attack.mitre.org/techniques/T1059/004/
 - https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard
 date: '2026-05-24'
@@ -97,8 +97,8 @@ falsepositives:
 - The two steps are tied by host and not by process, so unrelated work on one machine can match
 level: medium
 tags:
-- attack.t1195.002
-- attack.t1204.002
+- attack.t1195.001
+- attack.t1059.004
 - wrg.observed.campaign.clawhavoc
 - wrg.observed
 - wrg.tactic.initial_access

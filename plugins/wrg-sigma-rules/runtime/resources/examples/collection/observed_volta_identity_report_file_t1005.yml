@@ -18,5 +18,5 @@ falsepositives:
 level: low
 tags:
 - attack.collection
-- attack.t1005
+- attack.t1074.001
 - wrg.observed

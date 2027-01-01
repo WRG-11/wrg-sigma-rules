@@ -31,7 +31,7 @@ description: |
   installed version and the source of the request.
 references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-fr6g-7cq8-fg82
-- https://attack.mitre.org/techniques/T1005/
+- https://attack.mitre.org/techniques/T1213/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -59,7 +59,7 @@ falsepositives:
   logging and a size threshold can be enabled
 level: low
 tags:
-- attack.t1005
+- attack.t1213
 - wrg.observed.cve.cve_2026_70473
 - wrg.observed.source.flowise_ghsa_fr6g_7cq8_fg82
 - wrg.observed.vector.missing_tenant_scoping

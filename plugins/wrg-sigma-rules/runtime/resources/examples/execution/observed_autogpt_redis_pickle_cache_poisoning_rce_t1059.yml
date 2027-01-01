@@ -34,7 +34,7 @@ description: |
   Redis deployment itself -- auth, TLS, network isolation).
 references:
 - https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-rfg2-37xq-w4m9
-- https://attack.mitre.org/techniques/T1059/
+- https://attack.mitre.org/techniques/T1059/004/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -67,7 +67,7 @@ falsepositives:
   higher confidence
 level: medium
 tags:
-- attack.t1059
+- attack.t1059.004
 - wrg.observed.cve.cve_2026_33233
 - wrg.observed.source.significant_gravitas_ghsa_rfg2_37xq_w4m9
 - wrg.observed.vector.pickle_deserialization_rce

@@ -25,5 +25,5 @@ falsepositives:
 level: high
 tags:
 - attack.command-and-control
-- attack.t1105
+- attack.t1090.002
 - wrg.observed

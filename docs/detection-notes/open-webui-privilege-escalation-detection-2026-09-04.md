@@ -1,6 +1,6 @@
 <!--
 Companion detection note covering SIX CVEs, five of them with a Sigma rule, in open-webui/open-webui, all tagged
-privilege_escalation (T1548) -- grouped by shared mechanism (one access-controlled path in a feature has a
+privilege_escalation (T1068) -- grouped by shared mechanism (one access-controlled path in a feature has a
 sibling/alternate path that reaches the same privileged action without the same check):
 - resources/examples/privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548.yml
 - resources/examples/privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1548.yml
@@ -18,7 +18,7 @@ Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisor
 
 # Detecting Six Open WebUI Privilege-Escalation Gaps: The Alternate-Path Pattern (CVSS 4.3-8.0)
 
-Six Open WebUI vulnerabilities, all filed under T1548, share one structural shape more precisely than any other group in this corpus: in every single case, a properly-access-controlled feature has a SIBLING code path — a WebSocket variant, a task endpoint, an index parameter, a legacy mode — that reaches the identical privileged outcome without the same check. This is the single clearest "audit every code path, not just the one you tested" lesson in the corpus.
+Six Open WebUI vulnerabilities, all filed under T1068, share one structural shape more precisely than any other group in this corpus: in every single case, a properly-access-controlled feature has a SIBLING code path — a WebSocket variant, a task endpoint, an index parameter, a legacy mode — that reaches the identical privileged outcome without the same check. This is the single clearest "audit every code path, not just the one you tested" lesson in the corpus.
 
 ## A note on severity (see file header)
 

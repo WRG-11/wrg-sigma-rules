@@ -39,9 +39,7 @@ description: 'Campaign-bound sigma detection for Mini Shai-Hulud npm supply chai
   vector; Claude Code Skills) in the same corpus for campaign-wide detection
   coverage.'
 references:
-- https://attack.mitre.org/techniques/T1071/
-- https://attack.mitre.org/techniques/T1195/002/
-- https://attack.mitre.org/techniques/T1041/
+- https://attack.mitre.org/techniques/T1071/001/
 - https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/
 author: WinstonRedGuard
 date: '2026-05-22'
@@ -62,9 +60,7 @@ falsepositives:
 - The security team's own verification lookups after this rule fires
 level: high
 tags:
-- attack.t1071
-- attack.t1195.002
-- attack.t1041
+- attack.t1071.001
 - wrg.observed.campaign.mini_shai_hulud
 - wrg.observed.cluster.nx_campaign_4_vector
 - wrg.observed.cluster.nx_campaign_4_vector_complete
@@ -93,8 +89,8 @@ extraction. Deterministic; no LLM call at tool layer.
   "pysigma_available": true,
   "linter_warnings": [],
   "mitre_coverage": {
-    "techniques": ["T1071", "T1195.002", "T1041"],
-    "count": 3
+    "techniques": ["T1071.001"],
+    "count": 1
   },
   "target_backend": "default",
   "strict": false
@@ -114,8 +110,8 @@ extraction. Deterministic; no LLM call at tool layer.
   `falsepositives_placeholder`: an analyst triaging the alert learns nothing
   from it. Enrichment tooling and the security team's own verification
   lookups genuinely do resolve an IOC domain, so those are named instead.
-- `mitre_coverage` -- 3 MITRE ATT&CK techniques extracted from rule tags
-  (T1071 C2, T1195.002 supply chain compromise, T1041 exfiltration).
+- `mitre_coverage` -- one MITRE ATT&CK technique extracted from the rule tags
+  (T1071.001, command and control over web protocols).
 
 ---
 
@@ -303,7 +299,7 @@ stale against the rules. Reading it returns markdown beginning:
 - Rules: 389
 - Rules from a cited source (observed_*): 264
 - Pattern rules (template_*): 125
-- Distinct ATT&CK techniques covered: 134
+- Distinct ATT&CK techniques covered: 148
 - Tactic groupings: 16
 ```
 

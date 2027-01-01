@@ -5,11 +5,11 @@ description: Detects the Gogs authenticated argument-injection RCE (CVE-2026-528
   in which a pull request with a malicious base-branch name injects an --exec flag into the git rebase that Gogs runs during
   "Rebase before merging". Because the base branch name is passed to git rebase without a -- separator, a branch named like
   --exec=<cmd> is interpreted by git as a flag and the command runs via sh -c as the Gogs server user. Vector is T1190
-  (exploit public-facing application); the observed artifact is command execution (T1059). Public Metasploit module
+  (exploit public-facing application); the observed artifact is command execution in a shell (T1059.004). Public Metasploit module
   multi/http/gogs_rebase_rce. Linux-primary (most Gogs servers run on Linux). Based on the Rapid7
   vulnerability disclosure. The Hacker News, citing Wiz, later reported that a cryptojacking campaign used the flaw in June 2026.
 references:
-- https://attack.mitre.org/techniques/T1059/
+- https://attack.mitre.org/techniques/T1059/004/
 - https://attack.mitre.org/techniques/T1190/
 - https://www.rapid7.com/blog/post/ve-authenticated-rce-via-argument-injection-gogs-unfixed/
 - https://thehackernews.com/2026/05/critical-gogs-rce-vulnerability-lets.html
@@ -49,7 +49,7 @@ falsepositives:
   CommandLine allowlist for that specific command after field-testing -- do not relax the gogs-parent scope.
 level: high
 tags:
-- attack.t1059
+- attack.t1059.004
 - attack.t1190
 - wrg.observed
 - wrg.observed.campaign.gogs_rebase_rce

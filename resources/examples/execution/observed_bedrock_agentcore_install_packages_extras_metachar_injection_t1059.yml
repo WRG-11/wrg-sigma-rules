@@ -33,7 +33,7 @@ description: |
 references:
 - https://github.com/aws/bedrock-agentcore-sdk-python/security/advisories/GHSA-j6g5-3hh3-pgw8
 - https://github.com/aws/bedrock-agentcore-sdk-python/commit/3c4b4ee6
-- https://attack.mitre.org/techniques/T1059/
+- https://attack.mitre.org/techniques/T1059/004/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -63,7 +63,7 @@ falsepositives:
   log sources do not capture by default
 level: medium
 tags:
-- attack.t1059
+- attack.t1059.004
 - wrg.observed.cve.cve_2026_16796
 - wrg.observed.source.bedrock_agentcore_ghsa_j6g5_3hh3_pgw8
 - wrg.observed.vector.extras_group_regex_too_permissive

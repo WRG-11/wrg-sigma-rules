@@ -32,7 +32,7 @@ references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-rq84-p6rr-vf89
 - https://github.com/open-webui/open-webui/commit/b190dcf3caa00dc8b7b9c7312828298d9143f60d
 - https://github.com/open-webui/open-webui/commit/c4332be71e6e9c314e8a13b9d2819a6932561630
-- https://attack.mitre.org/techniques/T1528/
+- https://attack.mitre.org/techniques/T1550/001/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -58,7 +58,7 @@ falsepositives:
   foreign-client token was actually accepted
 level: low
 tags:
-- attack.t1528
+- attack.t1550.001
 - wrg.observed.cve.cve_2026_70482
 - wrg.observed.source.open_webui_ghsa_rq84_p6rr_vf89
 - wrg.observed.vector.oauth_audience_confusion

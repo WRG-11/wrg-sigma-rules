@@ -18,5 +18,5 @@ falsepositives:
 level: medium
 tags:
 - attack.persistence
-- attack.t1176
+- attack.t1176.001
 - wrg.observed

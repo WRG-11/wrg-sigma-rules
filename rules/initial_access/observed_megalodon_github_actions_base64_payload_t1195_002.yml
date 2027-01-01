@@ -12,14 +12,14 @@ description: 'Detects a GitHub Actions workflow run named SysDiag or
   workflow with a campaign name ran; read the workflow file to confirm it.
   A renamed copy of the payload is not detected.'
 references:
-  - https://attack.mitre.org/techniques/T1195/002/
+  - https://attack.mitre.org/techniques/T1195/001/
   - https://www.stepsecurity.io/blog/megalodon-mass-github-actions-secret-exfiltration-across-5-500-public-repositories
 author: WinstonRedGuard
 date: '2026-05-25'
 modified: '2027-01-01'
 tags:
   - attack.initial-access
-  - attack.t1195.002
+  - attack.t1195.001
   - wrg.observed
   - wrg.tactic.initial_access
 logsource:

@@ -29,7 +29,7 @@ references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-7r7x-gjvr-448g
 - https://github.com/open-webui/open-webui/commit/b7626f05fb92b24ab923ad81a037071ebd5623d1
 - https://github.com/open-webui/open-webui/pull/26001
-- https://attack.mitre.org/techniques/T1005/
+- https://attack.mitre.org/techniques/T1565/001/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -55,7 +55,7 @@ falsepositives:
   user performed the write
 level: low
 tags:
-- attack.t1005
+- attack.t1565.001
 - wrg.observed.cve.cve_2026_59217
 - wrg.observed.source.open_webui_ghsa_7r7x_gjvr_448g
 - wrg.observed.vector.alternate_path_missing_authz_check

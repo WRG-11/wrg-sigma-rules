@@ -9,7 +9,7 @@ description: >-
   common. An attacker who renames both files is missed. Watch the domain controllers,
   where the share is stored.
 references:
-- https://attack.mitre.org/techniques/T1555/
+- https://attack.mitre.org/techniques/T1555/003/
 - https://www.sophos.com/en-us/blog/qilin-ransomware-caught-stealing-credentials-stored-in-google-chrome
 author: WinstonRedGuard
 date: '2026-06-05'
@@ -29,7 +29,7 @@ falsepositives:
 - An administrator's own logon script or data file with one of these names in SYSVOL
 level: medium
 tags:
-- attack.t1555
+- attack.t1555.003
 - wrg.observed.actor.qilin
 - wrg.observed
 - wrg.tactic.credential_access

@@ -74,5 +74,5 @@ falsepositives:
 level: high
 tags:
 - attack.initial-access
-- attack.t1566.004
+- attack.t1566.003
 - wrg.observed

@@ -25,6 +25,6 @@ falsepositives:
 - 'None known: the Windows program loads the system copy.'
 level: high
 tags:
-- attack.persistence
-- attack.t1574
+- attack.stealth
+- attack.t1574.001
 - wrg.observed

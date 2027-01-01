@@ -30,7 +30,7 @@ description: |
 references:
 - https://github.com/vllm-project/vllm/security/advisories/GHSA-q8gq-377p-jq3r
 - https://huntr.com/bounties/dcb05b04-e625-41e7-adbc-bbae0cc2d64c
-- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1203/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -54,7 +54,7 @@ falsepositives:
   whether this deployment loads untrusted models", not as an attack alert
 level: medium
 tags:
-- attack.t1195.002
+- attack.t1203
 - wrg.observed.cve.cve_2026_41523
 - wrg.observed.source.vllm_ghsa_q8gq_377p_jq3r
 - wrg.observed.source.huntr_bounty_dcb05b04

@@ -22,5 +22,5 @@ falsepositives:
 level: medium
 tags:
 - attack.exfiltration
-- attack.t1567
+- attack.t1567.004
 - wrg.observed

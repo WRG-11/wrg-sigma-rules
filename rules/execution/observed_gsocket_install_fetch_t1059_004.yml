@@ -27,6 +27,6 @@ falsepositives:
 - 'Deliberate installation of GSocket.'
 level: medium
 tags:
-- attack.execution
-- attack.t1059.004
+- attack.command-and-control
+- attack.t1105
 - wrg.observed

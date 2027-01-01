@@ -30,7 +30,7 @@ description: |
   requested model's allowed URLs).
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-9rpj-v7hf-vv2w
-- https://attack.mitre.org/techniques/T1548/
+- https://attack.mitre.org/techniques/T1068/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -53,7 +53,7 @@ falsepositives:
   actual model permissions for confirmation
 level: medium
 tags:
-- attack.t1548
+- attack.t1068
 - wrg.observed.cve.cve_2026_54021
 - wrg.observed.source.open_webui_ghsa_9rpj_v7hf_vv2w
 - wrg.observed.vector.unchecked_backend_index_parameter

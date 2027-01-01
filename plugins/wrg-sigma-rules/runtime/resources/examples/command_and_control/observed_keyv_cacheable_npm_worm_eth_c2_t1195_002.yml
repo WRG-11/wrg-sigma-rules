@@ -1,7 +1,7 @@
 title: Keyv and cacheable npm Worm - C2 through an Ethereum Smart Contract
 id: 64f7123f-193b-552e-8f42-f8738634b717
 status: experimental
-description: 'Real, actively-spreading npm supply chain worm (T1195.002), disclosed 2026-08-04, cross-verified across multiple
+description: 'Real, actively-spreading npm supply chain worm (T1195.001), disclosed 2026-08-04, cross-verified across multiple
   independent outlets (Wiz, The Hacker News, Socket.dev, Snyk, Aikido). Attacker compromised the GitHub account of the maintainer
   behind keyv (127M weekly npm downloads) and the same maintainer''s other packages (cacheable, flat-cache, file-entry-cache)
   -- pushed malicious commits directly to main and cut new releases with valid GitHub-Actions-signed provenance, so the poisoned
@@ -35,7 +35,6 @@ references:
 - https://www.wiz.io/blog/keyv-and-cacheable-npm-supply-chain-attack
 - https://thehackernews.com/2026/08/keyv-linked-npm-worm-poisons-hundreds.html
 - https://unit42.paloaltonetworks.com/chaindrop-npm-worm-analysis/
-- https://attack.mitre.org/techniques/T1195/002/
 - https://attack.mitre.org/techniques/T1071/001/
 author: WinstonRedGuard
 date: '2026-08-05'
@@ -56,7 +55,6 @@ falsepositives:
 - The security team's own verification lookups after this rule fires
 level: high
 tags:
-- attack.t1195.002
 - attack.t1071.001
 - wrg.observed.campaign.keyv_cacheable_npm_worm
 - wrg.observed.ioc.npm_cache_com_domain

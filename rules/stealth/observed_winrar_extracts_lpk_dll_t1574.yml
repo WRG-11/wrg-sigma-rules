@@ -19,6 +19,6 @@ falsepositives:
 - 'Unpacking a Windows component backup that contains lpk.dll.'
 level: medium
 tags:
-- attack.persistence
-- attack.t1574
+- attack.stealth
+- attack.t1574.001
 - wrg.observed

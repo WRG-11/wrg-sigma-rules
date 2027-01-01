@@ -33,7 +33,7 @@ description: |
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-2f54-p244-32q6
 - https://github.com/open-webui/open-webui/pull/27471
-- https://attack.mitre.org/techniques/T1499/
+- https://attack.mitre.org/techniques/T1499/004/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -63,7 +63,7 @@ falsepositives:
   default
 level: medium
 tags:
-- attack.t1499
+- attack.t1499.004
 - wrg.observed.cve.cve_2026_70493
 - wrg.observed.source.open_webui_ghsa_2f54_p244_32q6
 - wrg.observed.vector.catastrophic_backtracking_regex

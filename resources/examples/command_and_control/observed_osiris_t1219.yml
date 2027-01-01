@@ -18,7 +18,7 @@ falsepositives:
 - A legitimately installed product with this exact description, if your organisation has one.
 level: high
 tags:
-- attack.t1219
+- attack.t1219.002
 - wrg.observed
 - wrg.observed.actor.osiris
 - attack.command-and-control

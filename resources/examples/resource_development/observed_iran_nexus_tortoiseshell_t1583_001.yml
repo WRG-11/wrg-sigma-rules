@@ -3,7 +3,7 @@ id: fcaa790d-ca3a-5f9a-be10-b0a1cca743ea
 status: experimental
 description: "A web request to one of the 187 domains that Facebook published in July 2021 when it acted against this group. Many imitate mail services, news sites, link shorteners or job sites. The list is old: a domain may have lapsed and been registered by somebody else since, so check who holds it now before you act on a hit. Before 2026-12-26 this rule matched invented combinations of news and brand names; that logic is still in the T1583.001 template."
 references:
-- https://attack.mitre.org/techniques/T1583/001/
+- https://attack.mitre.org/techniques/T1566/002/
 - https://about.fb.com/news/2021/07/taking-action-against-hackers-in-iran/
 author: WinstonRedGuard
 date: '2026-08-23'
@@ -394,6 +394,6 @@ falsepositives:
 - A listed domain that a new owner has registered since 2021
 level: medium
 tags:
-- attack.t1583.001
+- attack.t1566.002
 - wrg.observed
 - wrg.observed.actor.iran_nexus_tortoiseshell

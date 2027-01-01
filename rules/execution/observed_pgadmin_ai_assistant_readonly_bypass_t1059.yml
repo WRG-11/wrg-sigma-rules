@@ -36,7 +36,7 @@ description: |
 references:
 - https://github.com/pgadmin-org/pgadmin4/issues/10022
 - https://github.com/pgadmin-org/pgadmin4/commit/bf4792444446f0e7ab721d23cbd6bfe6afaa7a8b
-- https://attack.mitre.org/techniques/T1059/
+- https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -61,7 +61,7 @@ falsepositives:
   source captures it
 level: high
 tags:
-- attack.t1059
+- attack.t1190
 - wrg.observed.cve.cve_2026_12045
 - wrg.observed.source.pgadmin_issue_10022
 - wrg.observed.vector.multistatement_transaction_bypass

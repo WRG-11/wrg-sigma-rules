@@ -32,7 +32,7 @@ references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-g423-grf7-98rv
 - https://github.com/open-webui/open-webui/commit/897d69a
 - https://github.com/open-webui/open-webui/pull/26703
-- https://attack.mitre.org/techniques/T1548/
+- https://attack.mitre.org/techniques/T1068/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -63,7 +63,7 @@ falsepositives:
   not capture by default
 level: low
 tags:
-- attack.t1548
+- attack.t1068
 - wrg.observed.cve.cve_2026_70484
 - wrg.observed.source.open_webui_ghsa_g423_grf7_98rv
 - wrg.observed.vector.client_supplied_flag_as_authorization

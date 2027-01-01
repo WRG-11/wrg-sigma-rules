@@ -32,7 +32,7 @@ references:
 - https://github.com/vllm-project/vllm/security/advisories/GHSA-rwxx-mrjm-wc2m
 - https://github.com/vllm-project/vllm/commit/2b3006076c5e9bc4cda9e03e3641388de3c5c286
 - https://github.com/vllm-project/vllm/pull/45118
-- https://attack.mitre.org/techniques/T1499/
+- https://attack.mitre.org/techniques/T1499/004/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -68,7 +68,7 @@ falsepositives:
   do not capture by default
 level: high
 tags:
-- attack.t1499
+- attack.t1499.004
 - wrg.observed.cve.cve_2026_55574
 - wrg.observed.source.vllm_ghsa_rwxx_mrjm_wc2m
 - wrg.observed.vector.uncompiled_timeout_redos

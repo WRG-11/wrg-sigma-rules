@@ -26,7 +26,7 @@ falsepositives:
   user.
 level: low
 tags:
-- attack.t1219
+- attack.t1219.002
 - attack.command-and-control
 - wrg.observed
 - wrg.observed.actor.2027_dataleaks

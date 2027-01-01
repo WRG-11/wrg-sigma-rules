@@ -5,7 +5,7 @@ status: experimental
 description: >-
   An npm, yarn, pnpm or bun command installs an Nx package. One event on its own is not the alert.
 references:
-- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1195/001/
 - https://attack.mitre.org/techniques/T1552/001/
 - https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard
@@ -32,7 +32,7 @@ detection:
   condition: selection_npm_install_nx_family and selection_package_manager
 level: informational
 tags:
-- attack.t1195.002
+- attack.t1195.001
 ---
 title: s1ngularity - AI Agent Started with Its Safety Prompts Off (Base)
 name: s1ngularity_nx_post_install_suspicious_base
@@ -86,7 +86,7 @@ description: >-
   Until 2027-01-01 the second step was any command that named a credential file or sent an HTTP
   POST. The source describes neither as a command, and ordinary builds do both.
 references:
-- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1195/001/
 - https://attack.mitre.org/techniques/T1552/001/
 - https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard
@@ -105,7 +105,7 @@ falsepositives:
 - The two steps are tied by host and not by process, so unrelated work on one machine can match
 level: medium
 tags:
-- attack.t1195.002
+- attack.t1195.001
 - attack.t1552.001
 - wrg.observed.campaign.s1ngularity_nx
 - wrg.observed

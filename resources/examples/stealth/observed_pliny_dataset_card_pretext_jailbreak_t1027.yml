@@ -21,7 +21,7 @@ description: |
 references:
   - https://x.com/elder_plinius/status/2056853157162999903
   - https://huggingface.co/docs/hub/datasets-cards
-  - https://attack.mitre.org/techniques/T1027/
+  - https://attack.mitre.org/techniques/T1588/007/
 author: WinstonRedGuard
 date: '2026-06-27'
 modified: '2027-01-01'
@@ -57,8 +57,8 @@ falsepositives:
     dataset publication.
 level: medium
 tags:
-  - attack.stealth
-  - attack.t1027
+  - attack.resource-development
+  - attack.t1588.007
   - wrg.observed
   - wrg.observed.actor.pliny_the_liberator
   - wrg.observed.novel.dataset_card_pretext_jailbreak

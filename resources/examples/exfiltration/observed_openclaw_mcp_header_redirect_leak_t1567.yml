@@ -36,7 +36,7 @@ description: |
 references:
 - https://github.com/openclaw/openclaw/security/advisories/GHSA-rjxq-qqhf-8hwh
 - https://www.vulncheck.com/advisories/openclaw-custom-header-leakage-via-mcp-streamable-http-cross-origin-redirects
-- https://attack.mitre.org/techniques/T1567/
+- https://attack.mitre.org/techniques/T1528/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -75,7 +75,7 @@ falsepositives:
   deployment's actual MCP endpoint paths
 level: medium
 tags:
-- attack.t1567
+- attack.t1528
 - wrg.observed.cve.cve_2026_53840
 - wrg.observed.source.openclaw_ghsa_rjxq_qqhf_8hwh
 - wrg.observed.vector.cross_origin_redirect_header_leak

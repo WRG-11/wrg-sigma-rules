@@ -17,7 +17,6 @@ references:
 - https://www.huntress.com/blog/n-able-vulnerability-exploitation
 - https://www.rapid7.com/blog/post/etr-cve-2026-18577-n-able-n-central-authentication-bypass-exploited-in-the-wild/
 - https://attack.mitre.org/techniques/T1572/
-- https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard
 date: '2026-08-05'
 modified: '2027-01-01'
@@ -46,7 +45,6 @@ falsepositives:
 level: medium
 tags:
 - attack.t1572
-- attack.t1190
 - attack.t1036.005
 - cve.2026-18577
 - wrg.observed.campaign.ncentral_cve_2026_18577

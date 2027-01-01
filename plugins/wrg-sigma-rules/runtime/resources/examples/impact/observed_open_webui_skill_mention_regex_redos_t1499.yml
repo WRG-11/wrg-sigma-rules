@@ -25,7 +25,7 @@ description: |
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-ffpj-xv5c-p3gw
 - https://github.com/open-webui/open-webui/commit/61a26722155ec6ee1b629cf8dfcf975098c18331
-- https://attack.mitre.org/techniques/T1499/
+- https://attack.mitre.org/techniques/T1499/004/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -53,7 +53,7 @@ falsepositives:
   capture by default
 level: medium
 tags:
-- attack.t1499
+- attack.t1499.004
 - wrg.observed.cve.cve_2026_59220
 - wrg.observed.source.open_webui_ghsa_ffpj_xv5c_p3gw
 - wrg.observed.vector.overlapping_quantifier_redos

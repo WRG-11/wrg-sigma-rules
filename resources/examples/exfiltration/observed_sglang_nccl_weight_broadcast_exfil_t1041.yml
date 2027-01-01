@@ -31,7 +31,7 @@ description: |
 references:
 - https://github.com/sgl-project/sglang/security/advisories/GHSA-cpqq-22v3-2wfm
 - https://thoughts.apoorvdayal.com/posts/sglang-disclosures/
-- https://attack.mitre.org/techniques/T1041/
+- https://attack.mitre.org/techniques/T1048/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -55,7 +55,7 @@ falsepositives:
 - A server on 1.0.0 or later, which answers 403 without the admin key
 level: medium
 tags:
-- attack.t1041
+- attack.t1048
 - wrg.observed.cve.cve_2026_15978
 - wrg.observed.source.sglang_ghsa_cpqq_22v3_2wfm
 - wrg.observed.source.apoorvdayal_disclosure_series

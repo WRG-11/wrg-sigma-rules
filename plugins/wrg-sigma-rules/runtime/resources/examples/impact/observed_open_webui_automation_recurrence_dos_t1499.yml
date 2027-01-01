@@ -27,7 +27,7 @@ description: |
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-73cq-mcgh-379c
 - https://github.com/open-webui/open-webui/commit/c4ae8c86786fed521960466f6d8eef8af22c2946
-- https://attack.mitre.org/techniques/T1499/
+- https://attack.mitre.org/techniques/T1499/004/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -54,7 +54,7 @@ falsepositives:
   signal than an attack-only one
 level: medium
 tags:
-- attack.t1499
+- attack.t1499.004
 - wrg.observed.cve.cve_2026_70489
 - wrg.observed.source.open_webui_ghsa_73cq_mcgh_379c
 - wrg.observed.vector.fixed_epoch_recurrence_walk

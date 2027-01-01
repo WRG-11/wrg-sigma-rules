@@ -36,7 +36,7 @@ description: |
   GHSA and NVD).
 references:
 - https://github.com/infiniflow/ragflow/security/advisories/GHSA-wpg4-h5g2-jxm6
-- https://attack.mitre.org/techniques/T1059/
+- https://attack.mitre.org/techniques/T1059/006/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -71,7 +71,7 @@ falsepositives:
   rule to fire, since the payload lives in the POST body, not the URL
 level: high
 tags:
-- attack.t1059
+- attack.t1059.006
 - wrg.observed.cve.cve_2026_45312
 - wrg.observed.source.infiniflow_ghsa_wpg4_h5g2_jxm6
 - wrg.observed.vector.unsandboxed_jinja2_ssti

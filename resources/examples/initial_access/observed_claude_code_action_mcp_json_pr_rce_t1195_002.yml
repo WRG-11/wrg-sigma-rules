@@ -42,7 +42,7 @@ references:
 - https://github.com/anthropics/claude-code-action/commit/9ddce40de8c1ab71fb6303a125fdad0968dc1312
 - https://github.com/anthropics/claude-code-action/pull/1066
 - https://github.com/anthropics/claude-code-action/releases/tag/v1.0.74
-- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1195/001/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -78,7 +78,7 @@ falsepositives:
   tuning against known-good `.mcp.json` shapes before deployment
 level: medium
 tags:
-- attack.t1195.002
+- attack.t1195.001
 - wrg.observed.cve.cve_2026_47751
 - wrg.observed.source.anthropic_ghsa_8q5r_mmjf_575q
 - wrg.observed.vector.mcp_json_pr_head_branch_rce

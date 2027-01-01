@@ -34,7 +34,7 @@ description: |
   note corrects a stale claim, not the detection logic itself).
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-frvj-c5qp-xj4w
-- https://attack.mitre.org/techniques/T1027/
+- https://attack.mitre.org/techniques/T1190/
 author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
@@ -63,7 +63,7 @@ falsepositives:
   configurations normalize before logging
 level: high
 tags:
-- attack.t1027
+- attack.t1190
 - wrg.observed.cve.cve_2026_59221
 - wrg.observed.source.open_webui_ghsa_frvj_c5qp_xj4w
 - wrg.observed.vector.fixed_depth_decode_cap_bypass
