@@ -1,6 +1,6 @@
 <!--
-Companion detection note covering FOUR unrelated named-actor Sigma rules (batch 3 of 3 in this
-secondary-source cluster), grouped for authoring efficiency. Same caveat as batches 1-2: these are
+Companion detection note covering four unrelated Sigma rules that named an actor, the third of three
+such notes. Same caveat as in the first two: these are
 templated actor-attributed rules built on generic technique detections and secondary/aggregator
 sourcing, not vendor-confirmed CVE chains. LAPSUS$ is the one partial exception -- it is
 linked to a real 2022 incident (Vodafone Portugal), although that link rests on the group's own
@@ -22,13 +22,13 @@ Detection/defense only, no exploit/PoC involved.
 > - `template_t1190_exploit_public_facing_application_webshell_spawn`
 > - `template_t1195_supply_chain_compromise_untrusted_installer_execution`
 
-The last four rules in this corpus's secondary-source actor cluster (see batch 1 and batch 2 notes for the shared framing).
+The last four rules attributed to actors from secondary sources. The first two notes of this series (`secondary-source-threat-groups-batch1-detection-2026-09-04.md` and `secondary-source-threat-groups-batch2-detection-2026-09-04.md`) explain what such an attribution is worth.
 
 ## What each rule actually detects
 
 1. LAPSUS$: the shared remote-logon rule (T1078), with a real named incident behind the tag. LAPSUS$ is a MITRE-catalogued group (`G1004`); its references include the 2022 Vodafone Portugal cyberattack (BleepingComputer). The link to LAPSUS$ is weaker than the incident itself: Security Boulevard reports that LAPSUS$ admitted responsibility on its Telegram channel on 24 February 2022, while The Portugal News reported the same day that the group had not yet claimed the attack, so treat the attribution as an actor self-claim. LAPSUS$ had its own file with the same selection under `category: authentication`, which is not a Sigma log source; it is now a tag on `template_t1078_valid_accounts_anomalous_remote_interactive_logon.yml`. That rule matches every network or RDP logon, so it is `level: low`.
 
-2 and 3. NightSpire and Nova (T1190) use the same detection logic as KillSec. KillSec's rule (batch 2) and these two had the exact same `detection:` block, and since 2026-09-30 they are one rule, `template_t1190_exploit_public_facing_application_webshell_spawn.yml`, with Cl0p and Play as well: a shell process (`cmd.exe`/`powershell.exe`/`bash`/`sh`) spawned from a webserver worker process (`w3wp.exe`/`httpd.exe`/`nginx.exe`). NightSpire is documented (socradar, Picus Security, Barracuda) as an active 2026 ransomware group; Nova is documented (Xcitium, Cyjax) as a rebrand of the earlier RALord RaaS operation. The Nova tag was removed on 2026-12-26: Xcitium lists valid accounts, phishing and external remote services as its ways in, not an exploited application. Nothing in the detection LOGIC distinguishes one actor from another; before the merge the only differences between their files were the `tags:` actor label and the `falsepositives:` prose, not the detection mechanism.
+2 and 3. NightSpire and Nova (T1190) use the same detection logic as KillSec. KillSec's rule (second note) and these two had the exact same `detection:` block, and since 2026-09-30 they are one rule, `template_t1190_exploit_public_facing_application_webshell_spawn.yml`, with Cl0p and Play as well: a shell process (`cmd.exe`/`powershell.exe`/`bash`/`sh`) spawned from a webserver worker process (`w3wp.exe`/`httpd.exe`/`nginx.exe`). NightSpire is documented (socradar, Picus Security, Barracuda) as an active 2026 ransomware group; Nova is documented (Xcitium, Cyjax) as a rebrand of the earlier RALord RaaS operation. The Nova tag was removed on 2026-12-26: Xcitium lists valid accounts, phishing and external remote services as its ways in, not an exploited application. Nothing in the detection LOGIC distinguishes one actor from another; before the merge the only differences between their files were the `tags:` actor label and the `falsepositives:` prose, not the detection mechanism.
 
 **4. Xpl0itrs — unsigned executable/installer run from a staging directory (T1195, supply chain).** Xpl0itrs is sourced entirely from Dataminr intel briefs (three of them) documenting leak-site claims against Spotify, OpenAI, Treasury, Trustpilot, and RapidFort — claimed breaches, not independently confirmed by a second source in the material available. The detection logic (an unsigned `.exe`/`.msi`/`.dll` run from a Temp/Downloads/Installers path) is a reasonable generic supply-chain/unsigned-payload heuristic, unconnected to any Xpl0itrs-specific technical indicator.
 
@@ -40,18 +40,18 @@ The last four rules in this corpus's secondary-source actor cluster (see batch 1
 
 ## Known limitations (per rule)
 
-#1 is one event per logon: a single-event precision narrow standing in for the correlation rule the actor's actual multi-host-credential-reuse signature requires (per the rule's own inline authoring comments). LAPSUS$'s stronger sourcing (a real confirmed incident) does not change the detection logic's limitation: it changes only how much weight to put on the ACTOR label when a hit does occur.
+#1 is one event per logon: a single-event precision narrow standing in for the correlation rule the actor's actual multi-host-credential-reuse signature requires (the comments in the rule file say so). LAPSUS$'s stronger sourcing (a real confirmed incident) does not change the detection logic's limitation: it changes only how much weight to put on the ACTOR label when a hit does occur.
 
-**#2, #3** cannot distinguish a legitimate WAF/APM/monitoring agent's diagnostic shell, or scheduled maintenance scripts, from actual webshell exploitation — same limitation documented for KillSec in batch 2. Because THREE actor-labeled rules in this corpus share this identical pattern byte-for-byte, treat the actor attribution on any hit as essentially unsupported by the rule's own logic; the entry vector that let a process reach the webserver worker is where real actor-specific evidence would live, not the webshell-spawn signal itself.
+**#2, #3** cannot distinguish a legitimate WAF/APM/monitoring agent's diagnostic shell, or scheduled maintenance scripts, from actual webshell exploitation — same limitation documented for KillSec in the second note. Because THREE actor-labeled rules in this corpus share this identical pattern byte-for-byte, treat the actor attribution on any hit as essentially unsupported by the rule's own logic; the entry vector that let a process reach the webserver worker is where real actor-specific evidence would live, not the webshell-spawn signal itself.
 
 **#4** rests entirely on unconfirmed leak-site claims (per Dataminr's own framing as "claims," not confirmed breaches) — treat both the Xpl0itrs attribution AND the underlying incidents themselves as unverified. The detection logic itself (unsigned execution from a staging path) is sound as a generic heuristic but will fire on any IT-sanctioned unsigned internal tool or portable app.
 
 ## What to do with a hit
 
-1. **#1**: search for the same account authenticating from multiple hosts in the surrounding window — same guidance as AuditTeam (batch 2); LAPSUS$'s better-documented history makes this worth prioritizing slightly higher if other indicators align (rapid privilege escalation, MFA-reset activity, social-engineering-flavored help-desk contact).
+1. **#1**: search for the same account authenticating from multiple hosts in the surrounding window — same guidance as for AuditTeam in the second note; LAPSUS$'s better-documented history makes this worth prioritizing slightly higher if other indicators align (rapid privilege escalation, MFA-reset activity, social-engineering-flavored help-desk contact).
 2. **#2, #3**: investigate the entry vector, not just the webshell-spawn event — this is where evidence distinguishing NightSpire, Nova, KillSec, or an unrelated fourth actor would actually surface.
 3. **#4**: verify against your own file reputation/hash tooling before treating a hit as meaningful; do not treat the underlying Xpl0itrs claims as confirmed incidents without independent corroboration.
-4. Deploy all four detection rules against the log sources each requires; as with batches 1-2, expect a higher baseline false-positive rate than this corpus's CVE-based rules and treat actor attribution as a hypothesis, not a conclusion.
+4. Deploy all four detection rules against the log sources each requires; as with the rules in the first two notes, expect a higher baseline false-positive rate than this corpus's CVE-based rules and treat actor attribution as a hypothesis, not a conclusion.
 
 ---
 

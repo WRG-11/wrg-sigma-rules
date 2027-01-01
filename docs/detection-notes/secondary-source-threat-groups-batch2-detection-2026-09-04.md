@@ -1,6 +1,6 @@
 <!--
-Companion detection note covering FOUR unrelated named-actor Sigma rules (batch 2 of 3 in this
-secondary-source cluster), grouped for authoring efficiency. Same caveat as batch 1: these are
+Companion detection note covering four unrelated Sigma rules that named an actor, the second of three
+such notes. Same caveat as in the first: these are
 templated actor-attributed rules built on generic technique detections and secondary/aggregator
 sourcing, not vendor-confirmed CVE chains.
 - resources/examples/impact/template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete.yml
@@ -22,7 +22,7 @@ Detection/defense only, no exploit/PoC involved.
 > - `template_t1190_exploit_public_facing_application_webshell_spawn`
 > - `template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete`
 
-Four more Sigma rules attributed to named actors/groups, continuing this corpus's secondary-source cluster (see `secondary-source-threat-groups-batch1-detection-2026-09-04.md` for the shared framing: generic technique detection, actor attribution via breach-catalog association rather than a unique behavioral fingerprint).
+Four more Sigma rules attributed to named actors/groups from secondary sources (see `secondary-source-threat-groups-batch1-detection-2026-09-04.md` for the shared framing: generic technique detection, actor attribution via breach-catalog association rather than a unique behavioral fingerprint).
 
 ## What each rule actually detects
 
@@ -32,7 +32,7 @@ Four more Sigma rules attributed to named actors/groups, continuing this corpus'
 
 **3. Blackwater — external-source RDP logon (T1133).** Sourced from a single incident report (a Shenzhen Gongjin Electronics breach write-up) plus secondary aggregators. The detection logic is a bare `EventID 4624 + LogonType 10` (successful interactive/RDP logon) excluding RFC1918 private-IP source ranges — this is the generic "external RDP logon" pattern, with no Blackwater-specific indicator at all.
 
-**4. KillSec — a shell process spawned from a webserver worker process (T1190).** The detection logic (`w3wp.exe`/`httpd.exe`/`nginx.exe` spawning `cmd.exe`/`powershell.exe`/`bash`/`sh`) is the textbook webshell-execution signature — and, as this note's companion batch-3 file documents, was BYTE-IDENTICAL to other actors' rules in this corpus; since 2026-09-30 all of them are one rule, `template_t1190_exploit_public_facing_application_webshell_spawn.yml`, that carries KillSec's tag among six. This is a generic web-shell IOC any of dozens of actors exploiting any web-facing vulnerability could produce, not evidence specific to KillSec.
+**4. KillSec — a shell process spawned from a webserver worker process (T1190).** The detection logic (`w3wp.exe`/`httpd.exe`/`nginx.exe` spawning `cmd.exe`/`powershell.exe`/`bash`/`sh`) is the textbook webshell-execution signature — and, as the third note of this series documents, was BYTE-IDENTICAL to other actors' rules in this corpus; since 2026-09-30 all of them are one rule, `template_t1190_exploit_public_facing_application_webshell_spawn.yml`, that carries KillSec's tag among six. This is a generic web-shell IOC any of dozens of actors exploiting any web-facing vulnerability could produce, not evidence specific to KillSec.
 
 ## The detection signals
 
@@ -43,7 +43,7 @@ Four more Sigma rules attributed to named actors/groups, continuing this corpus'
 
 ## Known limitations (per rule)
 
-**#1** is functionally the SAME rule as Dire Wolf's under a different actor label — see batch 1's note for the shared limitation (near-universal ransomware-impact pattern, expect legitimate backup/DR noise). The `level: informational` grading here (vs. `medium` for Dire Wolf) suggests even this corpus's own authoring treated the Stormous attribution as lower-confidence than Dire Wolf's.
+**#1** is functionally the SAME rule as Dire Wolf's under a different actor label — see the first note for the shared limitation (near-universal ransomware-impact pattern, expect legitimate backup/DR noise).
 
 **#2**'s own inline comments already document its limitation better than an external note could: it is explicitly a "single-event precision narrow" standing in for a correlation rule that does not yet exist in this corpus's format. A single hit is weak evidence on its own — the actual AuditTeam signature (per the rule's own documentation) is the SAME account authenticating across MULTIPLE hosts in a short window, which this rule cannot see.
 

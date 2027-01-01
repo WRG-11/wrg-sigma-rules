@@ -1,6 +1,5 @@
 <!--
-Companion detection note covering FIVE unrelated single-vendor Sigma rules, grouped together only for
-authoring efficiency (each is genuinely distinct, no shared vendor or mechanism):
+Companion detection note covering five Sigma rules for five vendors. They share no vendor and no mechanism:
 - resources/examples/execution/observed_apostrophecms_apos_create_password_injection_t1059_004.yml
 - resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557.yml
 - resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059.yml

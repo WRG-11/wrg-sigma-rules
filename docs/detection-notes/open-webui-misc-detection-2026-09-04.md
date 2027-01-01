@@ -1,14 +1,13 @@
 <!--
-Companion detection note covering FOUR more sibling Sigma rules against open-webui/open-webui, distinct
-mechanisms not fitting this corpus's other Open WebUI theme notes -- the final batch closing out this
-corpus's Open WebUI coverage for now.
+Companion detection note covering four Sigma rules for open-webui/open-webui whose mechanisms differ from
+those in the other Open WebUI notes here.
 - resources/examples/initial_access/observed_open_webui_milvus_collection_name_injection_t1190.yml
 - resources/examples/discovery/observed_open_webui_signin_timing_account_enumeration_t1087.yml
 - resources/examples/stealth/observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1027.yml
 - resources/examples/lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550.yml
 Advisory sources: GHSA-p5cp-r7rg-qpxc / GHSA-7rw5-9f7q-xj36 / GHSA-frvj-c5qp-xj4w / GHSA-855v-hq7w-jmjw,
 all fetched via `gh api repos/open-webui/open-webui/security-advisories/<id>`.
-RESOLVED corrections (2026-09-04) -- sixth and seventh CVSS/status discrepancies found in this corpus:
+Corrections (2026-09-04):
 - terminal-proxy-9x-encoding rule: description originally said CVSS 6.8 and "not yet fixed"; advisory
   says CVSS 7.7 and patched >= 0.10.0 -- corrected in the rule file.
 - realtime-revoked-jwt rule: description originally said CVSS 5.9; advisory says CVSS 7.1 -- corrected
@@ -18,11 +17,11 @@ Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisor
 
 # Detecting Four More Open WebUI Bugs: Incomplete Fixes and Split Enforcement (CVSS 5.3-7.7)
 
-Four more Open WebUI vulnerabilities closing out this corpus's coverage of the project for now — no single shared mechanism, but three of the four share a specific, useful shape: a PRIOR fix or a DIFFERENT surface got a control right, and this bug is where that control didn't reach.
+Four Open WebUI vulnerabilities without one shared mechanism. Three of the four have the same shape: a PRIOR fix or a DIFFERENT surface got a control right, and this bug is where that control didn't reach.
 
 ## A note on severity (see file header)
 
-Two more CVSS/status discrepancies were found while sourcing this note — the sixth and seventh identified in this corpus today. The terminal-proxy-9x-encoding rule's description states CVSS 6.8 and "not yet fixed"; the advisory's live data says **CVSS 7.7** and **patched since 0.10.0**. The realtime-revoked-jwt rule states CVSS 5.9; the advisory says **CVSS 7.1**. This note uses the advisories' own numbers throughout.
+Two rules were corrected on 2026-09-04. The terminal-proxy-9x-encoding rule said CVSS 6.8 and "not yet fixed"; the advisory says **CVSS 7.7** and **patched since 0.10.0**. The realtime-revoked-jwt rule said CVSS 5.9; the advisory says **CVSS 7.1**. This note uses the advisories' numbers.
 
 ## What each flaw actually does
 
@@ -36,7 +35,7 @@ Two more CVSS/status discrepancies were found while sourcing this note — the s
 
 ## The shared lesson (for #1, #3, #4)
 
-Three of these four are the same meta-lesson from a different angle than this corpus's other Open WebUI batches: it's not enough to fix a vulnerability once — verify the fix covers every CONFIGURATION VARIANT (#1: multitenancy mode specifically), every ENCODING DEPTH an attacker can push to (#3: round 9 when the cap is 8), and every SURFACE that needs the same check (#4: realtime paths alongside HTTP). An incomplete fix that closes the common case looks identical to a complete fix until someone checks the uncommon one.
+Three of these four are the same lesson from a different angle than the other Open WebUI notes here: it's not enough to fix a vulnerability once — verify the fix covers every CONFIGURATION VARIANT (#1: multitenancy mode specifically), every ENCODING DEPTH an attacker can push to (#3: round 9 when the cap is 8), and every SURFACE that needs the same check (#4: realtime paths alongside HTTP). An incomplete fix that closes the common case looks identical to a complete fix until someone checks the uncommon one.
 
 ## The detection signals
 

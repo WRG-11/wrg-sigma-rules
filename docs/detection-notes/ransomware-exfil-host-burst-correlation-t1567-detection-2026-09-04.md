@@ -10,8 +10,7 @@ observed_worldleaks_t1567). They were merged into the shared rule; its `related`
 their ids with `type: merged`. The rule is a Sigma correlation pair (a base
 event-match rule + a `type: event_count` correlation document). Sources vary per actor (see the
 per-actor list below); this note documents both the shared mechanism and each actor's own
-attribution basis honestly, rather than writing as if the rule encoded actor-specific tradecraft
-it does not contain.
+basis for naming it. The rule itself holds no tradecraft of a single actor.
 Detection/defense only, no exploit/PoC reproduced.
 -->
 
@@ -47,7 +46,7 @@ The Global Secret Group and Kairos tags were removed on 2026-12-26. Their source
 ## Per-actor attribution (what each actor's references establish)
 
 - **Shai-Hulud (npm worm)** — this corpus's own well-documented npm supply-chain worm (see `nx-shai-hulud-npm-worm-cluster-detection-2026-09-04.md`); this specific rule is the campaign's exfiltration-stage signature, sharing the same generic host list as the other ten.
-- **Unknown (tj-actions/reviewdog GHA Supply-chain 2025-03)** (added 2026-09-04) — this rule shares an actor identity with two other techniques already in this corpus (`template_t1078_remote_logon_burst_per_account.yml`, `template_t1552_printer_credential_page_burst.yml`, both added the same day — see this note's own T1078 note and the credential-access quartet note). Sourced from Unit42, Wiz, CISA alert AA25-072A-equivalent, StepSecurity, and two GHSA advisories (`ghsa-mrrh-fwg8-r2c3`, `GHSA-qmg3-hpqr-gqvc`) covering the March 2025 `tj-actions/changed-files` GitHub Action supply-chain compromise (CVE-2025-30066) — one of the best-documented CI/CD supply-chain incidents in this corpus's citation set, unlike the "unknown"-named actor label might suggest.
+- **Unknown (tj-actions/reviewdog GHA Supply-chain 2025-03)** (added 2026-09-04) — this rule shares an actor identity with two other techniques already in this corpus (`template_t1078_remote_logon_burst_per_account.yml`, `template_t1552_printer_credential_page_burst.yml`, see the T1078 note and the note on credential access). Sourced from Unit42, Wiz, CISA alert AA25-072A-equivalent, StepSecurity, and two GHSA advisories (`ghsa-mrrh-fwg8-r2c3`, `GHSA-qmg3-hpqr-gqvc`) covering the March 2025 `tj-actions/changed-files` GitHub Action supply-chain compromise (CVE-2025-30066) — one of the best-documented CI/CD supply-chain incidents in this corpus's citation set, unlike the "unknown"-named actor label might suggest.
 
 ## Known limitations
 
@@ -63,7 +62,7 @@ The Global Secret Group and Kairos tags were removed on 2026-12-26. Their source
 
 1. Treat any hit from this rule as "an exfiltration-shaped burst against a known file-sharing service occurred" — full stop. Do NOT treat the specific actor label as an attribution claim; the rule that fired tells you nothing about WHICH of these fourteen (or any other) actor is actually responsible, since all fourteen share one detection.
 2. Extend the hostname list locally to cover file-sharing services actually observed in your own environment's threat landscape (WeTransfer, Dropbox Transfer, GoFile, various paste sites) — the five hardcoded here are a starting point, not a comprehensive list.
-3. If you want genuine per-actor detection value from this corpus, look instead at rules with actor-specific, non-generic IOCs (this session's other detection-notes — Miasma, Tortoiseshell, Storm-2949, etc. — all encode signatures unique to their documented campaign, unlike this shared rule).
+3. If you want genuine per-actor detection value from this corpus, look instead at rules with actor-specific, non-generic IOCs (the Miasma, Tortoiseshell and Storm-2949 notes describe some).
 4. Deploy the rule once. The fourteen separate files it replaced existed for per-actor tagging and reporting, not fourteenfold detection coverage; the actor tags now sit on the one rule.
 
 ---

@@ -1,4 +1,44 @@
 [
-  {"expect_match": true, "event": {"cs-uri-stem": "/load_lora_adapter_from_tensors", "cs-method": "POST"}},
-  {"expect_match": false, "event": {"cs-uri-stem": "/generate", "cs-method": "POST"}}
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/sgl-project/sglang/security/advisories/GHSA-fpcf-r8v9-57v9",
+    "event": {
+      "cs-uri-stem": "/load_lora_adapter_from_tensors",
+      "cs-method": "POST"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/sgl-project/sglang/security/advisories/GHSA-fpcf-r8v9-57v9",
+    "event": {
+      "cs-uri-stem": "/update_weights_from_tensor",
+      "cs-method": "POST"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/generate",
+      "cs-method": "POST"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/update_weights_from_tensor",
+      "cs-method": "GET"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/update_weights_from_distributed",
+      "cs-method": "POST"
+    }
+  }
 ]

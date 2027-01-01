@@ -28,6 +28,10 @@ description: |
   the source address, so ordinary traffic between cluster nodes matches
   until those addresses are excluded.
 
+  The rule looks for `sglang` in the path of the program. SGLang started with
+  `python -m sglang.launch_server` is recorded as the Python interpreter, and
+  then the rule stays silent.
+
   No fixed version was found. In 1.0.1 the socket still binds to a routable
   address and still reads pickle by default. CERT/CC describes the flaw, and
   the bind address and the port were read in the source.

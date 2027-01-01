@@ -10,21 +10,19 @@ sibling/alternate path that reaches the same privileged action without the same 
 Advisory sources: GHSA-j657-m4c4-24jq / GHSA-5gpj-vj23-vhhv / GHSA-9rpj-v7hf-vv2w / GHSA-m3qf-58wf-w979 /
 GHSA-g423-grf7-98rv / GHSA-rqj7-6wrp-6g2g, all fetched via `gh api repos/open-webui/open-webui/security-advisories/<id>`.
 RESOLVED correction (2026-09-04): the terminal-identity-spoofing rule's description originally stated
-"CVSS 6.5 MEDIUM" and "not yet fixed at time of publication." The advisory's own live data says CVSS 8.0
+"CVSS 6.5 MEDIUM" and "not yet fixed at time of publication." The advisory says CVSS 8.0
 (CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:H) and patched >= 0.10.0 -- corrected in the rule file the
-same day. This was the fifth CVSS/status
-discrepancy found in this corpus today -- see the corpus-wide re-audit recommendation in the "What to do"
-section of open-webui-disclosure-batch3-detection-2026-09-04.md.
+same day.
 Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
 -->
 
 # Detecting Six Open WebUI Privilege-Escalation Gaps: The Alternate-Path Pattern (CVSS 4.3-8.0)
 
-Six Open WebUI vulnerabilities, all filed under T1548, share one structural shape more precisely than any other batch in this corpus: in every single case, a properly-access-controlled feature has a SIBLING code path — a WebSocket variant, a task endpoint, an index parameter, a legacy mode — that reaches the identical privileged outcome without the same check. This is the single clearest "audit every code path, not just the one you tested" lesson in the corpus.
+Six Open WebUI vulnerabilities, all filed under T1548, share one structural shape more precisely than any other group in this corpus: in every single case, a properly-access-controlled feature has a SIBLING code path — a WebSocket variant, a task endpoint, an index parameter, a legacy mode — that reaches the identical privileged outcome without the same check. This is the single clearest "audit every code path, not just the one you tested" lesson in the corpus.
 
 ## A note on severity (see file header)
 
-The terminal-identity-spoofing rule (#1 below) originally stated CVSS 6.5 and "not yet fixed" — the advisory's own live data says **CVSS 8.0** and **patched since 0.10.0**, and the rule file was corrected accordingly (2026-09-04). This was the fifth such corpus/advisory discrepancy identified in this corpus.
+The terminal-identity-spoofing rule (#1 below) originally stated CVSS 6.5 and "not yet fixed" — the advisory's own live data says **CVSS 8.0** and **patched since 0.10.0**, and the rule file was corrected accordingly (2026-09-04).
 
 ## What each flaw actually does
 
@@ -66,7 +64,7 @@ All five: on a deployment upgraded past its fix, a matching event reflects rejec
 ## What to do right now
 
 1. **Upgrade**: #1 and #4 to 0.10.0+; #2 and #6 to (#2: 0.11.0+, #6: 0.10.0+ — check both, they differ); #3 to 0.9.6+; #5 to 0.11.0+. Verify each against your specific deployed version rather than assuming a single upgrade covers all six.
-2. **Run the alternate-path audit this batch demonstrates** on any feature you maintain that has more than one entry point (a WebSocket and HTTP variant, a direct-dispatch and normal-routed variant, an index/flag parameter alongside a resource permission): does every entry point apply the identical authorization check, or did only the first-built one get it?
+2. **Run the alternate-path audit these six bugs call for** on any feature you maintain that has more than one entry point (a WebSocket and HTTP variant, a direct-dispatch and normal-routed variant, an index/flag parameter alongside a resource permission): does every entry point apply the identical authorization check, or did only the first-built one get it?
 3. Deploy the five detection rules above against the log sources each requires, layering in the application-level correlation each limitation section describes wherever your logging supports it.
 
 ---

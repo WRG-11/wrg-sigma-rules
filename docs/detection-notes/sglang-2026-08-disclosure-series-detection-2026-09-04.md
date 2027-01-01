@@ -39,7 +39,7 @@ SGLang, a high-performance LLM/VLM serving engine, shipped six distinct vulnerab
 
 Each rule targets its own trigger surface rather than a shared signature, because the six vulnerabilities are reached through different protocols:
 
-- LoRA adapter (webserver logsource): a `POST` to `/load_lora_adapter_from_tensors`.
+- Tensor upload (webserver logsource): a `POST` to `/load_lora_adapter_from_tensors` or `/update_weights_from_tensor`. The same bypass works through both.
 - Dumper subsystem (process-creation logsource): an SGLang process whose command line sets `DUMPER_SERVER_PORT`; this flags the precondition (feature enabled), not a specific exploitation payload, since none is quoted in any source checked for this note.
 - Weight loading (webserver logsource): a `POST` to `/update_weights_from_disk` or `/update_weights_from_huggingface`.
 - Expert-backup socket (network-connection logsource): an inbound connection to a port between 10000 and 10100 (the default base is 10000; see limitation below) to an SGLang process.
@@ -52,7 +52,7 @@ Each rule targets its own trigger surface rather than a shared signature, becaus
 
 | Flaw | Fixed in |
 |---|---|
-| LoRA adapter loader (CVE-2026-15969) | 0.5.21 |
+| Tensor upload (CVE-2026-15969 and CVE-2026-86793) | 0.5.21 |
 | Dumper subsystem (CVE-2026-15971) | not found |
 | `update_weights_from_disk` (CVE-2026-15976) | 0.5.23 |
 | Expert-backup socket (CVE-2026-14890) | not found |

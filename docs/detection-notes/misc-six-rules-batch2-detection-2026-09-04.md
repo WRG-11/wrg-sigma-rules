@@ -1,6 +1,5 @@
 <!--
-Companion detection note covering SIX unrelated single-vendor Sigma rules, grouped for authoring
-efficiency (each genuinely distinct, no shared vendor or mechanism):
+Companion detection note covering six Sigma rules for six vendors. They share no vendor and no mechanism:
 - resources/examples/defense_impairment/observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685.yml
 - resources/examples/execution/observed_banks_prompt_jinja2_ssti_t1059.yml
 - resources/examples/execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059.yml
@@ -20,7 +19,7 @@ Six unrelated vulnerabilities across six projects, each distinct enough to stand
 
 ## What each flaw actually does
 
-**1. A startup failure that silently disables enforcement for the process's entire life (CVE-2026-16584).** AWS API MCP Server's `SecurityPolicy._load_policy()` reads the operator's deny/gate policy file inside a try/except that, on any parse/read failure, logs an error and simply continues — the denylist stays empty, and nothing downstream checks whether the load succeeded. The per-request policy check is then silently skipped for the process's ENTIRE lifetime — a one-time startup hiccup becomes permanent unenforcement. The underlying IAM permissions still bound what the server can do; this bypasses the policy-file gate layered on top, not IAM itself.
+**1. A startup failure that silently disables enforcement for the process's entire life (CVE-2026-16584).** At startup AWS API MCP Server loads an index that tells it which operations only read. In versions 0.2.13 to 1.3.46 a failure there is logged and the server keeps running. The per-request policy check is then skipped until the server is restarted. The underlying IAM permissions still bound what the server can do; this bypasses the policy-file gate layered on top, not IAM itself.
 
 **2. The same Jinja2 SSTI idiom this corpus already tracks, in a different library (CVE-2026-44209).** `banks`, an LLM-prompt-templating library, renders templates with a plain unsandboxed `jinja2.Environment()`. Any application passing a user-supplied string as the `template` argument is vulnerable to the same dunder-attribute object-graph traversal this corpus's RAGFlow rule documents — the advisory's own PoC achieves full command execution. Filed separately from the RAGFlow rule because the vulnerable library, code path, and downstream applications differ, but the underlying bypass idiom (`__globals__`, `__builtins__`, `__import__`, `__subclasses__`, `__mro__`) is identical — worth recognizing as a recurring signature across the whole "unsandboxed Jinja2 in an LLM-adjacent tool" pattern, not a one-off.
 
@@ -34,7 +33,7 @@ Six unrelated vulnerabilities across six projects, each distinct enough to stand
 
 ## The detection signals
 
-- #1 (application logsource): the literal log line `Failed to load security policy from` at MCP server startup.
+- #1 (application logsource): the log line `Failed to load read operations index: ` at MCP server startup, which is the failure the advisory describes, or `Failed to load security policy from`, a second failure with the same effect.
 - #2 (application logsource): the Jinja2 sandbox-escape idiom appearing together with `banks.Prompt`/`Prompt(` context.
 - #3 (application logsource): a `pip install` command whose extras-group brackets contain a shell metacharacter (`$(`, backtick, `;`, whitespace).
 - #4 (application logsource): the literal `import` + block-comment + `(` sequence together with `child_process` reference.

@@ -53,6 +53,8 @@ SGLang has published advisories for four of the six flaws since the rules were w
 - `observed_sglang_nccl_weight_broadcast_exfil_t1041` covers all five endpoints of its advisory. The
   three new ones are also used by trainers in ordinary work.
 - `observed_sglang_server_info_credential_leak_t1552` also matches `/get_server_info`.
+- `observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059` also matches
+  `/update_weights_from_tensor`, which the same bypass reaches (CVE-2026-86793). Trainers use it too.
 - `observed_sglang_expert_backup_zeromq_pull_rce_t1190` looks at ports 10000 to 10100. SGLang's
   default is 10000, which the old range did not hold.
 

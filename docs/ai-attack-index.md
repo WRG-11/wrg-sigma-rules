@@ -29,8 +29,8 @@ A test in this repository checks that a rule matches its sample event. That show
 |---|---|
 | recorded log | 0 |
 | log example in the source | 0 |
-| origin not recorded | 92 |
-| written by hand | 31 |
+| origin not recorded | 91 |
+| written by hand | 32 |
 | no sample | 4 |
 
 A rule can be about a flaw that nobody has been seen using. Its description says which one it is, and its `falsepositives:` block says what else can match.
@@ -206,7 +206,7 @@ Loading a model, adapter, image or update runs code or reads memory.
 | [Ollama for Windows -- T1547.001 unsigned update + header-driven path traversal writes to Startup](../resources/examples/persistence/observed_ollama_windows_update_rce_startup_t1547_001.yml) | windows / file\_event | origin not recorded |
 | [Ollama GGUF quantization -- T1005 heap out-of-bounds read exfiltrated via model push](../resources/examples/collection/observed_ollama_gguf_heap_overread_exfil_t1005.yml) | webserver | origin not recorded |
 | [Ollama Server Writes A File Into Its Own Library Directory](../resources/examples/initial_access/observed_ollama_write_under_library_dir_t1190.yml) | linux / file\_event | origin not recorded |
-| [SGLang LoRA adapter loader -- T1059 SafeUnpickler denylist bypass unauthenticated RCE](../resources/examples/execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059.yml) | webserver | origin not recorded |
+| [SGLang tensor upload -- T1059 SafeUnpickler denylist bypass unauthenticated RCE](../resources/examples/execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059.yml) | webserver | written by hand |
 | [SGLang update\_weights\_from\_disk -- T1059 torch.load weights\_only=False fallback enables pickle RCE](../resources/examples/execution/observed_sglang_weights_from_disk_pickle_rce_t1059.yml) | webserver | origin not recorded |
 | [stable-diffusion.cpp started with a pickle .ckpt model (CVE-2026-47748, CVE-2026-47749, CVE-2026-47750)](../resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059.yml) | linux / process\_creation | origin not recorded |
 | [vLLM activation function loading -- T1195.002 assert-based security check disabled by python -O](../resources/examples/initial_access/observed_vllm_assert_security_check_optimized_mode_rce_t1195_002.yml) | linux / process\_creation | origin not recorded |

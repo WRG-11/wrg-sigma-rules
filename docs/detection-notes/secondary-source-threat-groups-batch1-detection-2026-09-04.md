@@ -1,6 +1,5 @@
 <!--
-Companion detection note covering FOUR unrelated named-actor Sigma rules, grouped for authoring
-efficiency. Unlike this corpus's CVE/vendor-disclosure rules, these are templated "breach intel
+Companion detection note covering four unrelated Sigma rules that name an actor. Unlike this corpus's CVE/vendor-disclosure rules, these are templated "breach intel
 signature" entries: a named threat actor mapped to ONE generic MITRE technique, sourced primarily
 from secondary/aggregator threat-intel sites (socradar, ransomware.live, cyberpress) rather than
 CISA/first-party-vendor advisories -- the source-quality difference from this corpus's primary-sourced CVE
@@ -53,7 +52,7 @@ Rules #2 to #4 share the same structural limitation: the detection pattern is ge
 
 #3 is a well-known, heavily-documented pattern; legitimate backup/DR software and IT admins performing scheduled shadow-copy cleanup are a real and common source of noise. Correlate with other impact-stage indicators (mass file rename/encryption, ransom-note drops) before escalating on this alone.
 
-#4 rests on a single social-media post as its entire evidentiary basis. This is the weakest-sourced rule in this batch. A hit does not point to any actor; the detection logic is generic.
+#4 rests on a single social-media post as its entire evidentiary basis. This is the weakest-sourced rule in this note. A hit does not point to any actor; the detection logic is generic.
 
 ## What to do with a hit
 

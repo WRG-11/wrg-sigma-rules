@@ -1,4 +1,4 @@
-title: SGLang LoRA adapter loader -- T1059 SafeUnpickler denylist bypass unauthenticated RCE
+title: SGLang tensor upload -- T1059 SafeUnpickler denylist bypass unauthenticated RCE
 id: 3d66875f-f9bc-4bc5-883a-f11d6966aad7
 status: experimental
 description: |
@@ -20,12 +20,16 @@ description: |
   denylist-based unpickler instead of avoiding `pickle` for
   network-reachable input entirely.
 
-  Detection logic flags every POST to this endpoint. It does not decode
-  the body: every adapter sent this way is a pickle, so an ordinary upload
+  `/update_weights_from_tensor` reads the same kind of payload through the
+  same class. The advisory gives it its own number, CVE-2026-86793. It needs
+  no LoRA option and is affected from 0.5.4.post1.
+
+  Detection logic flags every POST to either endpoint. It does not decode
+  the body: everything sent this way is a pickle, so an ordinary upload
   and a malicious one look the same in the log.
 
-  The flaw came with 0.5.8 and is fixed in 0.5.21. From 1.0.0 the endpoint
-  also refuses a caller without the admin key. The SGLang advisory and a
+  The LoRA endpoint came with 0.5.8. Both are fixed in 0.5.21. From 1.0.0
+  they also refuse a caller without the admin key. The SGLang advisory and a
   write-up by one of the reporters describe it.
 references:
 - https://github.com/sgl-project/sglang/security/advisories/GHSA-fpcf-r8v9-57v9
@@ -38,14 +42,18 @@ modified: '2027-01-01'
 logsource:
   category: webserver
 detection:
-  selection_lora_adapter_endpoint:
-    cs-uri-stem|contains: /load_lora_adapter_from_tensors
+  selection_tensor_upload_endpoint:
+    cs-uri-stem|contains:
+    - /load_lora_adapter_from_tensors
+    - /update_weights_from_tensor
   selection_method_post:
     cs-method: POST
-  condition: selection_lora_adapter_endpoint and selection_method_post
+  condition: selection_tensor_upload_endpoint and selection_method_post
 falsepositives:
 - A server on 0.5.21 or later, where a request can match but the bypass no
   longer works
+- A reinforcement learning trainer that sends new weights to SGLang through
+  `/update_weights_from_tensor`, as the SGLang documentation describes
 - Legitimate LoRA adapter uploads through this endpoint from an
   authorized internal workflow -- this rule flags every request since
   network proxy logs typically cannot inspect decoded pickle opcode
@@ -55,7 +63,8 @@ level: medium
 tags:
 - attack.t1059
 - wrg.observed.cve.cve_2026_15969
-- wrg.observed.source.sglang_ghsa_2wvm_gjg7_5jfm
+- wrg.observed.cve.cve_2026_86793
+- wrg.observed.source.sglang_ghsa_fpcf_r8v9_57v9
 - wrg.observed.source.apoorvdayal_disclosure_series
 - wrg.observed.vector.safeunpickler_incomplete_denylist
 - wrg.observed.vector.pickle_deserialization_rce

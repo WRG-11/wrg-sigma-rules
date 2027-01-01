@@ -57,7 +57,7 @@ level: medium
 tags:
 - attack.t1059
 - wrg.observed.cve.cve_2026_15976
-- wrg.observed.source.sglang_ghsa_wf98_gv64_5wrf
+- wrg.observed.source.sglang_ghsa_f4vj_wx52_xw47
 - wrg.observed.source.apoorvdayal_disclosure_series
 - wrg.observed.vector.torch_load_weights_only_false
 - wrg.observed.vector.pickle_deserialization_rce
