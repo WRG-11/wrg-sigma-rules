@@ -361,3 +361,8 @@ def test_an_unsupported_correlation_is_an_error_even_when_another_one_fires(fire
     docs[5 if fires == "linux" else 2]["correlation"]["type"] = "unknown"
     with pytest.raises(gate.EvaluatorError):
         gate._correlation_fires(docs, _pair(f"{fires}_a", f"{fires}_b"))
+
+
+def test_a_file_without_a_correlation_is_an_error_not_a_silent_no() -> None:
+    with pytest.raises(gate.EvaluatorError):
+        gate._correlation_fires(_per_log_source()[:2], _pair("linux_a", "linux_b"))

@@ -48,6 +48,12 @@ match. The Windows part is the same.
 - `scripts/sample_match_gate.py` checks every correlation in a file, not only the last one.
 - `docs/log-sources.md` counts such a file once, under its last correlation.
 
+### Added: a new sample must say where it comes from
+
+CI rejects a new or changed entry in a `.sample.json` file that has no `origin`. The older ones without it are listed in
+`resources/examples/UNLABELLED_SAMPLE_BASELINE.json`. That list can only get shorter: a sample that gets an origin has to
+leave it, and `--prune-sample-origin-baseline` takes it out.
+
 ### Changed: where the `observed_` samples come from
 
 We went through 220 `observed_` rules whose samples did not all say where they come from. A sample got an
