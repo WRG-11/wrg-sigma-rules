@@ -19,7 +19,7 @@ name, level or detection.
 
 ### What changes for you
 
-- **Convert your queries again.** 179 of the 249 rules that stayed have another detection, correlation or
+- **Convert your queries again.** 181 of the 249 rules that stayed have another detection, correlation or
   log source. The converter needs pySigma 2.5 or later, and its queries differ from the 1.x output.
 - **Replace the rules that are gone.** 34 of the 45 were merged into another rule or replaced by one. The
   other 11 have no successor.
@@ -145,13 +145,15 @@ name, level or detection.
   nothing. sigma-cli can use the same file, `resources/pipelines/open-webui-audit-log.yml`.
 - `directory-plugin/` is a text-only plugin for the Claude plugin directory. It has no parser, and its
   skills say that a rule was read, not validated.
+- **The detection notes** match the rules of today. Each starts with a table of its rules: id, level and
+  techniques. Claims without a source or a count are gone.
 - `docs/retired-rule-ids.json` lists the ids that no rule names any more, with the reason.
 
 **Samples**
 
 - 383 of the 389 rules have sample events; in 2.1.0 it was 232 of 294.
 - An entry can say where it comes from: `capture` (a recorded log), `documented` (copied from the source) or
-  `synthetic` (written by hand). CI asks every new entry for it. 823 older entries do not say it.
+  `synthetic` (written by hand). CI asks every new entry for it. 801 older entries do not say it.
 
 ### Fixed
 
@@ -208,6 +210,8 @@ name, level or detection.
   rule is `low`, because the audit log does not show a fork.
 - SharePoint CVE-2026-58644 no longer matches `csc.exe`, which ASP.NET starts on healthy servers.
 - N-central: `cloudflared` has to be set up or run as a service.
+- The Photo ZIP rule (T1547.001) no longer matches every Run value with `node.exe`. Outside the folder from the
+  report it also needs a `.js` file.
 - Qilin (T1555.003) follows a Sophos report: `IPScanner.ps1` or `LD` written under SYSVOL.
 
 **Windows and generic templates**
@@ -222,6 +226,9 @@ name, level or detection.
 - **Single events that proved nothing** became correlations: DNS tunneling, replayed credentials and MFA
   prompts (T1621). The account burst rules count created accounts only; the template for new Windows accounts
   is T1136, not T1585.
+- **Nine burst templates count per client or computer** (T1003.001, T1005, T1071.001, T1213.002, T1486, T1552,
+  T1567 and two for T1585.001). Before, a few people on the same page, or several computers that ran the same
+  program, could raise them together. Your logs need `c-ip`, `src_ip` or `Computer`.
 - **Wildcards and addresses.** `*` and `?` are escaped where they mean the character. `10.` and `172.` no
   longer match public or longer numbers. `x.com` no longer matches `netflix.com`.
 - **PowerShell** rules (T1059.001, T1027.010) match every shortened form of `-EncodedCommand` after a dash or a
@@ -231,7 +238,7 @@ name, level or detection.
 - **Network scans and trusts** (T1046, T1482) cover more tools, NetExec and SharpHound among them. Expect
   more matches if your IT team scans the network.
 - **Other new forms:** System Restore off by registry (T1490), `cipher /w:` (T1485), `netsh int` (T1090.001),
-  `python -c` with base64 (T1059.006), `wmic.exe` (T1082), six system process names (T1036.005), and
+  `python -c` with base64 and Python started by `pwsh.exe` (T1059.006), `wmic.exe` (T1082), six system process names (T1036.005), and
   ScreenConnect and MeshAgent (T1219.002).
 - **Less noise on clean Windows logs:** browsers in their own profile, Tcl character tables, `MRT.exe` and
   `WmiPrvSE.exe` at LSASS, installers, Evernote and the "Open with" window.
