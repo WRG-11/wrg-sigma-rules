@@ -1,23 +1,15 @@
-<!--
-Companion detection note covering SIX sibling Sigma rules from the same coordinated SGLang disclosure
-series (the rules themselves cross-reference each other as siblings, sharing the
-wrg.observed.cluster.sglang_2026_08_disclosure_series tag):
-- resources/examples/execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059.yml
-- resources/examples/execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059.yml
-- resources/examples/execution/observed_sglang_weights_from_disk_pickle_rce_t1059.yml
-- resources/examples/initial_access/observed_sglang_expert_backup_zeromq_pull_rce_t1190.yml
-- resources/examples/credential_access/observed_sglang_server_info_credential_leak_t1552.yml
-- resources/examples/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041.yml
-Advisory sources: the four SGLang advisories listed under References (read on 2027-01-01). The first version
-of this note cited GHSA-2wvm-gjg7-5jfm / GHSA-h6rf-77vv-9mvj / GHSA-wf98-gv64-5wrf / GHSA-jx7q-p32r-7wx8,
-which still return 404. Also
-https://thoughts.apoorvdayal.com/posts/sglang-disclosures/ (covers the five GitHub flaws) and
-https://www.kb.cert.org/vuls/id/326070 (fetched directly, confirms CVE-2026-14890) plus direct source
-verification for the expert-backup rule.
-Detection/defense only, no exploit/PoC reproduced beyond what the published sources already contain.
--->
-
 # Detecting the SGLang 2026-08 Disclosure Series: Six Vulnerabilities (CVSS 7.5-9.8)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059](../../resources/examples/execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059.yml) | `3d66875f-f9bc-4bc5-883a-f11d6966aad7` | medium | T1059 |
+| [observed_sglang_dumper_subsystem_sandbox_escape_t1059](../../resources/examples/execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059.yml) | `2d4f713e-d42b-45e5-b8aa-d0bed95303aa` | medium | T1059 |
+| [observed_sglang_weights_from_disk_pickle_rce_t1059](../../resources/examples/execution/observed_sglang_weights_from_disk_pickle_rce_t1059.yml) | `7b099f43-2ff1-4400-9d53-238db84358a1` | medium | T1059 |
+| [observed_sglang_expert_backup_zeromq_pull_rce_t1190](../../resources/examples/initial_access/observed_sglang_expert_backup_zeromq_pull_rce_t1190.yml) | `a907a710-ce67-41e7-82f7-529ccf4a66d8` | low | T1190 |
+| [observed_sglang_server_info_credential_leak_t1552](../../resources/examples/credential_access/observed_sglang_server_info_credential_leak_t1552.yml) | `493339cf-96e6-4648-80e9-dfc0fbaf1ea5` | medium | T1552 |
+| [observed_sglang_nccl_weight_broadcast_exfil_t1041](../../resources/examples/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041.yml) | `3fc3f65d-89ff-4f6f-bce8-b299c716d3a7` | medium | T1041 |
+<!-- /NOTE-RULES -->
 
 SGLang, a high-performance LLM/VLM serving engine, shipped six distinct vulnerabilities disclosed in the same coordinated research window. Four are unauthenticated RCE paths sharing one root cause class: trusting Python's `pickle` module — or a denylist meant to restrict it — on network-reachable input, instead of avoiding `pickle` for that input entirely. The other two are credential-leak and exfiltration bugs from the SAME series, sharing the corpus's own cluster tag with the first four. This note covers all six together because the corpus rules themselves are written as siblings.
 
@@ -41,7 +33,7 @@ Each rule targets its own trigger surface rather than a shared signature, becaus
 
 - Tensor upload (webserver logsource): a `POST` to `/load_lora_adapter_from_tensors` or `/update_weights_from_tensor`. The same bypass works through both.
 - Dumper subsystem (process-creation logsource): an SGLang process whose command line sets `DUMPER_SERVER_PORT`; this flags the precondition (feature enabled), not a specific exploitation payload, since none is quoted in any source checked for this note.
-- Weight loading (webserver logsource): a `POST` to `/update_weights_from_disk` or `/update_weights_from_huggingface`.
+- Weight loading (webserver logsource): a `POST` to `/update_weights_from_disk`.
 - Expert-backup socket (network-connection logsource): an inbound connection to a port between 10000 and 10100 (the default base is 10000; see limitation below) to an SGLang process.
 - `/server_info` (webserver logsource): a `GET` to `/server_info` or its older name `/get_server_info`; every request is flagged, since access logs typically cannot inspect the response body or the deployment's configured auth mode.
 - NCCL weight broadcast (webserver logsource): a request to one of the five routes the advisory names. `/init_weights_send_group_for_remote_instance` and `/send_weights_to_remote_instance` broadcast the weights. `/init_weights_update_group`, `/update_weights_from_distributed` and `/get_weights_by_name` read or replace them. Trainers for reinforcement learning call the update routes in ordinary work.
@@ -75,7 +67,7 @@ Upgrade to SGLang 1.0.0 or later; it has the four fixes listed above. CERT/CC's 
 2. Do not set `DUMPER_SERVER_PORT` in production. The dumper subsystem is opt-in; the simplest mitigation for that one path is to leave it disabled outside active debugging.
 3. Configure both `--api-key` and `--admin-api-key`, even on deployments believed to be internal-only. Before 1.0.0 that is not enough: `/server_info` and `/get_server_info` disclose the admin key. Block both routes at a reverse proxy and rotate any keys that may have been exposed.
 4. Network-isolate every SGLang deployment. None of these six endpoints/sockets should be reachable from outside a trusted cluster network: restrict access at the network layer (firewall rules, security groups) rather than relying on any authentication these code paths currently lack.
-5. Curate the HuggingFace repositories SGLang is allowed to fetch weights from, and reject `.bin` files from anything outside that allowlist for the `update_weights_from_disk`/`update_weights_from_huggingface` paths.
+5. Curate the HuggingFace repositories SGLang is allowed to fetch weights from, and reject `.bin` files from anything outside that allowlist for the `/update_weights_from_disk` path.
 6. Deploy the six detection rules above against the appropriate log source for each (webserver, process-creation, network-connection). Record the SGLang version of each host, so that you can tell a hit on a fixed version from one that needs a response.
 
 ---

@@ -1,14 +1,11 @@
-<!--
-Companion detection note covering TWO sibling Sigma rules against Anthropic's own Claude Code products
-(different repos, same vendor):
-- resources/examples/initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_002.yml
-- resources/examples/credential_access/observed_claude_code_copy_tmp_symlink_t1552.yml
-Advisory sources: GHSA-8q5r-mmjf-575q (repos/anthropics/claude-code-action) / GHSA-4vp2-6q8c-pvq2
-(repos/anthropics/claude-code), both fetched via `gh api repos/<owner>/<repo>/security-advisories/<id>`.
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Two Claude Code Vulnerabilities (CVSS 4.4-5.3)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_claude_code_action_mcp_json_pr_rce_t1195_002](../../resources/examples/initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_002.yml) | `0d248950-6a2f-4991-9e36-c0209dd23ae2` | medium | T1195.002 |
+| [observed_claude_code_copy_tmp_symlink_t1552](../../resources/examples/credential_access/observed_claude_code_copy_tmp_symlink_t1552.yml) | `2b70ee69-fdaf-439d-8c68-5996a364bd71` | medium | T1552 |
+<!-- /NOTE-RULES -->
 
 Two more vendor-disclosed vulnerabilities in Anthropic's own tooling (alongside this corpus's earlier worktree-confusion note) — different products, different bugs, same discipline applied: this corpus tracks vulnerabilities in the tools its own maintainers use, not only in third-party AI infrastructure.
 
@@ -21,13 +18,13 @@ Two more vendor-disclosed vulnerabilities in Anthropic's own tooling (alongside 
 ## The detection signals
 
 - **#1 (file-event/PR-content logsource):** a `.mcp.json` file (in a checked-out PR) whose content contains a `"command"` field naming a shell interpreter (`bash`, `sh`, `powershell`).
-- **#2 (process-creation logsource):** an `ln -s` symlink-creation syscall targeting `/claude/response.md`.
+- **#2 (process-creation logsource):** an `ln -s` command that names `/claude/response.md`. A symlink made by a program without `ln` is missed.
 
 ## Known limitations (per rule)
 
 **#1** flags the presence of a shell-interpreter command in `.mcp.json` — a legitimate MCP server configuration can also invoke a shell for benign reasons; this rule is a precursor signal (the specific shape the exploit needs), not confirmation of malicious intent. On a fixed deployment (1.0.74+), the base-branch restoration means this file content, even if present in the PR HEAD, never actually gets read by the action.
 
-**#2** is a high-precision signal (symlink creation at this exact predictable path has no benign explanation) but requires process-creation telemetry that captures the full target path.
+**#2** needs process-creation telemetry that holds the full command line. We know of no ordinary reason to create this link; the number of false alerts is not measured.
 
 Both: on an upgraded deployment (#1: 1.0.74+, #2: 2.1.128+), the underlying vulnerable behavior no longer occurs even if the precursor signal is observed.
 

@@ -1,18 +1,10 @@
-<!--
-Companion detection note for the mem0 config-API SSRF + plaintext key-leak Sigma rule.
-Accuracy source: resources/examples/credential_access/observed_mem0_unauth_config_apikey_ssrf_t1552.yml
-Advisory sources: VulnCheck write-up + https://github.com/mem0ai/mem0/issues/6081 (fetched directly via
-`gh api repos/mem0ai/mem0/issues/6081`, timeline, and comments, 2026-09-04).
-RESOLVED provenance caveat (2026-09-04, was previously "could not be confirmed"): the corpus rule's
-description originally cited a specific commit hash as "the fix" -- live verification shows that
-commit's own message is "fix(docs): fix broken metadata filtering examples (#5317)," an unrelated
-documentation change. The actual status, confirmed via the issue's own comment thread: the maintainers
-closed #6081 with "we have sunsetted openmemory, so we won't be taking issue or pr" -- WONTFIX-by-
-deprecation, not a patch. The corpus rule's description and falsepositives were corrected accordingly.
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
--->
-
 # Detecting the mem0 Config-API SSRF and Plaintext Key Leak (CVE-2026-59706, CVSS 9.2)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_mem0_unauth_config_apikey_ssrf_t1552](../../resources/examples/credential_access/observed_mem0_unauth_config_apikey_ssrf_t1552.yml) | `12ad095a-08a3-4399-8b40-ea90a111b56e` | medium | T1552 |
+<!-- /NOTE-RULES -->
 
 mem0's OpenMemory configuration API ships two unauthenticated endpoints that, together, let a network caller both steal LLM provider credentials and pivot into internal infrastructure.
 
@@ -24,7 +16,7 @@ Separately, `PUT /api/v1/config/mem0/llm` accepts a caller-supplied `ollama_base
 
 ## The detection signal
 
-The corpus rule (`credential_access/observed_mem0_unauth_config_apikey_ssrf_t1552.yml`) covers both halves as independent selections: a `GET /api/v1/config/` with no `Authorization` header (the key-disclosure path), or a `PUT /api/v1/config/mem0/llm` whose body sets `ollama_base_url` to a private/link-local/metadata address range (the SSRF path). Either alone is exploitable and worth investigating — the rule does not require both together.
+The corpus rule (`credential_access/observed_mem0_unauth_config_apikey_ssrf_t1552.yml`) covers both halves as independent selections: a `GET /api/v1/config/` with no `Authorization` header (the key-disclosure path), or a `PUT /api/v1/config/mem0/llm` whose body sets `ollama_base_url` to an address that starts with `http://127.`, `http://10.`, `http://192.168.` or `http://169.254.` (the SSRF path). Addresses in 172.16.0.0/12, `https://` and host names are missed. Either alone is exploitable and worth investigating — the rule does not require both together.
 
 ## The fix status is now resolved: WONTFIX-by-deprecation, not patched
 

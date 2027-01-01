@@ -1,125 +1,64 @@
-<!--
-Companion detection note covering EIGHT sibling Sigma rules for a single actor cluster (Iran-nexus
-Tortoiseshell / Imperial Kitten / TA456), each covering one stage of the same
-recruitment-deception attack chain:
-- resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1583_001.yml
-- resources/examples/resource_development/template_t1585_persona_generation_tooling_on_host.yml
-- resources/examples/initial_access/template_t1566_002_spearphishing_link_proxy_side_suspicious_link.yml
-- resources/examples/execution/template_t1204_001_user_execution_malicious_link_click_follow_through.yml
-- resources/examples/resource_development/template_t1585_001_social_media_profile_edit_burst.yml (base + correlation pair)
-- resources/examples/persistence/template_t1136_windows_account_creation_burst.yml (base + correlation pair)
-- resources/examples/resource_development/template_t1585_001_social_media_signup_burst.yml (base + correlation pair)
-- resources/examples/persistence/observed_ta456_lempo_run_key_t1547_001.yml
-Sources: Meta/Facebook's own 2021-07-08 official takedown disclosure ("Taking Action Against
-Hackers in Iran") + Proofpoint's independent TA456 technical writeup ("I Knew You Were Trouble"),
-both cited on the first seven rules; the LEMPO rule cites Proofpoint only.
-Detection/defense only, no exploit/PoC reproduced beyond what the two source disclosures already
-published. Note: six of these rules are
-generic and say so in their description. Only the domain rule (T1583.001) and the LEMPO rule
-(T1547.001) match something the two reports name.
--->
+# Tortoiseshell / TA456: Two Specific Rules and Six Generic Ones for Fake Personas and Phishing
 
-# Detecting Tortoiseshell/TA456's Recruitment-Deception Chain: Fake Personas, Lookalike Domains, and Social-Platform Phishing
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_iran_nexus_tortoiseshell_t1583_001](../../resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1583_001.yml) | `fcaa790d-ca3a-5f9a-be10-b0a1cca743ea` | medium | T1583.001 |
+| [observed_ta456_lempo_run_key_t1547_001](../../resources/examples/persistence/observed_ta456_lempo_run_key_t1547_001.yml) | `0076280b-41d9-48e1-9151-9c2bf0410820` | high | T1547.001 |
+| [template_t1566_002_spearphishing_link_proxy_side_suspicious_link](../../resources/examples/initial_access/template_t1566_002_spearphishing_link_proxy_side_suspicious_link.yml) | `47c1be88-2c30-54b6-93ed-61dd7049a167` | medium | T1566.002 |
+| [template_t1204_001_user_execution_malicious_link_click_follow_through](../../resources/examples/execution/template_t1204_001_user_execution_malicious_link_click_follow_through.yml) | `116db48d-ac21-5299-9738-6847a0b1ded1` | medium | T1204.001 |
+| [template_t1585_persona_generation_tooling_on_host](../../resources/examples/resource_development/template_t1585_persona_generation_tooling_on_host.yml) | `601b9767-137e-52c0-9886-88600e27383c` | medium | T1585 |
+| [template_t1585_001_social_media_signup_burst](../../resources/examples/resource_development/template_t1585_001_social_media_signup_burst.yml) | `21d315aa-6cff-5644-b4e7-f48c7b03ff46` | medium | T1585.001 |
+| [template_t1585_001_social_media_profile_edit_burst](../../resources/examples/resource_development/template_t1585_001_social_media_profile_edit_burst.yml) | `0406f2bb-4bd0-5d83-84a0-f5f3ef9c989e` | medium | T1585.001 |
+| [template_t1136_windows_account_creation_burst](../../resources/examples/persistence/template_t1136_windows_account_creation_burst.yml) | `feb5d2c9-944a-518f-ac82-03392c1f7769` | medium | T1136 |
+<!-- /NOTE-RULES -->
 
-> **Changed on 2027-01-01.** These rules are generic patterns. They lost the `observed_` prefix and the
-> tags and reports of threat actors; their detection is the same. Where this note names an actor for
-> one of them, it tells why the rule was written, not what a hit proves. The `status` in the rule file
-> is the current one.
->
-> - `template_t1204_001_user_execution_malicious_link_click_follow_through`
-> - `template_t1566_002_spearphishing_link_proxy_side_suspicious_link`
-> - `template_t1585_001_social_media_signup_burst`
-> - `template_t1136_windows_account_creation_burst`
-> - `template_t1585_persona_generation_tooling_on_host`
-> - `template_t1585_001_social_media_profile_edit_burst`
+Two of these eight rules look for something the reports on this Iran-linked group name: a list of domains and the start-up entry of the LEMPO malware. The other six are generic. A hit on one of those six does not point to this group.
 
-Eight Sigma rules covering stages and signals of a single social-engineering-led espionage campaign run by Tortoiseshell (also tracked as Imperial Kitten, TA456), an Iran-nexus threat actor. Unlike this corpus's vulnerability-driven rules, six of these rules match generic behavior around fake personas and phishing; a hit on them does not say who is responsible. Two match what the reports name: a published domain and the LEMPO Run key. Both Meta's 2021 takedown disclosure and Proofpoint's TA456 report describe the same core pattern: a long-running, patient social-engineering operation against defense-adjacent targets, using fabricated identities across several social platforms.
+## What the reports say
 
-Three of the eight (T1684.001 profile setup, T1585, T1585.001) have a different shape. Each is a Sigma **correlation** pair. A base rule matches a single event. A second document (`type: event_count`) refers to it and alerts only once the base rule's pattern repeats past a threshold within a time window.
+Facebook acted against the group in July 2021 and published 187 of its domains. Proofpoint reported in the same month how the group, which it calls TA456, used a fake social media persona to gain the trust of a worker at an aerospace defence contractor and then sent the LEMPO malware. Both describe invented people who stay consistent across several platforms. Neither says how the pictures or texts were made.
 
-This is the right way to express "this single event is unremarkable on its own, but N of them in a short window is the actual signal". A same-event `and` across steps that are logged separately can never fire on a multi-step attack. Three other rules in this corpus had that defect: `observed_miasma_binding_gyp_command_substitution_t1195_002`, `observed_s1ngularity_nx_npm_token_exfil_t1195_002` and `observed_clawhavoc_claude_skills_t1195_002`. They have since been rewritten as ordered correlations.
+## The two specific rules
 
-## What each stage of the chain actually does
+**Published domain (T1583.001, `medium`).** A proxy request whose `cs-host` is one of the 187 domains or a subdomain of one. Many imitate mail services, news sites, link shorteners and job sites. The list is from 2021: a domain may have lapsed and belong to somebody else now, and newer domains are not in it.
 
-1. Resource development: lookalike infrastructure (T1583.001). Facebook published 187 domains of this group in July 2021. Many imitate mail services, news sites, link shorteners and job sites. The rule matches these domains and their subdomains. Until 2026-12-26 it matched invented combinations of news and brand names; that logic is still in the T1583.001 template.
+**LEMPO Run key (T1547.001, `high`).** A Run value named `Schedule` whose data contains `\AppData\Perflog\Schedule.vbs`, as Proofpoint describes it. The rule knows one file name and one folder, and has not been tried on a recorded infection.
 
-**2. Defense evasion: synthetic personas built with off-the-shelf generation tooling (T1684.001).** Both reports describe fake personas; neither says how the pictures or texts were made. This rule is generic and flags the persona-BUILDING tooling itself: process-creation evidence of persona-generation utilities (`thispersondoesnotexist`, `faker`, `stylegan`, `generated-photos`, or a custom `persona_factory` script) invoked via scripting-capable interpreters. This is distinct from every other rule in this cluster, which detect the persona being USED, not built.
+## The six generic rules
 
-**3. Initial access — the phishing email carrying the recruitment-deception lure (T1566.002).** A spearphishing-via-link email with a subject line built around an urgency or account-verification pretext (`verify your account`, `password expir[ed]`, `security alert`, `account suspended`). It is paired with a URL path shape (`/verify/`, `/reset/`, `/secure/`, `/confirm/`) that matches credential-harvesting infrastructure. The rule excludes legitimate transactional senders (DocuSign, Adobe Sign, Mailchimp, SendGrid, Google's own notification senders), so routine business email doesn't trip it.
+All six are `medium`.
 
-**4. Execution — the target actually clicking through from a social-platform message (T1204.001).** This is the User Execution half of the chain: a click seen by the proxy. Its HTTP referer traces back to a messaging surface (Outlook, Gmail, LinkedIn messaging/profile, Twitter DMs, Facebook Messenger, WhatsApp Web, Signal). The name of the destination host carries a keyword typical of credential harvesting (`verify`, `secure`, `update`, `reset`, `signin`, `login`, `recovery`, `unlock`, `account`, `portal`). The rule excludes known corporate-collaboration domains (SharePoint, Slack, Teams, Zoom, Atlassian, DocuSign, Adobe Sign), so ordinary work-messaging clicks don't fire it.
+| Rule | Event | Alert |
+|---|---|---|
+| Phishing mail (T1566.002) | mail log: an account-warning subject, such as `verify your account`, `password expir`, `urgent action required` or `reset your password`, with a link that contains `/verify/`, `/reset/`, `/secure/`, `/confirm/`, `/update-info/` or `/auth/login?next=` | each mail, except from six known senders such as DocuSign and SendGrid |
+| Link click (T1204.001) | proxy log: the referrer is webmail or a messaging site, and the host name contains a word such as `verify`, `login` or `account` before a dot or hyphen | each request, except to seven collaboration sites such as SharePoint and Zoom |
+| Persona tools (T1585) | a script host or Python or Node.js process that names `thispersondoesnotexist`, `faker`, `persona_factory`, `fake-name-generator`, `stylegan` or `generated-photos` | each process |
+| Sign-ups (T1585.001) | proxy log: a sign-up path on X, Facebook, Instagram, LinkedIn or TikTok | 6 in 30 minutes for one site |
+| Profile edits (T1585.001) | proxy log with request bodies: a profile edit on LinkedIn, X, Facebook, GitHub or Medium that sets a title such as `CEO`, `journalist` or `analyst` | 6 in 30 minutes for one site |
+| New Windows accounts (T1136) | Windows Security event 4720 | more than 5 in an hour for one `SubjectUserName` |
 
-5. Defense evasion: the fake persona editing its own cover profile at scale (T1684.001 profile setup). A base-rule match is a single profile-edit request against a major social platform (LinkedIn, X/Twitter, Facebook, GitHub, Medium). Its request body sets a display-name, bio or job-title field to a value that signals executive or press credibility (`CEO`, `CFO`, `CTO`, `director`, `VP`, `founder`, `spokesperson`, `journalist`, `reporter`, `professor`, `researcher`, `analyst`). One such edit is nothing; any real person updates their own title once. The correlation rule fires only when the same host sees six or more such edits within 30 minutes. That is the actual signal: an operator who keeps changing a persona's credibility fields while building it out.
+## What they miss, and what matches by accident
 
-6. Resource development: bursts of fabricated accounts on the operator's own infrastructure (T1585). A base-rule match is a single Windows Security-log account creation (`EventID 4720`), which is routine IT activity on its own. The rule carries T1136 since January 2027: this event records a new account on your own Windows machines, not one the operator opens elsewhere. The correlation rule fires only when the same `SubjectUserName` creates six or more accounts within an hour. It catches an operator who provisions a batch of sockpuppet accounts from one admin identity, not ordinary day-to-day account administration.
+- **Sign-ups and profile edits** are counted per site (`cs-host`), not per user or computer. Six people in a large company who each open a sign-up page raise the alert. Both rules only see what happens behind your own proxy; a group that builds its personas elsewhere leaves nothing in your logs.
+- **New Windows accounts** are accounts on your machines, not social media accounts. Onboarding and automation pass the threshold. Exclude the accounts that do it by exact name.
+- **Persona tools** also match a developer who uses the `faker` library for test data.
+- **Phishing mail and link click** depend on their lists of known senders and sites. Add the services your organisation uses.
+- **Link click** and **profile edits** need a proxy that decrypts HTTPS.
 
-**7. Resource development: bursts of new social-media persona signups (T1585.001).** A base-rule match is a single signup/registration request against a major platform (X/Twitter, Facebook, Instagram, LinkedIn, TikTok), again unremarkable alone. The correlation rule fires when the same host produces six or more signup attempts within 30 minutes. It catches an operator who registers persona accounts in bulk, the accounts that stage #5 (T1684.001 profile setup) later edits and maintains.
+In the clean Windows recordings this project uses, the LEMPO, persona tool and account rules did not match (6,410,875 events from seven machines, counted on 2027-01-01). The recordings hold no proxy or mail log, so the other five are not measured. See [rule-evidence.json](../rule-evidence.json). The thresholds are starting values, not taken from the reports.
 
-**8. Persistence: the LEMPO Run key (T1547.001).** Proofpoint describes an Excel macro that writes `Schedule.vbs` to a `Perflog` folder under AppData and adds a Run value named `Schedule` for it. The rule matches that value and path.
+## What to do
 
-## The shared campaign pattern
-
-Read together, the seven rules from 2021 trace one sequence of operations:
-
-1. Register lookalike domains and fake social accounts in bulk (T1583.001, T1585.001).
-2. Build out each persona's credibility fields at scale (T1684.001 profile setup).
-3. Construct the synthetic persona material (T1684.001).
-4. Provision the sockpuppet accounts that run the operation (T1585).
-5. Approach a target through a personal or professional messaging platform, not corporate email (T1204.001 via T1566.002's phishing lure).
-
-Both sources independently emphasize one distinctive signature: the persona is consistent across platforms. The same fabricated identity operates on LinkedIn, other social platforms and direct messaging at the same time, to build the target's trust before the technical payload ever appears.
-
-The three correlation rules (T1684.001 profile setup, T1585, T1585.001) capture the earliest, most detectable phase. They see persona infrastructure being built at a volume no single legitimate user would produce, well before any target is approached.
-
-## The detection signals
-
-- T1583.001 (proxy logsource): a request to one of 187 published domains or a subdomain of one.
-- T1547.001 (registry_set logsource): a Run value named `Schedule` whose data holds `\AppData\Perflog\Schedule.vbs`.
-- T1684.001 (process_creation logsource): a scripting-capable interpreter (`powershell.exe`, `python.exe`, `node.exe`, `cscript.exe`, `wscript.exe`, etc.) invoked with a command line referencing persona-generation tooling by name.
-- T1566.002 (email logsource): an urgency/account-themed subject line combined with a credential-harvesting-shaped URL path, excluding a known-safe transactional-sender allowlist.
-- T1204.001 (proxy logsource): a referer from a personal/social messaging surface landing on a host whose name carries a verification/security-themed keyword, excluding known corporate-collaboration domains.
-- T1684.001 profile setup (proxy logsource, correlation). It only sees preparation done from hosts you monitor.
-  - base = a profile-edit request to a major platform whose body (`cs-body`, which needs TLS inspection) carries an executive/press-credibility field value;
-  - excluded = corporate brand-management tooling, by user-agent (`BrandProtection`, `ExecutiveBranding`, `RecruiterAPI`, `HRTooling`);
-  - correlation = ≥6 base matches from the same host within 30 minutes.
-- T1585 (security logsource, correlation): base = a single `EventID 4720` account creation; correlation = ≥6 base matches from the same `SubjectUserName` within 1 hour.
-- T1585.001 (proxy logsource, correlation): base = a signup/registration request to a major social platform, excluding a security-scanner/brand-protection/social-media-management tooling allowlist; correlation = ≥6 base matches from the same host within 30 minutes.
-
-## Known limitations (per rule)
-
-A newly-registered-domain rule (T1583) and a new-domain hint in the proxy query string were removed: the first searched domain names for made-up words and the second for parameters no proxy writes. Domain age needs a WHOIS or reputation feed that joins to your DNS or proxy logs.
-
-T1583.001 uses a list from 2021. A domain may have lapsed and been registered by somebody else since, so check who holds it now. New domains of the group are not in it. T1547.001 knows one file name and folder and has not been tried on a recorded infection.
-
-**T1684.001** cannot distinguish an actual persona-fabrication operation from a legitimate use of the same tooling: a QA engineer testing face-generation libraries, or a developer building a `faker`-based test-data generator, will trip this rule identically. This selection is a weak, high-noise signal on its own and should be correlated with the other four rules in this cluster before escalating.
-
-**T1566.002 and T1204.001** both rely on their allowlists (known transactional senders / known corporate-collaboration domains) to suppress routine business traffic. An environment that uses a collaboration or e-signature platform on neither list will see more noise from both rules until the allowlist is extended locally.
-
-T1684.001 profile setup, T1585 and T1585.001 (the correlation trio) share one structural limitation. None of the three can tell a malicious volume burst from a legitimate bulk operation by the same identity. All of these could cross a ≥6-in-window threshold:
-
-- a corporate social-media team that batch-edits multiple managed brand profiles;
-- an HR/IT team that provisions many accounts during onboarding;
-- a marketing team that launches several campaign accounts at once.
-
-T1684.001 profile setup and T1585.001 check `c-useragent` for known brand/HR/security tooling. T1585 has no such allowlist, because Windows Security-log account-lifecycle events carry no user-agent field to filter on. An environment with legitimate high-volume account provisioning needs a different suppression for T1585, such as excluding known service/automation `SubjectUserName` values. The 6-in-30-minutes / 6-in-1-hour thresholds are also untuned defaults from the rule authors, not empirically derived from this specific campaign's actual operational tempo: treat them as a starting point for local calibration, not a validated cutoff.
-
-The T1583.001 and T1547.001 rules match published indicators; like the other six they carry `status: experimental`. None of the eight can rely on a "patched version" negative case, so a hit always needs human review.
-
-**How the rules are tested:** `sample_match_gate.py` checks the three correlation rules against hand-written event sequences in their `.sample.json` files, both above and below the threshold. Those samples show that the logic works as written. They are not recorded events, and no false-positive rate was measured.
-
-## What to do right now
-
-1. Warn employees in defense, aerospace or government-adjacent roles about unsolicited LinkedIn or social-platform outreach. An unusually fast rapport-building pattern, followed by a request to click a link or run a file, is consistent with this actor's documented tradecraft. That holds whether or not any of these rules fire.
-2. Correlate hits across this cluster and do not act on any single rule alone. The persona-generation signal (T1684.001) is especially weak in isolation. It gains confidence together with the infrastructure (T1583.001), the volume bursts (T1684.001 profile setup/T1585/T1585.001), or the delivery (T1566.002/T1204.001).
-3. Before you deploy T1566.002/T1204.001/T1684.001 profile setup/T1585.001, extend their allowlists to match your organization's tools: transactional senders, corporate-collaboration domains, and brand/HR/security tooling user-agents. Otherwise expect many false positives. For T1585, build a `SubjectUserName`-based exclusion for known automation identities, since there is no user-agent field to filter on.
-4. You may write other Sigma rules for a chain whose steps are unremarkable alone, where repetition in a short window is the signal. Use the base+correlation structure of these three rules as your reference. Do not use a same-event `and` across selections for different steps; that is the defect described at the top of this note.
-5. Deploy all eight detection rules against the log sources each requires (proxy ×4, email, process_creation, security, registry_set).
+1. Deploy the two specific rules first. Search stored proxy logs for the domains.
+2. Warn staff in defence and aerospace work about unknown recruiters who build a friendship fast and then ask them to open a file or link.
+3. Use the six generic rules as support for an investigation. One hit alone says little.
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of a documented Iran-nexus espionage campaign.*
+*Detection content from WinstonRedGuard (WRG-11).*
 
 References:
 
-- [Meta: Taking Action Against Hackers in Iran (2021-07-08)](https://about.fb.com/news/2021/07/taking-action-against-hackers-in-iran/)
+- [Meta: Taking Action Against Hackers in Iran (2021-07)](https://about.fb.com/news/2021/07/taking-action-against-hackers-in-iran/)
 - [Proofpoint: I Knew You Were Trouble: TA456 Targets Defense Contractor with Alluring Social Media Persona](https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media)

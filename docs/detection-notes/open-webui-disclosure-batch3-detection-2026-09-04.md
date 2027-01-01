@@ -1,18 +1,13 @@
-<!--
-Companion detection note covering four Sigma rules for open-webui/open-webui. Like the other Open WebUI
-notes here, they are about missing ownership and authorization checks.
-- resources/examples/impact/observed_open_webui_channel_message_cross_channel_overwrite_t1565_001.yml
-- resources/examples/collection/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1005.yml
-- resources/examples/impact/observed_open_webui_calendar_event_destination_bypass_t1565_001.yml
-- resources/examples/impact/observed_open_webui_sync_cleanup_cross_kb_delete_t1485.yml
-Advisory sources: GHSA-x2ff-v5v8-m75m / GHSA-7r7x-gjvr-448g / GHSA-f3g7-59qc-pqg6 / GHSA-jxc9-xmc4-gr23,
-all fetched via `gh api repos/open-webui/open-webui/security-advisories/<id>`.
-Correction (2026-09-04): the channel-overwrite rule gave CVSS 6.5. The advisory says 7.1
-(CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L), and the rule now says so too.
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Four More Open WebUI Authorization-Boundary Gaps (CVSS 4.3-7.1)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_open_webui_channel_message_cross_channel_overwrite_t1565_001](../../resources/examples/impact/observed_open_webui_channel_message_cross_channel_overwrite_t1565_001.yml) | `3b4c5d6e-7f80-4912-ab2c-3d4e5f607182` | medium | T1565.001 |
+| [observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1005](../../resources/examples/collection/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1005.yml) | `60395970-37a2-48d2-95c4-c5b9f1af9d23` | low | T1005 |
+| [observed_open_webui_calendar_event_destination_bypass_t1565_001](../../resources/examples/impact/observed_open_webui_calendar_event_destination_bypass_t1565_001.yml) | `6a9dcf6e-9e0f-47fc-a16f-712531ac5972` | low | T1565.001 |
+| [observed_open_webui_sync_cleanup_cross_kb_delete_t1485](../../resources/examples/impact/observed_open_webui_sync_cleanup_cross_kb_delete_t1485.yml) | `9ce66190-b481-4a05-8d57-81c5d8b95b93` | low | T1485 |
+<!-- /NOTE-RULES -->
 
 Four Open WebUI bugs with one theme: a write or move operation validates the SOURCE object's authorization but not the DESTINATION, or validates one endpoint's access path but not an equally-reachable sibling.
 

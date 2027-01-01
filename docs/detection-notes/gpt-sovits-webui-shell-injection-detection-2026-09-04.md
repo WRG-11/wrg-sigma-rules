@@ -1,12 +1,10 @@
-<!--
-Companion detection note for the GPT-SoVITS webui shell-injection Sigma rule.
-Accuracy source: resources/examples/execution/observed_gpt_sovits_webui_shell_injection_t1059.yml
-Advisory sources: RVC-Boss/GPT-SoVITS issue #2793 (read when this note was written; it returned 404 on
-2027-01-01) + VulnCheck corroborating write-up.
-Detection/defense only, no exploit/PoC reproduced beyond what the GitHub issue already published.
--->
-
 # Detecting the GPT-SoVITS WebUI Shell-Injection RCE (CVE-2026-63766, CVSS 9.3)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_gpt_sovits_webui_shell_injection_t1059](../../resources/examples/execution/observed_gpt_sovits_webui_shell_injection_t1059.yml) | `53c82bfe-38aa-4f89-9232-1188d89f4b69` | medium | T1059 |
+<!-- /NOTE-RULES -->
 
 GPT-SoVITS's training/preprocessing WebUI runs by default on `0.0.0.0` with no authentication, and four of its handlers build shell commands by string-interpolating path values a visitor types into a Gradio textbox.
 

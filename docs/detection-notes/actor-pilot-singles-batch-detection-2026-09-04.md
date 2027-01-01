@@ -1,19 +1,14 @@
-<!--
-Companion detection note covering FIVE unrelated, individually-distinct Sigma rules, grouped for
-one page (each stands alone, no shared vendor/campaign/mechanism):
-- resources/examples/initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_002.yml
-- resources/examples/persistence/observed_ollama_windows_update_rce_startup_t1547_001.yml
-- resources/examples/credential_access/observed_storm_2949_azure_mgmt_plane_credential_harvest_t1552.yml
-- resources/examples/collection/observed_github_copilot_fetchpage_file_uri_exfil_t1005.yml
-- resources/examples/command_and_control/observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572.yml
-Sources: TanStack's own official postmortem + Orca Security + InfoQ (TanStack) / cert.pl CVE-2026-42248
-+CVE-2026-42249 (Ollama) / Microsoft Threat Intelligence + SC Media/TheCyberExpress/SOCPrime/Specops
-(Storm-2949) / blindcyber.com + Microsoft's own confirmation (GitHub Copilot) / CISA KEV + Huntress +
-Rapid7, both repeating the vendor advisory (N-central).
-Detection/defense only, no exploit/PoC reproduced beyond what the source disclosures already published.
--->
+# Five Unrelated Disclosures: TanStack's Pwn Request Postmortem, Ollama's Unsigned Updater, Storm-2949's Cloud Credential Harvest, Copilot's fetchPage Bypass, N-central's In-the-Wild RMM Bypass
 
-# Five Distinct High-Signal Disclosures: TanStack's Pwn Request Postmortem, Ollama's Unsigned Updater, Storm-2949's Cloud Credential Harvest, Copilot's fetchPage Bypass, N-central's In-the-Wild RMM Bypass
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_tanstack_pwn_request_actions_cache_poisoning_t1195_002](../../resources/examples/initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_002.yml) | `b280d272-0d65-5b46-9a40-66a3382e006e` | low | T1195.002, T1552 |
+| [observed_ollama_windows_update_rce_startup_t1547_001](../../resources/examples/persistence/observed_ollama_windows_update_rce_startup_t1547_001.yml) | `cd663e01-802b-4922-a82f-b68655e21939` | high | T1547.001 |
+| [observed_storm_2949_azure_mgmt_plane_credential_harvest_t1552](../../resources/examples/credential_access/observed_storm_2949_azure_mgmt_plane_credential_harvest_t1552.yml) | `f6d00e7b-213f-51c7-b88d-40f044191e09` | medium | T1552, T1078.004 |
+| [observed_github_copilot_fetchpage_file_uri_exfil_t1005](../../resources/examples/collection/observed_github_copilot_fetchpage_file_uri_exfil_t1005.yml) | `6a740ee0-39d8-4364-9e41-c5599f297310` | medium | T1005 |
+| [observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572](../../resources/examples/command_and_control/observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572.yml) | `472b795a-cb43-57ef-b4c4-7cdb93d8b90b` | medium | T1572, T1190, T1036.005 |
+<!-- /NOTE-RULES -->
 
 This note covers five unrelated disclosures. They are a vendor's own official postmortem, two chained CERT-coordinated CVEs, a named Microsoft threat-intelligence campaign, a cross-verified tool-scope bypass, and an RMM auth bypass. The last one is actively exploited and listed in CISA KEV. Each stands alone; they share no theme.
 
@@ -28,7 +23,7 @@ This note covers five unrelated disclosures. They are a vendor's own official po
 
  This rule targets the initiating, detectable event every source agrees the chain requires: a `pull_request_target`-triggered workflow run whose PR originates from a fork.
 
-**2. Ollama for Windows: two independently-real bugs chain into unattended persistent code execution (CVE-2026-42248 + CVE-2026-42249, cert.pl, affecting 0.12.10-0.17.5).** First bug: unlike other platforms, Ollama for Windows' update-verification routine unconditionally returns success — no signature or trust validation runs before an update payload is staged or executed. Second bug: the client builds the local staging file path from values in the HTTP response headers and passes them to `filepath.Join` with no validation. A header with `../` traversal sequences therefore resolves outside the intended staging directory. Chained, the two bugs work like this. An attacker on the network path, or one who controls or spoofs the update endpoint, writes an arbitrary executable to any location the current user can reach. That includes the Windows Startup folder. Ollama for Windows updates silently, with no user interaction, so the malicious executable lands straight in Startup. It runs on the next login with no signature check and no prompt. No patched version was confirmed by maintainers as of the write-up.
+**2. Ollama for Windows: two independently-real bugs chain into unattended persistent code execution (CVE-2026-42248 + CVE-2026-42249, cert.pl, affecting 0.12.10-0.17.5).** First bug: unlike other platforms, Ollama for Windows' update-verification routine unconditionally returns success — no signature or trust validation runs before an update payload is staged or executed. Second bug: the client builds the local staging file path from values in the HTTP response headers and passes them to `filepath.Join` with no validation. A header with `../` traversal sequences therefore resolves outside the intended staging directory. Chained, the two bugs work like this. An attacker on the network path, or one who controls or spoofs the update endpoint, writes an arbitrary executable to any location the current user can reach. That includes the Windows Startup folder. Ollama for Windows updates silently, with no user interaction, so the malicious executable lands straight in Startup. It runs on the next login with no signature check and no prompt. The maintainers did not tell cert.pl which versions are affected; cert.pl tested 0.12.10 to 0.17.5 and names no fixed version.
 
 **3. Storm-2949: SSPR-abuse account takeover into Azure management-plane credential harvesting (2026-05-18, Microsoft Threat Intelligence).** Microsoft's own advisory and at least one independent write-up confirm the initial access: abuse of Microsoft Entra ID's Self-Service Password Reset (SSPR) flow. The actor starts an SSPR request against a target account. Posing as internal IT support, the actor talks the victim into approving the resulting MFA prompt. The actor can then reset the password and strip the existing authentication methods, which removes MFA as a control entirely. The actor then uses Microsoft Graph API plus custom Python (Azure SDK) scripts to enumerate users/roles/service principals/applications, searches OneDrive/SharePoint for IT-ops files and VPN configs, and installs a renamed ScreenConnect for persistent access. This rule targets the credential-harvesting stage only. It uses exact Azure Resource Manager operation names published in Microsoft's advisory:
 
@@ -43,16 +38,16 @@ This note covers five unrelated disclosures. They are a vendor's own official po
 ## The detection signals
 
 - #1 (github/audit logsource): a `workflows.created_workflow_run` event whose `event` is `pull_request_target`. The audit log does not record whether the pull request came from a fork (revised 2026-12-22).
-- #2 (file_event logsource): a new executable created inside a user's Startup folder (`...\Microsoft\Windows\Start Menu\Programs\Startup\`), attributed to a process image containing `ollama`.
-- #3 (azure activitylogs logsource): any single occurrence of the three named ARM operations (publish-profile retrieval, SQL firewall-rule write, storage-account key listing). The level is `high`, not `critical`, because each is a real admin action on its own. True correlation (same caller, multiple operations, short window) needs a Sigma correlation document, which this rule does not have.
-- #4 (file_access logsource): a `Code.exe`/`code.exe`-attributed process reading a sensitive out-of-workspace path (`/etc/passwd`, `/etc/shadow`, `.ssh/id_`, `.aws/credentials`). File telemetry records the resolved path, so the `file://` scheme itself is not visible to the rule.
+- #2 (file_event logsource): a new `.exe` file created inside a user's Startup folder (`...\Microsoft\Windows\Start Menu\Programs\Startup\`), attributed to a process image containing `ollama`.
+- #3 (azure activitylogs logsource): any single occurrence of the three named ARM operations (publish-profile retrieval, SQL firewall-rule write, storage-account key listing). The level is `medium`, because each is a real admin action on its own. The rule does not count: several operations by one caller in a short time is the pattern to look for by hand.
+- #4 (file_access logsource): a process named `Code.exe` reading a sensitive out-of-workspace path (`/etc/passwd`, `/etc/shadow`, `.ssh/id_`, `.aws/credentials`). File telemetry records the resolved path, so the `file://` scheme itself is not visible to the rule.
 - #5 (process_creation logsource): an image named `svchost.exe` running from a `\Documents\` path, or a `cloudflared` command line that sets up a service or is started by `services.exe`. Either one is enough.
 
 ## Known limitations (per rule)
 
 #1 fires on every `pull_request_target` run, including hardened and labelling workflows: it is a review queue, not an alert. Confirm the fork origin and the workflow's checkout behavior before escalating.
 
-**#2** has no fixed-version negative case — treat every match as needing manual review. A user or admin may have configured Ollama's own updater to place a shortcut in Startup, and the rule cannot fully rule that out. Ordinary updates replace the existing binary and add no new Startup entry. A log source that cannot tell "new Startup file" from "existing file rewritten" may confuse the two.
+**#2** has no known fixed version, so review every match by hand. Ollama's own shortcut in the Startup folder is a `.lnk` file and does not match. Ordinary updates replace the existing binary and add no new Startup entry. A log source that cannot tell "new Startup file" from "existing file rewritten" may confuse the two.
 
 **#3** cannot tell the credential-harvest stage from legitimate automation. A DevOps/CI identity doing routine publish-profile or key-rotation operations looks the same. So does IaC tooling (Terraform/Bicep/ARM) that runs from a shared automation identity. Expect single-operation matches on legitimate automation, and compare `CallerIpAddress`/`Caller` across hits before escalating. The exact Defender-disabling PowerShell cmdlets and renamed ScreenConnect service name are described narratively by the sources but no verbatim string was published by either — deliberately left out of this rule's detection logic rather than guessed.
 
@@ -63,7 +58,7 @@ This note covers five unrelated disclosures. They are a vendor's own official po
 ## What to do right now
 
 1. **#1**: audit every workflow that uses `pull_request_target` and check whether it checks out or executes fork content. If it does, it has the misconfiguration that TanStack's postmortem documents. Consider moving to `pull_request` plus a separate, permission-scoped follow-up job.
-2. **#2**: no patch confirmed — restrict Ollama for Windows' network path to the legitimate update endpoint, or disable silent auto-update until a fix ships.
+2. **#2**: the sources name no fixed version. Limit what Ollama for Windows can reach on the network to the real update address.
 3. **#3**: if you haven't already, review how well your Entra ID SSPR flow resists social engineering. Does approving an MFA prompt actually require the requester to be who they claim? This is the root cause; the three ARM operations come after it.
 4. **#4**: no patch is confirmed in the available sources. Any AI coding assistant that shares a single "fetch" tool across web and local-file schemes may have the same scope bypass. Check whether your own tooling re-applies workspace containment on every code path that can reach a `file://` target, not just on the ones an operator remembers to gate.
 5. **#5**: patch or upgrade per N-able's advisory immediately if you have not done so; exploitation is confirmed, not theoretical. Also audit for existing Cloudflare Tunnel services and Documents-folder executables as a compromise assessment, whether or not this rule has fired. The CISA KEV listing means you should assume that opportunistic scanning for this CVE is ongoing.
@@ -71,7 +66,7 @@ This note covers five unrelated disclosures. They are a vendor's own official po
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of five independently-disclosed, high-signal incidents.*
+*Detection content from WinstonRedGuard (WRG-11). Defensive detection of five separately disclosed incidents.*
 
 References:
 

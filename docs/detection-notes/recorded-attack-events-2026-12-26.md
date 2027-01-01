@@ -1,9 +1,23 @@
-<!--
-Source: https://github.com/splunk/attack_data at commit 5950536c6392deaf5332da997ce41c48f4ac4e05 (Apache-2.0)
-Microsoft activity names: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
--->
-
 # Rules that matched recorded attack events
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_kali365_oauth_device_code_phishing_t1528](../../resources/examples/credential_access/observed_kali365_oauth_device_code_phishing_t1528.yml) | `a7b2c8d4-1e9f-4a3b-bc5e-d6f1a9b3c8e7` | medium | T1528, T1566, T1078 |
+| [observed_lapsus_t1621](../../resources/examples/credential_access/observed_lapsus_t1621.yml) | `e7c05a1b-2f94-5d36-8b7a-63d8f1c4a059` | medium | T1621 |
+| [template_t1621_mfa_request_generation_prompt_burst](../../resources/examples/credential_access/template_t1621_mfa_request_generation_prompt_burst.yml) | `a2d94b0e-7c16-5a8b-b2f3-91c4e0d65b28` | medium | T1621 |
+| [template_t1078_004_aws_root_console_login_without_mfa](../../resources/examples/initial_access/template_t1078_004_aws_root_console_login_without_mfa.yml) | `7ea92052-1ca0-4b89-b1e5-3a94b125a748` | high | T1078.004 |
+| [template_t1190_exploit_public_facing_app_path_traversal_dot_dot_pattern](../../resources/examples/initial_access/template_t1190_exploit_public_facing_app_path_traversal_dot_dot_pattern.yml) | `c9f3a2b5-4d8e-4a1c-8b3d-6e9f2c8a5b4d` | medium | T1190 |
+| [template_t1190_exploit_public_facing_app_xss_reflected_script_pattern](../../resources/examples/initial_access/template_t1190_exploit_public_facing_app_xss_reflected_script_pattern.yml) | `d4a5b6c7-5e9f-4b2d-9c4e-7f1a3b9c6d5e` | medium | T1190 |
+| [template_entra_audit_app_permission_consent_t1098_003](../../resources/examples/persistence/template_entra_audit_app_permission_consent_t1098_003.yml) | `54a9b392-0f8d-4b81-93c2-8cfd72e42c01` | medium | T1098.003 |
+| [template_entra_audit_application_owner_added_t1098](../../resources/examples/persistence/template_entra_audit_application_owner_added_t1098.yml) | `13242501-fdc8-423d-905a-4f5743143e04` | medium | T1098 |
+| [template_entra_audit_external_user_invited_t1136_003](../../resources/examples/persistence/template_entra_audit_external_user_invited_t1136_003.yml) | `ca509501-01fb-411f-a2ea-80c515efabbf` | low | T1136.003 |
+| [template_entra_audit_mfa_method_change_t1556_006](../../resources/examples/persistence/template_entra_audit_mfa_method_change_t1556_006.yml) | `4e7f1c72-aec9-44d2-b510-837e1da769b4` | low | T1556.006 |
+| [template_entra_audit_service_principal_credential_t1098_001](../../resources/examples/persistence/template_entra_audit_service_principal_credential_t1098_001.yml) | `88f7db50-d83b-4b2b-8caa-5e9301fd0ca2` | medium | T1098.001 |
+| [template_entra_audit_privileged_role_assignment_t1098_003](../../resources/examples/privilege_escalation/template_entra_audit_privileged_role_assignment_t1098_003.yml) | `67161bb6-624f-459c-8926-d1f2079cd8a3` | medium | T1098.003 |
+| [template_entra_audit_role_added_outside_pim_t1098_003](../../resources/examples/privilege_escalation/template_entra_audit_role_added_outside_pim_t1098_003.yml) | `8bbbfc2d-621a-4134-ac99-749e224f4860` | medium | T1098.003 |
+| [template_t1595_002_web_scanner_user_agent](../../resources/examples/reconnaissance/template_t1595_002_web_scanner_user_agent.yml) | `63b6ba50-eb67-5076-bade-690ce0ff0993` | low | T1595.002, T1595.003 |
+<!-- /NOTE-RULES -->
 
 splunk/attack_data publishes log events for ATT&CK techniques. We read 125 of its files that do not come from Windows and ran the non-Windows rules on them. The 14 rules below matched at least one event.
 
@@ -35,3 +49,5 @@ A match shows that the field names and values in the rule occur in that recordin
 - For the rules marked "base rule only", we checked the single-event part. The count and time window were not checked.
 - `template_t1595_002_web_scanner_user_agent` matched a file recorded for another technique, T1190.
 - Most of the other rules could not be tested here. The files lack their log source or a field they need, or show no attack of the same technique.
+
+Source of the Entra activity names: [Microsoft -- audit activities](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities).

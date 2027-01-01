@@ -1,59 +1,50 @@
-<!--
-Companion detection note for the Gogs rebase-RCE Sigma rule (PR #8, merged 2026-06-01).
-Accuracy source: resources/examples/execution/observed_gogs_rebase_rce_t1059.yml (merged).
-Known limitation (shell-intermediary evasion FN) is documented in the "Known limitation" section.
-Detection/defense only, no exploit/PoC.
--->
+# Detecting the Gogs Rebase RCE (CVE-2026-52806)
 
-# Detecting the Gogs Rebase RCE Before a Patch Exists
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_gogs_rebase_rce_t1059](../../resources/examples/execution/observed_gogs_rebase_rce_t1059.yml) | `c1c6a4a7-9795-5282-80c7-11da044740ae` | high | T1059, T1190 |
+<!-- /NOTE-RULES -->
 
-A critical authenticated remote-code-execution flaw in Gogs (the self-hosted Git service) is public, has a working Metasploit module, and as of this writing has no patch. If you run a Gogs instance you cannot wait for a fix to defend it. The good news: the attack leaves a clean, specific signal in process telemetry, and you can detect it today with one rule.
+Upgrade Gogs to 0.14.3 or later. Until then, and to look for earlier attacks, one process event shows the exploit: the Gogs server starts `git rebase` with an `--exec` flag. The flaw was published in May 2026 without a fix, and The Hacker News, citing Wiz, later reported that a cryptojacking campaign used it in June 2026.
 
-## What the flaw actually does
+## What the flaw does
 
-Gogs offers a "Rebase before merging" option on pull requests. Behind the scenes it runs `git rebase <base_branch> <head_branch>` in a temporary directory. The base branch name is passed to `git rebase` without a `--` separator, so git is free to interpret a branch name that starts with a dash as a command-line flag.
+Gogs offers a "Rebase before merging" option on pull requests. It runs `git rebase <base_branch> <head_branch>` in a temporary directory and passes the base branch name without a `--` separator. Git therefore reads a branch name that starts with a dash as a flag.
 
-`git rebase` happens to support an `--exec` flag, which runs a shell command after each replayed commit. An attacker who can open a pull request (any authenticated user, and on instances with open registration that means anyone) can name a branch so that the name itself becomes an `--exec=<command>` flag. When Gogs runs the rebase, git runs the attacker's command as the Gogs server user.
+`git rebase` has an `--exec` flag that runs a shell command after each replayed commit. An attacker who can open a pull request can name a branch `--exec=<command>`, and git runs that command as the Gogs server user. Any account is enough, so on a server with open registration anybody can do it.
 
-The impact is full server compromise: read every repository on the instance including other users' private code, dump stored credentials and tokens, and pivot into the network. Rapid7 scored it CVSSv4 9.4.
+The attacker can then read every repository on the server and the credentials stored there. Rapid7 scored the flaw 9.4 (CVSS 4.0). A Metasploit module, `multi/http/gogs_rebase_rce`, is public.
 
-## The detection signal
+## What the rule looks for
 
-The artifact is a process: the Gogs server spawns `git rebase` with an `--exec` (or `-x`) flag on the command line. That is the whole signal, and it is specific.
+The rule reads `process_creation` events on Linux. All three must be true:
 
-The one trap to avoid is false positives. `git rebase --exec` is a legitimate developer feature. Plenty of engineers run `git rebase --exec "make test"` by hand, and CI systems do it too. A rule that alerts on `git rebase --exec` alone will bury your analysts in benign developer activity.
+- the process image ends with `/git`;
+- the command line contains `rebase` and either `--exec` or ` -x `;
+- the parent process image ends with `/gogs`.
 
-The discrimination that makes the rule precise is the parent process. In the exploit, the rebase is launched by the Gogs server process. A developer or CI runner launching the same command has a shell, an IDE, or a runner as the parent instead. Scope the rule to the Gogs server as the parent and the legitimate uses fall away on their own, with no fragile allowlist to maintain.
+The third condition matters most. Developers and CI systems also run `git rebase --exec "make test"`, but from a shell, an editor or a runner. Their parent is not Gogs, so they do not match.
 
-## The rule
+## What it misses
 
-A Sigma rule for this is published in the WRG-11 `wrg-sigma-rules` corpus as `execution/observed_gogs_rebase_rce_t1059.yml`. Its three-part condition, in plain terms:
+- **A shell in between.** If your installation starts git as `gogs -> sh -c "git rebase --exec=<cmd>"`, the parent of git is `sh` and the rule stays quiet. Look for a `sh -c` command line with `git rebase` and `--exec` whose parent is Gogs.
+- **Gogs on Windows.** The rule reads Linux events only.
+- **A renamed Gogs binary.**
 
-- the process image is `git`,
-- the command line contains `rebase` and `--exec` (or `-x`),
-- and the parent process is the Gogs server (`ParentImage` ends with `/gogs`).
+The number of false alerts is not measured: the clean recordings this project uses hold no Linux process events (see [rule-evidence.json](../rule-evidence.json)).
 
-All three must be true simultaneously. A legitimate `git rebase --exec` from a shell or CI runner never satisfies the parent condition, and a normal Gogs rebase-merge never carries `--exec`. Only the exploit matches all three. The rule targets `process_creation` on Linux, where most Gogs servers run.
+## A second signal in the web log
 
-## Known limitation: shell-intermediary deployments
+Look for pull requests whose base or head branch name starts with `--`. This shows the malicious branch when it is used in a pull request, also when a shell sits between Gogs and git. This project has no rule for it.
 
-Depending on how Gogs is installed, the server may spawn git indirectly via a shell wrapper: `gogs -> sh -c "git rebase --exec=<cmd>"`. In that case the git process has `/sh` as its parent, not `/gogs`, and the rule will not fire. This is a coverage gap, not a false positive: the rule is silent rather than wrong.
+## What to do
 
-If your Gogs deployment uses a shell intermediary, add a supplementary rule that looks for `sh -c "git rebase.*--exec"` patterns where the parent is the Gogs process, or instrument at a higher level (process tree rather than direct parent). The direct-spawn path (gogs -> git) is the primary case and is caught cleanly; the shell-wrapper path is a documented follow-up.
-
-## A second, cheaper signal
-
-If you keep Gogs application or web-server logs, watch for pull requests whose base or head branch name begins with `--`. A legitimate branch name has no reason to start with a dash. This catches the malicious branch at creation time rather than at merge time, and works even if your process telemetry has the shell-intermediary gap described above.
-
-## What to do right now
-
-1. Deploy the process-creation rule above, or the branch-name audit, or both.
-2. Close open registration on any internet-facing Gogs instance. The flaw needs an authenticated account, so removing self-service signup shrinks the attacker pool sharply.
-3. Restrict who can use the rebase-merge option if your workflow allows it.
-4. Audit existing API tokens and credentials on the instance, since a successful exploit can read them.
-
-A patch will come eventually. Detection does not have to wait for it.
+1. Upgrade to 0.14.3 or later.
+2. If you cannot upgrade yet, close open registration and turn off the rebase option.
+3. Deploy the rule and search your stored process events back to May 2026.
+4. After a hit, replace the tokens and credentials that were stored on the server.
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of an already-public technique. References: [Rapid7 disclosure](https://www.rapid7.com/blog/post/ve-authenticated-rce-via-argument-injection-gogs-unfixed/) and [The Hacker News coverage](https://thehackernews.com/2026/05/critical-gogs-rce-vulnerability-lets.html).*
+*Detection content from WinstonRedGuard (WRG-11). References: [GHSA-qf6p-p7ww-cwr9](https://github.com/advisories/GHSA-qf6p-p7ww-cwr9), [Rapid7 disclosure](https://www.rapid7.com/blog/post/ve-authenticated-rce-via-argument-injection-gogs-unfixed/), [The Hacker News coverage](https://thehackernews.com/2026/05/critical-gogs-rce-vulnerability-lets.html).*

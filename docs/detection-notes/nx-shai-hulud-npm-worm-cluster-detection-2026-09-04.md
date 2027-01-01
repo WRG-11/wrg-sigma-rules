@@ -1,17 +1,16 @@
-<!--
-Companion detection note for these Sigma rules:
-- resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml
-- resources/examples/initial_access/observed_nx_console_t1195_002.yml
-- resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_002.yml
-- resources/examples/initial_access/observed_megalodon_github_actions_base64_payload_t1195_002.yml
-- resources/examples/execution/observed_shai_hulud_npm_worm_t1059.yml
-- resources/examples/execution/template_t1204_002_unsigned_executable_from_download_folder.yml
-Sources: Microsoft Security Blog (2026-05-20), StepSecurity (nx-console, 2026-05-18, and Megalodon), Docker AI Coding
-Agent Horror Stories blog, Datadog Security Labs, Unit 42.
-Detection/defense only, no exploit/PoC reproduced beyond what the source disclosures already published.
--->
-
 # Four Separate Supply-Chain Attacks, One Shai-Hulud Command and One Generic Rule
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_mini_shai_hulud_npm_supply_chain_c2_t1071](../../resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml) | `6d9183d6-562c-5445-987a-1df5f450f9af` | high | T1071, T1195.002, T1041 |
+| [observed_nx_console_t1195_002](../../resources/examples/initial_access/observed_nx_console_t1195_002.yml) | `e8b66877-6d6f-4fee-92a6-96248e91e242` | medium | T1195.002 |
+| [observed_clawhavoc_claude_skills_t1195_002](../../resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_002.yml) | `b0e7961a-f220-41ad-9d65-dab19c15239c` | medium | T1195.002, T1204.002 |
+| [observed_megalodon_github_actions_base64_payload_t1195_002](../../resources/examples/initial_access/observed_megalodon_github_actions_base64_payload_t1195_002.yml) | `4133ef67-73f3-4b48-94db-b5489422b0cc` | medium | T1195.002 |
+| [observed_shai_hulud_npm_worm_t1059](../../resources/examples/execution/observed_shai_hulud_npm_worm_t1059.yml) | `2163f040-cbb7-5941-bbde-f01c58800b2c` | high | T1059 |
+| [template_t1204_002_unsigned_executable_from_download_folder](../../resources/examples/execution/template_t1204_002_unsigned_executable_from_download_folder.yml) | `002bd902-f6ee-54dc-9693-235badec6aaf` | low | T1204.002 |
+| [observed_mini_shai_hulud_c2_address_t1071](../../resources/examples/command_and_control/observed_mini_shai_hulud_c2_address_t1071.yml) | `a46284f5-7e84-5400-9a1b-d4b920c3ce40` | medium | T1071, T1195.002 |
+<!-- /NOTE-RULES -->
 
 > **Corrected on 2027-01-01** after a comparison with the cited pages. This note used to present the first four attacks,
 > together with the s1ngularity attack on Nx, as vectors of one "Nx campaign cluster". **No cited source makes that
@@ -68,9 +67,9 @@ Datadog published from the code of Shai-Hulud 2.0: on Windows the worm passes `c
 that deletes everything under the user profile and then runs `cipher /W:%USERPROFILE%`. The
 generic logic is still in the T1059 template.
 
-The T1195 rule, `template_t1204_002_unsigned_executable_from_download_folder.yml`, is
-shared by four actors and is still generic. Its description says that a hit does not say
-which actor, if any, is responsible.
+The T1204.002 rule, `template_t1204_002_unsigned_executable_from_download_folder.yml`, is
+generic and `low`. It matches an unsigned `.exe` or `.dll` that is loaded from a Temp,
+Downloads or Installers folder, and needs Sysmon event 7. A hit says nothing about who did it.
 
 ### Known limitations (Part B)
 
@@ -79,7 +78,9 @@ which actor, if any, is responsible.
 - It covers Windows. On Linux and macOS the worm uses `find` and `shred`.
 - It expects `%USERPROFILE%` unexpanded, as in the published code. It has not been tried on a
   recorded infection.
-- The T1195 rule will match ordinary installers that run from Downloads or Temp.
+- The T1204.002 rule matches ordinary installers and developer tools: 230 times in 6,410,875
+  events from seven clean Windows machines, counted on 2027-01-01 (see
+  [rule-evidence.json](../rule-evidence.json)).
 
 ## What to do right now
 
@@ -88,7 +89,7 @@ which actor, if any, is responsible.
    replace every secret the machine could read.
 3. ClawHavoc: list the OpenClaw skills in use and who published them. No hit does not mean clean.
 4. Megalodon: a hit means that a workflow with a campaign name ran. Read the workflow file to confirm.
-5. Part B: treat a hit on the T1059 rule as an active wipe and isolate the machine. Treat a hit on the T1195 rule as
+5. Part B: treat a hit on the T1059 rule as an active wipe and isolate the machine. Treat a hit on the T1204.002 rule as
    "an unsigned program ran from a download folder", not as Shai-Hulud.
 
 ---

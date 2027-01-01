@@ -1,14 +1,11 @@
-<!--
-Companion detection note covering TWO sibling Sigma rules against vllm-project/vllm's audio endpoints,
-both CVSS 6.5, both memory-exhaustion DoS bugs reached through different mechanisms on the same routes:
-- resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499.yml
-- resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml
-Advisory sources: GHSA-6pr9-rp53-2pmc / GHSA-v82g-2437-67m2, both fetched via
-`gh api repos/vllm-project/vllm/security-advisories/<id>` (CVSS 6.5 confirmed live for both).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Two vLLM Audio-Endpoint Memory-Exhaustion Bugs (CVSS 6.5 each)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_vllm_audio_decompression_bomb_t1499](../../resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499.yml) | `f4286f0f-0639-4c83-bd16-62e4a7006c21` | low | T1499 |
+| [observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499](../../resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml) | `b0de60f7-5dec-495b-913c-1675234a258d` | medium | T1499 |
+<!-- /NOTE-RULES -->
 
 Two vLLM DoS vulnerabilities on the same audio-transcription routes, both reaching memory exhaustion but through mechanistically distinct paths — worth reading together because the two failure shapes are opposite ends of "the size check didn't work."
 

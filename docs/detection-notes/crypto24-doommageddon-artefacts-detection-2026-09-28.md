@@ -1,13 +1,12 @@
-<!--
-Companion detection note for three observed rules:
-- resources/examples/persistence/observed_crypto24_t1543_003.yml
-- resources/examples/impact/observed_crypto24_t1486.yml
-- resources/examples/impact/observed_doommageddon_t1486.yml
-Source review records: docs/source-reviews/2026-09-28-crypto24-doommageddon.yml
-Detection/defense only, no exploit/PoC reproduced.
--->
-
 # Crypto24 and Doommageddon: Family-Specific Host Artefacts
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_crypto24_t1543_003](../../resources/examples/persistence/observed_crypto24_t1543_003.yml) | `e8bfda1b-ca6b-40b0-af4c-10d3452bbb90` | high | T1543.003 |
+| [observed_crypto24_t1486](../../resources/examples/impact/observed_crypto24_t1486.yml) | `e3952dc2-2093-45a4-a9e7-c3126e2351a2` | high | T1486 |
+| [observed_doommageddon_t1486](../../resources/examples/impact/observed_doommageddon_t1486.yml) | `59a66908-044d-46b0-a2c6-ff92020396c3` | high | T1486 |
+<!-- /NOTE-RULES -->
 
 These three rules differ from the corpus's generic ransomware signatures in one
 respect: each matches a string that a cited source documents for one specific
@@ -24,8 +23,8 @@ the ransomware:
 
 The rule fires on an `sc.exe ... create` command line that either points at the
 typosquatted host `scvhost.exe` or uses one of the two documented service
-groups. The typosquatted path alone is a high-confidence signal: no legitimate
-Windows service is hosted by `scvhost.exe`.
+groups. The misspelled name alone is enough for a match: Windows has no program
+named `scvhost.exe`.
 
 ## Crypto24 -- `.crypto24` extension (T1486)
 
@@ -46,8 +45,8 @@ part of the rule: several unrelated families use the same name.
   general.
 - **Lagging for T1486.** The two extension rules fire once encryption is
   already running. Pair them with earlier-stage signals such as the corpus's
-  service-creation, shadow-copy deletion (T1490) and security-tool
-  tampering (T1562.001) templates.
+  templates for service creation, shadow-copy deletion and security-tool
+  tampering.
 - **A hit is not attribution.** A match shows the documented artefact is
   present. It does not by itself establish who deployed it.
 
@@ -57,7 +56,7 @@ part of the rule: several unrelated families use the same name.
    host before confirming the family.
 2. For the service rule, inspect the created service's binary path and DLL,
    and look for the matching keylogger or ransomware service on other hosts.
-3. Review the source-review records above before citing a hit as actor
+3. Review the [source review](../source-reviews/2026-09-28-crypto24-doommageddon.yml) before citing a hit as actor
    evidence in a report.
 
 ---

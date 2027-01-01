@@ -1,13 +1,10 @@
-<!--
-Companion detection note for the AutoGPT Platform Redis cache pickle-deserialization RCE Sigma rule.
-Accuracy source: resources/examples/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059.yml
-Advisory source: https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-rfg2-37xq-w4m9
-(fetched via `gh api repos/Significant-Gravitas/AutoGPT/security-advisories/GHSA-rfg2-37xq-w4m9`; CVSS 7.6
-confirmed live).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
--->
-
 # Detecting AutoGPT's Redis Cache Pickle-Deserialization RCE (CVE-2026-33233, CVSS 7.6)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_autogpt_redis_pickle_cache_poisoning_rce_t1059](../../resources/examples/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059.yml) | `dfa33719-b279-452b-89c1-d3f62c2801b8` | medium | T1059 |
+<!-- /NOTE-RULES -->
 
 AutoGPT Platform's cache layer trusted its own Redis-stored bytes to be safe to deserialize with `pickle` — a design that turns any way of writing to that Redis key into remote code execution.
 

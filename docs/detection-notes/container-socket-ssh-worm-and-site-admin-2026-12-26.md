@@ -1,12 +1,13 @@
-<!--
-Companion detection note for four rules:
-- resources/examples/discovery/observed_docker_socket_container_discovery_t1613.yml
-- resources/examples/privilege_escalation/observed_docker_socket_privileged_container_t1611.yml
-- resources/examples/lateral_movement/observed_raspberry_pi_ssh_worm_t1021_004.yml
-- resources/examples/privilege_escalation/observed_cloud_extortion_site_collection_admin_added_t1098_003.yml
--->
-
 # Docker socket abuse, an SSH worm and a new site administrator
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_docker_socket_container_discovery_t1613](../../resources/examples/discovery/observed_docker_socket_container_discovery_t1613.yml) | `feaabdce-64b3-50bc-ba06-81762bab1f6c` | medium | T1613 |
+| [observed_docker_socket_privileged_container_t1611](../../resources/examples/privilege_escalation/observed_docker_socket_privileged_container_t1611.yml) | `9ed4dbf0-4fef-5897-92f3-6d6df223318a` | high | T1611 |
+| [observed_raspberry_pi_ssh_worm_t1021_004](../../resources/examples/lateral_movement/observed_raspberry_pi_ssh_worm_t1021_004.yml) | `544176b0-a4cd-5bcb-bce9-f7c0851d2336` | high | T1021.004 |
+| [observed_cloud_extortion_site_collection_admin_added_t1098_003](../../resources/examples/privilege_escalation/observed_cloud_extortion_site_collection_admin_added_t1098_003.yml) | `2967f3da-dd4c-539a-8f7c-e16006aef50d` | medium | T1098.003 |
+<!-- /NOTE-RULES -->
 
 Each rule follows one action from a public report.
 

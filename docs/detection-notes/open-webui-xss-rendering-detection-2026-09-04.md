@@ -1,18 +1,12 @@
-<!--
-Companion detection note covering THREE sibling Sigma rules against the same project (open-webui/open-webui),
-grouped by shared mechanism (an error-fallback or a permissive render mode turns content into executed HTML):
-- resources/examples/execution/observed_open_webui_katex_stack_overflow_xss_t1059_007.yml
-- resources/examples/execution/observed_open_webui_mermaid_loose_security_xss_t1059_007.yml
-- resources/examples/execution/observed_open_webui_model_profile_svg_xss_takeover_t1059_007.yml
-This is 1 of 3 grouped notes for this corpus's 13 uncovered Open WebUI rules (split by mechanism theme
-rather than one 13-rule note, for readability); the other two cover SSRF/URL-ingest and access-control/
-ownership-bypass rules respectively.
-Advisory sources: GHSA-pwxh-7358-jq2x / GHSA-v8qj-hxv7-mgvv / GHSA-v2qm-5wxj-qhj7, all fetched via
-`gh api repos/open-webui/open-webui/security-advisories/<id>`.
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Three Open WebUI Stored-XSS Vulnerabilities (CVSS 7.6-8.7)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_open_webui_katex_stack_overflow_xss_t1059_007](../../resources/examples/execution/observed_open_webui_katex_stack_overflow_xss_t1059_007.yml) | `8923044e-cd37-4d67-87cc-63bc6b7ce7e9` | medium | T1059.007 |
+| [observed_open_webui_mermaid_loose_security_xss_t1059_007](../../resources/examples/execution/observed_open_webui_mermaid_loose_security_xss_t1059_007.yml) | `d1491b08-aa6f-40e3-a285-e4fe26e6b3fe` | medium | T1059.007 |
+| [observed_open_webui_model_profile_svg_xss_takeover_t1059_007](../../resources/examples/execution/observed_open_webui_model_profile_svg_xss_takeover_t1059_007.yml) | `944e4ad3-2446-443e-929c-4a4fbcf35815` | medium | T1059.007 |
+<!-- /NOTE-RULES -->
 
 Three Open WebUI XSS bugs, each a different rendering surface, share one shape: a fallback path, a permissive rendering mode, or a validator that was fixed in one place but not a sibling — each turns attacker content into executed HTML rather than displayed text.
 
@@ -38,9 +32,9 @@ Three Open WebUI XSS bugs, each a different rendering surface, share one shape: 
 
 All three require **application-level logging** of stored/submitted content (chat message text, Markdown file content, or the submitted `profile_image_url` value) that most infrastructure log sources do not capture by default.
 
-**#1 and #2** cannot fully rule out a legitimate documentation/tutorial message that genuinely discusses the relevant syntax (LaTeX+HTML, or Mermaid+script examples) together — narrow in practice given the specific delimiter-plus-markup combination each rule requires, but not impossible.
+**#1 and #2** cannot fully rule out a legitimate documentation/tutorial message that genuinely discusses the relevant syntax (LaTeX+HTML, or Mermaid+script examples) together. The number of false alerts is not measured.
 
-**#3** cannot rule out a deliberate, operator-reviewed exception if one exists in your deployment — narrow in practice since inline SVG model images are not a supported pattern, but worth confirming against your own operational policy before treating every hit as an incident.
+**#3** cannot rule out a deliberate, operator-reviewed exception if one exists in your deployment.
 
 All three: on a deployment already upgraded past the fix (#1: 0.11.0+, #2 and #3: 0.9.6+), a matching event reflects content that would render inert or be rejected outright, not successful exploitation.
 

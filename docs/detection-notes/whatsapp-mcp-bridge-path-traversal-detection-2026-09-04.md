@@ -1,13 +1,10 @@
-<!--
-Companion detection note for the WhatsApp MCP bridge unauthenticated media_path traversal Sigma rule.
-Accuracy source: resources/examples/collection/observed_whatsapp_mcp_bridge_path_traversal_t1005.yml
-Advisory source: https://github.com/verygoodplugins/whatsapp-mcp/security/advisories/GHSA-7jj9-4qqq-4xc4
-(fetched via `gh api repos/verygoodplugins/whatsapp-mcp/security-advisories/GHSA-7jj9-4qqq-4xc4`; CVSS 7.7
-confirmed live).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
--->
-
 # Detecting the WhatsApp MCP Bridge Local File Exfiltration (CVE-2026-46555, CVSS 7.7)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_whatsapp_mcp_bridge_path_traversal_t1005](../../resources/examples/collection/observed_whatsapp_mcp_bridge_path_traversal_t1005.yml) | `773d9b6e-3943-4204-8bef-16fae9593cd4` | medium | T1005 |
+<!-- /NOTE-RULES -->
 
 `whatsapp-mcp` lets Claude read and send WhatsApp messages. Before 0.2.1, its local bridge had no authentication and no path confinement — a combination that turned "send a WhatsApp attachment" into "read any file the user's account can access, and exfiltrate it as a WhatsApp document."
 

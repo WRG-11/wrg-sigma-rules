@@ -1,15 +1,11 @@
-<!--
-Companion detection note covering TWO sibling Sigma rules -- a DIFFERENT shape than every other note
-in this corpus: these are not vendor-disclosed vulnerabilities, they are static blockchain-address
-sanctions matches sourced directly from OFAC:
-- resources/examples/impact/observed_sigma_rule_lazarus.yml
-- resources/examples/impact/observed_sigma_rule_lockbit_btc.yml
-Sources: OFAC "Recent Actions" pages of 2022-04-14 (Lazarus Group) and 2024-02-20 (two LockBit
-affiliates), and Treasury press release JY2114 about the second one.
-No exploit/PoC involved -- these are compliance/sanctions detections, not vulnerability detections.
--->
-
 # Detecting Interactions with OFAC-Sanctioned Wallets: Lazarus and LockBit
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_sigma_rule_lazarus](../../resources/examples/impact/observed_sigma_rule_lazarus.yml) | `e5c2c078-b3f8-5502-b165-a40fdb4dfe0f` | high | T1657 |
+| [observed_sigma_rule_lockbit_btc](../../resources/examples/impact/observed_sigma_rule_lockbit_btc.yml) | `9db813f7-014a-4701-a844-9c985ac7da9a` | high | T1657 |
+<!-- /NOTE-RULES -->
 
 > **Corrected on 2027-01-01.** Both rules were compared with the OFAC pages.
 >
@@ -19,7 +15,7 @@ No exploit/PoC involved -- these are compliance/sanctions detections, not vulner
 > - The Lazarus address was right, but this note and the rule tied it to the mixer Blender.io and to 2022-05-06.
 >   OFAC lists it for the Lazarus Group itself, since 2022-04-14.
 
-Two of this corpus's simplest rules by construction, and worth noting as a distinct category from everything else in this repo: they don't detect a vulnerability or an attack technique at all — they detect a wallet transacting with an address the US Treasury has formally sanctioned. The entire detection logic is an address-equality match; the value of the rule is entirely in the address itself being correct and current, not in any clever detection engineering.
+Both rules find a transaction with a wallet address that the US Treasury has sanctioned. They compare addresses and nothing else, so they are only as good as the list they hold.
 
 ## What each rule flags
 
@@ -27,9 +23,9 @@ Two of this corpus's simplest rules by construction, and worth noting as a disti
 
 **2. Nine Bitcoin addresses and one Ethereum address: two LockBit affiliates.** OFAC listed two people on 2024-02-20 (program CYBER2). Eight of the Bitcoin addresses and the Ethereum address belong to one entry, the ninth Bitcoin address to the other. Treasury describes both people as LockBit affiliates.
 
-## Why this is a different kind of rule than the rest of this corpus
+## What a match means
 
-Every other rule in this corpus detects a TECHNIQUE — a process-creation pattern, a network indicator, an application-log signature — that generalizes to any deployment matching the described conditions. These two rules detect a SPECIFIC, STATIC FACT: these exact addresses were sanctioned on this exact date for this exact reason. There's no "false positive due to a coincidental pattern match" risk the way a regex-based process-creation rule has — either the counterparty address in the observed transaction IS this literal string, or it isn't. The tradeoff is the opposite kind of fragility: the rule's entire value has a shelf life tied to whether the address stays sanctioned, stays associated with this actor, and stays in active use by anyone the rule's operator would transact with.
+The address in the transaction is the address in the OFAC entry; a similar-looking address does not match. A match does not tell why the transaction was made, and the list ages: OFAC can add or remove addresses, and the owner can move to a new wallet.
 
 ## Known limitations (per rule)
 

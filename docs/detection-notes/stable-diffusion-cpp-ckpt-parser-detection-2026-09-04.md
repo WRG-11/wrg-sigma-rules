@@ -1,13 +1,10 @@
-<!--
-Companion detection note for one Sigma rule covering three parser defects in the same
-project (leejet/stable-diffusion.cpp):
-- resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059.yml
-Advisory sources: GHSA-v37x-jwp7-mcvc / GHSA-2c29-5hxg-fv9g, both fetched via
-`gh api repos/leejet/stable-diffusion.cpp/security-advisories/<id>`.
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting stable-diffusion.cpp .ckpt parser bugs
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_stable_diffusion_cpp_ckpt_model_load_t1059](../../resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059.yml) | `1c6e8f34-5a92-5d07-b4c8-7e21f9a3d650` | medium | T1059, T1005 |
+<!-- /NOTE-RULES -->
 
 Two memory-corruption bugs and one out-of-bounds read (CVE-2026-47748) in the same
 pickle `.ckpt` parser, fixed in the same commit. One rule covers all three.

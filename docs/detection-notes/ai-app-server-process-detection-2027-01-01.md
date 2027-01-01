@@ -1,10 +1,10 @@
-<!--
-Companion detection note for the AI application server process rule.
-Accuracy source: resources/examples/execution/observed_ai_app_server_shell_recon_or_download_t1059_004.yml
-Attack source: https://www.wiz.io/blog/ai-infrastructure-honeypot
--->
-
 # Detecting commands that a broken-into AI application server starts
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_ai_app_server_shell_recon_or_download_t1059_004](../../resources/examples/execution/observed_ai_app_server_shell_recon_or_download_t1059_004.yml) | `2d6c8e17-b5f3-4a08-9d72-64e0a1b9f35c` | medium | T1059.004 |
+<!-- /NOTE-RULES -->
 
 The rule finds commands that attackers run through Langflow, LiteLLM, n8n, Flowise, Node-RED or Open WebUI on Linux. It reads process start events with the command line of the parent process.
 
@@ -41,3 +41,5 @@ The sample file has 47 ordinary or unrelated events that must not match. They ar
 - A DNS query without a command, and files written to a `.claude` folder. Other log sources record those.
 - The same action written another way, for example Python code that downloads with `urlopen`.
 - Code that stays inside the server process.
+
+Source: [Wiz -- AI infrastructure honeypot](https://www.wiz.io/blog/ai-infrastructure-honeypot).

@@ -1,16 +1,11 @@
-<!--
-Companion detection note covering TWO Sigma rules for three flaws in the same project (open-webui/open-webui),
-grouped by shared mechanism (a URL-validation check that a specific request shape routes around):
-- resources/examples/initial_access/observed_open_webui_playwright_internal_connection_t1190.yml (#1 and #2)
-- resources/examples/initial_access/observed_open_webui_nat64_ipv6_transition_ssrf_t1190.yml
-This is 2 of 3 grouped notes for this corpus's 13 uncovered Open WebUI rules; the other two cover
-stored-XSS-rendering and access-control/ownership-bypass rules respectively.
-Advisory sources: GHSA-jrfp-m64g-pcwv / GHSA-w2rx-84hp-gg95 / GHSA-8x5v-cpv7-8jjp, all fetched via
-`gh api repos/open-webui/open-webui/security-advisories/<id>`.
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Three Open WebUI SSRF Bypasses: Same Guard, Three Ways Around It (CVSS 7.1-7.7)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_open_webui_playwright_internal_connection_t1190](../../resources/examples/initial_access/observed_open_webui_playwright_internal_connection_t1190.yml) | `9d4f2c71-3b86-4e0a-8f5d-6a1b7c9e2d48` | medium | T1190 |
+| [observed_open_webui_nat64_ipv6_transition_ssrf_t1190](../../resources/examples/initial_access/observed_open_webui_nat64_ipv6_transition_ssrf_t1190.yml) | `1b7edf98-641b-4186-8d3d-10469ec86f74` | medium | T1190 |
+<!-- /NOTE-RULES -->
 
 Open WebUI validates URLs before fetching them, specifically to prevent SSRF into internal services and cloud metadata. Three CVEs show three distinct ways a real, working URL-validation check gets bypassed — none of them a missing check, all of them a check that doesn't cover the full request.
 

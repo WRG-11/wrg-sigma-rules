@@ -1,12 +1,10 @@
-<!--
-Companion detection note for the Langroid SQLChatAgent prompt-to-SQL-to-RCE Sigma rule.
-Accuracy source: resources/examples/execution/observed_langroid_sqlchatagent_llm_rce_t1059.yml
-Advisory source: https://github.com/langroid/langroid/security/advisories/GHSA-mxfr-6hcw-j9rq (fetched via
-`gh api repos/langroid/langroid/security-advisories/GHSA-mxfr-6hcw-j9rq`; CVSS 9.8 confirmed live).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
--->
-
 # Detecting Prompt-to-RCE in Langroid's SQLChatAgent (CVE-2026-25879, CVSS 9.8)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_langroid_sqlchatagent_llm_rce_t1059](../../resources/examples/execution/observed_langroid_sqlchatagent_llm_rce_t1059.yml) | `f5edabe7-0354-4126-8e9f-75ad90061442` | medium | T1059 |
+<!-- /NOTE-RULES -->
 
 Langroid's `SQLChatAgent` lets an LLM write and run SQL against a real database on the application's behalf. Before 0.63.0, nothing stood between "the model decided to emit this query" and "the database executed it" — including queries the model was manipulated into emitting by content it merely read.
 
@@ -18,7 +16,7 @@ Reach depends on the database role's privileges: on Postgres, a role with `pg_ex
 
 ## The detection signal
 
-The corpus rule (`execution/observed_langroid_sqlchatagent_llm_rce_t1059.yml`) flags exactly the three dialect-specific escalation primitives in database query-log content: `COPY ... FROM PROGRAM` on Postgres, `LOAD_FILE`/`INTO OUTFILE`/`INTO DUMPFILE` on MySQL, or `xp_cmdshell` on MSSQL. None of these has a legitimate reason to originate from a normal chat-agent query workload, whichever application layer emitted them.
+The corpus rule (`execution/observed_langroid_sqlchatagent_llm_rce_t1059.yml`) flags exactly the three dialect-specific escalation primitives in database query-log content: `COPY ... FROM PROGRAM` on Postgres, `LOAD_FILE`/`INTO OUTFILE`/`INTO DUMPFILE` on MySQL, or `xp_cmdshell` on MSSQL. An agent that only answers questions about data needs none of them. A maintenance job may.
 
 ## Known limitation
 

@@ -1,13 +1,10 @@
-<!--
-Companion detection note for the Flowise Custom MCP header-spoof RCE Sigma rule.
-Accuracy source: resources/examples/execution/observed_flowise_custom_mcp_header_spoof_rce_t1059.yml
-Advisory sources: https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-6933-jpx5-q87q (fetched via
-`gh api repos/FlowiseAI/Flowise/security-advisories/GHSA-6933-jpx5-q87q`) and VulnCheck's corroborating
-write-up (fetched directly, PoC payload wording confirmed there).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
--->
-
 # Detecting the Flowise Custom MCP Header-Spoof RCE (CVE-2025-71336, CVSS 9.3)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_flowise_custom_mcp_header_spoof_rce_t1059](../../resources/examples/execution/observed_flowise_custom_mcp_header_spoof_rce_t1059.yml) | `21f85004-8415-4d75-8fe1-004eb9dfcd1e` | medium | T1059 |
+<!-- /NOTE-RULES -->
 
 Flowise's Custom MCP feature exists to launch local MCP servers by running an OS command the operator configures. Before 3.0.6, that feature was reachable by anyone who could send one crafted header — no authentication needed on a default installation.
 

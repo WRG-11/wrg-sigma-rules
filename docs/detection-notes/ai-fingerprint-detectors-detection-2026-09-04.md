@@ -1,25 +1,18 @@
-<!--
-Companion detection note covering NINE sibling Sigma rules -- a DIFFERENT kind of rule than every other
-note in this corpus's docs/detection-notes/. These are not vendor-disclosed CVE detections; they are the
-Sigma-rule form of WRG's own AI-fingerprint detectors (a code-review tool identifying AI-generated
-content, maintained upstream and published here as Sigma). No GHSA/CVE exists for any of
-these -- there is no vulnerability being detected, only a behavioral/stylistic signature.
-- resources/examples/code_review/template_ai_fingerprint_ai_prose.yml
-- resources/examples/code_review/template_ai_fingerprint_ai_provenance.yml
-- resources/examples/code_review/observed_ai_fingerprint_ansi_color_class.yml
-- resources/examples/code_review/observed_ai_fingerprint_decoy_block.yml
-- resources/examples/code_review/observed_ai_fingerprint_docstring_density.yml
-- resources/examples/code_review/observed_ai_fingerprint_hallucinated_cvss.yml
-- resources/examples/code_review/template_ai_fingerprint_hallucinated_import.yml
-- resources/examples/code_review/template_ai_fingerprint_prompt_artifacts.yml
-- resources/examples/code_review/template_ai_fingerprint_unicode_watermark.yml
-Source: https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
-The report describes the patterns behind the four observed_ rules and quotes one of the phrases in
-prompt_artifacts. The other four template_ rules cite their own sources, listed at the end of this note.
-No exploit/PoC involved -- this note explains detector purpose and false-positive shape, not an attack.
--->
-
 # AI-fingerprint rules: nine signs to check in code review
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [template_ai_fingerprint_ai_prose](../../resources/examples/code_review/template_ai_fingerprint_ai_prose.yml) | `c84b8abd-c7e6-50bf-b227-20b88ae60224` | low | T1588.007 |
+| [template_ai_fingerprint_ai_provenance](../../resources/examples/code_review/template_ai_fingerprint_ai_provenance.yml) | `0249ba8a-1724-5477-9ad5-376ee017adad` | low | T1588.007 |
+| [observed_ai_fingerprint_ansi_color_class](../../resources/examples/code_review/observed_ai_fingerprint_ansi_color_class.yml) | `bafcf74a-952a-5b9f-85cd-fab0ef49bc09` | informational | T1588.007 |
+| [observed_ai_fingerprint_decoy_block](../../resources/examples/code_review/observed_ai_fingerprint_decoy_block.yml) | `67764bde-a15e-58a9-b8b0-c7a2cdf84762` | low | T1027.016 |
+| [observed_ai_fingerprint_docstring_density](../../resources/examples/code_review/observed_ai_fingerprint_docstring_density.yml) | `c8a1802e-65ee-5331-bd9e-3b4946c97cdc` | low | T1588.007 |
+| [observed_ai_fingerprint_hallucinated_cvss](../../resources/examples/code_review/observed_ai_fingerprint_hallucinated_cvss.yml) | `f6df2c93-3e57-5bf7-b3c4-0aa7322c7423` | low | T1588.007 |
+| [template_ai_fingerprint_hallucinated_import](../../resources/examples/code_review/template_ai_fingerprint_hallucinated_import.yml) | `ba9168d9-c764-56fa-9414-ecf3523d3d50` | medium | T1195.001 |
+| [template_ai_fingerprint_prompt_artifacts](../../resources/examples/code_review/template_ai_fingerprint_prompt_artifacts.yml) | `db1cc369-6509-5f40-ae62-f3a6b470d0df` | low | T1588.007 |
+| [template_ai_fingerprint_unicode_watermark](../../resources/examples/code_review/template_ai_fingerprint_unicode_watermark.yml) | `9e486fcf-547e-5ff7-815d-8c5b78d9eabc` | low | T1036 |
+<!-- /NOTE-RULES -->
 
 These nine rules do not detect an attack. They turn the findings of a code scanner into Sigma matches. A match tells a reviewer where to look. It does not prove that a model wrote the code, and it does not mean the code is wrong.
 

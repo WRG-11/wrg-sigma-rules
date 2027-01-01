@@ -1,17 +1,11 @@
-<!--
-Companion detection note covering TWO sibling Sigma rules for a single disclosed sandbox-bypass in
-Claude Code itself (Anthropic's own CLI product), covering two different log-serialization forms of
-the same underlying bypass:
-- resources/examples/exfiltration/observed_socks5_null_byte_egress_t1041.yml (percent-encoded form)
-- resources/examples/exfiltration/observed_socks5_null_byte_egress_t1041_extension.yml (backslash-escape form)
-Sources: HackerOne report #3646509 (researcher Aonan Guan, closed as duplicate) + multi-outlet
-technical coverage (Cyber Security News, TheRegister, SecurityWeek, ThaiCERT, Cybernews).
-No CVE assigned. Anthropic says Claude Code v2.1.88 (2026-03-31) holds the fix, the researcher says
-v2.1.90. No GitHub Security Advisory or release-note mention.
-Detection/defense only, no exploit/PoC reproduced beyond what the public disclosure already published.
--->
-
 # Claude Code's SOCKS5 Egress Filter Bypass: A Null Byte Between Trust and Resolution (No CVE, Silent Fix)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_socks5_null_byte_egress_t1041](../../resources/examples/exfiltration/observed_socks5_null_byte_egress_t1041.yml) | `a43d0a4a-1df5-4508-a6b8-cd41f54de685` | high | T1041, T1071 |
+| [observed_socks5_null_byte_egress_t1041_extension](../../resources/examples/exfiltration/observed_socks5_null_byte_egress_t1041_extension.yml) | `dbd90156-c30e-4f78-bab1-dda3aa403ead` | high | T1041, T1071 |
+<!-- /NOTE-RULES -->
 
 Two sibling rules cover one disclosed vulnerability in two log-serialization forms. The flaw is a network sandbox bypass in Claude Code itself (from v2.0.24). Anthropic says the fix shipped in v2.1.88; the researcher says v2.1.90. There was no CVE, no GitHub Security Advisory, and no release-note mention.
 
@@ -31,7 +25,7 @@ This is a classic "check one representation, act on a different representation" 
 The null byte appears in text logs in different forms, depending on what writes the log:
 
 - A proxy or resolver that emits raw percent-encoding produces `%00` (or double-encoded `%2500`).
-- A C-style logger or a JSON serializer emits a textual escape: the four-character form `\x00` or the six-character Unicode form `\u0000`. The double-escaped variants `\\x00` and `\\u0000` were also observed where a log pipeline escapes twice during JSON transit.
+- A C-style logger or a JSON serializer emits a textual escape: the four-character form `\x00` or the six-character Unicode form `\u0000`. A log pipeline that escapes twice would write `\\x00` or `\\u0000`; the sources show no such line.
 
 A literal null byte cannot be written safely in a Sigma detection string, because of YAML/pySigma parser strictness and this corpus's ASCII rule. The two forms are therefore split. The base rule covers the percent-encoded form, which is the practical surface for HTTP-style logs. The extension rule covers the backslash-escape forms.
 

@@ -1,23 +1,17 @@
-<!--
-Companion detection note covering SIX sibling Sigma rules against FlowiseAI/Flowise, all sandbox-escape/
-RCE/SSRF bugs from the same disclosure round, distinct from the authorization-boundary theme in
-flowise-authz-batch-detection-2026-09-04.md:
-- resources/examples/defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1685.yml
-- resources/examples/stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027.yml
-- resources/examples/execution/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059.yml
-- resources/examples/execution/observed_flowise_typeorm_datasource_entities_rce_t1059.yml
-- resources/examples/privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1611.yml
-- resources/examples/initial_access/observed_flowise_ipv4_mapped_ipv6_ssrf_bypass_t1190.yml
-Advisory sources: GHSA-xc48-889x-5qmw / GHSA-52fh-8v99-63c2 / GHSA-x3hf-7cj6-3r4m / GHSA-g32j-mmxr-gfq5 /
-GHSA-3769-jgqc-cxm7 / GHSA-c6xh-wv4j-ppv5, all fetched via
-`gh api repos/FlowiseAI/Flowise/security-advisories/<id>` (all six show patched_versions "3.1.3" live --
-same freshness gap as the authz batch, see that note for detail).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Six Flowise Sandbox-Escape and RCE Bugs: The Incomplete-Fix Pattern
 
-Six more Flowise vulnerabilities, all reaching code execution or SSRF by getting past a security control that was clearly INTENDED to block exactly this — four of the six are explicitly incomplete fixes for prior CVEs. This is the densest "same mitigation, second bypass" cluster in this corpus.
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_flowise_mcp_npm_config_yes_env_bypass_t1685](../../resources/examples/defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1685.yml) | `92cdfe55-3f01-433f-880a-fdd413b3dd7d` | medium | T1685 |
+| [observed_flowise_python_validator_unicode_homoglyph_bypass_t1027](../../resources/examples/stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027.yml) | `5bff24e3-2065-4a42-b103-16b36d667037` | medium | T1027 |
+| [observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059](../../resources/examples/execution/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059.yml) | `338cc747-61fd-4426-8db6-6e1939e6e47d` | high | T1059 |
+| [observed_flowise_typeorm_datasource_entities_rce_t1059](../../resources/examples/execution/observed_flowise_typeorm_datasource_entities_rce_t1059.yml) | `9f9dcafa-d257-465d-9fe7-750400b377ac` | medium | T1059 |
+| [observed_flowise_nodevm_options_spread_sandbox_escape_t1611](../../resources/examples/privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1611.yml) | `14a11700-3cd6-4086-be70-c972d9920df2` | high | T1611 |
+| [observed_flowise_ipv4_mapped_ipv6_ssrf_bypass_t1190](../../resources/examples/initial_access/observed_flowise_ipv4_mapped_ipv6_ssrf_bypass_t1190.yml) | `0b0b9c89-75b5-475a-8791-574714f808ab` | medium | T1190 |
+<!-- /NOTE-RULES -->
+
+Six more Flowise vulnerabilities, all reaching code execution or SSRF by getting past a security control that was clearly INTENDED to block exactly this — four of the six are explicitly incomplete fixes for prior CVEs.
 
 ## What each flaw actually does
 
@@ -44,17 +38,17 @@ Four of these six (#1, #2, #4-as-sibling-of-#3, #6) are explicitly SECOND attemp
 - **#3 (application logsource):** SQLite Record Manager config whose `additionalConfig` sets `database` to a system path (`/etc/...`).
 - **#4 (application logsource):** Record Manager/Agent Memory config setting `entities`, `subscribers`, or `migrations`.
 - **#5 (application logsource):** custom-function request referencing the utils module path together with `nodeVMOptions` and `builtin`.
-- **#6 (network-connection logsource):** a Flowise process connection to an IPv4-mapped IPv6 destination (`::ffff:` prefix).
+- **#6 (network-connection logsource):** a Flowise process connection to an IPv4-mapped IPv6 address (`::ffff:` prefix) that holds a loopback, private or link-local address. Mapped public addresses do not match, because ordinary IPv4 connections are logged that way too.
 
 ## Known limitations (per rule)
 
-**#1, #3, #4, #5** require application-level logging of configuration/request-body content most infrastructure doesn't capture by default, but are otherwise fairly high-precision signals (the specific combinations required have no ordinary legitimate use).
+**#1 to #5** read the Flowise request log and need `DEBUG=true`. Without it Flowise leaves the request body out (read in 3.0.13). The number of false alerts is not measured.
 
-**#2** narrows well (dunder-shape + non-ASCII together) but still needs application logging to see actual submitted code content.
+**#2** needs both a dunder name and a non-ASCII character in it, so ordinary code with foreign letters does not match.
 
 **#6** needs network telemetry that logs the literal destination address form rather than a normalized/resolved equivalent — not all monitoring preserves this distinction.
 
-**Freshness**: all six describe themselves as unpatched at authoring; live GHSA data shows all patched at 3.1.3 — verify your version before assuming no negative case exists.
+All six are fixed in 3.1.3. On that version or later a hit is an attempt.
 
 ## What to do right now
 

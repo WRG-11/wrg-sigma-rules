@@ -1,12 +1,10 @@
-<!--
-Companion detection note for the GitLab MCP Server unauthenticated PAT-abuse Sigma rule.
-Accuracy source: resources/examples/initial_access/observed_gitlab_mcp_server_unauth_pat_abuse_t1190.yml
-Advisory source: https://github.com/yoda-digital/mcp-gitlab-server/security/advisories/GHSA-8jr5-6gvj-rfpf
-(fetched via `gh api repos/yoda-digital/mcp-gitlab-server/security-advisories/GHSA-8jr5-6gvj-rfpf`).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
--->
-
 # Detecting unauthenticated PAT abuse via GitLab MCP server (CVE-2026-44895)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_gitlab_mcp_server_unauth_pat_abuse_t1190](../../resources/examples/initial_access/observed_gitlab_mcp_server_unauth_pat_abuse_t1190.yml) | `fd597c05-714b-4a7b-b373-1ec908dad4f1` | medium | T1190 |
+<!-- /NOTE-RULES -->
 
 `mcp-gitlab-server` lets an AI agent operate on GitLab through the operator's own Personal Access Token. Before 0.6.0, its HTTP transport had no authentication layer at all, bound to every network interface by default, and set a wildcard CORS header on every response — three separate mistakes that combine into full, unauthenticated confused-deputy access to the operator's GitLab account.
 

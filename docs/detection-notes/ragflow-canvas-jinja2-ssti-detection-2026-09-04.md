@@ -1,13 +1,10 @@
-<!--
-Companion detection note for the RAGFlow Canvas Jinja2 SSTI Sigma rule.
-Accuracy source: resources/examples/execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml
-Advisory source: https://github.com/infiniflow/ragflow/security/advisories/GHSA-wpg4-h5g2-jxm6 (fetched
-via `gh api repos/infiniflow/ragflow/security-advisories/GHSA-wpg4-h5g2-jxm6`; CVSS 9.9 and "no patched
-version" confirmed live -- the advisory's own vulnerabilities[].patched_versions field is empty).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
--->
-
 # Detecting the RAGFlow Canvas Jinja2 SSTI RCE (CVE-2026-45312, CVSS 9.9)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_ragflow_canvas_jinja2_ssti_t1059](../../resources/examples/execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml) | `4581f6a5-5f77-4eb6-a9e8-512c6d3ce9db` | high | T1059 |
+<!-- /NOTE-RULES -->
 
 RAGFlow's citation-prompt generator renders a user-controlled field through an unsandboxed Jinja2 environment. Any authenticated user — including a brand-new, self-registered account on a default installation — can reach full remote code execution through it. The advisory lists no patched version. The source of 0.25.0 (2026-04-21) renders these prompts in a sandboxed environment; the source of 0.24.0 does not.
 
@@ -24,7 +21,7 @@ The advisory's own PoC payload, placed inside `<CITATION_GUIDELINES>` tags in th
 
 ## The detection signal
 
-The corpus rule (`execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml`) requires two things together: a request to `/v1/canvas/set` or `/v1/canvas/completion`, and a body containing one of Jinja2/Python's sandbox-escape idioms — `__globals__`, `__builtins__`, `__import__`, `__subclasses__`, `__mro__`. These dunder-attribute names are what any working Jinja2 SSTI payload needs to reach `os.popen` or equivalent, independent of the exact payload wording; they have no legitimate reason to appear inside a citation-guidelines prompt field.
+The corpus rule (`execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml`) requires two things together: a request to `/v1/canvas/set` or `/v1/canvas/completion`, and a body containing one of Jinja2/Python's sandbox-escape idioms — `__globals__`, `__builtins__`, `__import__`, `__subclasses__`, `__mro__`. The payload above contains three of them. A payload that builds such a name from pieces, for example `'__glo' ~ 'bals__'`, does not contain it as text and is missed.
 
 ## Known limitation
 

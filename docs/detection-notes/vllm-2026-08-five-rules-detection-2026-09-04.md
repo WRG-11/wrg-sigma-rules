@@ -1,18 +1,12 @@
-<!--
-Companion detection note covering FIVE CVEs in the same project (vllm-project/vllm).
-Three have a Sigma rule; the rules for the other two were removed on 2026-12-29:
-- resources/examples/impact/observed_vllm_structured_outputs_regex_redos_t1499.yml
-- resources/examples/initial_access/observed_vllm_assert_security_check_optimized_mode_rce_t1195_002.yml
-- resources/examples/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml
-Advisory sources: GHSA-mcmc-2m55-j8jj / GHSA-rwxx-mrjm-wc2m / GHSA-q8gq-377p-jq3r / GHSA-33cg-gxv8-3p8g
-(all fetched via `gh api repos/vllm-project/vllm/security-advisories/<id>`) + huntr.com bounty reports for
-the two CVEs sourced there. One CVSS discrepancy noted below (GHSA-mcmc-2m55-j8jj: corpus rule's
-description says 8.7, the advisory's own API response says 8.8 -- this note uses the advisory's own
-number).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Five vLLM Vulnerabilities: When the Protection You Assumed Isn't There (CVSS 7.1-8.8)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_vllm_structured_outputs_regex_redos_t1499](../../resources/examples/impact/observed_vllm_structured_outputs_regex_redos_t1499.yml) | `659af0cc-4803-4abe-9878-fb8167de5d74` | high | T1499 |
+| [observed_vllm_assert_security_check_optimized_mode_rce_t1195_002](../../resources/examples/initial_access/observed_vllm_assert_security_check_optimized_mode_rce_t1195_002.yml) | `9d6db84b-e169-47f4-9b90-468e1012a729` | medium | T1195.002 |
+| [observed_vllm_mrope_prompt_embeds_assertion_crash_t1499](../../resources/examples/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml) | `eb420530-eeed-4b45-a302-97b0bbd67a5b` | medium | T1499 |
+<!-- /NOTE-RULES -->
 
 Five distinct vLLM CVEs, disclosed close together, share one shape worth naming: each is a case where an operator (or a prior fix) reasonably believed a specific protection was in place, and it silently wasn't. Read together because the lesson generalizes past vLLM.
 
@@ -20,7 +14,7 @@ Five distinct vLLM CVEs, disclosed close together, share one shape worth naming:
 
 **1. Hardcoded `trust_remote_code=True` overrides the operator's own flag (CVE-2026-4944, CVSS 8.8, huntr.com bounty).** Two model implementation files (`nemotron_vl.py`, `kimi_k25.py`) hardcode `trust_remote_code=True` internally, silently overriding an operator's explicit `--trust-remote-code=False` startup flag. An operator who believes they've disabled arbitrary-code-execution-on-load is still exposed the moment either model architecture loads — and this is itself an *incomplete fix* for two prior CVEs that closed other code paths but missed these two files.
 
-**2. Multimodal embedding validation gap, second time around (CVE-2026-56340, CVSS 8.8 per the advisory itself — the corpus rule's description states 8.7, a minor discrepancy this note corrects to the advisory's own number).** vLLM's `prompt-embeds` feature is missing sparse tensor index validation, and PyTorch disables sparse tensor invariant checks by default — a crafted request with malformed (negative or out-of-bounds) indices reaches unchecked tensor operations, causing crashes or resource exhaustion, with the advisory noting potential for memory corruption beyond DoS. This is a continuation of an *earlier* bug (CVE-2025-62164) whose prior fix only disabled `prompt-embeds` by default rather than fixing the validation — any deployment that re-enables the feature (a documented, supported configuration) is exposed again.
+**2. Multimodal embedding validation gap, second time around (CVE-2026-56340, CVSS 8.8).** vLLM's `prompt-embeds` feature is missing sparse tensor index validation, and PyTorch disables sparse tensor invariant checks by default — a crafted request with malformed (negative or out-of-bounds) indices reaches unchecked tensor operations, causing crashes or resource exhaustion, with the advisory noting potential for memory corruption beyond DoS. This is a continuation of an *earlier* bug (CVE-2025-62164) whose prior fix only disabled `prompt-embeds` by default rather than fixing the validation — any deployment that re-enables the feature (a documented, supported configuration) is exposed again.
 
 **3. A structural check that isn't a complexity check (CVE-2026-55574, CVSS 8.7).** The `structured_outputs.regex` parameter passes a user-supplied regex directly to grammar-compiler backends with no compilation timeout. The `outlines` backend's validation blocks structurally-unsafe constructs (lookarounds, backreferences) but performs no complexity analysis — a nested-quantifier pattern (`(a+)+` shape) passes every structural check while still exploding combinatorially, hanging the compiling worker indefinitely.
 
@@ -39,7 +33,7 @@ Three of the five have a rule. Each targets its own trigger:
 - #1: no rule. The line vLLM writes when it loads one of these models is the same for an ordinary load, so the rule was removed on 2026-12-29.
 - #2: no rule. The client sends the tensor as base64 and vLLM does not log its indices, so the rule was removed on 2026-12-29.
 - **#3 (application/vllm logsource):** a `structured_outputs.regex` request containing a nested-quantifier pattern shape.
-- **#4 (process-creation logsource):** a vLLM process command line containing `-O` or `PYTHONOPTIMIZE=1` — this flags the PRECONDITION, not a specific exploitation attempt.
+- **#4 (process-creation logsource):** a vLLM process command line containing `-O`, `-OO`, `PYTHONOPTIMIZE=1` or `PYTHONOPTIMIZE=2` — this flags the PRECONDITION, not a specific exploitation attempt.
 - **#5 (webserver logsource):** a `/v1/completions` request with a `prompt_embeds` field. A text prompt next to it does not change the result: the server runs the two as separate prompts.
 
 Update, 2026-12-28: rule #3 now reads the `regex` value itself, from the JSON request body or from the "Received request" line vLLM writes with `--enable-log-requests`.

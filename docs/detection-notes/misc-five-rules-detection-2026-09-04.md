@@ -1,19 +1,14 @@
-<!--
-Companion detection note covering five Sigma rules for five vendors. They share no vendor and no mechanism:
-- resources/examples/execution/observed_apostrophecms_apos_create_password_injection_t1059_004.yml
-- resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557.yml
-- resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059.yml
-- resources/examples/execution/observed_ragflow_agent_node_name_stored_xss_t1059_007.yml
-- resources/examples/initial_access/observed_gradio_file_fetch_ssrf_metadata_t1190.yml
-Advisory sources: GHSA-hcwq-x9fw-8cfq (apostrophecms/apostrophe) / GHSA-6mx4-4h42-r8vh (global advisory
-endpoint) / GHSA-rx4w-x86j-vx57 (leejet/stable-diffusion.cpp) -- all fetched via `gh api`. RAGFlow and
-Gradio rules have no GHSA in their own references; sourced via GitHub issue #16507 (infiniflow/ragflow,
-fetched via `gh api repos/infiniflow/ragflow/issues/16507`) and PR #13596 (gradio-app/gradio) + VulnCheck
-respectively.
-Detection/defense only, no exploit/PoC reproduced beyond what the sources already published.
--->
-
 # Five More Vulnerabilities: CLI Password Injection, MCP Log-Injection, Parser OOB Read, Stored XSS, Open Redirect/SSRF (CVSS 4.9-6.5)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_apostrophecms_apos_create_password_injection_t1059_004](../../resources/examples/execution/observed_apostrophecms_apos_create_password_injection_t1059_004.yml) | `409d0718-22bd-4afa-8bdd-4973a449a84d` | medium | T1059.004 |
+| [observed_mcp_kubernetes_log_injection_token_exfil_t1557](../../resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557.yml) | `056f1727-e3a8-4de1-8980-9cc0ca53ed0a` | medium | T1557 |
+| [observed_stable_diffusion_cpp_ckpt_model_load_t1059](../../resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059.yml) | `1c6e8f34-5a92-5d07-b4c8-7e21f9a3d650` | medium | T1059, T1005 |
+| [observed_ragflow_agent_node_name_stored_xss_t1059_007](../../resources/examples/execution/observed_ragflow_agent_node_name_stored_xss_t1059_007.yml) | `1071eb98-4ddb-4d58-973d-73cbd1b4131d` | medium | T1059.007 |
+| [observed_gradio_file_fetch_ssrf_metadata_t1190](../../resources/examples/initial_access/observed_gradio_file_fetch_ssrf_metadata_t1190.yml) | `f80f52ec-4600-40ad-8cb4-d3e2b37d9821` | medium | T1190 |
+<!-- /NOTE-RULES -->
 
 Five unrelated vulnerabilities across five different projects, each distinct enough to stand alone rather than force into a shared theme.
 
@@ -34,7 +29,7 @@ Five unrelated vulnerabilities across five different projects, each distinct eno
 - #1 (process-creation logsource): a shell process spawned as a child of `apos create`, whose command line shows a semicolon, a backtick, `&` or `$(` after an `echo "` prefix.
 - #2 (process-creation logsource): a `kubectl` invocation carrying both `--server=` and `--insecure-skip-tls-verify` together, the specific combination that redirects AND disables verification.
 - #3 (process-creation logsource): `sd`, `sd-cli` or `sd-server` started with a `.ckpt` path on its command line. The same rule covers the two sibling parser bugs.
-- #4 (application logsource): an agent-update (`normalize_dsl`) event whose content contains HTML/script injection markup (`<script`, `<svg`, `onerror=`, etc.).
+- #4 (webserver logsource, `cs-body`): a `PUT` to `/agents/<id>` whose body has a `name` value with HTML or script markup (`<script`, `<svg`, `onerror=`, etc.).
 - #5 (webserver logsource): a `/gradio_api/file=` request whose URL, written into the path, points at a loopback, private or link-local host.
 
 ## Known limitations (per rule)
@@ -45,13 +40,13 @@ Five unrelated vulnerabilities across five different projects, each distinct eno
 
 #3 cannot tell a crafted model from a trusted one: the defect is inside the file, and the command line only shows that a `.ckpt` model was passed.
 
-**#4** cannot rule out a legitimate node name that happens to contain HTML-like text for unrelated documentation purposes — narrow in practice given the specific markup patterns matched.
+**#4** cannot rule out a legitimate node name that happens to contain HTML-like text for unrelated documentation purposes. It needs request bodies in the log.
 
 **#5** cannot distinguish a legitimate internal-tooling use case (if the operator genuinely wants the file endpoint to reach specific internal resources) from abuse by request shape alone in that unusual configuration.
 
 ## What to do right now
 
-1. **Upgrade where a fix exists**: #3 to stable-diffusion.cpp past `master-584-0a7ae07`; #4 to RAGFlow 0.26.3+; #5 to Gradio 6.20.0+. #1 to `@apostrophecms/cli` 3.6.1 or later. **#2** check current `mcp-server-kubernetes` for a fix beyond what was confirmed at authoring time.
+1. **Upgrade where a fix exists**: #3 to stable-diffusion.cpp past `master-584-0a7ae07`; #4 to RAGFlow 0.26.3+; #5 to Gradio 6.20.0+. #1 to `@apostrophecms/cli` 3.6.1 or later. **#2** to `mcp-server-kubernetes` 3.7.0 or later.
 2. **#1's general lesson**: never interpolate user input (interactive or not) into a full-shell `exec()` call — use `execFile()`/argument-array forms that don't invoke a shell interpreter at all.
 3. **#2's general lesson**: any MCP tool wrapping a CLI with caller-supplied flags needs an explicit allowlist of permitted flags, especially ones that override trust boundaries (`--server`, `--insecure-*`, credential/endpoint overrides).
 4. **#4's general lesson**: if you use `dangerouslySetInnerHTML` (or equivalent) anywhere, verify your i18n/templating layer's auto-escaping is actually ON for that path — `escapeValue: false` defeats the protection i18next otherwise provides.

@@ -1,14 +1,11 @@
-<!--
-Companion detection note covering TWO unrelated CVE-sourced Sigma rules, both a path/argument-
-injection primitive leading to unauthorized file read on a media/ML-adjacent tool:
-- resources/examples/collection/observed_diffusers_weight_map_path_traversal_t1005.yml
-- resources/examples/initial_access/observed_jellyfin_ffmpeg_arg_injection_lfi_t1190.yml
-Advisory sources: HuggingFace Diffusers fix commit cee298c + PR #14182 (CVE-2026-65920, VulnCheck
-advisory) / Jellyfin GHSA-jh22-fw8w-2v9x (CVE-2026-35033, SentinelOne vulnerability database).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor sources already published.
--->
-
 # Two File-Read Primitives Through Unvalidated Paths: Diffusers Checkpoint Traversal and Jellyfin FFmpeg Argument Injection
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_diffusers_weight_map_path_traversal_t1005](../../resources/examples/collection/observed_diffusers_weight_map_path_traversal_t1005.yml) | `7155191b-8b3a-468f-a938-132bddc1a6ea` | medium | T1005 |
+| [observed_jellyfin_ffmpeg_arg_injection_lfi_t1190](../../resources/examples/initial_access/observed_jellyfin_ffmpeg_arg_injection_lfi_t1190.yml) | `a7799ce3-fbab-42e3-bd36-a48ebbf4a40f` | medium | T1190 |
+<!-- /NOTE-RULES -->
 
 Two unrelated CVEs, each demonstrating a distinct way an unvalidated string reaches a file-read operation — one through a supply-chain-delivered model artifact, one through an unauthenticated HTTP streaming endpoint.
 
@@ -25,7 +22,7 @@ Both flaws are the same mistake in a different guise. A value with a very narrow
 ## The detection signals
 
 - #1 (file_access logsource, requires object-access auditing; see limitation below): a `.safetensors`-suffixed `FileName` whose path also contains a `../` or `..\` traversal marker.
-- #2 (process_creation logsource): an `ffmpeg`/`ffmpeg.exe`-suffixed image whose command line contains both `drawtext` and `textfile=`. Jellyfin's own transcoding pipeline never legitimately emits this filter combination (confirmed absent from `EncodingHelper.cs`). Jellyfin uses `subtitles`/overlay filters for subtitle burn-in, and Skia, not FFmpeg drawtext, for image text. The combination is therefore high-fidelity for this specific injection.
+- #2 (process_creation logsource): an `ffmpeg`/`ffmpeg.exe`-suffixed image whose command line contains both `drawtext` and `textfile=`. Jellyfin's own transcoding pipeline never legitimately emits this filter combination (confirmed absent from `EncodingHelper.cs`). Jellyfin uses `subtitles`/overlay filters for subtitle burn-in, and Skia, not FFmpeg drawtext, for image text. On a server that only runs Jellyfin, the combination therefore points to this injection. The number of false alerts is not measured.
 
 ## Known limitations (per rule)
 

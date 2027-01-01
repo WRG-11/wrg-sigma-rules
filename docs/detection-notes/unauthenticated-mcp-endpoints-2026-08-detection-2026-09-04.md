@@ -1,17 +1,14 @@
-<!--
-Companion detection note covering THREE sibling Sigma rules the corpus's own descriptions already
-cross-reference as mechanistically-distinct variants of the same failure family:
-- resources/examples/initial_access/observed_mcp_pinot_unauth_confused_deputy_t1190.yml
-- resources/examples/initial_access/observed_ruflo_mcp_bridge_unauth_terminal_execute_t1190.yml
-- resources/examples/initial_access/observed_network_ai_empty_default_secret_t1190.yml
-Advisory sources: GHSA-73cv-556c-w3g6 / GHSA-c4hm-4h84-2cf3 / GHSA-r78r-rwrf-rjwp, all fetched and CVSS
-scores confirmed live via `gh api repos/<owner>/<repo>/security-advisories/<id>`.
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Unauthenticated MCP Endpoints: Three Distinct Failure Shapes (CVSS 9.1-10.0)
 
-Three MCP (Model Context Protocol) servers disclosed unauthenticated-access vulnerabilities in the same window. The rule descriptions in this corpus already flag them as mechanistically distinct. They are worth reading together, because "unauthenticated MCP endpoint" is not one bug. It is a family with at least three different root causes.
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_mcp_pinot_unauth_confused_deputy_t1190](../../resources/examples/initial_access/observed_mcp_pinot_unauth_confused_deputy_t1190.yml) | `cd3d05d0-72c8-40a3-b06c-aa7f2e93695f` | medium | T1190 |
+| [observed_ruflo_mcp_bridge_unauth_terminal_execute_t1190](../../resources/examples/initial_access/observed_ruflo_mcp_bridge_unauth_terminal_execute_t1190.yml) | `73fa19fa-dda1-497e-8ce0-3bba528a3651` | medium | T1190 |
+| [observed_network_ai_empty_default_secret_t1190](../../resources/examples/initial_access/observed_network_ai_empty_default_secret_t1190.yml) | `6d84818c-d8b7-4cce-8f10-b86e8d2e07d9` | medium | T1190 |
+<!-- /NOTE-RULES -->
+
+Three MCP (Model Context Protocol) servers disclosed unauthenticated-access vulnerabilities in the same window. Each has a different root cause.
 
 ## What each flaw actually does
 
@@ -29,9 +26,9 @@ None of these three is "forgot to add auth." One is a secure default that wasn't
 
 Each rule targets its vendor's specific protocol shape, since the three are not interchangeable:
 
-- mcp-pinot (webserver logsource): a request to port 8080 naming a mutation tool (`create_schema`, `update_schema`, `create_table_config`, `update_table_config`) with no `Authorization` header.
-- Ruflo (webserver logsource): a `POST` to `/mcp` or `/mcp/` whose body names `terminal_execute`, with no `Authorization` header. The MCP protocol's own `tools/call` envelope is the discriminator. This was the first rule in this corpus to target the MCP request shape itself and not a downstream OS-level effect.
-- Network-AI (webserver logsource): a `tools/call` request that names a privileged tool (`config_set`, `agent_spawn`, `blackboard_write`, `token_*`) and whose query shows an explicitly empty `"secret":""` field. This is deliberately narrower than "no secret field at all". For this bug, "credential absent" and "credential present but wrong" are not equivalent signals.
+- mcp-pinot (webserver logsource): a `tools/call` request with no `Authorization` header that names a Pinot tool. Names that only Pinot uses, such as `segment_list`, `get_table_config` or `update_table_config`, match on any port. Names that other servers share, such as `read_query`, `list_tables` or `create_schema`, match only on port 8080.
+- Ruflo (webserver logsource): a `POST` to a path with `/mcp` in it whose body names `terminal_execute`, with no `Authorization` header.
+- Network-AI (webserver logsource): a `tools/call` request that names a privileged tool (`config_set`, `agent_spawn`, `blackboard_write`, `token_create`, `token_validate` or `token_revoke`), with no `Authorization` header. It does not look for an empty `secret` value.
 
 ## Known limitations (per rule)
 

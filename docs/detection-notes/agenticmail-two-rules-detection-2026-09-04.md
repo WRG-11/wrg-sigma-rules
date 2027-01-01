@@ -1,13 +1,10 @@
-<!--
-Companion detection note covering TWO CVEs in the same product (AgenticMail). The first has a Sigma rule;
-the rule for the second was removed on 2026-12-29:
-- resources/examples/initial_access/observed_agenticmail_mcp_http_unauth_masterkey_tools_t1190.yml
-Advisory sources: GHSA-63gr-g7jc-v8rg / GHSA-fq4x-789w-jg5h, both fetched via
-`gh api repos/agenticmail/agenticmail/security-advisories/<id>`.
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Two AgenticMail Vulnerabilities: Auth Gaps in an AI Agent's Own Mailbox (CVSS 8.2-8.7)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_agenticmail_mcp_http_unauth_masterkey_tools_t1190](../../resources/examples/initial_access/observed_agenticmail_mcp_http_unauth_masterkey_tools_t1190.yml) | `f7150f60-b9e8-4436-bb3c-c72c82efa4d7` | medium | T1190 |
+<!-- /NOTE-RULES -->
 
 AgenticMail gives AI agents real email addresses and lets them act through both an MCP tool interface and an inbound-email bridge. Two CVEs in the same product family show what happens when the AUTHENTICATION layer around an AI agent's privileged actions has gaps — one on the tool-call side, one on the email-trigger side.
 

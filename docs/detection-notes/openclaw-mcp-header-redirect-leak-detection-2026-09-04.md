@@ -1,12 +1,10 @@
-<!--
-Companion detection note for the OpenClaw MCP cross-origin header-forwarding Sigma rule.
-Accuracy source: resources/examples/exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml
-Advisory source: https://github.com/openclaw/openclaw/security/advisories/GHSA-rjxq-qqhf-8hwh (fetched via
-`gh api repos/openclaw/openclaw/security-advisories/GHSA-rjxq-qqhf-8hwh`; CVSS 7.1 confirmed live).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
--->
-
 # Detecting OpenClaw's MCP Cross-Origin Header Leak (CVE-2026-53840, CVSS 7.1)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_openclaw_mcp_header_redirect_leak_t1567](../../resources/examples/exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml) | `953ea9e0-18a7-4858-b21f-a4112d0bddb0` | medium | T1567 |
+<!-- /NOTE-RULES -->
 
 An OpenClaw MCP server configured with operator-set custom headers — the kind used to carry an API key or tenant-routing credential to a legitimate server — had those headers forwarded automatically across a redirect to a completely different origin.
 
