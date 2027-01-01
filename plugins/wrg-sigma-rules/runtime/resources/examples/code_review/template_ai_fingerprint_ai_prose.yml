@@ -23,7 +23,7 @@ falsepositives:
 - Files with long comments or docstrings
 level: low
 tags:
-- attack.t1027
+- attack.t1588.007
 - wrg.ai_fingerprint
 - wrg.detector.ai_prose
 - wrg.template
