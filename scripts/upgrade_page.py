@@ -28,6 +28,12 @@ BASE = "v2.1.0"
 EXAMPLES = "resources/examples/"
 RETIRED = ROOT / "docs" / "retired-rule-ids.json"
 PAGE = ROOT / "docs" / "upgrade-from-2.1.0.md"
+# Files that were on main between the releases, and the id of the rule that holds their logic now.
+ONLY_ON_MAIN = {
+    "defense_impairment/observed_aurora_t1685": "35e8e218-ca43-5aaf-bf06-bae50fd51198",
+    "stealth/observed_aurora_t1070": "6241b4e4-ab74-59df-811d-2982ddac3cfb",
+    "stealth/observed_shared_t1027_encoded_powershell_or_long_base64_blob": "d735a2ed-439d-5a15-b31d-9c04955794cb",
+}
 LEVELS = ["informational", "low", "medium", "high", "critical"]
 
 Corpus = dict[str, list[dict[str, Any]]]
@@ -142,6 +148,8 @@ def render(old: Corpus, new: Corpus, retired: list[dict[str, Any]]) -> str:
         for (name, now), ids in sorted(found["gone"].items())
     )
     renamed = "\n".join(f"| `{a}` | `{b}` |" for a, b in found["renamed"])
+    homes = _homes(new)
+    on_main = "\n".join(f"| `{name}` | `{homes[rule_id]}` |" for name, rule_id in ONLY_ON_MAIN.items())
     levels = "\n".join(f"| `{name}` | {was or 'not set'} | {now} |" for name, was, now in found["levels"])
     return (
         INTRO.format(detections=len(found["detections"]), lower=lower, higher=higher)
@@ -170,9 +178,7 @@ Three more names were on `main` between the releases and are in no release:
 
 | Name on `main` | Name now |
 |---|---|
-| `defense_impairment/observed_aurora_t1685` | `defense_impairment/template_t1685_defender_protection_disabled_event` |
-| `stealth/observed_aurora_t1070` | `stealth/template_t1070_security_event_log_cleared` |
-| `stealth/observed_shared_t1027_encoded_powershell_or_long_base64_blob` | `stealth/template_t1027_obfuscated_files_or_information_encoded_payload` |
+{on_main}
 
 ## Rules with another level
 

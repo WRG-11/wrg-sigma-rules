@@ -77,18 +77,21 @@ def test_only_a_change_that_reaches_the_query_is_listed(change: dict, listed: bo
     assert up.compare(old, new, [])["detections"] == (["x/a"] if listed else [])
 
 
-def test_intro_counts_lower_and_higher_levels_apart_from_a_first_level() -> None:
+def test_intro_counts_lower_and_higher_levels_apart_from_a_first_level(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(up, "ONLY_ON_MAIN", {"z/old": "1"})
     old = {"x/a": [_rule("1", "high")], "x/b": [_rule("2", "low")], "x/c": [_rule("3", None)], "x/d": [_rule("4")]}
     new = {"x/a": [_rule("1", "low")], "x/b": [_rule("2", "high")], "x/c": [_rule("3")], "x/d": [_rule("4", "low")]}
     page = up.render(old, new, [])
     assert "2 rules have a lower `level` and 1 a higher one" in page
     assert "| `x/c` | not set | high |" in page
+    assert "| `z/old` | `x/a` |" in page
 
 
 def test_check_fails_on_an_old_page(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(up, "released", lambda _tag: {"x/a": [_rule("1")]})
     monkeypatch.setattr(up, "current", lambda: {"x/a": [_rule("1", "low")]})
     monkeypatch.setattr(up, "PAGE", tmp_path / "page.md")
+    monkeypatch.setattr(up, "ONLY_ON_MAIN", {})
     assert up.main(["--check"]) == 1
     assert up.main([]) == 0
     assert up.main(["--check"]) == 0
