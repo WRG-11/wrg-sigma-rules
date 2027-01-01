@@ -7811,7 +7811,7 @@
    "rule": "resources/examples/persistence/template_entra_audit_service_principal_credential_t1098_001.yml",
    "id": "88f7db50-d83b-4b2b-8caa-5e9301fd0ca2",
    "title": "Azure Auditlogs Service Principal Credential Added",
-   "status": "experimental",
+   "status": "test",
    "level": "medium",
    "source_comparison": {
     "result": "pattern_rule"

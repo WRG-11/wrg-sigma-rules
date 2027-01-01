@@ -282,7 +282,8 @@ alert rate of a company network.
 - 102 are `synthetic`. The notes of the people who added them say so, or the entry itself shows it, for
   example with an address reserved for documentation.
 - 4 are `capture`. Three are harmless events that were found again, field by field, in the clean Windows
-  logs. One is an Entra audit event from splunk/attack_data.
+  logs. One is an Entra audit event from splunk/attack_data, and its rule,
+  `template_entra_audit_service_principal_credential_t1098_001`, is `test` now.
 - 182 have no proof either way and stay without a label.
 
 No event changed.
