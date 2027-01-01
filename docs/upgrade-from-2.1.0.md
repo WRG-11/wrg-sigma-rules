@@ -7,7 +7,7 @@ by comparing the two sets of rule files; do not edit it. [CHANGELOG.md](../CHANG
 2. **Replace the rules that are gone.** The first table names the rule that took over, or the reason.
 3. **Convert every rule again.** The converter needs pySigma 2.5, which writes many queries differently,
    and 179 rules have a new detection, correlation or log source.
-4. **Check your alert threshold.** 131 rules have a lower `level` and 2 a higher one. If you only
+4. **Check your alert threshold.** 137 rules have a lower `level` and 2 a higher one. If you only
    alert on `high` and `critical`, some rules no longer reach you.
 5. **Change filters on tags.** `wrg.severity.*` is gone; use `level`. Generic rules no longer carry
    `wrg.observed.actor.*`, and `wrg.observed.cluster.nx_campaign_4_vector` is gone.
@@ -27,8 +27,8 @@ old and the new name are the same, the file stayed and only that id changed.
 | `collection/observed_open_webui_knowledge_file_id_cross_user_read_t1005` | `2fde7d1e-1e41-44e5-a834-50d2995b2d54` | Nothing. Open WebUI does not log the result of the ownership check, so no log of the product can fire the rule. |
 | `collection/observed_open_webui_model_metadata_knowledge_file_bypass_t1005` | `5038ead4-f72d-4c87-98a4-bfbfb9d4bc29` | Nothing. Open WebUI does not log the result of the ownership check, so no log of the product can fire the rule. |
 | `collection/observed_stable_diffusion_cpp_ckpt_missing_bounds_check_oob_read_t1005` | `4d019678-bfc4-44d2-876a-dd7cd7c6271e` | `execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059` |
-| `command_and_control/observed_shared_t1071_script_host_web_connection_burst` | `27ea92c7-6af2-57c9-85df-4c6b307cf572`<br>`6a430754-2696-575c-b2e8-e1e24cc62953` | `command_and_control/template_t1071_application_layer_protocol_c2_over_http_https` |
-| `credential_access/observed_dragonforce_t1003` | `c7efeb37-611a-537b-8f59-6475d2f8e472`<br>`f32606e6-ae37-5445-a0e3-f1f632b7a2c4` | `credential_access/template_t1003_os_credential_dumping_lsass_access_mimikatz` |
+| `command_and_control/observed_shared_t1071_script_host_web_connection_burst` | `27ea92c7-6af2-57c9-85df-4c6b307cf572`<br>`6a430754-2696-575c-b2e8-e1e24cc62953` | `command_and_control/template_t1071_001_script_host_repeated_web_connections` |
+| `credential_access/observed_dragonforce_t1003` | `c7efeb37-611a-537b-8f59-6475d2f8e472`<br>`f32606e6-ae37-5445-a0e3-f1f632b7a2c4` | `credential_access/template_t1003_001_lsass_memory_repeated_opens` |
 | `credential_access/observed_lapsus_t1110_correlation` | `2bd35f5e-b1da-5004-958f-b5f615190092`<br>`b782545c-7b35-5e55-97fd-4f30d360c765` | `credential_access/template_t1110_brute_force_high_volume_failed_logons` |
 | `credential_access/observed_lapsus_t1556` | `7753566a-7b67-5fab-99ee-d9a4761cb177`<br>`7d1af02a-a69f-5a2f-9677-fdcc72718e61` | `credential_access/observed_lapsus_t1621` |
 | `credential_access/observed_librechat_mcp_oauth_resource_mismatch_t1528` | `8622ff34-3e12-418d-a6a6-ad63ca0f3d5d` | Nothing. LibreChat logs the authorization URL, but a Sigma rule cannot compare its origin with the address of the server. |
@@ -56,24 +56,24 @@ old and the new name are the same, the file stayed and only that id changed.
 | `initial_access/observed_open_webui_playwright_subresource_ssrf_t1190` | `37dc291a-48e4-4386-8616-6619b021c3d2` | `initial_access/observed_open_webui_playwright_internal_connection_t1190` |
 | `initial_access/observed_shared_t1078_network_or_rdp_logon` | `b9b55a5e-e741-5685-bd8e-bdd6f28611f4` | `initial_access/template_t1078_valid_accounts_anomalous_remote_interactive_logon` |
 | `initial_access/observed_shared_t1190_web_server_spawns_shell` | `8885f1d3-08f4-5120-8168-be1c17871ea4` | `initial_access/template_t1190_exploit_public_facing_application_webshell_spawn` |
-| `initial_access/observed_shared_t1195_unsigned_binary_from_download_folders` | `a31fc9f4-13c6-57a1-9f9a-41e12740a46e` | `initial_access/template_t1195_supply_chain_compromise_untrusted_installer_execution` |
+| `initial_access/observed_shared_t1195_unsigned_binary_from_download_folders` | `a31fc9f4-13c6-57a1-9f9a-41e12740a46e` | `execution/template_t1204_002_unsigned_executable_from_download_folder` |
 | `initial_access/observed_vllm_hardcoded_trust_remote_code_bypass_t1195_002` | `71aaed06-2c3e-4320-b4b3-e62e8a7e6675` | Nothing. The line vLLM writes when it loads the model is the same for an ordinary load. |
-| `initial_access/template_t1078_002_domain_account_exploitation_nopac_cve_2021_42278_42287` | `3a6e791e-b685-5c67-9645-e1443a4d6447` | `initial_access/template_t1078_002_domain_account_exploitation_nopac_cve_2021_42278_42287` |
+| `initial_access/template_t1078_002_domain_account_exploitation_nopac_cve_2021_42278_42287` | `3a6e791e-b685-5c67-9645-e1443a4d6447` | `privilege_escalation/template_t1068_nopac_computer_rename_cve_2021_42278_42287` |
 | `lateral_movement/observed_foreman_mcp_session_id_disclosure_t1563` | `a49caf05-ef1c-4336-8c8d-a97a07eda12f` | Nothing. The session id is written at DEBUG level; the rule asked for it in an INFO line. |
 | `lateral_movement/observed_play_t1021_002` | `3157354e-88b1-51c1-923a-9830ca5a9f49` | `lateral_movement/observed_play_t1021_002` |
 | `lateral_movement/observed_shared_t1021_001_rdp_logon` | `7e953a9f-ccd1-54a2-b4d6-91881245bb12` | `lateral_movement/template_t1021_001_remote_services_rdp_eventid_4624_logontype_10` |
 | `privilege_escalation/observed_open_webui_terminal_ws_role_gate_bypass_t1548` | `6fa4b671-5509-4aa2-8e56-97281e4ec3e3` | Nothing. Open WebUI writes no line that holds both the terminal connection and the role of the account. |
-| `resource_development/observed_apt45_t1588` | `e0d4ff12-67ef-57bf-9f8d-91a3e2474ce6` | `resource_development/template_t1588_obtain_capabilities_threat_intel_lookup_dns` |
+| `resource_development/observed_apt45_t1588` | `e0d4ff12-67ef-57bf-9f8d-91a3e2474ce6` | `reconnaissance/template_t1681_threat_intel_lookup_dns` |
 | `resource_development/observed_iran_nexus_tortoiseshell_t1583` | `73ccf4f5-247d-5fe0-b3fe-b3870f1a83b0` | Nothing. Searched domain names for made-up words. Domain age needs an enrichment feed this corpus does not define. |
 | `resource_development/observed_iran_nexus_tortoiseshell_t1585` | `7b41f202-9401-532d-a625-2d86380623d5`<br>`e58d08f5-d64b-5f6b-901a-fd1d7da12bf6` | `persistence/template_t1136_windows_account_creation_burst` |
 | `resource_development/template_t1583_acquire_infrastructure_newly_registered_domain_query` | `fb47f2be-fb3e-5f9f-b3f8-093ddc16fe50` | Nothing. Searched domain names for made-up words. Domain age needs an enrichment feed this corpus does not define. |
-| `stealth/observed_alphv_t1027_obfuscation` | `c4ec65bc-6e83-589a-932e-8180abb3f7e8` | `stealth/template_t1027_obfuscated_files_or_information_encoded_payload` |
-| `stealth/observed_apt45_t1027` | `eea38eb6-606c-5548-b0b1-36dfaf7b1c5d` | `stealth/template_t1027_obfuscated_files_or_information_encoded_payload` |
-| `stealth/observed_iran_nexus_tortoiseshell_t1684_001` | `e375afaf-fee4-5750-b973-645667117cb6` | `stealth/template_t1684_001_impersonation_persona_generation_tooling_on_host` |
+| `stealth/observed_alphv_t1027_obfuscation` | `c4ec65bc-6e83-589a-932e-8180abb3f7e8` | `stealth/template_t1027_010_encoded_command_payload` |
+| `stealth/observed_apt45_t1027` | `eea38eb6-606c-5548-b0b1-36dfaf7b1c5d` | `stealth/template_t1027_010_encoded_command_payload` |
+| `stealth/observed_iran_nexus_tortoiseshell_t1684_001` | `e375afaf-fee4-5750-b973-645667117cb6` | `resource_development/template_t1585_persona_generation_tooling_on_host` |
 
 ## Files with a new name
 
-14 files. Their ids are the same.
+38 files. Their ids are the same.
 
 | Name in 2.1.0 | Name now |
 |---|---|
@@ -83,26 +83,50 @@ old and the new name are the same, the file stayed and only that id changed.
 | `code_review/observed_ai_fingerprint_prompt_artifacts` | `code_review/template_ai_fingerprint_prompt_artifacts` |
 | `code_review/observed_ai_fingerprint_unicode_watermark` | `code_review/template_ai_fingerprint_unicode_watermark` |
 | `collection/observed_medusa_t1005` | `collection/template_t1005_archive_or_powershell_on_user_documents_burst` |
-| `collection/observed_shinyhunters_t1213` | `collection/template_t1213_sharepoint_or_confluence_request_burst` |
+| `collection/observed_shinyhunters_t1213` | `collection/template_t1213_002_sharepoint_or_confluence_request_burst` |
+| `collection/template_t1213_data_from_information_repositories_sharepoint_access` | `collection/template_t1213_002_sharepoint_or_confluence_page_access` |
+| `collection/template_t1560_archive_collection_command_line` | `collection/template_t1560_001_archive_collection_command_line` |
+| `command_and_control/template_t1071_application_layer_protocol_c2_over_http_https` | `command_and_control/template_t1071_001_script_host_repeated_web_connections` |
+| `command_and_control/template_t1090_netsh_portproxy_configuration` | `command_and_control/template_t1090_001_netsh_portproxy_configuration` |
+| `command_and_control/template_t1219_remote_access_software_execution` | `command_and_control/template_t1219_002_remote_access_software_execution` |
 | `credential_access/observed_shared_t1552_printer_credential_page_burst` | `credential_access/template_t1552_printer_credential_page_burst` |
+| `credential_access/template_t1003_os_credential_dumping_lsass_access_mimikatz` | `credential_access/template_t1003_001_lsass_memory_repeated_opens` |
+| `credential_access/template_t1552_001_unsecured_credentials_in_files_kyocera_kmaddrbook` | `credential_access/template_t1552_kyocera_address_book_read` |
+| `credential_access/template_t1555_credentials_from_password_stores_browser_cred_files` | `credential_access/template_t1555_003_browser_credential_file_on_command_line` |
+| `defense_impairment/template_scanner_crash_t1027` | `defense_impairment/template_scanner_crash_t1685` |
+| `execution/template_t1204_user_execution_downloaded_file_follow_through` | `execution/template_t1204_002_downloaded_file_run_by_user` |
 | `exfiltration/observed_shared_t1567_file_sharing_host_burst` | `exfiltration/template_t1567_file_sharing_host_burst` |
+| `exfiltration/template_t1567_001_exfiltration_to_cloud_storage` | `exfiltration/template_t1567_002_exfiltration_to_cloud_storage` |
+| `impact/template_t1498_network_denial_of_service_ddos_mitigation_event` | `impact/template_t1499_002_l7_ddos_mitigation_event` |
+| `impact/template_t1565_mcp_db_sql_readonly_write_bypass` | `impact/template_t1565_001_mcp_db_sql_readonly_write_bypass` |
 | `initial_access/observed_safepay_t1133` | `initial_access/template_t1133_rdp_logon_burst_from_public_address` |
 | `initial_access/observed_shared_t1078_remote_logon_burst_per_account` | `initial_access/template_t1078_remote_logon_burst_per_account` |
+| `initial_access/template_t1195_002_compromise_software_supply_chain_ci_package_manager_lolbin_spawn` | `initial_access/template_t1195_001_package_script_lolbin_spawn` |
+| `initial_access/template_t1195_supply_chain_compromise_untrusted_installer_execution` | `execution/template_t1204_002_unsigned_executable_from_download_folder` |
+| `persistence/template_t1546_event_triggered_execution_ifeo_debugger_key_persistence` | `persistence/template_t1546_012_ifeo_debugger_key_persistence` |
+| `privilege_escalation/template_t1098_local_administrators_group_add` | `privilege_escalation/template_t1098_007_local_administrators_group_add` |
 | `resource_development/observed_iran_nexus_tortoiseshell_t1585_001` | `resource_development/template_t1585_001_social_media_signup_burst` |
 | `resource_development/template_t1585_establish_accounts_anomalous_account_creation_burst` | `persistence/template_t1136_windows_account_creation_burst` |
-| `stealth/observed_iran_nexus_tortoiseshell_profile_setup_t1684_001` | `stealth/template_t1684_001_social_media_profile_edit_burst` |
+| `resource_development/template_t1588_obtain_capabilities_threat_intel_lookup_dns` | `reconnaissance/template_t1681_threat_intel_lookup_dns` |
+| `stealth/observed_iran_nexus_tortoiseshell_profile_setup_t1684_001` | `resource_development/template_t1585_001_social_media_profile_edit_burst` |
+| `stealth/template_audit_log_gap_t1070` | `defense_impairment/template_audit_log_gap_t1685` |
+| `stealth/template_crypto_r2_mixer` | `impact/template_crypto_r2_mixer` |
+| `stealth/template_t1027_obfuscated_files_or_information_encoded_payload` | `stealth/template_t1027_010_encoded_command_payload` |
+| `stealth/template_t1574_hijack_execution_flow_dll_search_order_hijack_side_loading` | `stealth/template_t1574_001_unsigned_dll_from_user_writable_path` |
+| `stealth/template_t1684_001_impersonation_brand_or_personnel_profile_setup` | `resource_development/template_t1585_001_persona_profile_setup` |
+| `stealth/template_t1684_001_impersonation_persona_generation_tooling_on_host` | `resource_development/template_t1585_persona_generation_tooling_on_host` |
 
 Three more names were on `main` between the releases and are in no release:
 
 | Name on `main` | Name now |
 |---|---|
 | `defense_impairment/observed_aurora_t1685` | `defense_impairment/template_t1685_defender_protection_disabled_event` |
-| `stealth/observed_aurora_t1070` | `stealth/template_t1070_security_event_log_cleared` |
-| `stealth/observed_shared_t1027_encoded_powershell_or_long_base64_blob` | `stealth/template_t1027_obfuscated_files_or_information_encoded_payload` |
+| `stealth/observed_aurora_t1070` | `defense_impairment/template_t1685_005_security_event_log_cleared` |
+| `stealth/observed_shared_t1027_encoded_powershell_or_long_base64_blob` | `stealth/template_t1027_010_encoded_command_payload` |
 
 ## Rules with another level
 
-134 rules that stayed.
+140 rules that stayed.
 
 | Rule | Level in 2.1.0 | Level now |
 |---|---|---|
@@ -121,7 +145,7 @@ Three more names were on `main` between the releases and are in no release:
 | `collection/observed_ollama_gguf_heap_overread_exfil_t1005` | high | low |
 | `collection/observed_open_webui_shared_chat_file_ownership_bypass_t1005` | high | low |
 | `collection/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1005` | medium | low |
-| `collection/template_t1213_sharepoint_or_confluence_request_burst` | high | medium |
+| `collection/template_t1213_002_sharepoint_or_confluence_request_burst` | high | medium |
 | `collection/observed_whatsapp_mcp_bridge_path_traversal_t1005` | high | medium |
 | `collection/template_t1005_data_from_local_system_archive_utility_staging` | medium | low |
 | `command_and_control/observed_flyto2_image_download_arbitrary_file_write_t1105` | critical | medium |
@@ -142,11 +166,11 @@ Three more names were on `main` between the releases and are in no release:
 | `credential_access/template_t1552_printer_credential_page_burst` | high | medium |
 | `credential_access/observed_storm_2949_azure_mgmt_plane_credential_harvest_t1552` | high | medium |
 | `credential_access/template_gh_pat_token_type_confusion_t1552` | high | medium |
-| `credential_access/template_t1078_infostealer_credential_replay_burst` | high | medium |
+| `credential_access/template_t1078_infostealer_credential_replay_burst` | high | low |
 | `credential_access/template_t1552_004_unsecured_credentials_private_keys_key_file_access` | medium | low |
 | `credential_access/template_t1649_certificate_private_key_export` | high | medium |
 | `defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1685` | high | medium |
-| `defense_impairment/template_scanner_crash_t1027` | high | medium |
+| `defense_impairment/template_scanner_crash_t1685` | high | medium |
 | `discovery/template_t1057_process_discovery_commands` | medium | low |
 | `discovery/template_t1082_system_information_discovery_recon_commands` | medium | low |
 | `execution/observed_agno_clickhouse_metadata_sqli_t1059` | high | medium |
@@ -175,11 +199,13 @@ Three more names were on `main` between the releases and are in no release:
 | `execution/observed_sglang_weights_from_disk_pickle_rce_t1059` | critical | medium |
 | `execution/observed_windows_mcp_wildcard_cors_powershell_t1059_001` | high | medium |
 | `execution/template_t1059_006_python_scripting_interpreter_spawned_by_shell` | medium | low |
-| `execution/template_t1204_user_execution_downloaded_file_follow_through` | medium | low |
+| `execution/template_t1204_002_downloaded_file_run_by_user` | medium | low |
 | `execution/template_t1569_002_service_execution_commands` | medium | low |
 | `exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567` | high | medium |
 | `exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041` | high | medium |
-| `exfiltration/template_t1567_file_sharing_host_burst` | high | medium |
+| `exfiltration/template_t1567_file_sharing_host_burst` | high | low |
+| `exfiltration/template_t1567_002_exfiltration_to_cloud_storage` | medium | low |
+| `exfiltration/template_t1567_exfiltration_over_web_service_mega_anonfiles_host` | medium | low |
 | `impact/observed_flowise_chatflow_delete_resource_type_confusion_t1485` | medium | low |
 | `impact/observed_flowise_files_endpoint_missing_permission_check_t1485` | medium | low |
 | `impact/observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001` | high | medium |
@@ -189,8 +215,9 @@ Three more names were on `main` between the releases and are in no release:
 | `impact/observed_open_webui_sync_cleanup_cross_kb_delete_t1485` | medium | low |
 | `impact/observed_vllm_audio_decompression_bomb_t1499` | medium | low |
 | `impact/template_t1491_defacement_web_root_content_modification` | medium | low |
-| `impact/template_t1498_network_denial_of_service_ddos_mitigation_event` | high | medium |
-| `impact/template_t1565_mcp_db_sql_readonly_write_bypass` | high | medium |
+| `impact/template_t1499_002_l7_ddos_mitigation_event` | high | medium |
+| `impact/template_t1565_001_mcp_db_sql_readonly_write_bypass` | high | medium |
+| `impact/template_t1657_financial_theft_extortion_crypto_mixer_payout` | medium | low |
 | `initial_access/observed_agenticmail_mcp_http_unauth_masterkey_tools_t1190` | high | medium |
 | `initial_access/observed_clawhavoc_claude_skills_t1195_002` | high | medium |
 | `initial_access/observed_flowise_ipv4_mapped_ipv6_ssrf_bypass_t1190` | high | medium |
@@ -211,7 +238,7 @@ Three more names were on `main` between the releases and are in no release:
 | `initial_access/observed_s1ngularity_nx_npm_token_exfil_t1195_002` | high | medium |
 | `initial_access/template_t1133_rdp_logon_burst_from_public_address` | high | medium |
 | `initial_access/observed_sglang_expert_backup_zeromq_pull_rce_t1190` | critical | low |
-| `initial_access/template_t1078_remote_logon_burst_per_account` | critical | medium |
+| `initial_access/template_t1078_remote_logon_burst_per_account` | critical | low |
 | `initial_access/observed_sharepoint_cve_2026_58644_w3wp_shell_spawn_t1190` | critical | high |
 | `initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_002` | high | low |
 | `initial_access/observed_vllm_assert_security_check_optimized_mode_rce_t1195_002` | high | medium |
@@ -220,7 +247,7 @@ Three more names were on `main` between the releases and are in no release:
 | `initial_access/template_t1190_exploit_public_facing_app_sqli_auth_bypass_pattern` | high | medium |
 | `initial_access/template_t1190_exploit_public_facing_app_xss_reflected_script_pattern` | high | medium |
 | `initial_access/template_t1190_exploit_public_facing_application_webshell_spawn` | medium | high |
-| `initial_access/template_t1195_supply_chain_compromise_untrusted_installer_execution` | medium | low |
+| `execution/template_t1204_002_unsigned_executable_from_download_folder` | medium | low |
 | `initial_access/template_t1199_trusted_relationship_third_party_contractor_pivot` | medium | low |
 | `lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550` | high | medium |
 | `lateral_movement/observed_play_t1021_002` | not set | high |
@@ -235,10 +262,13 @@ Three more names were on `main` between the releases and are in no release:
 | `privilege_escalation/observed_mcp_toolbox_protocol_downgrade_scope_bypass_t1548` | high | medium |
 | `privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1548` | medium | low |
 | `privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1548` | medium | low |
-| `privilege_escalation/template_t1098_local_administrators_group_add` | high | medium |
+| `privilege_escalation/template_t1098_007_local_administrators_group_add` | high | medium |
+| `resource_development/template_t1583_001_acquire_infrastructure_domains_lookalike_domain` | medium | low |
+| `reconnaissance/template_t1681_threat_intel_lookup_dns` | medium | low |
 | `stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027` | high | medium |
-| `stealth/template_audit_log_gap_t1070` | high | medium |
-| `stealth/template_t1574_hijack_execution_flow_dll_search_order_hijack_side_loading` | medium | low |
+| `defense_impairment/template_audit_log_gap_t1685` | high | medium |
+| `impact/template_crypto_r2_mixer` | medium | low |
+| `stealth/template_t1574_001_unsigned_dll_from_user_writable_path` | medium | low |
 | `stealth/template_t1620_dotnet_reflection_assembly_load` | high | medium |
 
 ## Rules with another detection
@@ -274,8 +304,8 @@ Three more names were on `main` between the releases and are in no release:
 - `template_t1005_archive_or_powershell_on_user_documents_burst`
 - `template_t1005_data_from_local_system_archive_utility_staging`
 - `template_t1114_001_local_email_collection_ost_pst_access`
-- `template_t1213_data_from_information_repositories_sharepoint_access`
-- `template_t1213_sharepoint_or_confluence_request_burst`
+- `template_t1213_002_sharepoint_or_confluence_page_access`
+- `template_t1213_002_sharepoint_or_confluence_request_burst`
 
 **command_and_control**
 
@@ -285,8 +315,8 @@ Three more names were on `main` between the releases and are in no release:
 - `observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572`
 - `observed_unc1069_axios_waveshaper_t1195_002`
 - `template_t1071_004_dns_tunneling_exfil_high_volume_unique_subdomain`
-- `template_t1090_netsh_portproxy_configuration`
-- `template_t1219_remote_access_software_execution`
+- `template_t1090_001_netsh_portproxy_configuration`
+- `template_t1219_002_remote_access_software_execution`
 
 **credential_access**
 
@@ -298,23 +328,24 @@ Three more names were on `main` between the releases and are in no release:
 - `observed_qilin_t1555`
 - `observed_sglang_server_info_credential_leak_t1552`
 - `template_gh_pat_token_type_confusion_t1552`
-- `template_t1003_os_credential_dumping_lsass_access_mimikatz`
+- `template_t1003_001_lsass_memory_repeated_opens`
 - `template_t1078_infostealer_credential_replay_burst`
 - `template_t1110_003_password_spraying_distinct_account_count`
 - `template_t1110_brute_force_high_volume_failed_logons`
-- `template_t1552_001_unsecured_credentials_in_files_kyocera_kmaddrbook`
 - `template_t1552_004_unsecured_credentials_private_keys_key_file_access`
 - `template_t1552_005_mcp_db_sql_ssrf_internal_metadata_target`
+- `template_t1552_kyocera_address_book_read`
 - `template_t1552_printer_credential_page_burst`
 - `template_t1552_unsecured_credentials_multi_vendor_printer_admin`
-- `template_t1555_credentials_from_password_stores_browser_cred_files`
+- `template_t1555_003_browser_credential_file_on_command_line`
 
 **defense_impairment**
 
 - `observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685`
 - `observed_flowise_mcp_npm_config_yes_env_bypass_t1685`
 - `observed_maxkb_sendto_fastopen_sandbox_bypass_t1685`
-- `template_scanner_crash_t1027`
+- `template_audit_log_gap_t1685`
+- `template_scanner_crash_t1685`
 
 **discovery**
 
@@ -350,7 +381,8 @@ Three more names were on `main` between the releases and are in no release:
 - `template_t1059_001_powershell_encoded_command_execution`
 - `template_t1059_006_python_scripting_interpreter_spawned_by_shell`
 - `template_t1204_001_user_execution_malicious_link_click_follow_through`
-- `template_t1204_user_execution_downloaded_file_follow_through`
+- `template_t1204_002_downloaded_file_run_by_user`
+- `template_t1204_002_unsigned_executable_from_download_folder`
 - `template_t1569_002_service_execution_commands`
 
 **exfiltration**
@@ -416,8 +448,7 @@ Three more names were on `main` between the releases and are in no release:
 - `template_t1189_drive_by_compromise_legacy_plugin_ua_payload_fetch`
 - `template_t1190_exploit_public_facing_app_sqli_auth_bypass_pattern`
 - `template_t1190_exploit_public_facing_application_webshell_spawn`
-- `template_t1195_002_compromise_software_supply_chain_ci_package_manager_lolbin_spawn`
-- `template_t1195_supply_chain_compromise_untrusted_installer_execution`
+- `template_t1195_001_package_script_lolbin_spawn`
 - `template_t1199_trusted_relationship_third_party_contractor_pivot`
 - `template_t1566_001_spearphishing_attachment_office_app_child_process`
 - `template_t1566_002_spearphishing_link_proxy_side_suspicious_link`
@@ -448,26 +479,28 @@ Three more names were on `main` between the releases and are in no release:
 - `observed_open_webui_url_idx_backend_bypass_t1548`
 - `template_t1098_003_account_manipulation_aws_iam_wildcard_admin_policy_created`
 
+**reconnaissance**
+
+- `template_t1681_threat_intel_lookup_dns`
+
 **resource_development**
 
 - `observed_iran_nexus_tortoiseshell_t1583_001`
 - `template_t1583_001_acquire_infrastructure_domains_lookalike_domain`
 - `template_t1585_001_establish_accounts_social_media_signup_hosts`
+- `template_t1585_001_persona_profile_setup`
+- `template_t1585_001_social_media_profile_edit_burst`
 - `template_t1585_001_social_media_signup_burst`
-- `template_t1588_obtain_capabilities_threat_intel_lookup_dns`
 
 **stealth**
 
 - `observed_flowise_python_validator_unicode_homoglyph_bypass_t1027`
 - `observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1027`
 - `observed_unknown_supply_chain_2026_05_t1036_005`
-- `template_audit_log_gap_t1070`
-- `template_t1027_obfuscated_files_or_information_encoded_payload`
+- `template_t1027_010_encoded_command_payload`
 - `template_t1036_005_masquerading_match_legitimate_name_anomalous_path`
 - `template_t1218_011_rundll32_user_writable_dll`
-- `template_t1574_hijack_execution_flow_dll_search_order_hijack_side_loading`
-- `template_t1684_001_impersonation_brand_or_personnel_profile_setup`
-- `template_t1684_001_social_media_profile_edit_burst`
+- `template_t1574_001_unsigned_dll_from_user_writable_path`
 
 ## New rules
 
@@ -522,6 +555,7 @@ Three more names were on `main` between the releases and are in no release:
 - `template_entra_audit_conditional_access_change_t1556_009`
 - `template_entra_audit_named_location_change_t1556_009`
 - `template_entra_audit_security_defaults_update_t1685`
+- `template_t1685_005_security_event_log_cleared`
 - `template_t1685_defender_protection_disabled_event`
 
 **discovery**
@@ -600,7 +634,6 @@ Three more names were on `main` between the releases and are in no release:
 - `observed_thecom_it_help_domain_t1566`
 - `observed_uat11587_fake_installer_domains_t1583`
 - `observed_vllm_image_decoder_spawns_ghostscript_t1190`
-- `template_t1078_002_domain_account_exploitation_nopac_cve_2021_42278_42287`
 
 **lateral_movement**
 
@@ -623,9 +656,7 @@ Three more names were on `main` between the releases and are in no release:
 - `observed_worldproxypool_scheduled_tasks_t1053_005`
 - `template_entra_audit_app_permission_consent_t1098_003`
 - `template_entra_audit_application_owner_added_t1098`
-- `template_entra_audit_cross_tenant_partner_change_t1484_002`
 - `template_entra_audit_external_user_invited_t1136_003`
-- `template_entra_audit_federation_trust_change_t1484_002`
 - `template_entra_audit_mfa_method_change_t1556_006`
 - `template_entra_audit_service_principal_credential_t1098_001`
 
@@ -633,9 +664,12 @@ Three more names were on `main` between the releases and are in no release:
 
 - `observed_cloud_extortion_site_collection_admin_added_t1098_003`
 - `observed_docker_socket_privileged_container_t1611`
+- `template_entra_audit_cross_tenant_partner_change_t1484_002`
+- `template_entra_audit_federation_trust_change_t1484_002`
 - `template_entra_audit_privileged_role_assignment_t1098_003`
 - `template_entra_audit_role_added_outside_pim_t1098_003`
-- `template_entra_audit_role_setting_update_pim_t1098_003`
+- `template_entra_audit_role_setting_update_pim_t1484`
+- `template_t1068_nopac_computer_rename_cve_2021_42278_42287`
 
 **reconnaissance**
 
@@ -653,4 +687,3 @@ Three more names were on `main` between the releases and are in no release:
 - `observed_uat11587_slc_dll_sideload_t1574`
 - `observed_winrar_extracts_lpk_dll_t1574`
 - `observed_zimbra_fake_systemd_resolved_in_shm_t1036`
-- `template_t1070_security_event_log_cleared`

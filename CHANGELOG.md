@@ -23,10 +23,10 @@ name, level or detection.
   log source. The converter needs pySigma 2.5 or later, and its queries differ from the 1.x output.
 - **Replace the rules that are gone.** 34 of the 45 were merged into another rule or replaced by one. The
   other 11 have no successor.
-- **Check your alert threshold.** 131 rules have a lower `level` and two a higher one. 96 of them were
+- **Check your alert threshold.** 137 rules have a lower `level` and two a higher one. 96 of them were
   `high` or `critical` and are not any more.
-- **Look rules up by `id`.** 246 titles changed, 14 files have a new name, and `author` is the same in
-  every rule.
+- **Look rules up by `id`.** 246 titles changed, 38 files have a new name or folder, and `author` is the
+  same in every rule. Change the path if you load a rule by its file name.
 - **Change filters on tags.** `wrg.severity.*` is gone, and generic rules no longer name an actor.
 
 ### Removed
@@ -50,7 +50,8 @@ name, level or detection.
   (T1567), ransomware extensions (T1486) and RDP logons (T1021.001). The tags for the "Nx campaign cluster"
   are gone too: no source links its four incidents as one campaign.
 - **Links to single leak-site records.** Their address contains the name of the victim.
-- **Techniques without a rule now:** T1140, T1563, T1564 and T1622.
+- **Techniques without a rule now:** T1140, T1498, T1563, T1564, T1622 and T1684. The rules that had T1498
+  and T1684 are still here, under T1499.002, T1585 and T1585.001.
 
 ### Changed
 
@@ -70,6 +71,10 @@ name, level or detection.
 - **`status: test` needs a recorded event.** 31 rules have this status, down from 46. Each has a sample
   copied from a public recording: OTRF Security-Datasets, CAM-LDS, the regression data of SigmaHQ, the
   Nextron EVTX baseline or Splunk attack_data. The others are `experimental`. No rule is `stable`.
+- **ATT&CK tags of the template rules** were compared with the technique pages, and 38 rules changed. Most
+  name the sub-technique now, and tags that the matched event does not show are gone. File names and folders
+  follow the tags; the ids are the same.
+- **Broad templates** say in their description what a match does not show.
 - **Titles** no longer hold the technique number or the word `Template`.
 
 **Rules compared with their sources**
@@ -93,6 +98,9 @@ name, level or detection.
 - **The sample checker** (`scripts/sample_match_gate.py`) reports an error on a modifier or condition it
   cannot evaluate, instead of guessing. It applies the time window of a correlation to events with a
   timestamp and checks every correlation in a file.
+- **The pattern pages and the three skills** were corrected. The example for trusted Windows programs could not
+  match `msbuild.exe` or `installutil.exe`, and the one for packages looked for `npm.exe`, which npm does not
+  use on Windows. Each page says what its pattern misses.
 - **The container image** builds on Python 3.13 and installs exact, hashed versions.
 - **The README** starts with how to find and use a rule. Steps for other clients are in `docs/install.md`.
   It no longer tells you to run Hayabusa on `rules/`: Hayabusa 4.6.1 does not read `logsource`, so it
@@ -215,15 +223,15 @@ name, level or detection.
   is T1136, not T1585.
 - **Wildcards and addresses.** `*` and `?` are escaped where they mean the character. `10.` and `172.` no
   longer match public or longer numbers. `x.com` no longer matches `netflix.com`.
-- **PowerShell** rules (T1059.001, T1027) match every shortened form of `-EncodedCommand` after a dash or a
+- **PowerShell** rules (T1059.001, T1027.010) match every shortened form of `-EncodedCommand` after a dash or a
   slash, `pwsh.exe`, and `conhost.exe --headless`. A long dash or two dashes are still missed.
 - **Web shells** (T1190) cover `php-cgi.exe` and the Tomcat service. The sign-in SQL injection rule reads `+`
   and an encoded form body.
 - **Network scans and trusts** (T1046, T1482) cover more tools, NetExec and SharpHound among them. Expect
   more matches if your IT team scans the network.
-- **Other new forms:** System Restore off by registry (T1490), `cipher /w:` (T1485), `netsh int` (T1090),
+- **Other new forms:** System Restore off by registry (T1490), `cipher /w:` (T1485), `netsh int` (T1090.001),
   `python -c` with base64 (T1059.006), `wmic.exe` (T1082), six system process names (T1036.005), and
-  ScreenConnect and MeshAgent (T1219).
+  ScreenConnect and MeshAgent (T1219.002).
 - **Less noise on clean Windows logs:** browsers in their own profile, Tcl character tables, `MRT.exe` and
   `WmiPrvSE.exe` at LSASS, installers, Evernote and the "Open with" window.
 - **Printers** (T1552): only addresses with a source are left, for Lexmark, Dell and Kyocera.

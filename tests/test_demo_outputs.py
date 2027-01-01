@@ -15,7 +15,7 @@ from tools.validate_rule.validate_rule import validate_rule_body  # noqa: E402
 DEMO = (ROOT / "DEMO.md").read_text(encoding="utf-8")
 RULES = ROOT / "resources" / "examples"
 C2 = "command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml"
-PROXY = "command_and_control/template_t1090_netsh_portproxy_configuration.yml"
+PROXY = "command_and_control/template_t1090_001_netsh_portproxy_configuration.yml"
 LOGONS = "credential_access/template_t1110_brute_force_high_volume_failed_logons.yml"
 
 

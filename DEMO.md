@@ -176,7 +176,7 @@ A sigma rule is written against abstract logsource taxonomy
 what a SIEM actually stores is a pySigma *processing pipeline*'s job. Without
 one, the emitted query keeps the field names and drops the event selection.
 
-Rule: `resources/examples/command_and_control/template_t1090_netsh_portproxy_configuration.yml`
+Rule: `resources/examples/command_and_control/template_t1090_001_netsh_portproxy_configuration.yml`
 
 Without a pipeline:
 
@@ -322,7 +322,7 @@ print(json.dumps(convert_rule_body(rule, target='splunk'), indent=2))
 print(json.dumps(convert_rule_body(rule, target='elasticsearch'), indent=2))
 
 # Demo 4 -- the same rule with and without a processing pipeline
-proxy = open('resources/examples/command_and_control/template_t1090_netsh_portproxy_configuration.yml', encoding='utf-8').read()
+proxy = open('resources/examples/command_and_control/template_t1090_001_netsh_portproxy_configuration.yml', encoding='utf-8').read()
 print(convert_rule_body(proxy, target='splunk')['query'])
 print(convert_rule_body(proxy, target='splunk', config={'pipeline': 'sysmon'})['query'])
 
