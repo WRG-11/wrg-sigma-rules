@@ -35,6 +35,16 @@ The sections below have the details. Counts compare the rule files with the 2.1.
 - **Status.** 14 rules are `test`, each with a recorded event. The others are `experimental`.
 - **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
 
+### Changed: two discovery templates cover more tools
+
+- `template_t1046_nmap_network_service_discovery` now finds NetExec, masscan, Advanced IP Scanner and
+  Advanced Port Scanner too. Expect more matches if your IT team scans the network.
+- `template_t1482_domain_trust_discovery` now finds SharpHound, `Invoke-BloodHound`,
+  `--CollectionMethods`, `nltest /trusted_domains`, and AdFind or dsquery queries for trust objects.
+- No new match in 2,187,202 events from clean Windows logs. The added programs never ran there, so
+  their false alarms are not measured.
+- Both have new titles and a synthetic sample for each tool. File names and ids are the same.
+
 ### Fixed: printer addresses without a source
 
 Two rules looked for seven addresses on printers. Only `/cgi-bin/dynamic` had a source. It is

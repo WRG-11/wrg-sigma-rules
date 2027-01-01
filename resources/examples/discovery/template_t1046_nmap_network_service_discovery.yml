@@ -1,16 +1,20 @@
-title: Template -- Nmap Network Service Discovery
+title: Template -- Network Service Discovery Scanners
 id: 8b0ad486-d97b-4834-ada2-2ab1f5f72017
 status: experimental
 description: >-
   Canonical Sigma detection template for MITRE ATT&CK T1046 (Network Service
   Discovery). Detects Nmap executions using explicit TCP, UDP, version, or
-  port-selection scan modes. Synthetic exemplar from the WinstonRedGuard
-  threat-intel corpus -- no actor binding; review and bind to your environment
-  before deployment.
+  port-selection scan modes, and any run of NetExec, masscan, Advanced IP
+  Scanner or Advanced Port Scanner. Nmap run without one of those switches, as
+  in "nmap 10.0.0.0/24", is missed. Tools are found by file name, so a renamed
+  copy is missed too. Synthetic exemplar from the WinstonRedGuard threat-intel
+  corpus -- no actor binding; review and bind to your environment before
+  deployment.
 references:
 - https://attack.mitre.org/techniques/T1046/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-09-16'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
@@ -24,10 +28,17 @@ detection:
     - ' -sU'
     - ' -sV'
     - ' -p '
-  condition: selection_nmap and selection_scan_mode
+  selection_other_scanner:
+    Image|endswith:
+    - '\nxc.exe'
+    - '\netexec.exe'
+    - '\masscan.exe'
+    - '\advanced_ip_scanner.exe'
+    - '\advanced_port_scanner.exe'
+  condition: (selection_nmap and selection_scan_mode) or selection_other_scanner
 falsepositives:
 - Authorized vulnerability assessments, red-team exercises, and inventory scans
-  using Nmap
+  run by the IT or security team; tune by scanning host
 - Administrator-led troubleshooting of a documented network outage
 level: medium
 tags:
