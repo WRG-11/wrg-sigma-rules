@@ -27,7 +27,8 @@ description: |
   -- the exact ungated properties this advisory's proof of concept
   demonstrates flow, unauthenticated, straight into the execution
   context that controls which conversation session is read and
-  written.
+  written. An ordinary chat sends `chatId` beside `overrideConfig` and is
+  not matched.
 
   Aggregated from 1 first-party vendor security advisory (FlowiseAI, via
   GHSA, citing the exact two ungated spread locations, contrasting them
@@ -46,16 +47,15 @@ detection:
   selection_prediction_endpoint:
     Message|contains: /api/v1/prediction/
   selection_override_session_fields:
-    Message|contains:
-    - '"chatId":'
-    - '"sessionId":'
-    - '"chatHistory":'
+    Message|re: '"overrideConfig":\{([^{}]*\{[^{}]*\}){0,5}[^{}]*"(chatId|sessionId|chatHistory)":'
   condition: selection_prediction_endpoint and selection_override_session_fields
 falsepositives:
 - A deployment already upgraded past the fix, where both spread
   operations are removed or replaced with an explicit allowlist that
   excludes `chatId`/`sessionId`/`chatHistory` -- a matching override
   on a fixed deployment does not affect the actual execution context
+- An API client that keeps conversations apart by setting `sessionId` in
+  `overrideConfig`, which is an ordinary use of the field
 - A legitimate API integration that is authorized (via
   `apiOverrideStatus`) to set these fields for a genuine multi-session
   orchestration use case -- this rule flags every override of these

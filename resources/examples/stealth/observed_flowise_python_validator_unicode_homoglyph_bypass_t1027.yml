@@ -40,28 +40,22 @@ date: '2026-08-11'
 modified: '2027-01-01'
 logsource:
   category: application
-  definition: 'Needs the Flowise request log with DEBUG=true; without it the request body is left out, whatever LOG_LEVEL says (read in 3.0.13).'
+  definition: 'Needs the Flowise request log with DEBUG=true; without it the request body is left out, whatever LOG_LEVEL says (read in 3.0.13). Flowise masks a body string that holds both an @ and a dot, so such a flow can be missed.'
 detection:
   selection_customreadcsv_or_pythoncode_field:
     Message|contains:
     - customReadCSV
     - pythonCode
-  selection_dunder_pattern:
-    Message|contains: __
-  selection_non_ascii_present:
-    Message|re: "[^ -~\t\r\n]"
-  condition: selection_customreadcsv_or_pythoncode_field and selection_dunder_pattern and selection_non_ascii_present
+  selection_dunder_with_non_ascii:
+    Message|re: '__[a-zA-Z0-9]*[^ -~][^ -/:-@\[\\\]^_`{-~]*__'
+  condition: selection_customreadcsv_or_pythoncode_field and selection_dunder_with_non_ascii
 falsepositives:
 - A deployment already upgraded past the fix, where the validator
   NFKC-normalizes input before matching, or matches on the Unicode
   word class rather than ASCII-only `\b` -- a matching homoglyph
   payload on a fixed deployment is caught before reaching Pyodide
-- A legitimate CSV or prompt input that happens to contain both a
-  dunder-shaped substring and unrelated non-ASCII text (e.g.
-  internationalized column names) -- this rule's combination of both
-  conditions narrows false positives but application-level logging is
-  required to see the actual submitted code rather than just its
-  presence
+- A single non-English word between double underscores, which is bold text
+  in Markdown, in a prompt saved with a flow that has a CSV agent
 - Review for environment-specific tuning before
   deployment; this rule requires application-level logging of
   `customReadCSV` / LLM-generated `pythonCode` content, which most

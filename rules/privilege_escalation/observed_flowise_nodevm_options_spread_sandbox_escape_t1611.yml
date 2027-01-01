@@ -26,7 +26,8 @@ description: |
   Detection logic flags a `POST /api/v1/node-custom-function` request
   whose `javascriptFunction` body references
   `flowise-components/dist/src/utils.js` together with
-  `nodeVMOptions` and a `require.builtin` override -- the exact
+  `nodeVMOptions` and the word `builtin`. The proof of concept writes the
+  override as `require: { builtin: ["*"] }`. This is the
   nested-sandbox-escape shape this advisory's proof of concept
   confirms achieves root RCE against a live instance.
 
@@ -49,9 +50,9 @@ detection:
     Message|contains: /api/v1/node-custom-function
   selection_utils_require_and_options_override:
     Message|contains|all:
-    - flowise-components/dist/src/utils.js
+    - flowise-components/dist/src/utils
     - nodeVMOptions
-    - require.builtin
+    - builtin
   condition: selection_node_custom_function_endpoint and selection_utils_require_and_options_override
 falsepositives:
 - A deployment already upgraded past the fix, where `nodeVMOptions` no

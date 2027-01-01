@@ -30,8 +30,8 @@ A test in this repository checks that a rule matches its sample event. That show
 | recorded log | 0 |
 | log example in the source | 0 |
 | origin not recorded | 95 |
-| written by hand | 24 |
-| no sample | 8 |
+| written by hand | 28 |
+| no sample | 4 |
 
 A rule can be about a flaw that nobody has been seen using. Its description says which one it is, and its `falsepositives:` block says what else can match.
 
@@ -85,13 +85,13 @@ The agent, its tool or the code it runs gets past a sandbox, an allowlist or a r
 
 | Rule | Log source | Basis of the sample |
 |---|---|---|
-| [AWS API MCP Server -- T1685 a startup policy-load failure silently disables the per-request security-policy gate for the process lifetime](../resources/examples/defense_impairment/observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685.yml) | application | written by hand |
+| [AWS API MCP Server -- T1685 a failed load at startup silently disables the per-request security-policy gate for the process lifetime](../resources/examples/defense_impairment/observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685.yml) | application | written by hand |
 | [AWS Bedrock AgentCore install\_packages -- T1059 unescaped extras group smuggles shell metacharacters into a pip install command](../resources/examples/execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059.yml) | application | written by hand |
 | [Claude Code /copy -- T1552 predictable-path symlink pre-creation local disclosure/overwrite](../resources/examples/credential_access/observed_claude_code_copy_tmp_symlink_t1552.yml) | linux / process\_creation | origin not recorded |
 | [FastGPT code sandbox -- T1059.007 block-comment regex bypass on dynamic import() reaches child\_process](../resources/examples/execution/observed_fastgpt_sandbox_regex_bypass_import_t1059_007.yml) | webserver | written by hand |
 | [Flowise custom-function sandbox -- T1552 $vars is pre-populated with every workspace secret regardless of the caller's variables:view permission](../resources/examples/credential_access/observed_flowise_vars_injection_bypasses_permission_t1552.yml) | application | written by hand |
-| [Flowise executeJavaScriptCode -- T1611 caller-supplied nodeVMOptions spread overrides the sandbox's require allowlist](../resources/examples/privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1611.yml) | application | no sample |
-| [Flowise MCP launcher -- T1685 npm\_config\_yes environment variable reproduces the --yes flag the patched blocklist only checks by name](../resources/examples/defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1685.yml) | application | no sample |
+| [Flowise executeJavaScriptCode -- T1611 caller-supplied nodeVMOptions spread overrides the sandbox's require allowlist](../resources/examples/privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1611.yml) | application | written by hand |
+| [Flowise MCP launcher -- T1685 npm\_config\_yes environment variable reproduces the --yes flag the patched blocklist only checks by name](../resources/examples/defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1685.yml) | application | written by hand |
 | [Flowise Python code validator -- T1027 mathematical bold Unicode homoglyphs slip past an ASCII-only word-boundary blacklist](../resources/examples/stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027.yml) | application | written by hand |
 | [Flyto2 Core workflow engine -- T1552 ${env.VAR} interpolation reads any host secret the env.get denylist was meant to block](../resources/examples/credential_access/observed_flyto2_env_interpolation_denylist_bypass_t1552.yml) | webserver | written by hand |
 | [GitHub Copilot fetchPage -- T1005 file:// URI workspace-boundary bypass + JSON-schema exfiltration](../resources/examples/collection/observed_github_copilot_fetchpage_file_uri_exfil_t1005.yml) | windows / file\_access | origin not recorded |
@@ -187,8 +187,8 @@ A template, flow setting, form field or query part runs as code or SQL.
 | [AutoGPT Platform -- T1059 Redis cache pickle deserialization RCE](../resources/examples/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059.yml) | linux / process\_creation | origin not recorded |
 | [banks (LLM prompt templating) -- T1059 unsandboxed Jinja2 SSTI to RCE](../resources/examples/execution/observed_banks_prompt_jinja2_ssti_t1059.yml) | python / application | no sample |
 | [Flowise CSVAgent -- T1059 an attacker-controlled data URI segment escapes a Python string literal and reaches Pyodide's js bridge](../resources/examples/execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059.yml) | application | origin not recorded |
-| [Flowise record-manager and memory nodes -- T1059 additionalConfig grants full TypeORM DataSource control, entities loads arbitrary JS](../resources/examples/execution/observed_flowise_typeorm_datasource_entities_rce_t1059.yml) | application | no sample |
-| [Flowise SQLite Record Manager -- T1059 additionalConfig spread overwrites the database path, planted content becomes a config-file RCE](../resources/examples/execution/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059.yml) | application | no sample |
+| [Flowise record-manager and memory nodes -- T1059 additionalConfig grants full TypeORM DataSource control, entities loads arbitrary JS](../resources/examples/execution/observed_flowise_typeorm_datasource_entities_rce_t1059.yml) | application | written by hand |
+| [Flowise SQLite Record Manager -- T1059 additionalConfig spread overwrites the database path, planted content becomes a config-file RCE](../resources/examples/execution/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059.yml) | application | written by hand |
 | [GPT-SoVITS webui -- T1059 Gradio textbox shell=True command injection](../resources/examples/execution/observed_gpt_sovits_webui_shell_injection_t1059.yml) | linux / process\_creation | origin not recorded |
 | [Langflow, LiteLLM Or n8n Server Runs Reconnaissance Or A Download](../resources/examples/execution/observed_ai_app_server_shell_recon_or_download_t1059_004.yml) | linux / process\_creation | written by hand |
 | [LiteLLM Key Lookup With Added SQL In The PostgreSQL Log](../resources/examples/initial_access/observed_litellm_key_lookup_carries_added_sql_t1190.yml) | postgresql / application | written by hand |

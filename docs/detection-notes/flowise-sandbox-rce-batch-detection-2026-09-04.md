@@ -43,7 +43,7 @@ Four of these six (#1, #2, #4-as-sibling-of-#3, #6) are explicitly SECOND attemp
 - **#2 (application logsource):** Python source to CSVAgent/AirtableAgent containing a dunder identifier with a non-ASCII character.
 - **#3 (application logsource):** SQLite Record Manager config whose `additionalConfig` sets `database` to a system path (`/etc/...`).
 - **#4 (application logsource):** Record Manager/Agent Memory config setting `entities`, `subscribers`, or `migrations`.
-- **#5 (application logsource):** custom-function request referencing the utils module path together with `nodeVMOptions` and a `require.builtin` override.
+- **#5 (application logsource):** custom-function request referencing the utils module path together with `nodeVMOptions` and `builtin`.
 - **#6 (network-connection logsource):** a Flowise process connection to an IPv4-mapped IPv6 destination (`::ffff:` prefix).
 
 ## Known limitations (per rule)

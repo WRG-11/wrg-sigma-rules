@@ -25,7 +25,9 @@ description: |
   Flowise data directory, particularly one targeting a system
   configuration path such as `/etc/` -- the exact
   spread-after-database override this advisory's reproduction uses to
-  redirect the SQLite file write.
+  redirect the SQLite file write. The node settings reach the log as JSON
+  inside a JSON string, so the quotes are matched with and without the
+  backslashes that adds.
 
   Aggregated from 1 first-party vendor security advisory (elttam, via
   a disclosed advisory citing the exact source file, the spread-order
@@ -39,12 +41,12 @@ date: '2026-08-11'
 modified: '2027-01-01'
 logsource:
   category: application
-  definition: 'Needs the Flowise request log with DEBUG=true; without it the request body is left out, whatever LOG_LEVEL says (read in 3.0.13).'
+  definition: 'Needs the Flowise request log with DEBUG=true; without it the request body is left out, whatever LOG_LEVEL says (read in 3.0.13). Flowise masks a body string that holds both an @ and a dot, so such a flow can be missed.'
 detection:
   selection_sqlite_recordmanager_node:
     Message|contains: SQLiteRecordManager
   selection_additionalconfig_database_path:
-    Message|contains: '"database":"/etc'
+    Message|re: '"database\\*"\s*:\s*\\*"/etc/'
   condition: selection_sqlite_recordmanager_node and selection_additionalconfig_database_path
 falsepositives:
 - A deployment already upgraded past the fix, where the `database`

@@ -24,7 +24,8 @@ description: |
   Agent Memory node and contains the key `entities`, `subscribers` or
   `migrations`. It does not check where the path points; ordinary
   connection tuning needs none of the three keys, so any value deserves a
-  look.
+  look. The quotes are matched with and without the backslashes that JSON
+  inside a JSON string adds.
 
   Aggregated from 1 first-party vendor security advisory (elttam, via
   a disclosed advisory citing all five affected node source files, the
@@ -39,17 +40,14 @@ date: '2026-08-11'
 modified: '2027-01-01'
 logsource:
   category: application
-  definition: 'Needs the Flowise request log with DEBUG=true; without it the request body is left out, whatever LOG_LEVEL says (read in 3.0.13).'
+  definition: 'Needs the Flowise request log with DEBUG=true; without it the request body is left out, whatever LOG_LEVEL says (read in 3.0.13). Flowise masks a body string that holds both an @ and a dot, so such a flow can be missed.'
 detection:
   selection_recordmanager_or_agentmemory_node:
     Message|contains:
     - RecordManager
     - AgentMemory
   selection_dangerous_datasource_option:
-    Message|contains:
-    - '"entities":'
-    - '"subscribers":'
-    - '"migrations":'
+    Message|re: '"(entities|subscribers|migrations)\\*"\s*:'
   condition: selection_recordmanager_or_agentmemory_node and selection_dangerous_datasource_option
 falsepositives:
 - A deployment already upgraded past the fix, where `entities`,

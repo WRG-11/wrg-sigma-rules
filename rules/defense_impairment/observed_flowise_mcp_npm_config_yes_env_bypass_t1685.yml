@@ -25,7 +25,9 @@ description: |
   `npm_config_prefix`, `npm_config_userconfig`, `NODE_PATH`,
   `PYTHONPATH`, `PYTHONSTARTUP`) -- the exact denylist-by-name-only gap
   this advisory's proof of concept exploits against a mitigation that
-  was believed closed.
+  was believed closed. Flowise keeps the configuration in the node input
+  `mcpServerConfig` and reads `command` and `env` at its top level (read in
+  3.1.1); the advisory shows it under `mcpServers`.
 
   Aggregated from 1 first-party vendor security advisory (FlowiseAI, via
   GHSA, citing the exact four-item blocklist source, the
@@ -37,13 +39,15 @@ references:
 - https://attack.mitre.org/techniques/T1685/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: application
-  definition: Needs records of the MCP server configuration Flowise is given, including its env block.
+  definition: 'Needs the Flowise request log with DEBUG=true; without it the request body is left out, whatever LOG_LEVEL says (read in 3.0.13). Flowise masks a body string that holds both an @ and a dot, so such a flow can be missed.'
 detection:
   selection_mcp_server_config:
-    Message|contains: mcpServers
+    Message|contains:
+    - mcpServerConfig
+    - mcpServers
   selection_bypass_env_var:
     Message|contains:
     - npm_config_yes

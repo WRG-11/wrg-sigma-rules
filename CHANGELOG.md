@@ -13,6 +13,28 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed: nine rules that did not fit the record they read
+
+Each was compared with the source or the advisory of its product. Seven missed the real record, and
+two alerted on ordinary ones. All nine now have samples for both sides.
+
+- `observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059` and
+  `observed_flowise_typeorm_datasource_entities_rce_t1059`: quotes that JSON inside JSON escapes.
+- `observed_flowise_nodevm_options_spread_sandbox_escape_t1611`: the request in the advisory, which
+  never writes `require.builtin` as one word.
+- `observed_flowise_mcp_npm_config_yes_env_bypass_t1685`: the input name Flowise uses,
+  `mcpServerConfig`.
+- `observed_flowise_python_validator_unicode_homoglyph_bypass_t1027`: the non-ASCII character has to
+  be inside the `__name__`. Flowise starts every log line with an emoji, so the old test always held.
+- `observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001`: the field has to be
+  inside `overrideConfig`. Ordinary chats send `chatId` too.
+- `observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685`: the message that
+  CVE-2026-16584 leaves, `Failed to load read operations index`. The old one is a second failure.
+- `template_t1098_003_account_manipulation_aws_iam_wildcard_admin_policy_created`: reads
+  `requestParameters.policyDocument`, with or without spaces and with `["*"]`.
+- `template_t1552_001_unsecured_credentials_in_files_kyocera_kmaddrbook`: the address that
+  CVE-2022-1026 uses. The old addresses had no source, and the browser filter hid scanners.
+
 ### Fixed: the setting that puts request bodies in the Flowise log
 
 Seven Flowise rules asked for `LOG_LEVEL=debug`. In 3.0.13 that setting does not add the request

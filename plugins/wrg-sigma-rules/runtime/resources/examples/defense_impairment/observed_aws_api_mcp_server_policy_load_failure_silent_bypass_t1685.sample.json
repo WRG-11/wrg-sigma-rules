@@ -8,11 +8,27 @@
     }
   },
   {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/awslabs/mcp/blob/5048c5b06c/src/aws-api-mcp-server/awslabs/aws_api_mcp_server/server.py",
+    "event": {
+      "Message": "2026-07-20 09:12:44.101 | WARNING  | awslabs.aws_api_mcp_server.server:main:444 - Failed to load read operations index: HTTPSConnectionPool: Read timed out."
+    }
+  },
+  {
     "expect_match": false,
     "origin": "synthetic",
     "origin_ref": "https://github.com/awslabs/mcp/blob/70d8c4cb82601a0e48328e34bf7a81b5a6fba073/src/aws-api-mcp-server/awslabs/aws_api_mcp_server/core/security/policy.py",
     "event": {
       "Message": "2026-07-20 09:12:44.101 | INFO     | awslabs.aws_api_mcp_server.core.security.policy:_load_policy:82 - Loaded 2 commands in elicit list"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/awslabs/mcp/blob/ab1bbebc09/src/aws-api-mcp-server/awslabs/aws_api_mcp_server/server.py",
+    "event": {
+      "Message": "2026-07-20 09:12:44.101 | ERROR    | awslabs.aws_api_mcp_server.server:main:444 - Failed to load read operations index required for security policy enforcement; refusing to start: HTTPSConnectionPool: Read timed out."
     }
   }
 ]

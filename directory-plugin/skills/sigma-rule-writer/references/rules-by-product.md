@@ -93,7 +93,7 @@ The links go to `rules/`, which holds 388 files: the 412 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-16584 | [AWS API MCP Server -- T1685 a startup policy-load failure silently disables the per-request security-policy gate for the process lifetime](https://github.com/WRG-11/wrg-sigma-rules/blob/main/rules/defense_impairment/observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685.yml) | application |
+| CVE-2026-16584 | [AWS API MCP Server -- T1685 a failed load at startup silently disables the per-request security-policy gate for the process lifetime](https://github.com/WRG-11/wrg-sigma-rules/blob/main/rules/defense_impairment/observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685.yml) | application |
 
 ## AWS Bedrock AgentCore
 
