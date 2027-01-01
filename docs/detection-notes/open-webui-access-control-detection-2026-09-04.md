@@ -2,11 +2,11 @@
 Companion detection note covering SEVEN CVEs, five of them with a Sigma rule, in the same project (open-webui/open-webui),
 grouped by shared mechanism (a downstream code path trusts a caller's claim of ownership/identity that was
 never actually checked):
-- resources/examples/collection/observed_open_webui_shared_chat_file_ownership_bypass_t1005.yml
+- resources/examples/collection/observed_open_webui_shared_chat_file_ownership_bypass_t1213.yml
 - resources/examples/execution/observed_open_webui_terminal_preview_iframe_sandbox_t1059_007.yml
-- resources/examples/credential_access/observed_open_webui_oauth_token_exchange_audience_confusion_t1528.yml
+- resources/examples/lateral_movement/observed_open_webui_oauth_token_exchange_audience_confusion_t1550_001.yml
 - resources/examples/impact/observed_open_webui_folder_delete_ownership_bypass_t1485.yml
-- resources/examples/execution/observed_open_webui_cross_origin_postmessage_prompt_injection_t1059.yml
+- resources/examples/initial_access/observed_open_webui_cross_origin_postmessage_prompt_injection_t1189.yml
 This is 3 of 3 grouped notes for this corpus's 13 uncovered Open WebUI rules; the other two cover
 stored-XSS-rendering and SSRF/URL-ingest rules respectively.
 Advisory sources: GHSA-vrhc-3fr6-pc3c / GHSA-3xpf-xq7r-v8c5 / GHSA-rq84-p6rr-vf89 / GHSA-3cg5-48j3-v4gv /

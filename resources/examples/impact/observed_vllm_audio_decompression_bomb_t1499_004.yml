@@ -1,0 +1,56 @@
+title: vLLM Audio Transcription - Size Limit Ignores the Decoded Audio
+id: f4286f0f-0639-4c83-bd16-62e4a7006c21
+status: experimental
+description: |
+  Vendor-disclosed detection for CVE-2026-54233 (GHSA-6pr9-rp53-2pmc,
+  CVSS 6.5 MEDIUM), affecting vLLM before 0.24.0.
+
+  `/v1/audio/transcriptions` limits the COMPRESSED upload size but never
+  bounds the DECODED PCM output size -- a classic decompression-bomb
+  shape. The advisory's own measured ratio: a 25MB OPUS file (within the
+  compressed limit) decodes to about 5.7GB of float32 PCM, and a second copy
+  brings the peak memory of one request to about 14.9GB. A caller submitting an ordinary, size-compliant compressed
+  audio file can therefore still cause the server to allocate gigabytes
+  of decoded audio data, exhausting memory regardless of the compressed
+  upload staying comfortably under the documented limit -- the same
+  outcome as `observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499_004`
+  (buffer-before-check), but reached through a completely different
+  mechanism: high compression ratio rather than a missing check ordering.
+
+  Detection logic flags a transcription upload between 20 and 25 MiB, accepted
+  by the size limit and large enough to expand to gigabytes when the codec has a
+  high ratio. The log does not show the codec, and a smaller OPUS file also
+  expands many times over.
+
+  Aggregated from 1 first-party vendor security advisory (vllm-project,
+  via GHSA and NVD, citing the exact fix PR and the measured figures), fixed in 0.24.0.
+references:
+- https://github.com/vllm-project/vllm/security/advisories/GHSA-6pr9-rp53-2pmc
+- https://github.com/vllm-project/vllm/pull/44970
+- https://attack.mitre.org/techniques/T1499/004/
+author: WinstonRedGuard
+date: '2026-08-11'
+modified: '2027-01-01'
+logsource:
+  category: webserver
+  definition: 'cs-bytes is the size of the request. The default nginx and Apache formats write only the size of the response, so log the request length ($request_length in nginx).'
+detection:
+  selection_audio_transcription_endpoint:
+    cs-method: POST
+    cs-uri-stem|contains: /v1/audio/transcriptions
+  selection_upload_near_size_limit:
+    cs-bytes|gt: 20971520
+    cs-bytes|lte: 26214400
+  condition: selection_audio_transcription_endpoint and selection_upload_near_size_limit
+falsepositives:
+- A legitimate long recording close to the upload limit
+- A release that bounds the decoded length, where the upload is refused during decoding
+level: low
+tags:
+- attack.t1499.004
+- wrg.observed.cve.cve_2026_54233
+- wrg.observed.source.vllm_ghsa_6pr9_rp53_2pmc
+- wrg.observed.vector.compressed_size_check_ignores_decoded_expansion
+- wrg.observed.cluster.vllm_audio_endpoint_dos
+- wrg.observed
+- wrg.tactic.impact

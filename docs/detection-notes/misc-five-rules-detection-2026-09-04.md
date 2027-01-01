@@ -1,8 +1,8 @@
 <!--
 Companion detection note covering five Sigma rules for five vendors. They share no vendor and no mechanism:
 - resources/examples/execution/observed_apostrophecms_apos_create_password_injection_t1059_004.yml
-- resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557.yml
-- resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059.yml
+- resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1528.yml
+- resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1203.yml
 - resources/examples/execution/observed_ragflow_agent_node_name_stored_xss_t1059_007.yml
 - resources/examples/initial_access/observed_gradio_file_fetch_ssrf_metadata_t1190.yml
 Advisory sources: GHSA-hcwq-x9fw-8cfq (apostrophecms/apostrophe) / GHSA-6mx4-4h42-r8vh (global advisory

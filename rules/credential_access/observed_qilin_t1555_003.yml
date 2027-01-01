@@ -1,0 +1,35 @@
+title: Qilin - Browser Password Harvest Written to SYSVOL
+id: f85540e1-5e73-545a-91b3-5745cfc2e00a
+status: experimental
+description: >-
+  Detects two files from a Qilin intrusion described by Sophos, only when they are
+  written under a SYSVOL share. IPScanner.ps1 is the logon script that harvested
+  passwords saved in Chrome. LD is the SQLite file it wrote back to a folder named after
+  each computer. The script also wrote temp.log, which is left out because the name is
+  common. An attacker who renames both files is missed. Watch the domain controllers,
+  where the share is stored.
+references:
+- https://attack.mitre.org/techniques/T1555/003/
+- https://www.sophos.com/en-us/blog/qilin-ransomware-caught-stealing-credentials-stored-in-google-chrome
+author: WinstonRedGuard
+date: '2026-06-05'
+modified: '2027-01-01'
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_share:
+    TargetFilename|contains: \SYSVOL\
+  selection_file:
+    TargetFilename|endswith:
+    - \IPScanner.ps1
+    - \LD
+  condition: selection_share and selection_file
+falsepositives:
+- An administrator's own logon script or data file with one of these names in SYSVOL
+level: medium
+tags:
+- attack.t1555.003
+- wrg.observed.actor.qilin
+- wrg.observed
+- wrg.tactic.credential_access

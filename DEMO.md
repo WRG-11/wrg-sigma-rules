@@ -4,7 +4,7 @@ End-to-end demonstration of the `validate_rule` and `convert_rule` MCP tools
 and the coverage resource, using rules from the plugin's published corpus
 (none of them `stable`; see the README's Rule status section). Demos 1-3 use **Mini Shai-Hulud npm supply chain C2 egress**
 (Microsoft Threat Intelligence, 2026-05-20; rule
-`observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml`); demos 4-6 use the
+`observed_mini_shai_hulud_npm_supply_chain_c2_t1071_001.yml`); demos 4-6 use the
 rules named in each section.
 
 Captured with pySigma 2.x (+ `pysigma-backend-splunk`,
@@ -27,11 +27,9 @@ description: >-
   packages.
 
   The address the domain resolved to is in the separate rule
-  observed_mini_shai_hulud_c2_address_t1071.
+  observed_mini_shai_hulud_c2_address_t1071_001.
 references:
-- https://attack.mitre.org/techniques/T1071/
-- https://attack.mitre.org/techniques/T1195/002/
-- https://attack.mitre.org/techniques/T1041/
+- https://attack.mitre.org/techniques/T1071/001/
 - https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/
 author: WinstonRedGuard
 date: '2026-05-22'
@@ -52,9 +50,7 @@ falsepositives:
 - The security team's own verification lookups after this rule fires
 level: high
 tags:
-- attack.t1071
-- attack.t1195.002
-- attack.t1041
+- attack.t1071.001
 - wrg.observed.campaign.mini_shai_hulud
 - wrg.observed.ioc.m_kosche_com_domain_family
 - wrg.observed.ioc.ip_185_95_159_32
@@ -81,8 +77,8 @@ extraction. Deterministic; no LLM call at tool layer.
   "pysigma_available": true,
   "linter_warnings": [],
   "mitre_coverage": {
-    "techniques": ["T1071", "T1195.002", "T1041"],
-    "count": 3
+    "techniques": ["T1071.001"],
+    "count": 1
   },
   "target_backend": "default",
   "strict": false
@@ -102,8 +98,8 @@ extraction. Deterministic; no LLM call at tool layer.
   `falsepositives_placeholder`: an analyst triaging the alert learns nothing
   from it. Enrichment tooling and the security team's own verification
   lookups genuinely do resolve an IOC domain, so those are named instead.
-- `mitre_coverage` -- 3 MITRE ATT&CK techniques extracted from rule tags
-  (T1071 C2, T1195.002 supply chain compromise, T1041 exfiltration).
+- `mitre_coverage` -- one MITRE ATT&CK technique extracted from the rule tags
+  (T1071.001, command and control over web protocols).
 
 ---
 
@@ -291,7 +287,7 @@ stale against the rules. Reading it returns markdown beginning:
 - Rules: 389
 - Rules from a cited source (observed_*): 264
 - Pattern rules (template_*): 125
-- Distinct ATT&CK techniques covered: 135
+- Distinct ATT&CK techniques covered: 140
 - Tactic groupings: 16
 ```
 
@@ -315,7 +311,7 @@ from tools.validate_rule.validate_rule import validate_rule_body
 from tools.convert_rule.convert_rule import convert_rule_body
 from tools.resources.coverage_resource import coverage_matrix_body
 
-rule = open('resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml', encoding='utf-8').read()
+rule = open('resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071_001.yml', encoding='utf-8').read()
 
 print(json.dumps(validate_rule_body(rule), indent=2))
 print(json.dumps(convert_rule_body(rule, target='splunk'), indent=2))

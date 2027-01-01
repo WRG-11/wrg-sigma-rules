@@ -2,11 +2,11 @@
 Companion detection note covering SIX sibling Sigma rules against FlowiseAI/Flowise, all sandbox-escape/
 RCE/SSRF bugs from the same disclosure round, distinct from the authorization-boundary theme in
 flowise-authz-batch-detection-2026-09-04.md:
-- resources/examples/defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1685.yml
-- resources/examples/stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027.yml
-- resources/examples/execution/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059.yml
-- resources/examples/execution/observed_flowise_typeorm_datasource_entities_rce_t1059.yml
-- resources/examples/privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1611.yml
+- resources/examples/defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1687.yml
+- resources/examples/stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027_010.yml
+- resources/examples/initial_access/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1190.yml
+- resources/examples/execution/observed_flowise_typeorm_datasource_entities_rce_t1059_007.yml
+- resources/examples/privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1068.yml
 - resources/examples/initial_access/observed_flowise_ipv4_mapped_ipv6_ssrf_bypass_t1190.yml
 Advisory sources: GHSA-xc48-889x-5qmw / GHSA-52fh-8v99-63c2 / GHSA-x3hf-7cj6-3r4m / GHSA-g32j-mmxr-gfq5 /
 GHSA-3769-jgqc-cxm7 / GHSA-c6xh-wv4j-ppv5, all fetched via

@@ -174,7 +174,7 @@ def test_convert_temporal_ordered_correlation_reports_type_capability_gap() -> N
         / "resources"
         / "examples"
         / "initial_access"
-        / "observed_clawhavoc_claude_skills_t1195_002.yml"
+        / "observed_clawhavoc_claude_skills_t1195_001.yml"
     )
 
     result = convert_rule_body(rule.read_text(encoding="utf-8"), target="esql")
@@ -568,7 +568,7 @@ def test_temporal_ordered_capable_target_really_converts() -> None:
         / "resources"
         / "examples"
         / "initial_access"
-        / "observed_clawhavoc_claude_skills_t1195_002.yml"
+        / "observed_clawhavoc_claude_skills_t1195_001.yml"
     ).read_text(encoding="utf-8")
 
     for target in _CORRELATION_TYPE_CAPABLE_TARGETS["temporal_ordered"]:

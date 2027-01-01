@@ -1,0 +1,67 @@
+title: vLLM Completions - Request with Prompt Embeddings Crashes EngineCore on an M-RoPE Model
+id: eb420530-eeed-4b45-a302-97b0bbd67a5b
+status: experimental
+description: |
+  Vendor-disclosed detection for CVE-2026-55514 (GHSA-33cg-gxv8-3p8g,
+  CVSS 7.1 HIGH), affecting vLLM from 0.12.0 before 0.24.0.
+
+  Sending a pure prompt-embeds payload in a `/v1/completions` request,
+  against a model configured to use M-RoPE (multimodal rotary position
+  embeddings), causes `EngineCore` to fail an internal assertion and
+  FATALLY CRASH -- shutting down the entire server process, not just the
+  offending request. Unlike vLLM's typical request-level error handling,
+  this specific combination reaches an unrecoverable assertion failure at
+  the engine level. Any remote user merely AUTHORIZED to make a normal
+  `/v1/completions` request (no special privilege needed beyond ordinary
+  API access) can induce the crash and take down the service for every
+  other user.
+
+  Detection logic flags a `/v1/completions` request whose body carries
+  `prompt_embeds`. A text prompt in the same request does not help: in the
+  source of 0.23.0 each of the two becomes a prompt of its own, so the
+  embeddings still run alone. The crash itself was not reproduced. The rule
+  does not check which model serves the request: the same
+  request to a model without M-RoPE is supported use and matches too.
+
+  Aggregated from 1 first-party vendor security advisory (vllm-project,
+  via GHSA and NVD, citing the exact fix commit, PR, and release),
+  fixed in 0.24.0.
+  Normal use of prompt embeddings matches too; the rule does not show that the server crashed.
+references:
+- https://github.com/vllm-project/vllm/security/advisories/GHSA-33cg-gxv8-3p8g
+- https://github.com/vllm-project/vllm/commit/470229c37efaf69c86e8bc97482b0b1ff7551c65
+- https://github.com/vllm-project/vllm/pull/45252
+- https://attack.mitre.org/techniques/T1499/004/
+author: WinstonRedGuard
+date: '2026-08-11'
+modified: '2027-01-01'
+logsource:
+  category: webserver
+  definition: 'Needs a webserver log that records cs-body; the standard Sigma webserver fields do not include it.'
+detection:
+  selection_completions_endpoint:
+    cs-uri-stem|contains: /v1/completions
+  selection_prompt_embeds:
+    cs-body|contains: prompt_embeds
+  condition: selection_completions_endpoint and selection_prompt_embeds
+falsepositives:
+- A deployment already upgraded to 0.24.0+, where this request shape is
+  handled without crashing `EngineCore` -- a matching request on a fixed
+  deployment returns an ordinary response or a clean error, not a server
+  crash
+- A deployment not serving any M-RoPE-configured model -- this
+  vulnerability is unreachable regardless of the request shape submitted
+- A legitimate prompt-embeds request against a non-M-RoPE model,
+  which is the SUPPORTED use case this feature exists for -- this rule
+  cannot distinguish the vulnerable model-configuration case from a safe
+  one by request content alone; correlate with which model the request
+  targets
+level: low
+tags:
+- attack.t1499.004
+- wrg.observed.cve.cve_2026_55514
+- wrg.observed.source.vllm_ghsa_33cg_gxv8_3p8g
+- wrg.observed.vector.unguarded_engine_assertion
+- wrg.observed.vector.single_request_full_outage
+- wrg.observed
+- wrg.tactic.impact

@@ -30,6 +30,7 @@ description: |
   Aggregated from 1 first-party vendor security advisory (flyto-core, via
   GHSA and NVD, citing the exact source files, line numbers, and a live
   proof of concept confirming the redirect-to-loopback bypass), fixed in flyto-core 2.26.7+ (verified via live GHSA lookup, 2026-09-04 -- the rule's original authoring predates the vendor's patch release; this note corrects a stale claim, not the detection logic itself).
+  A workflow that calls an internal service on purpose matches too; the rule does not show a redirect.
 references:
 - https://github.com/advisories/GHSA-c9hr-64h3-gxpc
 - https://attack.mitre.org/techniques/T1190/
@@ -65,7 +66,7 @@ falsepositives:
 - Review for environment-specific tuning before
   deployment; Flyto2 connecting to its own database, cache or other
   internal service matches this rule, so exclude those addresses first
-level: medium
+level: low
 tags:
 - attack.t1190
 - wrg.observed.cve.cve_2026_67424

@@ -15,7 +15,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "mstsc.exe /v:$remote machine hostname wmic /node:$host process call create “C:\\Users\\encryptor[.]exe /lkey:\"$32-bytekey\" /encrypt_step:40 /work_mode:local_network” Collection and exfiltration T1005 - Data from Local System"
-  - rule: resources/examples/collection/observed_keydrift_vdaemon_files_t1560.yml
+  - rule: resources/examples/collection/observed_keydrift_vdaemon_files_t1074_001.yml
     source: https://blog.talosintelligence.com/uat-11473-keydrift/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -28,7 +28,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "Keying material recording format used by LittleFilch.LittleFilch expects its configuration file — located at “/var/tmp/vdaemon.conf” — to contain two host port lines: one local bind IP/port and one remote destination IP/port."
-  - rule: resources/examples/command_and_control/observed_ai_espionage_linux_domains_t1071_004.yml
+  - rule: resources/examples/command_and_control/observed_ai_espionage_linux_domains_t1071_001.yml
     source: https://unit42.paloaltonetworks.com/ai-campaign-targets-linux-infrastructure/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -41,7 +41,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "173.212.247[.]23 104.248.131[.]53 147.182.224[.]216 93.93.112[.]57 192.210.183[.]17 Domains magento[.]ink solidmonpe[.]com wibu-bau-bawang[.]online beraskencur[.]site Appendix A: SysGoRAT Sub-Actions First observed as"
-  - rule: resources/examples/command_and_control/observed_blinder_tunnel_domains_t1071_004.yml
+  - rule: resources/examples/initial_access/observed_blinder_tunnel_domains_t1566_002.yml
     source: https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -80,7 +80,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "Retrieving Session Traversal Utilities for NAT (STUN) and Traversal Using Relays around NAT (TURN) server information First, a GET request is sent to Cloudflare Workers (“is-01-ast[.]ols-img-12[.]workers[.]dev”) to retrieve the"
-  - rule: resources/examples/command_and_control/observed_clickfix_pdfviewer_domains_t1071_004.yml
+  - rule: resources/examples/command_and_control/observed_clickfix_pdfviewer_domains_t1071_001.yml
     source: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -93,7 +93,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "As a backup, it can reconnect through pt[.]macbookboost[.]pro and pt[.]macosboost[.]pro and receive replacement node configuration."
-  - rule: resources/examples/command_and_control/observed_commodity_loader_infrastructure_t1071_004.yml
+  - rule: resources/examples/command_and_control/observed_commodity_loader_infrastructure_t1071_001.yml
     source: https://unit42.paloaltonetworks.com/ppi-network-malware-campaign-analysis/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -106,7 +106,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "eld2.exe is an Inno Setup package, and much like its loader, it extracts and runs eld2.tmp which contacts the affiliate’s extentrack[.]com install tracker."
-  - rule: resources/examples/command_and_control/observed_gsocket_staging_in_shared_memory_t1105.yml
+  - rule: resources/examples/command_and_control/observed_gsocket_staging_in_shared_memory_t1090_002.yml
     source: https://www.microsoft.com/en-us/security/blog/2026/11/11/global-socket-how-threat-actors-weaponizing-gsocket-stealthy-c2/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -119,7 +119,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "A GsNetcat binary executed as systemd-remount-d, a system service-like filename."
-  - rule: resources/examples/command_and_control/observed_keyv_cacheable_npm_worm_eth_c2_t1195_002.yml
+  - rule: resources/examples/command_and_control/observed_keyv_cacheable_npm_worm_eth_c2_t1071_001.yml
     source: https://unit42.paloaltonetworks.com/chaindrop-npm-worm-analysis/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -132,7 +132,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "to modify the StringListStore in smart contract 0xE1f2395ee43e45A1556EC6438a88c31B83493103, rotating the active C2 domain from npm-cache[.]com to a newly registered domain, awqhnjewqjkl[.]icu."
-  - rule: resources/examples/command_and_control/observed_latam_mdoxa_duckdns_c2_t1071_004.yml
+  - rule: resources/examples/command_and_control/observed_latam_mdoxa_duckdns_c2_t1568.yml
     source: https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -145,7 +145,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "m-doxa-apodo.duckdns[.]org m-doxa-geo.duckdns[.]org m-doxa-intel.duckdns[.]org m-doxa-repuve.duckdns[.]org m-doxa-sre.duckdns[.]org m-doxa-vacunas.duckdns[.]org Certificate SHA-256 Hashes for Fingerprints and Corresponding Hosts:"
-  - rule: resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml
+  - rule: resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071_001.yml
     source: https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -158,7 +158,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "where RemoteUrl has \"t.m-kosche.com\" Shai-Hulud npm supply-chain indicator observed inside a Kubernetes container CloudProcessEvents"
-  - rule: resources/examples/command_and_control/observed_nikc2_server_domain_t1071_004.yml
+  - rule: resources/examples/command_and_control/observed_nikc2_server_domain_t1071_001.yml
     source: https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -184,7 +184,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "The script downloads an image file from vault88x.secure-efficient2[.]su called MSI_121350.png."
-  - rule: resources/examples/command_and_control/observed_osiris_t1219.yml
+  - rule: resources/examples/command_and_control/observed_osiris_t1219_002.yml
     source: https://www.security.com/threat-intelligence/new-ransomware-osiris
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -197,7 +197,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "management (RMM) tool, which was modified to masquerade its functionality and to include the file description of \"WinZip Remote Desktop\" and the WinZip icon in an effort to hide its true use."
-  - rule: resources/examples/command_and_control/observed_sckit_dynamic_dns_names_t1071_004.yml
+  - rule: resources/examples/command_and_control/observed_sckit_dynamic_dns_names_t1568.yml
     source: https://www.microsoft.com/en-us/security/blog/2026/11/13/sckit-abuses-screenconnect-deploy-remote-access-target-technician-sessions/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -236,7 +236,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "The shortcut file impersonates a PDF using the standard Windows document icon and abuses MpCmdRun.exe, Windows Defender's command line utility and the argument -DownloadFile to get the payload."
-  - rule: resources/examples/command_and_control/observed_unc1069_axios_waveshaper_t1195_002.yml
+  - rule: resources/examples/command_and_control/observed_unc1069_axios_waveshaper_t1071_001.yml
     source: https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -314,7 +314,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "- windows.exe 44748c22baec61a0a3bd68b5739736fa15c479a3b28c1a0f9324823fc4e3fe34 - Driver - multia.sys Ce719c223484157c7f6e52c71aadaf496d0dad77e40b5fc739ca3c51e9d26277 - chromesetup.exe"
-  - rule: resources/examples/execution/observed_crpxo_t1204_002.yml
+  - rule: resources/examples/execution/observed_crpxo_t1059_005.yml
     source: https://www.aryaka.com/docs/reports/crpx0-ransomware-operations-report.pdf
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -340,7 +340,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "Remote service: sc.exe \\\\$pc create ECLIPSE????"
-  - rule: resources/examples/execution/observed_gogs_rebase_rce_t1059.yml
+  - rule: resources/examples/execution/observed_gogs_rebase_rce_t1059_004.yml
     source: https://www.rapid7.com/blog/post/ve-authenticated-rce-via-argument-injection-gogs-unfixed/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -366,7 +366,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "After decompression, the loader converts the bytes to UTF-8 text and writes %TEMP%\\k<32-hex>.ps1, using a newly generated random GUID for the filename."
-  - rule: resources/examples/execution/observed_shai_hulud_npm_worm_t1059.yml
+  - rule: resources/examples/execution/observed_shai_hulud_npm_worm_t1059_003.yml
     source: https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -676,7 +676,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: not_supported
       quote: "The vulnerability, which carries a CVSS v3.1 score of 9.8 (Critical), results from the deserialization of untrusted data (CWE-502) and allows an unauthenticated attacker to execute arbitrary code."
-  - rule: resources/examples/initial_access/observed_springring_helpdesk_tenant_message_t1566.yml
+  - rule: resources/examples/initial_access/observed_springring_helpdesk_tenant_message_t1566_003.yml
     source: https://unit42.paloaltonetworks.com/spring-ring-voice-phishing-campaigns/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -689,7 +689,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "Here are examples of these subdomains: ithelp@InternalSystemsDaily[.]onmicrosoft[.]com HelpDesk@ITProtectionDepartment[.]onmicrosoft[.]com itadmin@MandatoryNetworkMonitoring[.]onmicrosoft[.]com"
-  - rule: resources/examples/initial_access/observed_thecom_it_help_domain_t1566.yml
+  - rule: resources/examples/command_and_control/observed_thecom_it_help_domain_t1071_001.yml
     source: https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -702,7 +702,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "Shortly afterward, Edge established an outbound HTTPS connection to itkeyhelp[.]com, followed approximately 10 seconds later by an alert indicating that msedge.exe loaded the malicious browser extension."
-  - rule: resources/examples/initial_access/observed_uat11587_fake_installer_domains_t1583.yml
+  - rule: resources/examples/initial_access/observed_uat11587_fake_installer_domains_t1189.yml
     source: https://blog.talosintelligence.com/china-nexus-uat-11587-targets-government-and-policy-organizations-across-asia-with-antino-backdoor/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -741,7 +741,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "AI task runner: Attacker-controlled OpenCode tasking and configuration The installer writes and launches %LOCALAPPDATA%\\PDFViewer\\run-ai.ps1."
-  - rule: resources/examples/persistence/observed_litellm_cook_pth_in_site_packages_t1546.yml
+  - rule: resources/examples/persistence/observed_litellm_cook_pth_in_site_packages_t1546_018.yml
     source: https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -819,7 +819,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "curl: curl -s --unix-socket /var/run/docker.sock -X POST -H \"Content-Type: application/json\" \\ http://localhost/containers/create -d '{ \"Image\": \"<host-local-image>\", \"Cmd\": [\"cat\", \"/host/etc/shadow\"], \"HostConfig\": {\"Binds\":"
-  - rule: resources/examples/stealth/observed_ai_gateway_tmp_python3_supervisord_t1036.yml
+  - rule: resources/examples/stealth/observed_ai_gateway_tmp_python3_supervisord_t1036_005.yml
     source: https://www.microsoft.com/en-us/security/blog/2026/08/26/when-ai-infrastructure-becomes-target-securing-gateways-control-points/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -832,7 +832,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "where ProcessCommandLine has_any (\"/private/python3\", \"/anonymus/bins_s\", \"BRIDGE_STANDALONE\", \"PORT\") or (FolderPath == \"/tmp/python3\" and ProcessCommandLine has \"supervisord\")"
-  - rule: resources/examples/stealth/observed_blinder_tunnel_blackwood_sideload_t1574.yml
+  - rule: resources/examples/stealth/observed_blinder_tunnel_blackwood_sideload_t1574_001.yml
     source: https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -884,7 +884,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "<self executable path> (via runtime.startTheWorld.func1_0 — actually os.Executable misnamed by Lumina) part3 = \"';while(Test-Path -Path $f){$o=new-object byte[] 10485760;(new-object"
-  - rule: resources/examples/stealth/observed_promptflux_llm_self_regenerating_vbscript_t1027.yml
+  - rule: resources/examples/stealth/observed_promptflux_llm_self_regenerating_vbscript_t1027_014.yml
     source: https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -897,7 +897,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "(AttemptToUpdateSelf) is commented out, its presence, combined with the active logging of AI responses to \"%TEMP%\\thinking_robot_log.txt\", clearly indicates the author's goal of creating a metamorphic script that can evolve over"
-  - rule: resources/examples/stealth/observed_terminalfix_dui70_sideload_t1574.yml
+  - rule: resources/examples/stealth/observed_terminalfix_dui70_sideload_t1574_001.yml
     source: https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -910,7 +910,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "masquerades as a Cloudflare verification process while downloading a ZIP archive containing a legitimate binary (LockScreenContentServer.exe) and a malicious DLL (dui70.dll) used for sideloading."
-  - rule: resources/examples/stealth/observed_uat11587_slc_dll_sideload_t1574.yml
+  - rule: resources/examples/stealth/observed_uat11587_slc_dll_sideload_t1574_001.yml
     source: https://blog.talosintelligence.com/china-nexus-uat-11587-targets-government-and-policy-organizations-across-asia-with-antino-backdoor/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -936,7 +936,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "created a persistence script in '/etc/profile.d/systemd.sh', and launched the malware while masquerading as '/usr/libexec/upowerd`."
-  - rule: resources/examples/stealth/observed_zimbra_fake_systemd_resolved_in_shm_t1036.yml
+  - rule: resources/examples/stealth/observed_zimbra_fake_systemd_resolved_in_shm_t1036_005.yml
     source: https://www.microsoft.com/en-us/security/blog/2026/09/30/unauthenticated-command-injection-on-internet-facing-mail-servers-tracking-cve-2026-73570/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1012,7 +1012,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "They have also automated data exfiltration using Python scripts (python-httpx User Agent) to target Microsoft 365 mailbox, OneDrive and SharePoint content."
-  - rule: resources/examples/command_and_control/observed_mini_shai_hulud_c2_address_t1071.yml
+  - rule: resources/examples/command_and_control/observed_mini_shai_hulud_c2_address_t1071_001.yml
     source: https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1063,7 +1063,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "AQAB 60 20785 http[:]//ai104xrppc[.]smartrelease[.]jp/wcnnp/wp-content/plugins/advanced-custom-fields-pro/acd[.]php mJwsQqL27B80bFvKnviM07TerBTvZgqnW8xrVAqIAV2B2M4Fb6Svgv559mTjhb0mhAcjdM8= XML tag"
-  - rule: resources/examples/command_and_control/observed_unc1069_axios_waveshaper_c2_address_t1071.yml
+  - rule: resources/examples/command_and_control/observed_unc1069_axios_waveshaper_c2_address_t1071_001.yml
     source: https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1114,7 +1114,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "key n0nNote, and hidden local admins with non-expiring passwords and UserList=0 Browser: Chrome launched with --remote-debugging-port on cloned profiles, or portproxy forwarding port 9223 to 127.0.0.1:9222 Firewall appliances:"
-  - rule: resources/examples/credential_access/observed_qilin_t1555.yml
+  - rule: resources/examples/credential_access/observed_qilin_t1555_003.yml
     source: https://www.sophos.com/en-us/blog/qilin-ransomware-caught-stealing-credentials-stored-in-google-chrome
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1192,7 +1192,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "and also the hotkey-thread's explorer restart) wraps each command line as: <windir>\\SysWOW64\\cmd.exe /c %windir%\\sysnative\\cmd.exe /c <command> This is a 64 → 32 → 64 process hop via the WoW64 redirection alias sysnative."
-  - rule: resources/examples/execution/observed_counterfeit_installer_public_random_exe_t1204.yml
+  - rule: resources/examples/execution/observed_counterfeit_installer_public_random_exe_t1204_002.yml
     source: https://www.microsoft.com/en-us/security/blog/2026/09/01/counterfeit-installers-system-compromise-tracking-deceptive-software-download-campaign/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1218,7 +1218,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "C:\\Windows\\PSEXESVC.exe"
-  - rule: resources/examples/execution/observed_gsocket_install_fetch_t1059_004.yml
+  - rule: resources/examples/command_and_control/observed_gsocket_install_fetch_t1105.yml
     source: https://www.microsoft.com/en-us/security/blog/2026/11/11/global-socket-how-threat-actors-weaponizing-gsocket-stealthy-c2/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1231,7 +1231,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "hxxps://gsocket[.]io/install.sh"
-  - rule: resources/examples/execution/observed_macos_clickfix_curl_hex_path_t1059.yml
+  - rule: resources/examples/execution/observed_macos_clickfix_curl_hex_path_t1204_004.yml
     source: https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1282,7 +1282,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "where FolderPath contains @\"\\Downloads\\\" or FolderPath contains @\"\\AppData\\\" or FolderPath contains @\"\\Temp\\\" node.exe executing a staged payload from user-writable paths DeviceProcessEvents"
-  - rule: resources/examples/exfiltration/observed_agentic_swarm_curl_webhook_site_t1567.yml
+  - rule: resources/examples/exfiltration/observed_agentic_swarm_curl_webhook_site_t1567_004.yml
     source: https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1294,7 +1294,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "They also lacked infrastructure of their own to host payloads or receive data, so they relied on public services such as httpbin, httpbun, and \"webhook.site\" services capable of testing HTTP requests and responses but not"
-  - rule: resources/examples/exfiltration/observed_ai_framework_ntfy_upload_t1567.yml
+  - rule: resources/examples/exfiltration/observed_ai_framework_ntfy_upload_t1567_004.yml
     source: https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1345,7 +1345,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "The exfiltration of data by the attackers to Wasabi buckets, and the use of a version of Mimikatz that was previously used, with the same filename (kaz.exe), by attackers deploying the Inc ransomware, point to potential links"
-  - rule: resources/examples/impact/observed_ai_gateway_callback_and_pool_domains_t1496.yml
+  - rule: resources/examples/impact/observed_ai_gateway_callback_and_pool_domains_t1496_001.yml
     source: https://www.microsoft.com/en-us/security/blog/2026/08/26/when-ai-infrastructure-becomes-target-securing-gateways-control-points/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1423,7 +1423,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "The table below outlines the primary parameters used by this malware: Parameters Description --debug=<debug_log_path> Generate debug logs --onefile=<encrypt_file_path> Encrypt a specific file."
-  - rule: resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_002.yml
+  - rule: resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_001.yml
     source: https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1436,7 +1436,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "All 335 ClawHavoc skills shared the same command-and-control infrastructure at IP 91.92.242.30."
-  - rule: resources/examples/initial_access/observed_megalodon_github_actions_base64_payload_t1195_002.yml
+  - rule: resources/examples/initial_access/observed_megalodon_github_actions_base64_payload_t1195_001.yml
     source: https://www.stepsecurity.io/blog/megalodon-mass-github-actions-secret-exfiltration-across-5-500-public-repositories
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1449,7 +1449,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "The workflow name field inside the file is set to SysDiag or Optimize-Build."
-  - rule: resources/examples/initial_access/observed_miasma_binding_gyp_command_substitution_t1195_002.yml
+  - rule: resources/examples/initial_access/observed_miasma_binding_gyp_command_substitution_t1195_001.yml
     source: https://www.stepsecurity.io/blog/binding-gyp-npm-supply-chain-attack-spreads-like-worm
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1462,7 +1462,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "# T+0.0s - npm install begins PID 2969: npm install @vapi-ai/server-sdk@1.2.2 # T+2.1s - binding.gyp triggers node-gyp PID 2980: sh -c \"node-gyp rebuild\" PID 2982: node node-gyp.js rebuild # T+3.6s - gyp command substitution"
-  - rule: resources/examples/initial_access/observed_nx_console_t1195_002.yml
+  - rule: resources/examples/initial_access/observed_nx_console_t1195_001.yml
     source: https://www.stepsecurity.io/blog/nx-console-vs-code-extension-compromised
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1475,7 +1475,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "Stage 2: Orphan Commit Delivers Obfuscated Dropper When npx -y github:nrwl/nx#558b09d7 runs, npm fetches the Git tree at that SHA from the nrwl/nx repository."
-  - rule: resources/examples/initial_access/observed_s1ngularity_nx_npm_token_exfil_t1195_002.yml
+  - rule: resources/examples/initial_access/observed_s1ngularity_nx_npm_token_exfil_t1195_001.yml
     source: https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1513,7 +1513,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run Name – “cr” Type – REG_SZ Data - C:\\ProgramData\\svccost.exe However, there seems to be a bug when creating the auto-start entry in the registry."
-  - rule: resources/examples/persistence/observed_commodity_loader_adblock_dll_temp_t1176.yml
+  - rule: resources/examples/persistence/observed_commodity_loader_adblock_dll_temp_t1176_001.yml
     source: https://unit42.paloaltonetworks.com/ppi-network-malware-campaign-analysis/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1655,7 +1655,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "SRG actors use WinSCP (Windows Secure Copy) or a hidden or renamed version of “Rclone” to exfiltrate data."
-  - rule: resources/examples/stealth/observed_winrar_extracts_lpk_dll_t1574.yml
+  - rule: resources/examples/stealth/observed_winrar_extracts_lpk_dll_t1574_001.yml
     source: https://unit42.paloaltonetworks.com/communication-channel-identity-risks/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1680,7 +1680,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "For example, the script contains an abundance of educational docstrings, including a hallucinated CVSS score, and uses a structured, textbook Pythonic format highly characteristic of LLMs training data (e.g., detailed help menus"
-  - rule: resources/examples/collection/observed_volta_identity_report_file_t1005.yml
+  - rule: resources/examples/collection/observed_volta_identity_report_file_t1074_001.yml
     source: https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1693,7 +1693,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "the collection and enrichment stages are complete, the data is assembled and structured locally in a file called “Identity_Report.txt”."
-  - rule: resources/examples/command_and_control/observed_shared_t1219_quick_assist_started.yml
+  - rule: resources/examples/command_and_control/observed_shared_t1219_002_quick_assist_started.yml
     source: https://www.ic3.gov/CSA/2026/260526.pdf
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -1718,7 +1718,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "This system, when running, exposes a ZeroMQ PULL socket on a routable network interface that does not contain authentication or deserialization safeguards, allowing an attacker to provide a malicious pickle file that results in"
-  - rule: resources/examples/initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_002.yml
+  - rule: resources/examples/initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_001.yml
     source: https://tanstack.com/blog/npm-supply-chain-compromise-postmortem
     review_kind: comparison
     reviewed_on: "2027-01-01"

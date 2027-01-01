@@ -38,7 +38,7 @@ EXAMPLES = ROOT / "resources" / "examples"
 ACTOR = "wrg.observed.actor."
 WRITTEN_AS_SHARED = frozenset(
     {
-        "observed_shared_t1219_quick_assist_started.yml",
+        "observed_shared_t1219_002_quick_assist_started.yml",
         "observed_shared_t1490_boot_failures_ignored.yml",
     }
 )

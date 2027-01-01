@@ -1,6 +1,6 @@
 <!--
 Companion detection note for the Gogs rebase-RCE Sigma rule (PR #8, merged 2026-06-01).
-Accuracy source: resources/examples/execution/observed_gogs_rebase_rce_t1059.yml (merged).
+Accuracy source: resources/examples/execution/observed_gogs_rebase_rce_t1059_004.yml (merged).
 Known limitation (shell-intermediary evasion FN) is documented in the "Known limitation" section.
 Detection/defense only, no exploit/PoC.
 -->
@@ -27,7 +27,7 @@ The discrimination that makes the rule precise is the parent process. In the exp
 
 ## The rule
 
-A Sigma rule for this is published in the WRG-11 `wrg-sigma-rules` corpus as `execution/observed_gogs_rebase_rce_t1059.yml`. Its three-part condition, in plain terms:
+A Sigma rule for this is published in the WRG-11 `wrg-sigma-rules` corpus as `execution/observed_gogs_rebase_rce_t1059_004.yml`. Its three-part condition, in plain terms:
 
 - the process image is `git`,
 - the command line contains `rebase` and `--exec` (or `-x`),

@@ -2,7 +2,7 @@
 Companion detection note covering four Sigma rules for open-webui/open-webui. Like the other Open WebUI
 notes here, they are about missing ownership and authorization checks.
 - resources/examples/impact/observed_open_webui_channel_message_cross_channel_overwrite_t1565_001.yml
-- resources/examples/collection/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1005.yml
+- resources/examples/impact/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1565_001.yml
 - resources/examples/impact/observed_open_webui_calendar_event_destination_bypass_t1565_001.yml
 - resources/examples/impact/observed_open_webui_sync_cleanup_cross_kb_delete_t1485.yml
 Advisory sources: GHSA-x2ff-v5v8-m75m / GHSA-7r7x-gjvr-448g / GHSA-f3g7-59qc-pqg6 / GHSA-jxc9-xmc4-gr23,

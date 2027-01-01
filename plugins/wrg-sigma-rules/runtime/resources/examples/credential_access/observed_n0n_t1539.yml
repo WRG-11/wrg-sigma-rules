@@ -4,6 +4,7 @@ status: experimental
 description: Chrome started with a remote debugging port or pipe and an explicit user data directory.
   SOCRadar reports that the group copies live administrator profiles and drives them over DevTools; the
   rule matters most on administrator hosts.
+  Browser tests start Chrome the same way; the rule does not show that a cookie or profile was read.
 references:
 - https://socradar.io/research/n0n-ransomware-ai-assisted-extortion/
 author: WinstonRedGuard
@@ -23,7 +24,7 @@ detection:
 falsepositives:
 - Browser test automation (Selenium, Playwright, Puppeteer) and web debugging from an IDE use the same
   switches; expected on developer and test machines, not on admin hosts.
-level: medium
+level: low
 tags:
 - attack.t1539
 - wrg.observed

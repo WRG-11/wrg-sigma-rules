@@ -4,7 +4,7 @@ signature" entries: a named threat actor mapped to ONE generic MITRE technique, 
 from secondary/aggregator threat-intel sites (socradar, ransomware.live, cyberpress) rather than
 CISA/first-party-vendor advisories -- the source-quality difference from this corpus's primary-sourced CVE
 notes is deliberately called out below, not glossed over.
-- resources/examples/execution/observed_crpxo_t1204_002.yml
+- resources/examples/execution/observed_crpxo_t1059_005.yml
 - resources/examples/impact/template_t1657_financial_theft_extortion_crypto_mixer_payout.yml
 - resources/examples/impact/template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete.yml
 - resources/examples/impact/template_t1491_defacement_web_root_content_modification.yml
@@ -27,7 +27,7 @@ Four Sigma rules. Since 2026-12-26 the CRPxO rule matches a folder name that a v
 
 ## What each rule actually detects
 
-1. CRPxO - a script started from the `sys32data` folder (T1204.002). Aryaka describes the chain: a ZIP file with an OnlyFans lure holds a shortcut, the shortcut creates `%APPDATA%\sys32data`, saves `loader.vbs` there and runs it with `wscript`. The later Python stages use the same folder. The rule matches `wscript` or Python with that folder in the command line. Until 2026-12-26 it matched any downloaded program started by a browser; that logic is still in the T1204 template.
+1. CRPxO - a script started from the `sys32data` folder (T1059.005, T1059.006). Aryaka describes the chain: a ZIP file with an OnlyFans lure holds a shortcut, the shortcut creates `%APPDATA%\sys32data`, saves `loader.vbs` there and runs it with `wscript`. The later Python stages use the same folder. The rule matches `wscript` or Python with that folder in the command line. Until 2026-12-26 it matched any downloaded program started by a browser; that logic is still in the T1204 template.
 
 2. Coinbase Cartel - network egress to known cryptocurrency mixer/exchange infrastructure (T1657). Coinbase Cartel is documented (Bitdefender, Fortiguard, socradar, Infostealers.com) as an extortion group whose initial access chain runs through infostealer-harvested credentials, with a claimed 100+-company spree. The rule's actual detection logic is a static domain allowlist of known mixer/no-KYC-exchange infrastructure (Tornado Cash, Blender.io, ChipMixer, Wasabi Wallet and others) - this is the same "known-bad infrastructure" detection shape as this corpus's OFAC-sanctioned-address rules, generalized from a single address to a domain list, and is not specific to Coinbase Cartel's own operations at all; any actor or legitimate researcher reaching the same infrastructure fires identically.
 

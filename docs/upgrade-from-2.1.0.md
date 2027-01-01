@@ -7,7 +7,7 @@ by comparing the two sets of rule files; do not edit it. [CHANGELOG.md](../CHANG
 2. **Replace the rules that are gone.** The first table names the rule that took over, or the reason.
 3. **Convert every rule again.** The converter needs pySigma 2.5, which writes many queries differently,
    and 179 rules have a new detection, correlation or log source.
-4. **Check your alert threshold.** 137 rules have a lower `level` and 2 a higher one. If you only
+4. **Check your alert threshold.** 143 rules have a lower `level` and 2 a higher one. If you only
    alert on `high` and `critical`, some rules no longer reach you.
 5. **Change filters on tags.** `wrg.severity.*` is gone; use `level`. Generic rules no longer carry
    `wrg.observed.actor.*`, and `wrg.observed.cluster.nx_campaign_4_vector` is gone.
@@ -26,7 +26,7 @@ old and the new name are the same, the file stayed and only that id changed.
 |---|---|---|
 | `collection/observed_open_webui_knowledge_file_id_cross_user_read_t1005` | `2fde7d1e-1e41-44e5-a834-50d2995b2d54` | Nothing. Open WebUI does not log the result of the ownership check, so no log of the product can fire the rule. |
 | `collection/observed_open_webui_model_metadata_knowledge_file_bypass_t1005` | `5038ead4-f72d-4c87-98a4-bfbfb9d4bc29` | Nothing. Open WebUI does not log the result of the ownership check, so no log of the product can fire the rule. |
-| `collection/observed_stable_diffusion_cpp_ckpt_missing_bounds_check_oob_read_t1005` | `4d019678-bfc4-44d2-876a-dd7cd7c6271e` | `execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059` |
+| `collection/observed_stable_diffusion_cpp_ckpt_missing_bounds_check_oob_read_t1005` | `4d019678-bfc4-44d2-876a-dd7cd7c6271e` | `execution/observed_stable_diffusion_cpp_ckpt_model_load_t1203` |
 | `command_and_control/observed_shared_t1071_script_host_web_connection_burst` | `27ea92c7-6af2-57c9-85df-4c6b307cf572`<br>`6a430754-2696-575c-b2e8-e1e24cc62953` | `command_and_control/template_t1071_001_script_host_repeated_web_connections` |
 | `credential_access/observed_dragonforce_t1003` | `c7efeb37-611a-537b-8f59-6475d2f8e472`<br>`f32606e6-ae37-5445-a0e3-f1f632b7a2c4` | `credential_access/template_t1003_001_lsass_memory_repeated_opens` |
 | `credential_access/observed_lapsus_t1110_correlation` | `2bd35f5e-b1da-5004-958f-b5f615190092`<br>`b782545c-7b35-5e55-97fd-4f30d360c765` | `credential_access/template_t1110_brute_force_high_volume_failed_logons` |
@@ -37,8 +37,8 @@ old and the new name are the same, the file stayed and only that id changed.
 | `execution/observed_alphv_t1059_001` | `9aa6d2c4-4cf6-5cdd-8618-724ded1815de` | `execution/template_t1059_001_powershell_encoded_command_execution` |
 | `execution/observed_iran_nexus_tortoiseshell_t1204_001` | `445f61ce-f2f1-5605-b652-0180148b4a58` | `execution/template_t1204_001_user_execution_malicious_link_click_follow_through` |
 | `execution/observed_open_webui_socketio_session_hijack_t1059_007` | `80c186be-d026-449c-b339-7127ce6eaa3c` | Nothing. Open WebUI does not log which user a session belongs to; the rule also matched ordinary requests. |
-| `execution/observed_stable_diffusion_cpp_ckpt_global_opcode_heap_overflow_t1059` | `89ff8024-9450-4a88-a36d-a9c48b92bf41` | `execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059` |
-| `execution/observed_stable_diffusion_cpp_ckpt_sign_confusion_heap_overflow_t1059` | `c813ca55-d70f-4b96-877f-15ddce0deb34` | `execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059` |
+| `execution/observed_stable_diffusion_cpp_ckpt_global_opcode_heap_overflow_t1059` | `89ff8024-9450-4a88-a36d-a9c48b92bf41` | `execution/observed_stable_diffusion_cpp_ckpt_model_load_t1203` |
+| `execution/observed_stable_diffusion_cpp_ckpt_sign_confusion_heap_overflow_t1059` | `c813ca55-d70f-4b96-877f-15ddce0deb34` | `execution/observed_stable_diffusion_cpp_ckpt_model_load_t1203` |
 | `execution/observed_unknown_supply_chain_2026_05_t1059_006` | `e2d087ab-7f3f-5527-bcf0-3f4c5cb0a872` | `execution/template_t1059_006_python_scripting_interpreter_spawned_by_shell` |
 | `impact/observed_coinbase_cartel_t1657` | `85de43e1-4d5b-54ca-b1ca-e10303321ce2` | `impact/template_t1657_financial_theft_extortion_crypto_mixer_payout` |
 | `impact/observed_nullsec_nigeria_t1491_defacement` | `fba0f94c-dd9c-5547-a670-0c9e26aab827` | `impact/template_t1491_defacement_web_root_content_modification` |
@@ -73,7 +73,7 @@ old and the new name are the same, the file stayed and only that id changed.
 
 ## Files with a new name
 
-38 files. Their ids are the same.
+105 files. Their ids are the same.
 
 | Name in 2.1.0 | Name now |
 |---|---|
@@ -82,33 +82,100 @@ old and the new name are the same, the file stayed and only that id changed.
 | `code_review/observed_ai_fingerprint_hallucinated_import` | `code_review/template_ai_fingerprint_hallucinated_import` |
 | `code_review/observed_ai_fingerprint_prompt_artifacts` | `code_review/template_ai_fingerprint_prompt_artifacts` |
 | `code_review/observed_ai_fingerprint_unicode_watermark` | `code_review/template_ai_fingerprint_unicode_watermark` |
+| `collection/observed_f5_tts_finetune_project_name_traversal_t1005` | `initial_access/observed_f5_tts_finetune_project_name_traversal_t1190` |
+| `collection/observed_flowise_upsert_history_server_wide_disclosure_t1005` | `collection/observed_flowise_upsert_history_server_wide_disclosure_t1213` |
 | `collection/observed_medusa_t1005` | `collection/template_t1005_archive_or_powershell_on_user_documents_burst` |
+| `collection/observed_open_webui_image_url_file_id_ocr_exfil_t1005` | `collection/observed_open_webui_image_url_file_id_ocr_exfil_t1213` |
+| `collection/observed_open_webui_shared_chat_file_ownership_bypass_t1005` | `collection/observed_open_webui_shared_chat_file_ownership_bypass_t1213` |
+| `collection/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1005` | `impact/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1565_001` |
 | `collection/observed_shinyhunters_t1213` | `collection/template_t1213_002_sharepoint_or_confluence_request_burst` |
 | `collection/template_t1213_data_from_information_repositories_sharepoint_access` | `collection/template_t1213_002_sharepoint_or_confluence_page_access` |
 | `collection/template_t1560_archive_collection_command_line` | `collection/template_t1560_001_archive_collection_command_line` |
+| `command_and_control/observed_keyv_cacheable_npm_worm_eth_c2_t1195_002` | `command_and_control/observed_keyv_cacheable_npm_worm_eth_c2_t1071_001` |
+| `command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071` | `command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071_001` |
+| `command_and_control/observed_unc1069_axios_waveshaper_t1195_002` | `command_and_control/observed_unc1069_axios_waveshaper_t1071_001` |
 | `command_and_control/template_t1071_application_layer_protocol_c2_over_http_https` | `command_and_control/template_t1071_001_script_host_repeated_web_connections` |
 | `command_and_control/template_t1090_netsh_portproxy_configuration` | `command_and_control/template_t1090_001_netsh_portproxy_configuration` |
 | `command_and_control/template_t1219_remote_access_software_execution` | `command_and_control/template_t1219_002_remote_access_software_execution` |
+| `credential_access/observed_claude_code_copy_tmp_symlink_t1552` | `privilege_escalation/observed_claude_code_copy_tmp_symlink_t1068` |
+| `credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1552` | `credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1528` |
+| `credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557` | `credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1528` |
+| `credential_access/observed_open_webui_oauth_token_exchange_audience_confusion_t1528` | `lateral_movement/observed_open_webui_oauth_token_exchange_audience_confusion_t1550_001` |
+| `credential_access/observed_qilin_t1555` | `credential_access/observed_qilin_t1555_003` |
 | `credential_access/observed_shared_t1552_printer_credential_page_burst` | `credential_access/template_t1552_printer_credential_page_burst` |
 | `credential_access/template_t1003_os_credential_dumping_lsass_access_mimikatz` | `credential_access/template_t1003_001_lsass_memory_repeated_opens` |
 | `credential_access/template_t1552_001_unsecured_credentials_in_files_kyocera_kmaddrbook` | `credential_access/template_t1552_kyocera_address_book_read` |
 | `credential_access/template_t1555_credentials_from_password_stores_browser_cred_files` | `credential_access/template_t1555_003_browser_credential_file_on_command_line` |
+| `defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1685` | `defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1687` |
+| `defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1685` | `defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1687` |
 | `defense_impairment/template_scanner_crash_t1027` | `defense_impairment/template_scanner_crash_t1685` |
+| `execution/observed_agno_clickhouse_metadata_sqli_t1059` | `initial_access/observed_agno_clickhouse_metadata_sqli_t1190` |
+| `execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059` | `execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059_004` |
+| `execution/observed_banks_prompt_jinja2_ssti_t1059` | `execution/observed_banks_prompt_jinja2_ssti_t1059_006` |
+| `execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059` | `execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059_004` |
+| `execution/observed_crpxo_t1204_002` | `execution/observed_crpxo_t1059_005` |
+| `execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059` | `execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059_006` |
+| `execution/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059` | `initial_access/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1190` |
+| `execution/observed_flowise_typeorm_datasource_entities_rce_t1059` | `execution/observed_flowise_typeorm_datasource_entities_rce_t1059_007` |
+| `execution/observed_gogs_rebase_rce_t1059` | `execution/observed_gogs_rebase_rce_t1059_004` |
+| `execution/observed_gpt_sovits_webui_shell_injection_t1059` | `execution/observed_gpt_sovits_webui_shell_injection_t1059_004` |
+| `execution/observed_open_webui_cross_origin_postmessage_prompt_injection_t1059` | `initial_access/observed_open_webui_cross_origin_postmessage_prompt_injection_t1189` |
+| `execution/observed_pgadmin_ai_assistant_readonly_bypass_t1059` | `initial_access/observed_pgadmin_ai_assistant_readonly_bypass_t1190` |
+| `execution/observed_ragflow_canvas_jinja2_ssti_t1059` | `execution/observed_ragflow_canvas_jinja2_ssti_t1059_006` |
+| `execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059` | `execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059_006` |
+| `execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059` | `execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059_006` |
+| `execution/observed_sglang_weights_from_disk_pickle_rce_t1059` | `execution/observed_sglang_weights_from_disk_pickle_rce_t1059_006` |
+| `execution/observed_shai_hulud_npm_worm_t1059` | `execution/observed_shai_hulud_npm_worm_t1059_003` |
 | `execution/template_t1204_user_execution_downloaded_file_follow_through` | `execution/template_t1204_002_downloaded_file_run_by_user` |
+| `exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567` | `credential_access/observed_openclaw_mcp_header_redirect_leak_t1528` |
+| `exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041` | `exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1048` |
 | `exfiltration/observed_shared_t1567_file_sharing_host_burst` | `exfiltration/template_t1567_file_sharing_host_burst` |
+| `exfiltration/observed_socks5_null_byte_egress_t1041` | `exfiltration/observed_socks5_null_byte_egress_t1048` |
+| `exfiltration/observed_socks5_null_byte_egress_t1041_extension` | `exfiltration/observed_socks5_null_byte_egress_t1048_extension` |
 | `exfiltration/template_t1567_001_exfiltration_to_cloud_storage` | `exfiltration/template_t1567_002_exfiltration_to_cloud_storage` |
+| `impact/observed_nltk_reviews_corpus_reader_redos_t1499` | `impact/observed_nltk_reviews_corpus_reader_redos_t1499_004` |
+| `impact/observed_open_webui_automation_recurrence_dos_t1499` | `impact/observed_open_webui_automation_recurrence_dos_t1499_004` |
+| `impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499` | `impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499_004` |
+| `impact/observed_open_webui_skill_mention_regex_redos_t1499` | `impact/observed_open_webui_skill_mention_regex_redos_t1499_004` |
+| `impact/observed_vllm_audio_decompression_bomb_t1499` | `impact/observed_vllm_audio_decompression_bomb_t1499_004` |
+| `impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499` | `impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499_004` |
+| `impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499` | `impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499_004` |
+| `impact/observed_vllm_structured_outputs_regex_redos_t1499` | `impact/observed_vllm_structured_outputs_regex_redos_t1499_004` |
 | `impact/template_t1498_network_denial_of_service_ddos_mitigation_event` | `impact/template_t1499_002_l7_ddos_mitigation_event` |
 | `impact/template_t1565_mcp_db_sql_readonly_write_bypass` | `impact/template_t1565_001_mcp_db_sql_readonly_write_bypass` |
+| `initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_002` | `initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_001` |
+| `initial_access/observed_clawhavoc_claude_skills_t1195_002` | `initial_access/observed_clawhavoc_claude_skills_t1195_001` |
+| `initial_access/observed_megalodon_github_actions_base64_payload_t1195_002` | `initial_access/observed_megalodon_github_actions_base64_payload_t1195_001` |
+| `initial_access/observed_miasma_binding_gyp_command_substitution_t1195_002` | `initial_access/observed_miasma_binding_gyp_command_substitution_t1195_001` |
+| `initial_access/observed_microsoft_apm_symlink_dereference_deploy_t1195_002` | `initial_access/observed_microsoft_apm_symlink_dereference_deploy_t1195_001` |
+| `initial_access/observed_nx_console_t1195_002` | `initial_access/observed_nx_console_t1195_001` |
+| `initial_access/observed_s1ngularity_nx_npm_token_exfil_t1195_002` | `initial_access/observed_s1ngularity_nx_npm_token_exfil_t1195_001` |
 | `initial_access/observed_safepay_t1133` | `initial_access/template_t1133_rdp_logon_burst_from_public_address` |
 | `initial_access/observed_shared_t1078_remote_logon_burst_per_account` | `initial_access/template_t1078_remote_logon_burst_per_account` |
+| `initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_002` | `initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_001` |
+| `initial_access/observed_vllm_assert_security_check_optimized_mode_rce_t1195_002` | `execution/observed_vllm_assert_security_check_optimized_mode_rce_t1203` |
 | `initial_access/template_t1195_002_compromise_software_supply_chain_ci_package_manager_lolbin_spawn` | `initial_access/template_t1195_001_package_script_lolbin_spawn` |
 | `initial_access/template_t1195_supply_chain_compromise_untrusted_installer_execution` | `execution/template_t1204_002_unsigned_executable_from_download_folder` |
+| `lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550` | `lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550_001` |
 | `persistence/template_t1546_event_triggered_execution_ifeo_debugger_key_persistence` | `persistence/template_t1546_012_ifeo_debugger_key_persistence` |
+| `privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1611` | `privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1068` |
+| `privilege_escalation/observed_flowise_stripe_subscription_idor_t1548` | `privilege_escalation/observed_flowise_stripe_subscription_idor_t1068` |
+| `privilege_escalation/observed_mcp_toolbox_protocol_downgrade_scope_bypass_t1548` | `privilege_escalation/observed_mcp_toolbox_protocol_downgrade_scope_bypass_t1068` |
+| `privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1548` | `privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1068` |
+| `privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1548` | `privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1068` |
+| `privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1548` | `privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1068` |
+| `privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548` | `privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1068` |
+| `privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1548` | `privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1068` |
 | `privilege_escalation/template_t1098_local_administrators_group_add` | `privilege_escalation/template_t1098_007_local_administrators_group_add` |
+| `resource_development/observed_iran_nexus_tortoiseshell_t1583_001` | `initial_access/observed_iran_nexus_tortoiseshell_t1566_002` |
 | `resource_development/observed_iran_nexus_tortoiseshell_t1585_001` | `resource_development/template_t1585_001_social_media_signup_burst` |
 | `resource_development/template_t1585_establish_accounts_anomalous_account_creation_burst` | `persistence/template_t1136_windows_account_creation_burst` |
 | `resource_development/template_t1588_obtain_capabilities_threat_intel_lookup_dns` | `reconnaissance/template_t1681_threat_intel_lookup_dns` |
+| `stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027` | `stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027_010` |
 | `stealth/observed_iran_nexus_tortoiseshell_profile_setup_t1684_001` | `resource_development/template_t1585_001_social_media_profile_edit_burst` |
+| `stealth/observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1027` | `initial_access/observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1190` |
+| `stealth/observed_pliny_dataset_card_pretext_jailbreak_t1027` | `resource_development/observed_pliny_dataset_card_pretext_jailbreak_t1588_007` |
+| `stealth/observed_promptflux_llm_self_regenerating_vbscript_t1027` | `stealth/observed_promptflux_llm_self_regenerating_vbscript_t1027_014` |
 | `stealth/template_audit_log_gap_t1070` | `defense_impairment/template_audit_log_gap_t1685` |
 | `stealth/template_crypto_r2_mixer` | `impact/template_crypto_r2_mixer` |
 | `stealth/template_t1027_obfuscated_files_or_information_encoded_payload` | `stealth/template_t1027_010_encoded_command_payload` |
@@ -126,7 +193,7 @@ Three more names were on `main` between the releases and are in no release:
 
 ## Rules with another level
 
-140 rules that stayed.
+146 rules that stayed.
 
 | Rule | Level in 2.1.0 | Level now |
 |---|---|---|
@@ -136,112 +203,117 @@ Three more names were on `main` between the releases and are in no release:
 | `code_review/template_ai_fingerprint_hallucinated_import` | high | medium |
 | `code_review/template_ai_fingerprint_prompt_artifacts` | high | low |
 | `code_review/template_ai_fingerprint_unicode_watermark` | medium | low |
-| `collection/observed_f5_tts_finetune_project_name_traversal_t1005` | high | medium |
-| `collection/observed_flowise_upsert_history_server_wide_disclosure_t1005` | high | low |
+| `initial_access/observed_f5_tts_finetune_project_name_traversal_t1190` | high | medium |
+| `collection/observed_flowise_upsert_history_server_wide_disclosure_t1213` | high | low |
 | `collection/observed_github_copilot_fetchpage_file_uri_exfil_t1005` | high | medium |
 | `collection/observed_gradio_fileexplorer_path_traversal_t1005` | high | medium |
 | `collection/observed_nltk_framenet_corpus_reader_path_traversal_t1005` | high | medium |
 | `collection/observed_nltk_nkjp_corpus_reader_path_traversal_t1005` | high | medium |
 | `collection/observed_ollama_gguf_heap_overread_exfil_t1005` | high | low |
-| `collection/observed_open_webui_shared_chat_file_ownership_bypass_t1005` | high | low |
-| `collection/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1005` | medium | low |
+| `collection/observed_open_webui_image_url_file_id_ocr_exfil_t1213` | medium | low |
+| `collection/observed_open_webui_shared_chat_file_ownership_bypass_t1213` | high | low |
+| `impact/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1565_001` | medium | low |
 | `collection/template_t1213_002_sharepoint_or_confluence_request_burst` | high | medium |
 | `collection/observed_whatsapp_mcp_bridge_path_traversal_t1005` | high | medium |
 | `collection/template_t1005_data_from_local_system_archive_utility_staging` | medium | low |
 | `command_and_control/observed_flyto2_image_download_arbitrary_file_write_t1105` | critical | medium |
-| `command_and_control/observed_keyv_cacheable_npm_worm_eth_c2_t1195_002` | critical | high |
+| `command_and_control/observed_keyv_cacheable_npm_worm_eth_c2_t1071_001` | critical | high |
 | `command_and_control/observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572` | high | medium |
 | `command_and_control/template_t1071_004_dns_tunneling_exfil_high_volume_unique_subdomain` | high | medium |
-| `credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1552` | high | low |
+| `credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1528` | high | low |
 | `credential_access/observed_flowise_oauth2_refresh_whitelisted_token_leak_t1528` | high | low |
 | `credential_access/observed_flowise_vars_injection_bypasses_permission_t1552` | high | low |
 | `credential_access/observed_flyto2_env_interpolation_denylist_bypass_t1552` | high | medium |
-| `credential_access/observed_kali365_oauth_device_code_phishing_t1528` | high | medium |
-| `credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557` | high | medium |
+| `credential_access/observed_kali365_oauth_device_code_phishing_t1528` | high | low |
+| `credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1528` | high | medium |
 | `credential_access/observed_mem0_unauth_config_apikey_ssrf_t1552` | critical | medium |
-| `credential_access/observed_open_webui_oauth_token_exchange_audience_confusion_t1528` | high | low |
+| `lateral_movement/observed_open_webui_oauth_token_exchange_audience_confusion_t1550_001` | high | low |
 | `credential_access/observed_open_webui_tool_source_field_readmission_t1552` | medium | low |
-| `credential_access/observed_qilin_t1555` | high | medium |
-| `credential_access/observed_sglang_server_info_credential_leak_t1552` | high | medium |
+| `credential_access/observed_qilin_t1555_003` | high | medium |
+| `credential_access/observed_sglang_server_info_credential_leak_t1552` | high | low |
 | `credential_access/template_t1552_printer_credential_page_burst` | high | medium |
-| `credential_access/observed_storm_2949_azure_mgmt_plane_credential_harvest_t1552` | high | medium |
+| `credential_access/observed_storm_2949_azure_mgmt_plane_credential_harvest_t1552` | high | low |
 | `credential_access/template_gh_pat_token_type_confusion_t1552` | high | medium |
 | `credential_access/template_t1078_infostealer_credential_replay_burst` | high | low |
 | `credential_access/template_t1552_004_unsecured_credentials_private_keys_key_file_access` | medium | low |
 | `credential_access/template_t1649_certificate_private_key_export` | high | medium |
-| `defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1685` | high | medium |
+| `defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1687` | high | medium |
 | `defense_impairment/template_scanner_crash_t1685` | high | medium |
 | `discovery/template_t1057_process_discovery_commands` | medium | low |
 | `discovery/template_t1082_system_information_discovery_recon_commands` | medium | low |
-| `execution/observed_agno_clickhouse_metadata_sqli_t1059` | high | medium |
+| `initial_access/observed_agno_clickhouse_metadata_sqli_t1190` | high | medium |
 | `execution/observed_apostrophecms_apos_create_password_injection_t1059_004` | high | medium |
-| `execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059` | high | medium |
-| `execution/observed_banks_prompt_jinja2_ssti_t1059` | critical | high |
-| `execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059` | high | medium |
+| `execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059_004` | high | medium |
+| `execution/observed_banks_prompt_jinja2_ssti_t1059_006` | critical | high |
+| `execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059_004` | high | medium |
 | `execution/observed_code_runner_mcp_unauth_run_code_t1059` | critical | medium |
-| `execution/observed_crpxo_t1204_002` | medium | high |
+| `execution/observed_crpxo_t1059_005` | medium | high |
 | `execution/observed_fastgpt_sandbox_regex_bypass_import_t1059_007` | critical | high |
 | `execution/observed_flowise_custom_mcp_header_spoof_rce_t1059` | critical | medium |
-| `execution/observed_flowise_typeorm_datasource_entities_rce_t1059` | high | medium |
-| `execution/observed_gogs_rebase_rce_t1059` | critical | high |
-| `execution/observed_gpt_sovits_webui_shell_injection_t1059` | critical | medium |
+| `execution/observed_flowise_typeorm_datasource_entities_rce_t1059_007` | high | medium |
+| `execution/observed_gogs_rebase_rce_t1059_004` | critical | high |
+| `execution/observed_gpt_sovits_webui_shell_injection_t1059_004` | critical | medium |
 | `execution/observed_langroid_sqlchatagent_llm_rce_t1059` | critical | medium |
-| `execution/observed_open_webui_cross_origin_postmessage_prompt_injection_t1059` | high | medium |
+| `initial_access/observed_open_webui_cross_origin_postmessage_prompt_injection_t1189` | high | low |
 | `execution/observed_open_webui_katex_stack_overflow_xss_t1059_007` | high | medium |
 | `execution/observed_open_webui_mermaid_loose_security_xss_t1059_007` | high | medium |
 | `execution/observed_open_webui_model_profile_svg_xss_takeover_t1059_007` | high | medium |
 | `execution/observed_open_webui_terminal_preview_iframe_sandbox_t1059_007` | high | low |
-| `execution/observed_pgadmin_ai_assistant_readonly_bypass_t1059` | critical | high |
+| `initial_access/observed_pgadmin_ai_assistant_readonly_bypass_t1190` | critical | high |
 | `execution/observed_praisonai_claude_gha_branch_injection_t1059_004` | critical | high |
-| `execution/observed_ragflow_canvas_jinja2_ssti_t1059` | critical | high |
-| `execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059` | high | medium |
-| `execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059` | critical | medium |
-| `execution/observed_sglang_weights_from_disk_pickle_rce_t1059` | critical | medium |
+| `execution/observed_ragflow_canvas_jinja2_ssti_t1059_006` | critical | high |
+| `execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059_006` | high | low |
+| `execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059_006` | critical | low |
+| `execution/observed_sglang_weights_from_disk_pickle_rce_t1059_006` | critical | low |
 | `execution/observed_windows_mcp_wildcard_cors_powershell_t1059_001` | high | medium |
 | `execution/template_t1059_006_python_scripting_interpreter_spawned_by_shell` | medium | low |
 | `execution/template_t1204_002_downloaded_file_run_by_user` | medium | low |
 | `execution/template_t1569_002_service_execution_commands` | medium | low |
-| `exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567` | high | medium |
-| `exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041` | high | medium |
+| `credential_access/observed_openclaw_mcp_header_redirect_leak_t1528` | high | medium |
+| `exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1048` | high | low |
 | `exfiltration/template_t1567_file_sharing_host_burst` | high | low |
 | `exfiltration/template_t1567_002_exfiltration_to_cloud_storage` | medium | low |
 | `exfiltration/template_t1567_exfiltration_over_web_service_mega_anonfiles_host` | medium | low |
 | `impact/observed_flowise_chatflow_delete_resource_type_confusion_t1485` | medium | low |
 | `impact/observed_flowise_files_endpoint_missing_permission_check_t1485` | medium | low |
-| `impact/observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001` | high | medium |
+| `impact/observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001` | high | low |
+| `impact/observed_open_webui_automation_recurrence_dos_t1499_004` | medium | low |
 | `impact/observed_open_webui_calendar_event_destination_bypass_t1565_001` | medium | low |
 | `impact/observed_open_webui_channel_message_cross_channel_overwrite_t1565_001` | high | medium |
 | `impact/observed_open_webui_folder_delete_ownership_bypass_t1485` | high | low |
 | `impact/observed_open_webui_sync_cleanup_cross_kb_delete_t1485` | medium | low |
-| `impact/observed_vllm_audio_decompression_bomb_t1499` | medium | low |
+| `impact/observed_vllm_audio_decompression_bomb_t1499_004` | medium | low |
+| `impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499_004` | medium | low |
+| `impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499_004` | medium | low |
 | `impact/template_t1491_defacement_web_root_content_modification` | medium | low |
 | `impact/template_t1499_002_l7_ddos_mitigation_event` | high | medium |
 | `impact/template_t1565_001_mcp_db_sql_readonly_write_bypass` | high | medium |
 | `impact/template_t1657_financial_theft_extortion_crypto_mixer_payout` | medium | low |
 | `initial_access/observed_agenticmail_mcp_http_unauth_masterkey_tools_t1190` | high | medium |
-| `initial_access/observed_clawhavoc_claude_skills_t1195_002` | high | medium |
+| `initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_001` | medium | low |
+| `initial_access/observed_clawhavoc_claude_skills_t1195_001` | high | medium |
 | `initial_access/observed_flowise_ipv4_mapped_ipv6_ssrf_bypass_t1190` | high | medium |
-| `initial_access/observed_flyto2_http_redirect_ssrf_revalidation_gap_t1190` | high | medium |
+| `initial_access/observed_flyto2_http_redirect_ssrf_revalidation_gap_t1190` | high | low |
 | `initial_access/observed_flyto2_sibling_modules_missing_ssrf_guard_t1190` | high | medium |
 | `initial_access/observed_gitlab_mcp_server_unauth_pat_abuse_t1190` | critical | medium |
 | `initial_access/observed_jellyfin_ffmpeg_arg_injection_lfi_t1190` | high | medium |
 | `initial_access/observed_mcp_pinot_unauth_confused_deputy_t1190` | critical | medium |
-| `initial_access/observed_megalodon_github_actions_base64_payload_t1195_002` | high | medium |
-| `initial_access/observed_miasma_binding_gyp_command_substitution_t1195_002` | high | medium |
-| `initial_access/observed_microsoft_apm_symlink_dereference_deploy_t1195_002` | high | medium |
+| `initial_access/observed_megalodon_github_actions_base64_payload_t1195_001` | high | medium |
+| `initial_access/observed_miasma_binding_gyp_command_substitution_t1195_001` | high | medium |
+| `initial_access/observed_microsoft_apm_symlink_dereference_deploy_t1195_001` | high | medium |
 | `initial_access/observed_network_ai_empty_default_secret_t1190` | critical | medium |
-| `initial_access/observed_nltk_pathsec_dns_rebind_ssrf_bypass_t1190` | high | medium |
-| `initial_access/observed_nx_console_t1195_002` | high | medium |
+| `initial_access/observed_nltk_pathsec_dns_rebind_ssrf_bypass_t1190` | high | low |
+| `initial_access/observed_nx_console_t1195_001` | high | medium |
 | `initial_access/observed_open_webui_dns_rebind_toctou_ssrf_t1190` | high | medium |
 | `initial_access/observed_open_webui_nat64_ipv6_transition_ssrf_t1190` | high | medium |
 | `initial_access/observed_ruflo_mcp_bridge_unauth_terminal_execute_t1190` | critical | medium |
-| `initial_access/observed_s1ngularity_nx_npm_token_exfil_t1195_002` | high | medium |
+| `initial_access/observed_s1ngularity_nx_npm_token_exfil_t1195_001` | high | medium |
 | `initial_access/template_t1133_rdp_logon_burst_from_public_address` | high | medium |
 | `initial_access/observed_sglang_expert_backup_zeromq_pull_rce_t1190` | critical | low |
 | `initial_access/template_t1078_remote_logon_burst_per_account` | critical | low |
 | `initial_access/observed_sharepoint_cve_2026_58644_w3wp_shell_spawn_t1190` | critical | high |
-| `initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_002` | high | low |
-| `initial_access/observed_vllm_assert_security_check_optimized_mode_rce_t1195_002` | high | medium |
+| `initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_001` | high | low |
+| `execution/observed_vllm_assert_security_check_optimized_mode_rce_t1203` | high | low |
 | `initial_access/template_t1078_valid_accounts_anomalous_remote_interactive_logon` | medium | low |
 | `initial_access/template_t1190_exploit_public_facing_app_path_traversal_dot_dot_pattern` | high | medium |
 | `initial_access/template_t1190_exploit_public_facing_app_sqli_auth_bypass_pattern` | high | medium |
@@ -249,7 +321,7 @@ Three more names were on `main` between the releases and are in no release:
 | `initial_access/template_t1190_exploit_public_facing_application_webshell_spawn` | medium | high |
 | `execution/template_t1204_002_unsigned_executable_from_download_folder` | medium | low |
 | `initial_access/template_t1199_trusted_relationship_third_party_contractor_pivot` | medium | low |
-| `lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550` | high | medium |
+| `lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550_001` | high | low |
 | `lateral_movement/observed_play_t1021_002` | not set | high |
 | `lateral_movement/template_t1021_001_remote_services_rdp_eventid_4624_logontype_10` | medium | low |
 | `lateral_movement/template_t1021_002_remote_services_smb_admin_shares_admin_c_ipc` | medium | low |
@@ -258,14 +330,15 @@ Three more names were on `main` between the releases and are in no release:
 | `persistence/observed_photo_zip_nodejs_run_key_persistence_t1547_001` | high | medium |
 | `persistence/template_t1136_windows_account_created` | medium | low |
 | `persistence/template_t1543_003_service_created_user_writable_binary` | high | medium |
-| `privilege_escalation/observed_flowise_stripe_subscription_idor_t1548` | high | medium |
-| `privilege_escalation/observed_mcp_toolbox_protocol_downgrade_scope_bypass_t1548` | high | medium |
-| `privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1548` | medium | low |
-| `privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1548` | medium | low |
+| `privilege_escalation/observed_flowise_stripe_subscription_idor_t1068` | high | low |
+| `privilege_escalation/observed_mcp_toolbox_protocol_downgrade_scope_bypass_t1068` | high | low |
+| `privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1068` | medium | low |
+| `privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1068` | medium | low |
+| `privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1068` | medium | low |
 | `privilege_escalation/template_t1098_007_local_administrators_group_add` | high | medium |
 | `resource_development/template_t1583_001_acquire_infrastructure_domains_lookalike_domain` | medium | low |
 | `reconnaissance/template_t1681_threat_intel_lookup_dns` | medium | low |
-| `stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027` | high | medium |
+| `stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027_010` | high | medium |
 | `defense_impairment/template_audit_log_gap_t1685` | high | medium |
 | `impact/template_crypto_r2_mixer` | medium | low |
 | `stealth/template_t1574_001_unsigned_dll_from_user_writable_path` | medium | low |
@@ -290,16 +363,14 @@ Three more names were on `main` between the releases and are in no release:
 **collection**
 
 - `observed_diffusers_weight_map_path_traversal_t1005`
-- `observed_f5_tts_finetune_project_name_traversal_t1005`
-- `observed_flowise_upsert_history_server_wide_disclosure_t1005`
+- `observed_flowise_upsert_history_server_wide_disclosure_t1213`
 - `observed_github_copilot_fetchpage_file_uri_exfil_t1005`
 - `observed_gradio_fileexplorer_path_traversal_t1005`
 - `observed_nvidia_triton_mlflow_model_name_traversal_t1005`
 - `observed_ollama_gguf_heap_overread_exfil_t1005`
 - `observed_open_webui_cache_serve_prefix_traversal_t1005`
-- `observed_open_webui_image_url_file_id_ocr_exfil_t1005`
-- `observed_open_webui_shared_chat_file_ownership_bypass_t1005`
-- `observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1005`
+- `observed_open_webui_image_url_file_id_ocr_exfil_t1213`
+- `observed_open_webui_shared_chat_file_ownership_bypass_t1213`
 - `observed_whatsapp_mcp_bridge_path_traversal_t1005`
 - `template_t1005_archive_or_powershell_on_user_documents_burst`
 - `template_t1005_data_from_local_system_archive_utility_staging`
@@ -310,22 +381,21 @@ Three more names were on `main` between the releases and are in no release:
 **command_and_control**
 
 - `observed_flyto2_image_download_arbitrary_file_write_t1105`
-- `observed_keyv_cacheable_npm_worm_eth_c2_t1195_002`
-- `observed_mini_shai_hulud_npm_supply_chain_c2_t1071`
+- `observed_keyv_cacheable_npm_worm_eth_c2_t1071_001`
+- `observed_mini_shai_hulud_npm_supply_chain_c2_t1071_001`
 - `observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572`
-- `observed_unc1069_axios_waveshaper_t1195_002`
+- `observed_unc1069_axios_waveshaper_t1071_001`
 - `template_t1071_004_dns_tunneling_exfil_high_volume_unique_subdomain`
 - `template_t1090_001_netsh_portproxy_configuration`
 - `template_t1219_002_remote_access_software_execution`
 
 **credential_access**
 
-- `observed_claude_code_copy_tmp_symlink_t1552`
 - `observed_flyto2_env_interpolation_denylist_bypass_t1552`
 - `observed_mem0_unauth_config_apikey_ssrf_t1552`
-- `observed_open_webui_oauth_token_exchange_audience_confusion_t1528`
 - `observed_open_webui_tool_source_field_readmission_t1552`
-- `observed_qilin_t1555`
+- `observed_openclaw_mcp_header_redirect_leak_t1528`
+- `observed_qilin_t1555_003`
 - `observed_sglang_server_info_credential_leak_t1552`
 - `template_gh_pat_token_type_confusion_t1552`
 - `template_t1003_001_lsass_memory_repeated_opens`
@@ -342,8 +412,8 @@ Three more names were on `main` between the releases and are in no release:
 **defense_impairment**
 
 - `observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685`
-- `observed_flowise_mcp_npm_config_yes_env_bypass_t1685`
-- `observed_maxkb_sendto_fastopen_sandbox_bypass_t1685`
+- `observed_flowise_mcp_npm_config_yes_env_bypass_t1687`
+- `observed_maxkb_sendto_fastopen_sandbox_bypass_t1687`
 - `template_audit_log_gap_t1685`
 - `template_scanner_crash_t1685`
 
@@ -357,26 +427,23 @@ Three more names were on `main` between the releases and are in no release:
 
 **execution**
 
-- `observed_agno_clickhouse_metadata_sqli_t1059`
 - `observed_apostrophecms_apos_create_password_injection_t1059_004`
-- `observed_autogpt_redis_pickle_cache_poisoning_rce_t1059`
-- `observed_banks_prompt_jinja2_ssti_t1059`
-- `observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059`
+- `observed_autogpt_redis_pickle_cache_poisoning_rce_t1059_004`
+- `observed_banks_prompt_jinja2_ssti_t1059_006`
+- `observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059_004`
 - `observed_code_runner_mcp_unauth_run_code_t1059`
-- `observed_crpxo_t1204_002`
+- `observed_crpxo_t1059_005`
 - `observed_fastgpt_sandbox_regex_bypass_import_t1059_007`
-- `observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059`
-- `observed_flowise_typeorm_datasource_entities_rce_t1059`
-- `observed_gpt_sovits_webui_shell_injection_t1059`
-- `observed_open_webui_cross_origin_postmessage_prompt_injection_t1059`
+- `observed_flowise_typeorm_datasource_entities_rce_t1059_007`
+- `observed_gpt_sovits_webui_shell_injection_t1059_004`
 - `observed_open_webui_katex_stack_overflow_xss_t1059_007`
 - `observed_open_webui_terminal_preview_iframe_sandbox_t1059_007`
-- `observed_pgadmin_ai_assistant_readonly_bypass_t1059`
 - `observed_praisonai_claude_gha_branch_injection_t1059_004`
 - `observed_ragflow_agent_node_name_stored_xss_t1059_007`
-- `observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059`
-- `observed_sglang_weights_from_disk_pickle_rce_t1059`
-- `observed_shai_hulud_npm_worm_t1059`
+- `observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059_006`
+- `observed_sglang_weights_from_disk_pickle_rce_t1059_006`
+- `observed_shai_hulud_npm_worm_t1059_003`
+- `observed_vllm_assert_security_check_optimized_mode_rce_t1203`
 - `observed_windows_mcp_wildcard_cors_powershell_t1059_001`
 - `template_t1059_001_powershell_encoded_command_execution`
 - `template_t1059_006_python_scripting_interpreter_spawned_by_shell`
@@ -388,25 +455,25 @@ Three more names were on `main` between the releases and are in no release:
 **exfiltration**
 
 - `observed_miasma_github_graphql_exfil_t1567_001`
-- `observed_openclaw_mcp_header_redirect_leak_t1567`
-- `observed_sglang_nccl_weight_broadcast_exfil_t1041`
-- `observed_socks5_null_byte_egress_t1041`
-- `observed_socks5_null_byte_egress_t1041_extension`
+- `observed_sglang_nccl_weight_broadcast_exfil_t1048`
+- `observed_socks5_null_byte_egress_t1048`
+- `observed_socks5_null_byte_egress_t1048_extension`
 - `template_t1567_exfiltration_over_web_service_mega_anonfiles_host`
 - `template_t1567_file_sharing_host_burst`
 
 **impact**
 
 - `observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001`
-- `observed_open_webui_automation_recurrence_dos_t1499`
+- `observed_open_webui_automation_recurrence_dos_t1499_004`
 - `observed_open_webui_calendar_event_destination_bypass_t1565_001`
 - `observed_open_webui_channel_message_cross_channel_overwrite_t1565_001`
 - `observed_open_webui_folder_delete_ownership_bypass_t1485`
 - `observed_open_webui_sync_cleanup_cross_kb_delete_t1485`
+- `observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1565_001`
 - `observed_sigma_rule_lockbit_btc`
-- `observed_vllm_audio_decompression_bomb_t1499`
-- `observed_vllm_mrope_prompt_embeds_assertion_crash_t1499`
-- `observed_vllm_structured_outputs_regex_redos_t1499`
+- `observed_vllm_audio_decompression_bomb_t1499_004`
+- `observed_vllm_mrope_prompt_embeds_assertion_crash_t1499_004`
+- `observed_vllm_structured_outputs_regex_redos_t1499_004`
 - `template_t1485_data_destruction_secure_wipe_tooling_mass_deletion`
 - `template_t1486_data_encrypted_for_impact_ransomware_extension_marker`
 - `template_t1486_t1490_ransomware_chain_temporal`
@@ -416,31 +483,37 @@ Three more names were on `main` between the releases and are in no release:
 **initial_access**
 
 - `observed_agenticmail_mcp_http_unauth_masterkey_tools_t1190`
-- `observed_claude_code_action_mcp_json_pr_rce_t1195_002`
-- `observed_clawhavoc_claude_skills_t1195_002`
+- `observed_agno_clickhouse_metadata_sqli_t1190`
+- `observed_claude_code_action_mcp_json_pr_rce_t1195_001`
+- `observed_clawhavoc_claude_skills_t1195_001`
+- `observed_f5_tts_finetune_project_name_traversal_t1190`
 - `observed_flowise_ipv4_mapped_ipv6_ssrf_bypass_t1190`
+- `observed_flowise_sqlite_recordmanager_database_path_override_rce_t1190`
 - `observed_flyto2_http_redirect_ssrf_revalidation_gap_t1190`
 - `observed_flyto2_sibling_modules_missing_ssrf_guard_t1190`
 - `observed_gitlab_mcp_server_unauth_pat_abuse_t1190`
 - `observed_gradio_file_fetch_ssrf_metadata_t1190`
+- `observed_iran_nexus_tortoiseshell_t1566_002`
 - `observed_kong_konnect_mcp_indirect_prompt_injection_t1190`
 - `observed_mcp_pinot_unauth_confused_deputy_t1190`
-- `observed_megalodon_github_actions_base64_payload_t1195_002`
-- `observed_miasma_binding_gyp_command_substitution_t1195_002`
-- `observed_microsoft_apm_symlink_dereference_deploy_t1195_002`
+- `observed_megalodon_github_actions_base64_payload_t1195_001`
+- `observed_miasma_binding_gyp_command_substitution_t1195_001`
+- `observed_microsoft_apm_symlink_dereference_deploy_t1195_001`
 - `observed_network_ai_empty_default_secret_t1190`
 - `observed_nltk_pathsec_dns_rebind_ssrf_bypass_t1190`
-- `observed_nx_console_t1195_002`
+- `observed_nx_console_t1195_001`
+- `observed_open_webui_cross_origin_postmessage_prompt_injection_t1189`
 - `observed_open_webui_dns_rebind_toctou_ssrf_t1190`
 - `observed_open_webui_milvus_collection_name_injection_t1190`
 - `observed_open_webui_nat64_ipv6_transition_ssrf_t1190`
+- `observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1190`
 - `observed_open_webui_vega_resource_loader_ssrf_t1190`
+- `observed_pgadmin_ai_assistant_readonly_bypass_t1190`
 - `observed_ruflo_mcp_bridge_unauth_terminal_execute_t1190`
-- `observed_s1ngularity_nx_npm_token_exfil_t1195_002`
+- `observed_s1ngularity_nx_npm_token_exfil_t1195_001`
 - `observed_sglang_expert_backup_zeromq_pull_rce_t1190`
 - `observed_sharepoint_cve_2026_58644_w3wp_shell_spawn_t1190`
-- `observed_tanstack_pwn_request_actions_cache_poisoning_t1195_002`
-- `observed_vllm_assert_security_check_optimized_mode_rce_t1195_002`
+- `observed_tanstack_pwn_request_actions_cache_poisoning_t1195_001`
 - `template_t1078_remote_logon_burst_per_account`
 - `template_t1078_valid_accounts_anomalous_remote_interactive_logon`
 - `template_t1133_external_remote_services_anomalous_logontype_10`
@@ -455,7 +528,8 @@ Three more names were on `main` between the releases and are in no release:
 
 **lateral_movement**
 
-- `observed_open_webui_realtime_revoked_jwt_accepted_t1550`
+- `observed_open_webui_oauth_token_exchange_audience_confusion_t1550_001`
+- `observed_open_webui_realtime_revoked_jwt_accepted_t1550_001`
 - `observed_play_t1021_002`
 - `template_t1021_001_remote_services_rdp_eventid_4624_logontype_10`
 - `template_t1021_002_remote_services_smb_admin_shares_admin_c_ipc`
@@ -470,13 +544,14 @@ Three more names were on `main` between the releases and are in no release:
 
 **privilege_escalation**
 
-- `observed_flowise_nodevm_options_spread_sandbox_escape_t1611`
-- `observed_mcp_toolbox_protocol_downgrade_scope_bypass_t1548`
-- `observed_open_webui_arena_task_endpoint_submodel_bypass_t1548`
-- `observed_open_webui_chat_features_image_gen_permission_bypass_t1548`
-- `observed_open_webui_image_edit_permission_check_missing_t1548`
-- `observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548`
-- `observed_open_webui_url_idx_backend_bypass_t1548`
+- `observed_claude_code_copy_tmp_symlink_t1068`
+- `observed_flowise_nodevm_options_spread_sandbox_escape_t1068`
+- `observed_mcp_toolbox_protocol_downgrade_scope_bypass_t1068`
+- `observed_open_webui_arena_task_endpoint_submodel_bypass_t1068`
+- `observed_open_webui_chat_features_image_gen_permission_bypass_t1068`
+- `observed_open_webui_image_edit_permission_check_missing_t1068`
+- `observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1068`
+- `observed_open_webui_url_idx_backend_bypass_t1068`
 - `template_t1098_003_account_manipulation_aws_iam_wildcard_admin_policy_created`
 
 **reconnaissance**
@@ -485,7 +560,6 @@ Three more names were on `main` between the releases and are in no release:
 
 **resource_development**
 
-- `observed_iran_nexus_tortoiseshell_t1583_001`
 - `template_t1583_001_acquire_infrastructure_domains_lookalike_domain`
 - `template_t1585_001_establish_accounts_social_media_signup_hosts`
 - `template_t1585_001_persona_profile_setup`
@@ -494,8 +568,7 @@ Three more names were on `main` between the releases and are in no release:
 
 **stealth**
 
-- `observed_flowise_python_validator_unicode_homoglyph_bypass_t1027`
-- `observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1027`
+- `observed_flowise_python_validator_unicode_homoglyph_bypass_t1027_010`
 - `observed_unknown_supply_chain_2026_05_t1036_005`
 - `template_t1027_010_encoded_command_payload`
 - `template_t1036_005_masquerading_match_legitimate_name_anomalous_path`
@@ -509,30 +582,31 @@ Three more names were on `main` between the releases and are in no release:
 **collection**
 
 - `observed_cinder_t1213_002`
-- `observed_keydrift_vdaemon_files_t1560`
-- `observed_volta_identity_report_file_t1005`
+- `observed_keydrift_vdaemon_files_t1074_001`
+- `observed_volta_identity_report_file_t1074_001`
 - `observed_vortex_t1530`
 
 **command_and_control**
 
-- `observed_ai_espionage_linux_domains_t1071_004`
-- `observed_blinder_tunnel_domains_t1071_004`
+- `observed_ai_espionage_linux_domains_t1071_001`
 - `observed_chaos_msarat_msi_download_to_programdata_t1105`
 - `observed_chaos_msarat_workers_c2_t1102`
-- `observed_clickfix_pdfviewer_domains_t1071_004`
-- `observed_commodity_loader_infrastructure_t1071_004`
-- `observed_gsocket_staging_in_shared_memory_t1105`
-- `observed_latam_mdoxa_duckdns_c2_t1071_004`
-- `observed_mini_shai_hulud_c2_address_t1071`
-- `observed_nikc2_server_domain_t1071_004`
+- `observed_clickfix_pdfviewer_domains_t1071_001`
+- `observed_commodity_loader_infrastructure_t1071_001`
+- `observed_gsocket_install_fetch_t1105`
+- `observed_gsocket_staging_in_shared_memory_t1090_002`
+- `observed_latam_mdoxa_duckdns_c2_t1568`
+- `observed_mini_shai_hulud_c2_address_t1071_001`
+- `observed_nikc2_server_domain_t1071_001`
 - `observed_openvsx_solidity_extensions_t1105`
-- `observed_osiris_t1219`
-- `observed_sckit_dynamic_dns_names_t1071_004`
-- `observed_shared_t1219_quick_assist_started`
+- `observed_osiris_t1219_002`
+- `observed_sckit_dynamic_dns_names_t1568`
+- `observed_shared_t1219_002_quick_assist_started`
 - `observed_terminalfix_tunnel_domain_t1572`
+- `observed_thecom_it_help_domain_t1071_001`
 - `observed_turla_shadowwraith_c2_t1071_001`
 - `observed_uat12643_mpcmdrun_download_t1105`
-- `observed_unc1069_axios_waveshaper_c2_address_t1071`
+- `observed_unc1069_axios_waveshaper_c2_address_t1071_001`
 - `observed_xiangge_c2_config_paths_t1071_001`
 
 **credential_access**
@@ -567,31 +641,30 @@ Three more names were on `main` between the releases and are in no release:
 
 - `observed_ai_app_server_shell_recon_or_download_t1059_004`
 - `observed_bavacai_t1059_003_sysnative_shell_chain`
-- `observed_counterfeit_installer_public_random_exe_t1204`
+- `observed_counterfeit_installer_public_random_exe_t1204_002`
 - `observed_crypto24_t1569_002`
 - `observed_eclipse_remote_service_creation_t1569_002`
-- `observed_gsocket_install_fetch_t1059_004`
 - `observed_lazarus_t1204_002_tradertraitor_alticgo_installer`
-- `observed_macos_clickfix_curl_hex_path_t1059`
+- `observed_macos_clickfix_curl_hex_path_t1204_004`
 - `observed_node_process_pipes_download_to_shell_t1059_004`
 - `observed_sckit_random_ps1_in_temp_t1059_001`
-- `observed_sglang_dumper_configure_eval_t1059`
+- `observed_sglang_dumper_configure_eval_t1059_006`
 - `observed_silent_lynx_shortcut_github_script_t1059_001`
 - `observed_softwareok_devicesync_python_t1059_006`
-- `observed_stable_diffusion_cpp_ckpt_model_load_t1059`
+- `observed_stable_diffusion_cpp_ckpt_model_load_t1203`
 - `observed_teams_itsupport_node_from_appdata_t1059_007`
 
 **exfiltration**
 
-- `observed_agentic_swarm_curl_webhook_site_t1567`
-- `observed_ai_framework_ntfy_upload_t1567`
+- `observed_agentic_swarm_curl_webhook_site_t1567_004`
+- `observed_ai_framework_ntfy_upload_t1567_004`
 - `observed_eclipse_t1567_002`
 - `observed_macsync_curl_txd_gate_t1041`
 - `observed_osiris_t1567_002`
 
 **impact**
 
-- `observed_ai_gateway_callback_and_pool_domains_t1496`
+- `observed_ai_gateway_callback_and_pool_domains_t1496_001`
 - `observed_aoqin_t1486`
 - `observed_aoqin_t1490_powershell_starts_mrt`
 - `observed_aurora_t1486_esxi_ransom_note`
@@ -617,6 +690,7 @@ Three more names were on `main` between the releases and are in no release:
 **initial_access**
 
 - `observed_aws_compromised_key_quarantine_attached_t1078_004`
+- `observed_blinder_tunnel_domains_t1566_002`
 - `observed_counterfeit_installer_site_t1189`
 - `observed_deutz_updater_writes_scripts_t1195_002`
 - `observed_exec_impersonation_invoice_domains_t1566`
@@ -629,10 +703,9 @@ Three more names were on `main` between the releases and are in no release:
 - `observed_ollama_write_under_library_dir_t1190`
 - `observed_open_webui_playwright_internal_connection_t1190`
 - `observed_sglang_bootstrap_route_probe_t1190`
-- `observed_springring_helpdesk_tenant_message_t1566`
+- `observed_springring_helpdesk_tenant_message_t1566_003`
 - `observed_storm3429_service_principal_addresses_t1078_004`
-- `observed_thecom_it_help_domain_t1566`
-- `observed_uat11587_fake_installer_domains_t1583`
+- `observed_uat11587_fake_installer_domains_t1189`
 - `observed_vllm_image_decoder_spawns_ghostscript_t1190`
 
 **lateral_movement**
@@ -643,9 +716,9 @@ Three more names were on `main` between the releases and are in no release:
 
 - `observed_arcus_media_t1547_001_run_key_cr_svccost`
 - `observed_clickfix_pdfviewer_task_runner_t1053_005`
-- `observed_commodity_loader_adblock_dll_temp_t1176`
+- `observed_commodity_loader_adblock_dll_temp_t1176_001`
 - `observed_linux_web_server_shell_recon_or_download_t1505_003`
-- `observed_litellm_cook_pth_in_site_packages_t1546`
+- `observed_litellm_cook_pth_in_site_packages_t1546_018`
 - `observed_lmstudio_writes_mcp_bridge_config_t1546`
 - `observed_neural_override_systemhelper_run_key_t1547_001`
 - `observed_nikc2_systemlock_run_key_t1547_001`
@@ -677,13 +750,13 @@ Three more names were on `main` between the releases and are in no release:
 
 **stealth**
 
-- `observed_ai_gateway_tmp_python3_supervisord_t1036`
-- `observed_blinder_tunnel_blackwood_sideload_t1574`
+- `observed_ai_gateway_tmp_python3_supervisord_t1036_005`
+- `observed_blinder_tunnel_blackwood_sideload_t1574_001`
 - `observed_hyflock_t1036_005_edgeupdate_staging`
 - `observed_leaknet_t1620_deno_inline_data_url_payload`
 - `observed_m3rx_t1070_004_powershell_self_overwrite`
 - `observed_silent_ransom_group_t1036_003_renamed_rclone`
-- `observed_terminalfix_dui70_sideload_t1574`
-- `observed_uat11587_slc_dll_sideload_t1574`
-- `observed_winrar_extracts_lpk_dll_t1574`
-- `observed_zimbra_fake_systemd_resolved_in_shm_t1036`
+- `observed_terminalfix_dui70_sideload_t1574_001`
+- `observed_uat11587_slc_dll_sideload_t1574_001`
+- `observed_winrar_extracts_lpk_dll_t1574_001`
+- `observed_zimbra_fake_systemd_resolved_in_shm_t1036_005`

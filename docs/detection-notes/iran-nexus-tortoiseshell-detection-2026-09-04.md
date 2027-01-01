@@ -2,7 +2,7 @@
 Companion detection note covering EIGHT sibling Sigma rules for a single actor cluster (Iran-nexus
 Tortoiseshell / Imperial Kitten / TA456), each covering one stage of the same
 recruitment-deception attack chain:
-- resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1583_001.yml
+- resources/examples/initial_access/observed_iran_nexus_tortoiseshell_t1566_002.yml
 - resources/examples/resource_development/template_t1585_persona_generation_tooling_on_host.yml
 - resources/examples/initial_access/template_t1566_002_spearphishing_link_proxy_side_suspicious_link.yml
 - resources/examples/execution/template_t1204_001_user_execution_malicious_link_click_follow_through.yml
@@ -15,7 +15,7 @@ Hackers in Iran") + Proofpoint's independent TA456 technical writeup ("I Knew Yo
 both cited on the first seven rules; the LEMPO rule cites Proofpoint only.
 Detection/defense only, no exploit/PoC reproduced beyond what the two source disclosures already
 published. Note: six of these rules are
-generic and say so in their description. Only the domain rule (T1583.001) and the LEMPO rule
+generic and say so in their description. Only the domain rule (T1566.002) and the LEMPO rule
 (T1547.001) match something the two reports name.
 -->
 
@@ -37,11 +37,11 @@ Eight Sigma rules covering stages and signals of a single social-engineering-led
 
 Three of the eight (T1684.001 profile setup, T1585, T1585.001) have a different shape. Each is a Sigma **correlation** pair. A base rule matches a single event. A second document (`type: event_count`) refers to it and alerts only once the base rule's pattern repeats past a threshold within a time window.
 
-This is the right way to express "this single event is unremarkable on its own, but N of them in a short window is the actual signal". A same-event `and` across steps that are logged separately can never fire on a multi-step attack. Three other rules in this corpus had that defect: `observed_miasma_binding_gyp_command_substitution_t1195_002`, `observed_s1ngularity_nx_npm_token_exfil_t1195_002` and `observed_clawhavoc_claude_skills_t1195_002`. They have since been rewritten as ordered correlations.
+This is the right way to express "this single event is unremarkable on its own, but N of them in a short window is the actual signal". A same-event `and` across steps that are logged separately can never fire on a multi-step attack. Three other rules in this corpus had that defect: `observed_miasma_binding_gyp_command_substitution_t1195_001`, `observed_s1ngularity_nx_npm_token_exfil_t1195_001` and `observed_clawhavoc_claude_skills_t1195_001`. They have since been rewritten as ordered correlations.
 
 ## What each stage of the chain actually does
 
-1. Resource development: lookalike infrastructure (T1583.001). Facebook published 187 domains of this group in July 2021. Many imitate mail services, news sites, link shorteners and job sites. The rule matches these domains and their subdomains. Until 2026-12-26 it matched invented combinations of news and brand names; that logic is still in the T1583.001 template.
+1. Phishing: a visit to a lookalike domain (T1566.002). Facebook published 187 domains of this group in July 2021. Many imitate mail services, news sites, link shorteners and job sites. The rule matches these domains and their subdomains. Until 2026-12-26 it matched invented combinations of news and brand names; that logic is still in the T1583.001 template.
 
 **2. Defense evasion: synthetic personas built with off-the-shelf generation tooling (T1684.001).** Both reports describe fake personas; neither says how the pictures or texts were made. This rule is generic and flags the persona-BUILDING tooling itself: process-creation evidence of persona-generation utilities (`thispersondoesnotexist`, `faker`, `stylegan`, `generated-photos`, or a custom `persona_factory` script) invoked via scripting-capable interpreters. This is distinct from every other rule in this cluster, which detect the persona being USED, not built.
 
@@ -73,7 +73,7 @@ The three correlation rules (T1684.001 profile setup, T1585, T1585.001) capture 
 
 ## The detection signals
 
-- T1583.001 (proxy logsource): a request to one of 187 published domains or a subdomain of one.
+- Domain rule (proxy logsource): a request to one of 187 published domains or a subdomain of one.
 - T1547.001 (registry_set logsource): a Run value named `Schedule` whose data holds `\AppData\Perflog\Schedule.vbs`.
 - T1684.001 (process_creation logsource): a scripting-capable interpreter (`powershell.exe`, `python.exe`, `node.exe`, `cscript.exe`, `wscript.exe`, etc.) invoked with a command line referencing persona-generation tooling by name.
 - T1566.002 (email logsource): an urgency/account-themed subject line combined with a credential-harvesting-shaped URL path, excluding a known-safe transactional-sender allowlist.
@@ -89,7 +89,7 @@ The three correlation rules (T1684.001 profile setup, T1585, T1585.001) capture 
 
 A newly-registered-domain rule (T1583) and a new-domain hint in the proxy query string were removed: the first searched domain names for made-up words and the second for parameters no proxy writes. Domain age needs a WHOIS or reputation feed that joins to your DNS or proxy logs.
 
-T1583.001 uses a list from 2021. A domain may have lapsed and been registered by somebody else since, so check who holds it now. New domains of the group are not in it. T1547.001 knows one file name and folder and has not been tried on a recorded infection.
+The domain rule uses a list from 2021. A domain may have lapsed and been registered by somebody else since, so check who holds it now. New domains of the group are not in it. T1547.001 knows one file name and folder and has not been tried on a recorded infection.
 
 **T1684.001** cannot distinguish an actual persona-fabrication operation from a legitimate use of the same tooling: a QA engineer testing face-generation libraries, or a developer building a `faker`-based test-data generator, will trip this rule identically. This selection is a weak, high-noise signal on its own and should be correlated with the other four rules in this cluster before escalating.
 
@@ -103,14 +103,14 @@ T1684.001 profile setup, T1585 and T1585.001 (the correlation trio) share one st
 
 T1684.001 profile setup and T1585.001 check `c-useragent` for known brand/HR/security tooling. T1585 has no such allowlist, because Windows Security-log account-lifecycle events carry no user-agent field to filter on. An environment with legitimate high-volume account provisioning needs a different suppression for T1585, such as excluding known service/automation `SubjectUserName` values. The 6-in-30-minutes / 6-in-1-hour thresholds are also untuned defaults from the rule authors, not empirically derived from this specific campaign's actual operational tempo: treat them as a starting point for local calibration, not a validated cutoff.
 
-The T1583.001 and T1547.001 rules match published indicators; like the other six they carry `status: experimental`. None of the eight can rely on a "patched version" negative case, so a hit always needs human review.
+The domain rule and the T1547.001 rule match published indicators; like the other six they carry `status: experimental`. None of the eight can rely on a "patched version" negative case, so a hit always needs human review.
 
 **How the rules are tested:** `sample_match_gate.py` checks the three correlation rules against hand-written event sequences in their `.sample.json` files, both above and below the threshold. Those samples show that the logic works as written. They are not recorded events, and no false-positive rate was measured.
 
 ## What to do right now
 
 1. Warn employees in defense, aerospace or government-adjacent roles about unsolicited LinkedIn or social-platform outreach. An unusually fast rapport-building pattern, followed by a request to click a link or run a file, is consistent with this actor's documented tradecraft. That holds whether or not any of these rules fire.
-2. Correlate hits across this cluster and do not act on any single rule alone. The persona-generation signal (T1684.001) is especially weak in isolation. It gains confidence together with the infrastructure (T1583.001), the volume bursts (T1684.001 profile setup/T1585/T1585.001), or the delivery (T1566.002/T1204.001).
+2. Correlate hits across this cluster and do not act on any single rule alone. The persona-generation signal (T1684.001) is especially weak in isolation. It gains confidence together with the domain rule, the volume bursts (T1684.001 profile setup/T1585/T1585.001), or the delivery (T1566.002/T1204.001).
 3. Before you deploy T1566.002/T1204.001/T1684.001 profile setup/T1585.001, extend their allowlists to match your organization's tools: transactional senders, corporate-collaboration domains, and brand/HR/security tooling user-agents. Otherwise expect many false positives. For T1585, build a `SubjectUserName`-based exclusion for known automation identities, since there is no user-agent field to filter on.
 4. You may write other Sigma rules for a chain whose steps are unremarkable alone, where repetition in a short window is the signal. Use the base+correlation structure of these three rules as your reference. Do not use a same-event `and` across selections for different steps; that is the defect described at the top of this note.
 5. Deploy all eight detection rules against the log sources each requires (proxy ×4, email, process_creation, security, registry_set).

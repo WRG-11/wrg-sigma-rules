@@ -26,7 +26,6 @@ level: high
 tags:
 - attack.stealth
 - attack.t1620
-- attack.t1027
 - wrg.observed
 - wrg.observed.actor.leaknet
 - wrg.tactic.stealth

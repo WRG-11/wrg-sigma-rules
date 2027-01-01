@@ -23,9 +23,9 @@ name, level or detection.
   log source. The converter needs pySigma 2.5 or later, and its queries differ from the 1.x output.
 - **Replace the rules that are gone.** 34 of the 45 were merged into another rule or replaced by one. The
   other 11 have no successor.
-- **Check your alert threshold.** 137 rules have a lower `level` and two a higher one. 96 of them were
+- **Check your alert threshold.** 143 rules have a lower `level` and two a higher one. 96 of them were
   `high` or `critical` and are not any more.
-- **Look rules up by `id`.** 246 titles changed, 38 files have a new name or folder, and `author` is the
+- **Look rules up by `id`.** 246 titles changed, 105 files have a new name or folder, and `author` is the
   same in every rule. Change the path if you load a rule by its file name.
 - **Change filters on tags.** `wrg.severity.*` is gone, and generic rules no longer name an actor.
 
@@ -62,19 +62,20 @@ name, level or detection.
   or renamed to `template_*`. A hit on a generic rule does not say who is responsible, and the rules no
   longer suggest it.
 - **Five rules look for what their report names,** and match far less than before: the Shai-Hulud 2.0 wipe
-  command (T1059), the CRPx0 `sys32data` folder (T1204.002), three files from the changed JDownloader
+  command (T1059.003), the CRPx0 `sys32data` folder (T1059.005), three files from the changed JDownloader
   Linux installer (T1036.005), the Play build of `psexesvc` (T1021.002) and 187 domains that Facebook
-  listed for Tortoiseshell (T1583.001).
+  listed for Tortoiseshell (T1566.002).
 - **`level` says what a match proves,** not how severe the flaw is. A rule whose match can also come from
   ordinary work is `medium` or `low`. Most of these decisions come from reading the rule, not from measured
   false alarms. Rules with the same detection have the same level.
 - **`status: test` needs a recorded event.** 31 rules have this status, down from 46. Each has a sample
   copied from a public recording: OTRF Security-Datasets, CAM-LDS, the regression data of SigmaHQ, the
   Nextron EVTX baseline or Splunk attack_data. The others are `experimental`. No rule is `stable`.
-- **ATT&CK tags of the template rules** were compared with the technique pages, and 38 rules changed. Most
-  name the sub-technique now, and tags that the matched event does not show are gone. File names and folders
-  follow the tags; the ids are the same.
-- **Broad templates** say in their description what a match does not show.
+- **ATT&CK tags say what the matched event shows,** not what the actor is known for. Every technique tag was
+  compared with its MITRE page, and most changes name the sub-technique. 99 `observed_*` rules and 38 templates
+  changed. File names and folders follow the tags, and the ids are the same.
+- **Rules that ordinary use can also match** say so in their description. 29 `observed_*` rules and nine
+  templates are `low` now for this reason.
 - **Titles** no longer hold the technique number or the word `Template`.
 
 **Rules compared with their sources**
@@ -156,15 +157,15 @@ name, level or detection.
 
 **Open WebUI**
 
-- Shared chat file access (T1005) is a correlation now, because the product does not write both words in
+- Shared chat file access (T1213) is a correlation now, because the product does not write both words in
   one record. Only the `splunk` and `eql` targets convert it.
-- Revoked token (T1550), sign-in timing (T1087) and DNS rebinding (T1190) are correlations as well.
+- Revoked token (T1550.001), sign-in timing (T1087) and DNS rebinding (T1190) are correlations as well.
 - The Vega chart rule (T1190) also matches an image mark, and no longer matches every chart when the server
   itself has an internal address.
-- The terminal identity rule (T1548) also matches `%253F` and `%2526`. Open WebUI v0.9.5 writes its line only
+- The terminal identity rule (T1068) also matches `%253F` and `%2526`. Open WebUI v0.9.5 writes its line only
   with an extra setting, which the rule names.
-- Recurrence (T1499) matches minutely rules only. The KaTeX rule (T1059.007) matches a run of 100 `{`. The
-  channel message rule (T1565.001) matches `id`. The `url_idx` rule (T1548) reads the `/ollama/v1/` routes.
+- Recurrence (T1499.004) matches minutely rules only. The KaTeX rule (T1059.007) matches a run of 100 `{`. The
+  channel message rule (T1565.001) matches `id`. The `url_idx` rule (T1068) reads the `/ollama/v1/` routes.
   The sync rule (T1485) no longer matches the compare step.
 - Two Playwright rules are one rule on the connections of the browser. The postMessage and terminal
   preview rules look for what the product really sends.
@@ -173,9 +174,9 @@ name, level or detection.
 
 - `DEBUG=true` puts the request body in the log of 3.0.13. `LOG_LEVEL=debug`, which seven rules asked for,
   does not.
-- Two database rules (T1059) read quotes that are escaped twice. The NodeVM rule (T1611) and the
-  `mcpServerConfig` rule (T1685) match the request in the advisory.
-- The homoglyph rule (T1027) needs the letter inside `__name__` and also reads it as a `\u` escape.
+- Two database rules (T1059.007, T1190) read quotes that are escaped twice. The NodeVM rule (T1068) and the
+  `mcpServerConfig` rule (T1687) match the request in the advisory.
+- The homoglyph rule (T1027.010) needs the letter inside `__name__` and also reads it as a `\u` escape.
 - The override rule (T1565.001) needs the field inside `overrideConfig`; ordinary chats have `chatId` too.
 - The upsert history rule no longer matches the history of one flow.
 - The IPv4-mapped rule (T1190) ignores public addresses and knows the hexadecimal form.
@@ -200,14 +201,14 @@ name, level or detection.
 
 **Supply chain and incidents**
 
-- Miasma (T1195.002) reads Linux logs too, as in the recorded attack.
+- Miasma (T1195.001) reads Linux logs too, as in the recorded attack.
 - LockBit wallet: the old address was not valid. The rule has the ten addresses OFAC lists.
 - ClawHavoc looks for a ClawHub install on macOS, as in the source, not for Claude Code on Windows.
 - s1ngularity (Nx), nx-console, Megalodon and TanStack look for what their source describes. The TanStack
   rule is `low`, because the audit log does not show a fork.
 - SharePoint CVE-2026-58644 no longer matches `csc.exe`, which ASP.NET starts on healthy servers.
 - N-central: `cloudflared` has to be set up or run as a service.
-- Qilin (T1555) follows a Sophos report: `IPScanner.ps1` or `LD` written under SYSVOL.
+- Qilin (T1555.003) follows a Sophos report: `IPScanner.ps1` or `LD` written under SYSVOL.
 
 **Windows and generic templates**
 

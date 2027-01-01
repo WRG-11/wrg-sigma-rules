@@ -1,6 +1,6 @@
 <!--
 Companion detection note for the GPT-SoVITS webui shell-injection Sigma rule.
-Accuracy source: resources/examples/execution/observed_gpt_sovits_webui_shell_injection_t1059.yml
+Accuracy source: resources/examples/execution/observed_gpt_sovits_webui_shell_injection_t1059_004.yml
 Advisory sources: RVC-Boss/GPT-SoVITS issue #2793 (read when this note was written; it returned 404 on
 2027-01-01) + VulnCheck corroborating write-up.
 Detection/defense only, no exploit/PoC reproduced beyond what the GitHub issue already published.
@@ -18,7 +18,7 @@ Because the WebUI binds to every interface by default and requires no login, thi
 
 ## The detection signal
 
-The corpus rule (`execution/observed_gpt_sovits_webui_shell_injection_t1059.yml`) looks for a process spawned as a child of `webui.py` whose command line has a quoted argument immediately followed by a semicolon and more content, or a command substitution (`$(` or a backtick) inside a quoted argument. `clean_path()`'s incomplete filtering allows both. The process-lineage condition (parent is the webui process) is what keeps this from matching ordinary shell usage elsewhere on the host.
+The corpus rule (`execution/observed_gpt_sovits_webui_shell_injection_t1059_004.yml`) looks for a process spawned as a child of `webui.py` whose command line has a quoted argument immediately followed by a semicolon and more content, or a command substitution (`$(` or a backtick) inside a quoted argument. `clean_path()`'s incomplete filtering allows both. The process-lineage condition (parent is the webui process) is what keeps this from matching ordinary shell usage elsewhere on the host.
 
 ## Known limitation
 

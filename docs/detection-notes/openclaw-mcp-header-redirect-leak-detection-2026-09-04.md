@@ -1,6 +1,6 @@
 <!--
 Companion detection note for the OpenClaw MCP cross-origin header-forwarding Sigma rule.
-Accuracy source: resources/examples/exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml
+Accuracy source: resources/examples/credential_access/observed_openclaw_mcp_header_redirect_leak_t1528.yml
 Advisory source: https://github.com/openclaw/openclaw/security/advisories/GHSA-rjxq-qqhf-8hwh (fetched via
 `gh api repos/openclaw/openclaw/security-advisories/GHSA-rjxq-qqhf-8hwh`; CVSS 7.1 confirmed live).
 Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
