@@ -1,4 +1,4 @@
-title: Flowise prediction API -- T1565.001 overrideConfig spreads unchecked into flow execution context, enabling session hijack and chat-history injection
+title: Flowise Prediction API - overrideConfig Injects Session and Chat History Into the Flow
 id: fa4195ff-8d78-49b8-8523-193007c6bc01
 status: experimental
 description: |
@@ -27,35 +27,36 @@ description: |
   -- the exact ungated properties this advisory's proof of concept
   demonstrates flow, unauthenticated, straight into the execution
   context that controls which conversation session is read and
-  written.
+  written. An ordinary chat sends `chatId` beside `overrideConfig` and is
+  not matched.
 
   Aggregated from 1 first-party vendor security advisory (FlowiseAI, via
   GHSA, citing the exact two ungated spread locations, contrasting them
   against the correctly-gated sibling code path, and three concrete
   attack scenarios each with a working curl reproduction), fixed in Flowise 3.1.3 (verified via live GHSA lookup, 2026-09-04 -- the rule's original authoring predates the vendor's patch release; this note corrects a stale claim, not the detection logic itself).
+  An integration that sets its own session matches too; the rule does not show whose session was named.
 references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-6vh2-wg4h-4vwj
 - https://attack.mitre.org/techniques/T1565/001/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: application
-  definition: 'Needs the Flowise request log with LOG_LEVEL=debug; the default, info, leaves the request body out (read in 3.0.13).'
+  definition: 'Needs the Flowise request log with DEBUG=true; without it the request body is left out, whatever LOG_LEVEL says (read in 3.0.13).'
 detection:
   selection_prediction_endpoint:
     Message|contains: /api/v1/prediction/
   selection_override_session_fields:
-    Message|contains:
-    - '"chatId":'
-    - '"sessionId":'
-    - '"chatHistory":'
+    Message|re: '"overrideConfig":\{([^{}]*\{[^{}]*\}){0,5}[^{}]*"(chatId|sessionId|chatHistory)":'
   condition: selection_prediction_endpoint and selection_override_session_fields
 falsepositives:
 - A deployment already upgraded past the fix, where both spread
   operations are removed or replaced with an explicit allowlist that
   excludes `chatId`/`sessionId`/`chatHistory` -- a matching override
   on a fixed deployment does not affect the actual execution context
+- An API client that keeps conversations apart by setting `sessionId` in
+  `overrideConfig`, which is an ordinary use of the field
 - A legitimate API integration that is authorized (via
   `apiOverrideStatus`) to set these fields for a genuine multi-session
   orchestration use case -- this rule flags every override of these
@@ -66,13 +67,12 @@ falsepositives:
   deployment; this rule requires application-level logging of
   prediction request bodies, which most infrastructure log sources do
   not capture by default
-level: medium
+level: low
 tags:
 - attack.t1565.001
 - wrg.observed.cve.cve_2026_69258
 - wrg.observed.source.flowise_ghsa_6vh2_wg4h_4vwj
 - wrg.observed.vector.ungated_spread_distinct_from_prior_fix
 - wrg.observed.vector.session_id_controls_memory_scope
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.impact

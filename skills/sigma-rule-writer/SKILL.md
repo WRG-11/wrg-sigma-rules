@@ -1,6 +1,6 @@
 ---
 name: sigma-rule-writer
-description: Guided sigma detection rule writing from a natural language threat description. Use when the user asks to write a sigma rule, SIEM detection rule, EDR alert logic, or any "detect when X happens" question. Asks clarifying questions (logsource, MITRE ATT&CK TTP, severity), drafts YAML via mcp__plugin_wrg-sigma-rules_wrg-sigma-rules__draft_rule, validates via mcp__plugin_wrg-sigma-rules_wrg-sigma-rules__validate_rule, and offers backend conversion.
+description: Guided sigma detection rule writing from a natural language threat description. Use when the user asks to write a sigma rule, SIEM detection rule, EDR alert logic, or any "detect when X happens" question. Asks clarifying questions (logsource, MITRE ATT&CK TTP, level), drafts YAML via mcp__plugin_wrg-sigma-rules_wrg-sigma-rules__draft_rule, validates via mcp__plugin_wrg-sigma-rules_wrg-sigma-rules__validate_rule, and offers backend conversion.
 user-invocable: true
 allowed-tools:
   - Read
@@ -40,8 +40,9 @@ form on the user.
 - **Platform** -- Windows / Linux / macOS / network / cloud (AWS / Azure /
   GCP / SaaS)
 - **MITRE ATT&CK TTP** -- technique ID if known (e.g. T1059.001 PowerShell);
-  ask only if the user has not already cited one
-- **Severity** -- low / medium / high / critical (default: medium if absent)
+  ask only if the user has not already cited one. The technique must describe
+  the event the rule matches, not what the actor does in general
+- **Level** -- low / medium / high / critical (default: medium if absent)
   -- the level says what a match proves, not how severe the flaw is: high or
   critical for a trace that normal use does not leave, medium for a rare or
   administrative action, low when an ordinary user action matches too
@@ -55,6 +56,14 @@ asking the same thing twice is not.
 
 Pass the collected inputs as a structured payload. The tool returns a YAML
 scaffold conforming to the sigma spec (https://github.com/SigmaHQ/sigma-specification).
+
+The scaffold holds `REPLACE_ME` values. For a starting detection, read the
+closest shape in `wrg-sigma://patterns/canonical-5` (encoded command lines,
+credential access, trusted system programs, C2 traffic, package installs).
+
+Write a title that says what the rule finds, at most 110 characters, without a
+technique number. In a filter use the full path of a program, not its file name
+alone: an attacker can use the same name.
 
 Show the YAML to the user. Highlight the `detection:` block specifically and
 explain the selection / filter / condition logic in 1-2 sentences.
@@ -97,9 +106,11 @@ Pass the target as `target=`:
 abstract taxonomy; without a pipeline the emitted query keeps the field names
 but drops the event selection, so a `process_creation` rule matches events of
 every type that carries those fields. Pass
-`config={"pipeline": "sysmon"}` (also accepts `windows`, `windows-audit`, or
-a list). The difference is visible: only the piped Splunk query carries
-`EventID=1`.
+`config={"pipeline": "sysmon"}` for Sysmon events, or `windows-audit` when
+process events come from the Security log. A list also works. `windows` alone
+does not select the event type of a `process_creation` rule. The difference is
+visible: only the Splunk query with the `sysmon` pipeline carries `EventID=1`. For Open WebUI rules on its audit log, pass
+`config={"pipeline": "open-webui"}`: the log has no `Message` field.
 
 **Correlation rules do not convert on every target.** The Lucene-family
 backends (elastic, kibana, wazuh, opensearch) cannot express them and return
@@ -137,8 +148,9 @@ or telemetry claim to make it publishable.
 ## Output discipline
 
 - **Sigma spec compliant** YAML -- pySigma parses without error
-- **MITRE ATT&CK tagging mandatory** -- `tags:` block with at least one
-  `attack.txxxx` entry; multi-TTP rules tag each
+- **MITRE ATT&CK tag** -- an `attack.txxxx` entry for each technique the matched
+  event shows. If no real technique fits, leave the tag out and tell the user;
+  the linter then reports `mitre_tag_missing`
 - **References included** -- CVE / blog / incident URL in `references:` block;
   empty `references:` is a smell
 - **Falsepositives populated with a real scenario** -- name the benign thing

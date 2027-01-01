@@ -1,4 +1,4 @@
 [
-  {"expect_match": true, "event": {"ActivityDisplayName": "Invite external user", "Result": "success"}},
-  {"expect_match": false, "event": {"ActivityDisplayName": "Add user", "Result": "success"}}
+  {"expect_match": true, "origin": "synthetic", "event": {"ActivityDisplayName": "Invite external user", "Result": "success"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"ActivityDisplayName": "Add user", "Result": "success"}}
 ]

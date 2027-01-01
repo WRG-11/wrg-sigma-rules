@@ -1,0 +1,11 @@
+[
+  {"expect_match": true, "event": {"EventID": 22, "QueryName": "www.virustotal.com", "Image": "C:\\Temp\\lookup.exe"}},
+  {"expect_match": false, "event": {"EventID": 22, "QueryName": "www.virustotal.com", "Image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"}},
+  {"expect_match": true, "event": {"EventID": 22, "QueryName": "virustotal.com"}},
+  {"expect_match": false, "event": {}},
+  {"expect_match": true, "origin": "synthetic", "event": {"QueryName": "www.virustotal.com", "Image": "C:\\Users\\Public\\chrome.exe"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"QueryName": "www.virustotal.com", "Image": "C:\\Users\\alex\\Downloads\\firefox.exe"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"QueryName": "www.virustotal.com", "Image": "C:\\Users\\alex\\AppData\\Local\\Google\\Chrome\\Application\\chrome.exe"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"QueryName": "www.virustotal.com", "Image": "C:\\Users\\alex\\AppData\\Local\\Mozilla Firefox\\firefox.exe"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"QueryName": "www.virustotal.com", "Image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"}}
+]

@@ -1,10 +1,14 @@
-title: Open WebUI -- T1190 DNS answer with a public address (base)
+title: Open WebUI - DNS Answer with a Public Address (Base)
 name: open_webui_dns_public_answer_base
 id: fdaaf6ae-9f4c-586d-aa26-31e1566c9b8a
 status: experimental
 description: Base event match for the Open WebUI DNS-rebind correlation below; not an alert on its own.
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+references:
+- https://github.com/open-webui/open-webui/security/advisories/GHSA-h6x2-583h-x99r
+- https://attack.mitre.org/techniques/T1190/
+author: WinstonRedGuard
 date: '2026-08-11'
+modified: '2027-01-01'
 logsource:
   category: dns_query
   definition: Needs DNS answers recorded per requesting process (Sysmon event 22 or an equivalent sensor).
@@ -20,13 +24,17 @@ level: informational
 tags:
 - attack.t1190
 ---
-title: Open WebUI -- T1190 DNS answer with an internal address (base)
+title: Open WebUI - DNS Answer with an Internal Address (Base)
 name: open_webui_dns_internal_answer_base
 id: 16285c69-44ec-5205-b207-60d1851bedb4
 status: experimental
 description: Base event match for the Open WebUI DNS-rebind correlation below; not an alert on its own.
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+references:
+- https://github.com/open-webui/open-webui/security/advisories/GHSA-h6x2-583h-x99r
+- https://attack.mitre.org/techniques/T1190/
+author: WinstonRedGuard
 date: '2026-08-11'
+modified: '2027-01-01'
 logsource:
   category: dns_query
   definition: Needs DNS answers recorded per requesting process (Sysmon event 22 or an equivalent sensor).
@@ -40,7 +48,7 @@ level: informational
 tags:
 - attack.t1190
 ---
-title: Open WebUI URL ingest -- T1190 TOCTOU DNS-rebind reaches metadata/loopback after validation
+title: Open WebUI URL Ingest - DNS Rebinding Reaches Metadata or Loopback After Validation
 id: 30c472e1-74b8-4bd9-9181-434821c40e5f
 status: experimental
 description: |
@@ -74,9 +82,9 @@ description: |
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-h6x2-583h-x99r
 - https://attack.mitre.org/techniques/T1190/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 correlation:
   type: temporal_ordered
   rules:
@@ -106,6 +114,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_h6x2_583h_x99r
 - wrg.observed.vector.dns_rebind_toctou
 - wrg.observed.vector.oauth_token_forwarding_ssrf
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access

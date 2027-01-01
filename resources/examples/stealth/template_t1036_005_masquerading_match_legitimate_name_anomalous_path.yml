@@ -1,4 +1,4 @@
-title: Template -- Masquerading Match Legitimate Name (anomalous path)
+title: Windows System Process Name Run from an Unusual Path
 id: 7f460b66-5960-575e-8c4d-8be90a222317
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1036.005 (Masquerading Match Legitimate Name (anomalous
@@ -6,9 +6,9 @@ description: Canonical sigma detection template for MITRE ATT&CK T1036.005 (Masq
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1036/005/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-26'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

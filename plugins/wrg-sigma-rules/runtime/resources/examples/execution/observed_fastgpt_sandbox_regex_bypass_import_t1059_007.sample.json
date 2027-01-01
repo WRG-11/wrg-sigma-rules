@@ -1,0 +1,35 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/labring/FastGPT/blob/v4.14.32/projects/code-sandbox/src/index.ts",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/sandbox/js",
+      "sc-status": 200,
+      "cs-body": "{\"code\":\"async function main(){ const cp = await import/**/(\\\"child_process\\\"); return cp.execSync(\\\"id\\\").toString() }\",\"variables\":{}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/labring/FastGPT/blob/v4.14.32/projects/code-sandbox/src/index.ts",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/sandbox/js",
+      "sc-status": 200,
+      "cs-body": "{\"code\":\"async function main(){ const cp = await import(\\\"child_process\\\"); return cp }\",\"variables\":{}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/labring/FastGPT/blob/v4.14.32/projects/code-sandbox/src/index.ts",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/sandbox/js",
+      "sc-status": 200,
+      "cs-body": "{\"code\":\"async function main(){ return await import/**/(\\\"lodash\\\") }\",\"variables\":{}}"
+    }
+  }
+]

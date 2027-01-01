@@ -1,0 +1,29 @@
+[
+  {
+    "expect_match": true,
+    "event": {
+      "Message": "POST /api/v1/prediction/8f2a-flow chatflow prediction request csvFile=data:text/csv;base64,QQ==,\";\nimport js\nawait js.eval(\"(async () => { const fs = await import('fs'); fs.writeFileSync('proof.txt','x'); })()\")\n#,IGNORED"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "Message": "POST /api/v1/prediction/8f2a-flow chatflow prediction request csvFile=data:text/csv;base64,QWdlLE5hbWUKMzAsSm9obg=="
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"\u2b06\ufe0f POST /api/v1/chatflows\",\"package\":\"server\",\"request\":{\"body\":{\"flowData\":\"{\\\"nodes\\\": [{\\\"id\\\": \\\"csvAgent_0\\\", \\\"type\\\": \\\"customNode\\\", \\\"data\\\": {\\\"id\\\": \\\"csvAgent_0\\\", \\\"name\\\": \\\"csvAgent\\\", \\\"label\\\": \\\"csvAgent\\\", \\\"inputs\\\": {\\\"csvFile\\\": \\\"data:text/csv;base64,QQ==,\\\\\\\";\\\\nimport js wrg-marker\\\"}}}], \\\"edges\\\": []}\",\"name\":\"Trial\",\"type\":\"CHATFLOW\"},\"headers\":{\"accept\":\"*/*\",\"content-length\":\"305\",\"content-type\":\"application/json\",\"host\":\"flowise.example\",\"user-agent\":\"curl/8.17.0\"},\"method\":\"POST\",\"params\":{},\"query\":{},\"url\":\"/api/v1/chatflows\"},\"timestamp\":\"2027-01-01 15:56:18\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "capture",
+    "origin_ref": "Local trial of the image flowiseai/flowise:3.0.13, ordinary request sent by the author",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"\u2b06\ufe0f POST /api/v1/chatflows\",\"package\":\"server\",\"request\":{\"body\":{\"flowData\":\"{\\\"nodes\\\": [{\\\"id\\\": \\\"csvAgent_0\\\", \\\"type\\\": \\\"customNode\\\", \\\"data\\\": {\\\"id\\\": \\\"csvAgent_0\\\", \\\"name\\\": \\\"csvAgent\\\", \\\"label\\\": \\\"csvAgent\\\", \\\"inputs\\\": {\\\"csvFile\\\": \\\"data:text/csv;base64,YSxiCjEsMg==,filename:a.csv\\\"}}}], \\\"edges\\\": []}\",\"name\":\"Trial\",\"type\":\"CHATFLOW\"},\"headers\":{\"accept\":\"*/*\",\"content-length\":\"299\",\"content-type\":\"application/json\",\"host\":\"flowise.example\",\"user-agent\":\"curl/8.17.0\"},\"method\":\"POST\",\"params\":{},\"query\":{},\"url\":\"/api/v1/chatflows\"},\"timestamp\":\"2027-01-01 15:56:19\"}"
+    }
+  }
+]

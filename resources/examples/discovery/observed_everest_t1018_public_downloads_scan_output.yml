@@ -1,4 +1,4 @@
-title: Everest -- Network and Trust Scan Output Written to Public Downloads
+title: Everest - Network and Trust Scan Output Written to Public Downloads
 id: ede84eba-a1f5-571b-97f7-6dfa2015a1e7
 status: experimental
 description: Detects the discovery output files Everest operators write before encryption. Picus Security
@@ -7,8 +7,9 @@ description: Detects the discovery output files Everest operators write before e
   Both files appear during reconnaissance, ahead of the encryption stage.
 references:
 - https://www.picussecurity.com/resource/blog/everest-ransomware-triple-threat-of-encryption-access-and-insiders
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-11-06'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: windows
@@ -28,5 +29,4 @@ tags:
 - attack.t1482
 - wrg.observed
 - wrg.observed.actor.everest
-- wrg.severity.medium
 - wrg.tactic.discovery

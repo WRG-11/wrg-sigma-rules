@@ -1,0 +1,7 @@
+[
+  {"expect_match": true, "event": {"ParentCommandLine": "python webui.py", "CommandLine": "\"/root/asr_in\" -s tools/asr/funasr/funasr_asr.py -i \"foo\"; touch /tmp/pwned"}},
+  {"expect_match": false, "event": {"ParentCommandLine": "python webui.py", "CommandLine": "\"/root/asr_in\" -s tools/asr/funasr/funasr_asr.py -i \"/root/asr_out\""}},
+  {"expect_match": true, "origin": "synthetic", "event": {"ParentCommandLine": "python webui.py", "CommandLine": "/bin/sh -c \"/usr/bin/python\" -s tools/asr/funasr_asr.py -i \"$(touch /tmp/pwned)\" -o \"output/asr_opt\" -s large -l zh -p float32"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"ParentCommandLine": "python webui.py", "CommandLine": "/bin/sh -c \"/usr/bin/python\" -s tools/asr/funasr_asr.py -i \"`touch /tmp/pwned`\" -o \"output/asr_opt\" -s large -l zh -p float32"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"ParentCommandLine": "python webui.py", "CommandLine": "/bin/sh -c \"/usr/bin/python\" -s tools/asr/funasr_asr.py -i \"/data/take $1 (final)\" -o \"output/asr_opt\" -s large -l zh -p float32"}}
+]

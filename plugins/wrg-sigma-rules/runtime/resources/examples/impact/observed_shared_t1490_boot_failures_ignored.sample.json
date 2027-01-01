@@ -1,5 +1,5 @@
 [
-  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\bcdedit.exe", "CommandLine": "bcdedit /set {default} bootstatuspolicy ignoreallfailures"}},
+  {"expect_match": true, "origin": "documented", "origin_ref": "https://www.halcyon.ai/blog/arcus-media-ransomware-displays-novel-process-targeting-selective-encryption-and-recovery-disruption (command line; the image path is added)", "event": {"Image": "C:\\Windows\\System32\\bcdedit.exe", "CommandLine": "bcdedit /set {default} bootstatuspolicy ignoreallfailures"}},
   {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\bcdedit.exe", "CommandLine": "bcdedit /set {default} bootstatuspolicy displayallfailures"}},
   {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\bcdedit.exe", "CommandLine": "bcdedit /enum"}}
 ]

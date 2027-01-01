@@ -1,0 +1,34 @@
+# Not verified against the log source documentation: QueryName
+title: AI-Powered Linux Espionage Domains
+id: 5b5847c4-0160-5b7d-b950-8543ead1d6bc
+status: experimental
+description: 'Domains of the AI-powered espionage campaign against government Linux servers.'
+references:
+- https://unit42.paloaltonetworks.com/ai-campaign-targets-linux-infrastructure/
+author: WinstonRedGuard
+date: '2026-12-23'
+modified: '2027-01-01'
+logsource:
+  category: dns_query
+  product: linux
+detection:
+  selection_exact:
+    QueryName:
+    - 'beraskencur.site'
+    - 'solidmonpe.com'
+    - 'magento.ink'
+    - 'wibu-bau-bawang.online'
+  selection_sub:
+    QueryName|endswith:
+    - '.beraskencur.site'
+    - '.solidmonpe.com'
+    - '.magento.ink'
+    - '.wibu-bau-bawang.online'
+  condition: 1 of selection_*
+falsepositives:
+- 'Analysis tools resolving the indicators.'
+level: high
+tags:
+- attack.command-and-control
+- attack.t1071.001
+- wrg.observed

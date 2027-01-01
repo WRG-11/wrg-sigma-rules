@@ -1,4 +1,4 @@
-title: MCP DB-Server SQL Abuse -- SSRF to Internal / Cloud-Metadata Target via DuckDB httpfs (T1552.005)
+title: MCP Database Server SQL Abuse - SSRF to Internal or Cloud Metadata Target through DuckDB httpfs
 id: e251d3b8-b631-4288-934e-3ad853e362cc
 status: experimental
 description: 'Detects server-side request forgery (SSRF) through an MCP database
@@ -41,15 +41,12 @@ references:
   - https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
   - https://duckdb.org/docs/extensions/httpfs/overview
   - https://attack.mitre.org/techniques/T1552/005/
-  - https://attack.mitre.org/techniques/T1090/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-06-08'
-modified: '2026-12-29'
+modified: '2027-01-01'
 tags:
   - attack.credential-access
   - attack.t1552.005
-  - attack.command-and-control
-  - attack.t1090
   - owasp.llm06.2025
   - wrg.template
   - wrg.tactic.credential_access

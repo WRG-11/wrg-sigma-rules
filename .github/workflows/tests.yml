@@ -188,12 +188,14 @@ jobs:
       # count/value/time semantics, including experimental templates.
       # A new status:test rule also needs a matching sample from a recorded
       # log or from its source; older ones are listed until their source is read.
+      # Every new sample says where it comes from; the older ones are listed.
       - name: Verify sidecar samples still match their rule's own logic
         run: >-
           python scripts/sample_match_gate.py --require-samples
           --require-correlation-samples --require-new-experimental-samples
           --experimental-baseline resources/examples/EXPERIMENTAL_SAMPLE_EXCEPTION_BASELINE.json
           --require-origin --origin-baseline resources/examples/ORIGIN_UNKNOWN_BASELINE.json
+          --require-new-sample-origin --sample-origin-baseline resources/examples/UNLABELLED_SAMPLE_BASELINE.json
 
   dependency-audit:
     # The lock is what the published image installs, so it is what gets audited

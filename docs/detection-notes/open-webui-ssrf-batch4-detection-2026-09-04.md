@@ -1,15 +1,11 @@
-<!--
-Companion detection note covering TWO more sibling Sigma rules against open-webui/open-webui, extending
-this corpus's SSRF/URL-ingest theme (see open-webui-ssrf-url-ingest-detection-2026-09-04.md for the first
-three):
-- resources/examples/initial_access/observed_open_webui_dns_rebind_toctou_ssrf_t1190.yml
-- resources/examples/initial_access/observed_open_webui_vega_resource_loader_ssrf_t1190.yml
-Advisory sources: GHSA-h6x2-583h-x99r (CVSS 6.3) / GHSA-rffm-9q57-q649 (CVSS 4.1), both fetched via
-`gh api repos/open-webui/open-webui/security-advisories/<id>`.
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Two More Open WebUI SSRF Bugs: Server-Side and Client-Side (CVSS 4.1-6.3)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_open_webui_dns_rebind_toctou_ssrf_t1190](../../resources/examples/initial_access/observed_open_webui_dns_rebind_toctou_ssrf_t1190.yml) | `30c472e1-74b8-4bd9-9181-434821c40e5f` | medium | T1190 |
+| [observed_open_webui_vega_resource_loader_ssrf_t1190](../../resources/examples/initial_access/observed_open_webui_vega_resource_loader_ssrf_t1190.yml) | `01fff18a-ba69-43c0-98f9-4a0ecda8ec3c` | medium | T1190 |
+<!-- /NOTE-RULES -->
 
 Two more Open WebUI SSRF vulnerabilities, extending this corpus's existing SSRF/URL-ingest note — one server-side (the classic pattern), one a rarer client-side variant delivered through stored chat content.
 
@@ -26,13 +22,13 @@ Two more Open WebUI SSRF vulnerabilities, extending this corpus's existing SSRF/
 ## The detection signals
 
 - #1 (dns_query logsource, `temporal_ordered` correlation): a public DNS answer followed within 5 minutes by a private, loopback or link-local answer for the same name, in an Open WebUI process context.
-- #2 (application logsource): a stored chat message containing a `vega`/`vega-lite` fenced block whose spec references a private/loopback/link-local address in a `data`/`url` directive.
+- #2 (application logsource): a chat message containing a `vega`/`vega-lite` fenced block that loads from a private/loopback/link-local address or `localhost`, or with an image mark that loads an absolute URL. A chart that only loads `data.url` from a public host does not match, because ordinary charts do that. The address of the Open WebUI server itself, which every audit line carries, does not count.
 
 ## Known limitations (per rule)
 
 **#1** needs DNS-resolution logging correlated to the requesting application process, which most infrastructure doesn't capture by default. It also cannot fully distinguish a genuine internal service migration serving both public and private addresses for the same hostname over time from an actual rebind attempt — the short-window framing narrows this but doesn't eliminate it without precise per-request DNS-answer correlation.
 
-**#2** needs application-level chat-content logging, and a legitimate chart spec referencing a public IP address literal that happens to contain similar digit sequences is a possible (if narrow) source of noise.
+**#2** needs application-level chat-content logging. A chart that loads its data from a server inside your own network matches.
 
 Both: on a deployment upgraded to 0.11.0+, a matching event reflects behavior the fix no longer permits.
 

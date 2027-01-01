@@ -1,4 +1,4 @@
-title: BAVACAI - 32-bit Command Shell Starts a 64-bit One Through Sysnative
+title: BAVACAI - 32-bit Command Shell Starts a 64-bit One through Sysnative
 id: 88c734fa-5538-5407-8e70-d55853d11c2a
 status: experimental
 description: >-
@@ -7,8 +7,9 @@ description: >-
   stops.
 references:
 - https://www.ransomlook.io/group/bavacai/analysis/windows
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
@@ -26,4 +27,3 @@ tags:
 - attack.execution
 - wrg.observed
 - wrg.observed.actor.bavacai
-- wrg.severity.medium

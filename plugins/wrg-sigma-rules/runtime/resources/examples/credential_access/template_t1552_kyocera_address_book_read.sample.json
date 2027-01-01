@@ -1,0 +1,45 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/ac3lives/kyocera-cve-2022-1026/blob/main/getKyoceraCreds.py",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/ws/km-wsdl/setting/address_book",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/projectdiscovery/nuclei-templates/blob/v10.4.9/http/cves/2022/CVE-2022-1026.yaml",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/ws/km-wsdl/setting/address_book",
+      "cs-user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/ac3lives/kyocera-cve-2022-1026/blob/main/getKyoceraCreds.py",
+    "event": {
+      "cs-method": "GET",
+      "cs-uri-stem": "/ws/km-wsdl/setting/address_book",
+      "cs-user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/ws/km-wsdl/setting/other",
+      "cs-user-agent": "python-requests/2.32.3",
+      "sc-status": 200
+    }
+  }
+]

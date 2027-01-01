@@ -1,4 +1,4 @@
-title: Flowise httpSecurity -- T1190 an ipaddr.js kind() mismatch skips every IPv4 deny-list CIDR check for IPv4-mapped IPv6 addresses
+title: Flowise httpSecurity - IPv4-Mapped IPv6 Address Skips the IPv4 Deny List
 id: 0b0b9c89-75b5-475a-8791-574714f808ab
 status: experimental
 description: |
@@ -35,9 +35,9 @@ description: |
 references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-c6xh-wv4j-ppv5
 - https://attack.mitre.org/techniques/T1190/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: network_connection
   product: linux
@@ -69,6 +69,5 @@ tags:
 - wrg.observed.source.flowise_ghsa_c6xh_wv4j_ppv5
 - wrg.observed.vector.ipaddr_kind_mismatch
 - wrg.observed.vector.ipv4_mapped_ipv6_deny_list_bypass
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access

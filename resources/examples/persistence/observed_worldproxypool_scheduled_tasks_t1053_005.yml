@@ -1,11 +1,12 @@
-title: WorldProxyPool Components Scheduled As SYSTEM
+title: WorldProxyPool Components Scheduled as SYSTEM
 id: 6f9539f8-4dc0-5c4e-adaa-0e442677f6dd
 status: experimental
 description: 'Trojanized installers of a fake download campaign create SYSTEM tasks that run proxy components from C:\Program Files\WorldProxyPool.'
 references:
 - https://www.microsoft.com/en-us/security/blog/2026/11/03/fake-download-campaign-uses-trojanized-installers-deliver-monetization-payloads/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
@@ -21,4 +22,3 @@ tags:
 - attack.persistence
 - attack.t1053.005
 - wrg.observed
-- wrg.severity.high

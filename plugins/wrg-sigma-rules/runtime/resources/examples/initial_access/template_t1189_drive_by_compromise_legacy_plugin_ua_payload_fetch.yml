@@ -1,14 +1,18 @@
-title: Template -- Drive-by Compromise (legacy-plugin UA + payload fetch)
+title: Payload Download by a Browser with an Outdated Plugin
 id: d293170d-5043-5fbe-a080-4351ae3131e0
 status: experimental
-description: Canonical sigma detection template for MITRE ATT&CK T1189 (Drive-by Compromise (legacy-plugin UA + payload fetch)).
-  Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
-  before deployment.
+description: >-
+  Generic pattern for MITRE ATT&CK T1189. A client with an old Java, Flash or Silverlight
+  User-Agent downloads a program or script. It cites no incident and names no actor. The id of
+  the observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1189/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-26'
+modified: '2027-01-01'
+related:
+- id: 44b6e8fa-bc49-59bd-aa51-8ec53c31cfaa
+  type: merged
 logsource:
   category: proxy
   definition: 'Squid''s own log format has no user agent. Log c-useragent, for example with the combined format, or the rule stays quiet. A proxy sees the user agent and path of an HTTPS request only when it decrypts the traffic.'

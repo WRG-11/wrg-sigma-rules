@@ -66,6 +66,28 @@ def test_wrg_tactic_tag_matches_directory() -> None:
     assert not offenders, offenders
 
 
+def _untagged_technique_links(text: str) -> list[str]:
+    """ATT&CK technique pages a rule file cites without carrying the tag."""
+    cited = re.findall(r"attack\.mitre\.org/techniques/(T\d{4})(?:/(\d{3}))?", text)
+    wanted = {"attack." + (f"{base}.{sub}" if sub else base).lower() for base, sub in cited}
+    return sorted(wanted - set(re.findall(r"^\s*-\s*(attack\.t[0-9.]+)\s*$", text, re.M)))
+
+
+def test_a_template_cites_only_the_techniques_it_is_tagged_with() -> None:
+    offenders = [
+        (path.relative_to(_EXAMPLES).as_posix(), missing)
+        for path in _rules() if path.name.startswith("template_")
+        if (missing := _untagged_technique_links(path.read_text(encoding="utf-8")))
+    ]
+    assert not offenders, offenders
+
+
+def test_a_cited_technique_without_its_tag_is_reported() -> None:
+    link = "references:\n- https://attack.mitre.org/techniques/T1071/004/\n"
+    assert _untagged_technique_links(link + "tags:\n- attack.t1071\n") == ["attack.t1071.004"]
+    assert _untagged_technique_links(link + "tags:\n- attack.t1071.004\n") == []
+
+
 def test_retired_set_would_catch_a_real_regression(tmp_path: Path) -> None:
     """Canary: the tag scan must see a retired tag in the form rules use."""
     sample = tmp_path / "x.yml"

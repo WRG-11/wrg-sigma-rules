@@ -1,5 +1,5 @@
 # Not verified against the log source documentation: cs-method, cs-uri-stem, sc-status
-title: Kestra Write Request Whose Path Ends In Configs
+title: Kestra Write Request Whose Path Ends in Configs
 id: 0b1f3c52-6d0e-4f0a-9a53-3c0c5b7f1e21
 status: experimental
 description: |
@@ -10,8 +10,9 @@ description: |
 references:
 - https://github.com/kestra-io/kestra/security/advisories/GHSA-5vc5-wxxq-3fjx
 - https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-49869
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: 'webserver'
   definition: 'Access log of Kestra or of the reverse proxy in front of it.'
@@ -34,4 +35,3 @@ tags:
 - attack.t1190
 - cve.2026-49869
 - wrg.observed
-- wrg.severity.medium

@@ -1,4 +1,4 @@
-title: Container Listing Through a Mounted Docker Socket -- T1613
+title: Container Listing through a Mounted Docker Socket
 id: feaabdce-64b3-50bc-ba06-81762bab1f6c
 status: experimental
 description: |
@@ -8,8 +8,9 @@ description: |
   Not measured on clean logs, and no recorded event of this action was available.
 references:
 - https://sysdig.com/blog/agentic-threat-actor-hits-the-orchestration-plane-ai-agent-driven-container-escape
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-26'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: linux
@@ -31,5 +32,4 @@ tags:
 - attack.discovery
 - attack.t1613
 - wrg.observed
-- wrg.severity.medium
 - wrg.tactic.discovery

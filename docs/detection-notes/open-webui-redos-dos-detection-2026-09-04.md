@@ -1,15 +1,12 @@
-<!--
-Companion detection note covering THREE sibling Sigma rules against open-webui/open-webui, all
-whole-instance-DoS bugs sharing one root cause: unbounded computation on the shared asyncio event loop.
-- resources/examples/impact/observed_open_webui_automation_recurrence_dos_t1499.yml
-- resources/examples/impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499.yml
-- resources/examples/impact/observed_open_webui_skill_mention_regex_redos_t1499.yml
-Advisory sources: GHSA-73cq-mcgh-379c / GHSA-2f54-p244-32q6 / GHSA-ffpj-xv5c-p3gw, all fetched via
-`gh api repos/open-webui/open-webui/security-advisories/<id>` (CVSS 6.5 confirmed live for all three).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Three Open WebUI Whole-Instance DoS Bugs (CVSS 6.5 each)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_open_webui_automation_recurrence_dos_t1499_004](../../resources/examples/impact/observed_open_webui_automation_recurrence_dos_t1499_004.yml) | `d9396552-574d-426e-958d-776827964339` | low | T1499.004 |
+| [observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499_004](../../resources/examples/impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499_004.yml) | `9c4d3e2f-7a1b-4c8e-9d6f-2b3a4c5d6e71` | medium | T1499.004 |
+| [observed_open_webui_skill_mention_regex_redos_t1499_004](../../resources/examples/impact/observed_open_webui_skill_mention_regex_redos_t1499_004.yml) | `2325e4c5-2663-4031-9945-59325016ad80` | medium | T1499.004 |
+<!-- /NOTE-RULES -->
 
 Three Open WebUI vulnerabilities, all CVSS 6.5, share the same blast-radius property that makes them worth grouping regardless of their individually-moderate severity: none of them is a per-request DoS. Because Open WebUI's Python backend runs on a shared `asyncio` event loop, one crafted request from ANY authenticated user blocks the server for EVERY other user, not just the requester.
 
@@ -27,17 +24,17 @@ All three are the same root cause in three different features: user-controlled i
 
 ## The detection signals
 
-- **#1 (application logsource):** an automation-creation event with `FREQ=MINUTELY` or `FREQ=HOURLY`.
+- **#1 (application logsource):** an automation-creation event with `FREQ=MINUTELY`. The advisory measured 18.9 s for a minutely rule and 0.34 s for an hourly one, so hourly rules are left out.
 - **#2 (application logsource):** a `grep_knowledge_files` tool call whose pattern argument matches an alternation-with-repetition shape (e.g. `(x|x)*`).
-- **#3 (application logsource):** a chat message containing `<$` with no closing `>` within a reasonable span.
+- **#3 (application logsource):** a chat message containing `<$` with no closing `>` in the next 200 characters.
 
 ## Known limitations (shared)
 
-**#1** is closer to a configuration-risk signal than an attack-only one: on an unpatched deployment, EVERY minutely/hourly automation is expensive by construction, not only malicious ones — this rule cannot distinguish intent from recurrence granularity alone.
+**#1** is closer to a configuration-risk signal than an attack-only one: on an unpatched deployment, EVERY minutely automation is expensive by construction, not only malicious ones — this rule cannot distinguish intent from recurrence granularity alone.
 
 **#2** cannot confirm actual catastrophic cost from the pattern shape alone — not every alternation-plus-quantifier pattern is exponential against every subject line; correlate with sustained high CPU on the serving worker to confirm real impact rather than treating every match as a successful attack.
 
-**#3** is narrow in practice (a legitimate message containing literal `<$` is rare outside code/markup discussion) but application-level chat-content logging is required for any of these three, which most infrastructure log sources don't capture by default.
+**#3** also matches a message that discusses code with a literal `<$` in it. All three need logs that hold the chat content, which most systems do not record by default. The number of false alerts is not measured.
 
 All three: on a deployment upgraded past its fix (#1 and #2: 0.11.0+, #3: 0.10.0+), a matching event no longer causes the described stall.
 

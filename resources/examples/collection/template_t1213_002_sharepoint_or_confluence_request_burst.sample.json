@@ -1,0 +1,241 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "events": [
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      }
+    ]
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "events": [
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/_api/",
+        "sc-status": 200
+      }
+    ]
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "events": [
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      }
+    ]
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "events": [
+      {
+        "c-ip": "192.0.2.10",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.11",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.12",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.13",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.14",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.15",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.16",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.17",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.18",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.19",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      },
+      {
+        "c-ip": "192.0.2.20",
+        "cs-uri-stem": "/sites/finance/page.aspx",
+        "sc-status": 200
+      }
+    ]
+  }
+]

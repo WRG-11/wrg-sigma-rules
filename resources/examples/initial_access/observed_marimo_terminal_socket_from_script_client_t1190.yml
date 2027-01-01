@@ -1,27 +1,33 @@
 # Not verified against the log source documentation: cs-uri-stem, cs-user-agent
-title: Marimo Terminal Socket Opened By A Client That Is Not A Browser
+title: Marimo Terminal Socket Opened by a Client That Is Not a Browser
 id: 5a7de0c4-1d3c-4c86-8a0e-92f4b6f2c7d3
 status: experimental
 description: |
   CVE-2026-39987. Marimo before 0.23.0 opened its terminal socket without checking the login, which
   gives a shell. The editor uses the same socket from a browser, so the rule looks for other clients.
-  An attacker who sends a browser name is missed. That the attacker's client is not a browser is an
-  assumption: the Sysdig report of the attacks does not name the client.
+  An attacker who sends a browser name is missed. The proof of concept in the advisory uses the
+  Python package websocket-client, which sends no user agent. The Sysdig report of the attacks does
+  not name the client.
 references:
 - https://github.com/marimo-team/marimo/security/advisories/GHSA-2679-6mx9-h9xc
 - https://www.sysdig.com/blog/marimo-oss-python-notebook-rce-from-disclosure-to-exploitation-in-under-10-hours
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: 'webserver'
   definition: 'Reverse proxy access log that records WebSocket requests and the user agent.'
 detection:
   selection:
     cs-uri-stem|endswith: '/terminal/ws'
+  selection_named_client:
     cs-user-agent|re: '.+'
+  selection_no_user_agent:
+    # The header was not sent. nginx writes an empty text in a JSON log and '-' in the default format.
+    cs-user-agent: ''
   filter_browser:
     cs-user-agent|startswith: 'Mozilla/'
-  condition: selection and not filter_browser
+  condition: selection and (selection_no_user_agent or (selection_named_client and not filter_browser))
 falsepositives:
 - 'A script or test that opens the Marimo terminal on purpose.'
 - 'A patched server still receives the request and refuses it.'
@@ -31,4 +37,3 @@ tags:
 - attack.t1190
 - cve.2026-39987
 - wrg.observed
-- wrg.severity.medium

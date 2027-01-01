@@ -1,4 +1,4 @@
-title: BlackNevas -- File Renamed With the .-encrypted Extension
+title: BlackNevas - File Renamed with the .-encrypted Extension
 id: 900a0b67-d3c3-58e3-a1d9-83ed134820f6
 status: experimental
 description: 'Detects a file written with the unusual .-encrypted suffix (a dot followed by a hyphen).
@@ -7,8 +7,9 @@ description: 'Detects a file written with the unusual .-encrypted suffix (a dot 
   way when it fires.'
 references:
 - https://asec.ahnlab.com/en/90080/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-11-06'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: windows
@@ -25,5 +26,4 @@ tags:
 - attack.t1486
 - wrg.observed
 - wrg.observed.actor.blacknevas
-- wrg.severity.high
 - wrg.tactic.impact

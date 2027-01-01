@@ -1,4 +1,4 @@
-title: Flyto2 Core guarded HTTP modules -- T1190 SSRF guard validates only the initial URL, aiohttp follows the 302 into internal space
+title: Flyto2 Core Guarded HTTP Modules - Redirect to an Internal Address Skips the SSRF Guard
 id: 1e1e13a9-d9cb-41a8-8323-8a538d87070d
 status: experimental
 description: |
@@ -30,12 +30,13 @@ description: |
   Aggregated from 1 first-party vendor security advisory (flyto-core, via
   GHSA and NVD, citing the exact source files, line numbers, and a live
   proof of concept confirming the redirect-to-loopback bypass), fixed in flyto-core 2.26.7+ (verified via live GHSA lookup, 2026-09-04 -- the rule's original authoring predates the vendor's patch release; this note corrects a stale claim, not the detection logic itself).
+  A workflow that calls an internal service on purpose matches too; the rule does not show a redirect.
 references:
 - https://github.com/advisories/GHSA-c9hr-64h3-gxpc
 - https://attack.mitre.org/techniques/T1190/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   category: network_connection
   product: linux
@@ -65,13 +66,12 @@ falsepositives:
 - Review for environment-specific tuning before
   deployment; Flyto2 connecting to its own database, cache or other
   internal service matches this rule, so exclude those addresses first
-level: medium
+level: low
 tags:
 - attack.t1190
 - wrg.observed.cve.cve_2026_67424
 - wrg.observed.source.flyto_core_ghsa_c9hr_64h3_gxpc
 - wrg.observed.vector.ssrf_guard_initial_url_only
 - wrg.observed.vector.redirect_revalidation_gap
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.initial_access

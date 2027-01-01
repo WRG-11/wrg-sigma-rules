@@ -1,0 +1,1745 @@
+# Comparison of the rules that are built on incident reports with the page each one cites.
+# Every quote is in the source text and was read against the rule. This is not a human review.
+schema_version: 2
+reviews:
+  - rule: resources/examples/impact/observed_chaos_t1486_encryptor_lkey_encrypt_step_arguments.yml
+    source: https://blog.talosintelligence.com/new-chaos-ransomware/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Talos Incident Response (Talos IR) recently observed attacks by Chaos, a relatively new ransomware-as-a-service (RaaS) group conducting big-game hunting and double extortion attacks."
+    platform_evidence:
+      status: supported
+      quote: "They emphasize that the new Chaos ransomware software is compatible with Windows, ESXi, Linux and NAS systems, with features such as individual file encryption keys, rapid encryption speeds and network resource scanning — all"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "mstsc.exe /v:$remote machine hostname wmic /node:$host process call create “C:\\Users\\encryptor[.]exe /lkey:\"$32-bytekey\" /encrypt_step:40 /work_mode:local_network” Collection and exfiltration T1005 - Data from Local System"
+  - rule: resources/examples/collection/observed_keydrift_vdaemon_files_t1074_001.yml
+    source: https://blog.talosintelligence.com/uat-11473-keydrift/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Keying material recording format used by LittleFilch.LittleFilch expects its configuration file — located at “/var/tmp/vdaemon.conf” — to contain two host port lines: one local bind IP/port and one remote destination IP/port."
+    platform_evidence:
+      status: supported
+      quote: "KeyDrift is a custom malware framework that is designed to operate in Cisco SD-WAN controller environments."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Keying material recording format used by LittleFilch.LittleFilch expects its configuration file — located at “/var/tmp/vdaemon.conf” — to contain two host port lines: one local bind IP/port and one remote destination IP/port."
+  - rule: resources/examples/command_and_control/observed_ai_espionage_linux_domains_t1071_001.yml
+    source: https://unit42.paloaltonetworks.com/ai-campaign-targets-linux-infrastructure/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "AI-Powered Espionage Campaign Targets Government Linux Infrastructure"
+    platform_evidence:
+      status: supported
+      quote: "a persistent backdoor into the host networks, the attackers deployed a variety of web shells on the targeted Linux servers."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "173.212.247[.]23 104.248.131[.]53 147.182.224[.]216 93.93.112[.]57 192.210.183[.]17 Domains magento[.]ink solidmonpe[.]com wibu-bau-bawang[.]online beraskencur[.]site Appendix A: SysGoRAT Sub-Actions First observed as"
+  - rule: resources/examples/initial_access/observed_blinder_tunnel_domains_t1566_002.yml
+    source: https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Blinder Tunnel Campaign Targets Iraqi Infrastructure"
+    platform_evidence:
+      status: supported
+      quote: "During our research, we discovered that the attackers established an initial foothold using a three-step attack chain: Exploited legitimate Windows developer .csproj files Performed AppDomainManager hijacking Executed binaries"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "87.248.129[.]239 65.109.214[.]145 38.180.136[.]127 Phishing domains: cloud.g-drive[.]cam googeldrive[.]cam drivegoogel[.]cam googelmeet[.]online meetonline[.]cam asdfafadafg[.]online Registry keys:"
+  - rule: resources/examples/command_and_control/observed_chaos_msarat_msi_download_to_programdata_t1105.yml
+    source: https://blog.talosintelligence.com/chaos-msarat-living-off-the-browser-to-build-covert-c2-channel/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Cisco Talos has discovered a new Rust-based remote access trojan (RAT) we call “msaRAT” attributed to the Chaos ransomware group."
+    platform_evidence:
+      status: supported
+      quote: "of this installer, which extracts the DLL file containing the RAT payload, contains details configured to impersonate a Windows update."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Infection chain.After gaining access to a victim machine but prior to executing the ransomware, the attacker runs the following curl command to download an MSI file named “update_ms.msi” from an attacker-controlled server to the"
+  - rule: resources/examples/command_and_control/observed_chaos_msarat_workers_c2_t1102.yml
+    source: https://blog.talosintelligence.com/chaos-msarat-living-off-the-browser-to-build-covert-c2-channel/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Cisco Talos has discovered a new Rust-based remote access trojan (RAT) we call “msaRAT” attributed to the Chaos ransomware group."
+    platform_evidence:
+      status: supported
+      quote: "of this installer, which extracts the DLL file containing the RAT payload, contains details configured to impersonate a Windows update."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Retrieving Session Traversal Utilities for NAT (STUN) and Traversal Using Relays around NAT (TURN) server information First, a GET request is sent to Cloudflare Workers (“is-01-ast[.]ols-img-12[.]workers[.]dev”) to retrieve the"
+  - rule: resources/examples/command_and_control/observed_clickfix_pdfviewer_domains_t1071_001.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "ClickFix campaign targets crypto users with AI coding agent"
+    platform_evidence:
+      status: supported
+      quote: "The campaign uses a fake CAPTCHA to lure users looking for cryptocurrency prices and directs them to paste a PowerShell command into the Windows Run dialog box."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "As a backup, it can reconnect through pt[.]macbookboost[.]pro and pt[.]macosboost[.]pro and receive replacement node configuration."
+  - rule: resources/examples/command_and_control/observed_commodity_loader_infrastructure_t1071_001.yml
+    source: https://unit42.paloaltonetworks.com/ppi-network-malware-campaign-analysis/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Untracked Nightmares: The Threats Hiding Behind Commodity Infrastructure"
+    platform_evidence:
+      status: supported
+      quote: "eld2.tmp drops and loads Adblock.dll, which bypasses Chrome's Secure Preferences HMAC-SHA256 integrity check."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "eld2.exe is an Inno Setup package, and much like its loader, it extracts and runs eld2.tmp which contacts the affiliate’s extentrack[.]com install tracker."
+  - rule: resources/examples/command_and_control/observed_gsocket_staging_in_shared_memory_t1090_002.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/11/11/global-socket-how-threat-actors-weaponizing-gsocket-stealthy-c2/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "A GsNetcat binary executed as systemd-remount-d, a system service-like filename."
+    platform_evidence:
+      status: supported
+      quote: "multiple incidents in which threat actors deployed GSocket, an open source remote access tool, on compromised Linux servers."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "A GsNetcat binary executed as systemd-remount-d, a system service-like filename."
+  - rule: resources/examples/command_and_control/observed_keyv_cacheable_npm_worm_eth_c2_t1071_001.yml
+    source: https://unit42.paloaltonetworks.com/chaindrop-npm-worm-analysis/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "This includes malicious versions of widely used packages such as keyv and cacheable-request."
+    platform_evidence:
+      status: supported
+      quote: "Specifically, we observed out-of-the-box prevention on Windows via Behavioral Threat Protection."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "to modify the StringListStore in smart contract 0xE1f2395ee43e45A1556EC6438a88c31B83493103, rotating the active C2 domain from npm-cache[.]com to a newly registered domain, awqhnjewqjkl[.]icu."
+  - rule: resources/examples/command_and_control/observed_latam_mdoxa_duckdns_c2_t1568.yml
+    source: https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "the technical and behavioral overlaps between CL-CRI-1131 and CL-CRI-1163 highlight shifting trends in Latin American targeting and threat actor tooling."
+    platform_evidence:
+      status: supported
+      quote: "Despite trading built-in Windows utilities for custom-built implants, the underlying operational shift remains consistent in both campaigns."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "m-doxa-apodo.duckdns[.]org m-doxa-geo.duckdns[.]org m-doxa-intel.duckdns[.]org m-doxa-repuve.duckdns[.]org m-doxa-sre.duckdns[.]org m-doxa-vacunas.duckdns[.]org Certificate SHA-256 Hashes for Fingerprints and Corresponding Hosts:"
+  - rule: resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071_001.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Mini Shai Hulud: Compromised @antv npm packages enable CI/CD credential theft"
+    platform_evidence:
+      status: supported
+      quote: "KB obfuscated JavaScript file—runs silently during npm install and is purpose-built to steal credentials from GitHub Actions environments."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "where RemoteUrl has \"t.m-kosche.com\" Shai-Hulud npm supply-chain indicator observed inside a Kubernetes container CloudProcessEvents"
+  - rule: resources/examples/command_and_control/observed_nikc2_server_domain_t1071_001.yml
+    source: https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Active NIK C2 server seen in the wild During our research, we observed that a threat actor hosted the NIK C2 framework on a server at IP address “87.120.196[.]120”, resolving the domain “total-sitevv[.]lol”."
+    platform_evidence:
+      status: supported
+      quote: "AI Cisco Talos observed a new AI-integrated command-and-control (C2) framework in the wild called “NIK C2.” NIK C2 contains a Windows implant, using which, an actor can dump credentials, stream the victim's keystrokes to collect"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Active NIK C2 server seen in the wild During our research, we observed that a threat actor hosted the NIK C2 framework on a server at IP address “87.120.196[.]120”, resolving the domain “total-sitevv[.]lol”."
+  - rule: resources/examples/command_and_control/observed_openvsx_solidity_extensions_t1105.yml
+    source: https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "researchers identified a campaign in which attackers used 16 malicious Open VSX extensions to typosquat popular Solidity extensions."
+    platform_evidence:
+      status: supported
+      quote: "and control (C2) infrastructure Concealing malware in images Loading a Trojan into memory The cross-platform persistence mechanism targeted macOS, Linux and Windows operating systems (OS)."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "The script downloads an image file from vault88x.secure-efficient2[.]su called MSI_121350.png."
+  - rule: resources/examples/command_and_control/observed_osiris_t1219_002.yml
+    source: https://www.security.com/threat-intelligence/new-ransomware-osiris
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "A new ransomware family called Osiris was used in an attack"
+    platform_evidence:
+      status: supported
+      quote: "And the following folders: \"windows\"; \"perflogs\"; \"programdata\""
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "management (RMM) tool, which was modified to masquerade its functionality and to include the file description of \"WinZip Remote Desktop\" and the WinZip icon in an effort to hide its true use."
+  - rule: resources/examples/command_and_control/observed_sckit_dynamic_dns_names_t1568.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/11/13/sckit-abuses-screenconnect-deploy-remote-access-target-technician-sessions/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "A separate path from customer endpoints to technicians SCKit is a malware toolkit that includes RelayTrap, a malicious replacement for the ScreenConnect client on an affected customer endpoint."
+    platform_evidence:
+      status: supported
+      quote: "A batch launcher retrieves a PowerShell decoder that decrypts and extracts SCKit using device-specific key material."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "where RemoteUrl has_any ( \"ns.mo7sen.dev\", \"sc.payproofkit.com\", \"newnewnew.gotdns.org\", \"soxnewwork.homedns.org\", \"cdn007-digitaldownloads.com\") or RemoteIP in (\"185.99.255.28\", \"155.94.150.39\")"
+  - rule: resources/examples/command_and_control/observed_terminalfix_tunnel_domain_t1572.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "TerminalFix campaign deploys a reverse tunnel through multistage intrusion"
+    platform_evidence:
+      status: supported
+      quote: "masquerades as a Cloudflare verification process while downloading a ZIP archive containing a legitimate binary (LockScreenContentServer.exe) and a malicious DLL (dui70.dll) used for sideloading."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "where ProcessCommandLine has_all (\"client.py\", \"--server\", \"--uuid\", “cert.pem”, “gitnow.dev”) Outbound connections to known C2 domains DeviceNetworkEvents"
+  - rule: resources/examples/command_and_control/observed_uat12643_mpcmdrun_download_t1105.yml
+    source: https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Potential links to North Korea-aligned actors Talos assesses with low confidence that UAT-12643 is a North Korea-aligned advanced persistent threat (APT) actor based on overlaps in tactics, techniques, and procedures (TTPs) with"
+    platform_evidence:
+      status: supported
+      quote: "The shortcut file impersonates a PDF using the standard Windows document icon and abuses MpCmdRun.exe, Windows Defender's command line utility and the argument -DownloadFile to get the payload."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "The shortcut file impersonates a PDF using the standard Windows document icon and abuses MpCmdRun.exe, Windows Defender's command line utility and the argument -DownloadFile to get the payload."
+  - rule: resources/examples/command_and_control/observed_unc1069_axios_waveshaper_t1071_001.yml
+    source: https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "GTIG attributes this activity to UNC1069, a financially motivated North Korea-nexus threat actor active since at least 2018, based on the use of WAVESHAPER.V2, an updated version of WAVESHAPER previously used by this threat actor."
+    platform_evidence:
+      status: supported
+      quote: "This malicious dependency is an obfuscated dropper that deploys the WAVESHAPER.V2 backdoor across Windows, macOS, and Linux."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Analysis of the C2 infrastructure (sfrclak[.]com resolving to 142.11.206.73) revealed connections from a specific AstrillVPN node previously used by UNC1069."
+  - rule: resources/examples/credential_access/observed_crypto24_t1056_001.yml
+    source: https://www.trendmicro.com/en_us/research/25/h/crypto24-ransomware-stealth-attacks.html
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Crypto24 is a ransomware group that stealthily blends legitimate tools with custom malware"
+    platform_evidence:
+      status: supported
+      quote: "By using standard Windows net.exe commands, the attacker created and modified accounts, reset passwords, and re-enabled previously disabled profiles."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "services, to establish new services for the deployment of a keylogger and the Crypto24 ransomware: Keylogger: sc create WinMainSvc type= share start= auto binPath= \"C:\\Windows\\System32\\scvhost.exe -k WinMainSvc\" Ransomware: sc"
+  - rule: resources/examples/credential_access/observed_falcon_t1557.yml
+    source: https://cloud.google.com/blog/topics/threat-intelligence/unc6671-targets-financial-services-and-enterprise-cloud-environments
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "brands: Falcon: The root domain passkeyhelpdesk[.]com was used to target at least one organization extorted using the Falcon brand."
+    platform_evidence:
+      status: supported
+      quote: "deploy automated scripts for data exfiltration from enterprise cloud environments, including Microsoft 365 and Okta."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "brands: Falcon: The root domain passkeyhelpdesk[.]com was used to target at least one organization extorted using the Falcon brand."
+  - rule: resources/examples/credential_access/observed_osiris_t1003_001.yml
+    source: https://www.security.com/threat-intelligence/new-ransomware-osiris
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "A new ransomware family called Osiris was used in an attack"
+    platform_evidence:
+      status: supported
+      quote: "And the following folders: \"windows\"; \"perflogs\"; \"programdata\""
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "- KillAV - payload.dll fc39cca5d71b1a9ed3c71cca6f1b86cfe03466624ad78cdb57580dba90847851 - Mimikatz - kaz.exe d78f7d9b0e4e1f9c6b061fb0993c2f84e22c3e6f32d9db75013bcfbba7b64bc3 - MeshAgent - meshagent64-philip.exe, meshagent.exe,"
+  - rule: resources/examples/defense_impairment/observed_brain_cipher_t1685_security_service_delete_flag.yml
+    source: https://shinkensec.com/2025/05/24/brain-cipher-ransomware/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Brain Cipher Ransomware"
+    platform_evidence:
+      status: supported
+      quote: "Malware Configuration Capabilities: The ransomware exhibits the ability to disable Windows Security services, append specific extensions to encrypted files, encrypt file names, and delete files."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "HKEY_LOCAL_MACHINE\\SYSTEM\\ControlSet001\\services\\VSS\\DeleteFlagHKEY_LOCAL_MACHINE\\SYSTEM\\ControlSet001\\services\\VSS\\StartHKEY_LOCAL_MACHINE\\SYSTEM\\ControlSet001\\services\\WerSvc\\Type"
+  - rule: resources/examples/defense_impairment/observed_osiris_t1685.yml
+    source: https://www.security.com/threat-intelligence/new-ransomware-osiris
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "A new ransomware family called Osiris was used in an attack"
+    platform_evidence:
+      status: supported
+      quote: "And the following folders: \"windows\"; \"perflogs\"; \"programdata\""
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "- windows.exe 44748c22baec61a0a3bd68b5739736fa15c479a3b28c1a0f9324823fc4e3fe34 - Driver - multia.sys Ce719c223484157c7f6e52c71aadaf496d0dad77e40b5fc739ca3c51e9d26277 - chromesetup.exe"
+  - rule: resources/examples/execution/observed_crpxo_t1059_005.yml
+    source: https://www.aryaka.com/docs/reports/crpx0-ransomware-operations-report.pdf
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Aryaka Threat Research Lab Varadharajan Krishnasamy, Baskar M crpx0 Ransomware Operations Double Extortion, Crypto Theft, and Network Footprint 2 crpx0 Ransomware Operations: Double Extortion, Crypto Theft, and Network Footprint"
+    platform_evidence:
+      status: supported
+      quote: "A: Indicators of Compromise Appendix B: Mapping MITRE ATT&CK Table of Contents A multi-platform malware campaign targeting Windows and macOS, with potential Linux support, is actively exploiting user-driven behavior through"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "They then use curl to download a VBScript file from hxxp://fanonlyatn.xyz/files/old/launcher.vbs and save it as %APPDATA%\\sys32data\\loader.vbs."
+  - rule: resources/examples/execution/observed_eclipse_remote_service_creation_t1569_002.yml
+    source: https://ransom-isac.org/blog/eclipse-ransomware-an-affiliates-directory/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Eclipse Ransomware: An Affiliate’s Directory"
+    platform_evidence:
+      status: supported
+      quote: "Windows locker: win.exe"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Remote service: sc.exe \\\\$pc create ECLIPSE????"
+  - rule: resources/examples/execution/observed_gogs_rebase_rce_t1059_004.yml
+    source: https://www.rapid7.com/blog/post/ve-authenticated-rce-via-argument-injection-gogs-unfixed/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The vulnerability, scored as CVSSv3.1 9.9 (Critical), allows any authenticated user to achieve remote code execution (RCE) on the server by creating a pull request with a malicious branch name that injects the --exec flag into"
+    platform_evidence:
+      status: supported
+      quote: "The vulnerability affects all supported platforms (Linux, macOS, Windows) and installation methods (pre-built binary, Docker, source)."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "to achieve remote code execution (RCE) on the server by creating a pull request with a malicious branch name that injects the --exec flag into git rebase during the \"Rebase before merging\" merge operation."
+  - rule: resources/examples/execution/observed_sckit_random_ps1_in_temp_t1059_001.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/11/13/sckit-abuses-screenconnect-deploy-remote-access-target-technician-sessions/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "A separate path from customer endpoints to technicians SCKit is a malware toolkit that includes RelayTrap, a malicious replacement for the ScreenConnect client on an affected customer endpoint."
+    platform_evidence:
+      status: supported
+      quote: "A batch launcher retrieves a PowerShell decoder that decrypts and extracts SCKit using device-specific key material."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "After decompression, the loader converts the bytes to UTF-8 text and writes %TEMP%\\k<32-hex>.ps1, using a newly generated random GUID for the filename."
+  - rule: resources/examples/execution/observed_shai_hulud_npm_worm_t1059_003.yml
+    source: https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The Shai-Hulud 2.0 npm worm: analysis, and what you need to know"
+    platform_evidence:
+      status: supported
+      quote: "function destroySystem(platform) { if (platform === \"windows\")"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "\"cmd.exe\", '/c', \"del /F /Q /S \\\"%USERPROFILE%*\\\" && for /d %%i in (\\\"%USERPROFILE%*\\\") do rd /S /Q \\\"%%i\\\" & cipher /W:%USERPROFILE%\" ]); } else { Bun.spawnSync([ \"bash\", '-c', \"find \\\"$HOME\\\" -type f -writable -user \\\"$(id"
+  - rule: resources/examples/execution/observed_softwareok_devicesync_python_t1059_006.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor"
+    platform_evidence:
+      status: supported
+      quote: "Setup extracted the package under C:\\ProgramData\\Microsoft\\DeviceSync\\b2."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Setup extracted the package under C:\\ProgramData\\Microsoft\\DeviceSync\\b2."
+  - rule: resources/examples/exfiltration/observed_macsync_curl_txd_gate_t1041.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/08/18/hunting-macsync-stealer-infrastructure-through-behavioral-pivots/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "MacSync Stealer is a macOS-focused information stealer that relies on changing infrastructure to deliver payloads, communicate with compromised devices, and exfiltrate data."
+    platform_evidence:
+      status: supported
+      quote: "MacSync Stealer is a macOS-focused information stealer"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Related infrastructure shared recurring URI patterns such as /curl/, /dynamic?txd=, and /gate?buildtxd=; curl command lines using -k, -s, –max-time, and –data-binary; macOS User-Agent strings; API-key headers; and HTTP PUT"
+  - rule: resources/examples/impact/observed_aurora_t1486_esxi_ransom_note.yml
+    source: https://gambit.security/blog-posts/aurora-ransomware-targets-esxi-abuses-cursor-agent-for-exploitation
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "In a recent investigation, we identified exposed infrastructure associated with the Aurora ransomware group, providing visibility into the group’s operations across multiple victim environments."
+    platform_evidence:
+      status: supported
+      quote: "Our investigation uncovered additional activity, including a Linux ransomware variant capable of targeting ESXi environments."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "!!!README!!!DO_NOT_DELETE.txt"
+  - rule: resources/examples/impact/observed_bavacai_t1486_paidmemes_registry_key.yml
+    source: https://www.ransomlook.io/group/bavacai/analysis/windows
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "BAVACAI Ransomware — Full Analysis"
+    platform_evidence:
+      status: supported
+      quote: "CTI Windows BAVACAI Ransomware"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Context::InitializeKeys → load HKLM\\SOFTWARE\\PAIDMEMES or generate fresh RSA-2048 victim keypair d."
+  - rule: resources/examples/impact/observed_blacknevas_t1486_dash_encrypted_extension.yml
+    source: https://asec.ahnlab.com/en/90080/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Trigona Rebranding Suspicions and Global Threats, and BlackNevas Ransomware Analysis"
+    platform_evidence:
+      status: supported
+      quote: "Preparation for Encryption BlackNevas ransomware does not encrypt paths that are inaccessible during the encryption process or paths that contain the string “system32” or “windows”."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "The extension “.-encrypted” is added to the encrypted files."
+  - rule: resources/examples/impact/observed_booba_project_t1486.yml
+    source: https://unit42.paloaltonetworks.com/booba-project-extortion/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The ransom note (booba.txt) uses polite, service-oriented language rather than overt threats, signing off as \"The Booba Team\" and framing themselves as a firm \"specializing in data decryption services.\" Figure 1 below"
+    platform_evidence:
+      status: supported
+      quote: "Once inside, operators use RDP and Windows Management Instrumentation (WMI) for lateral movement."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "The ransom note (booba.txt) uses polite, service-oriented language rather than overt threats, signing off as \"The Booba Team\" and framing themselves as a firm \"specializing in data decryption services.\" Figure 1 below"
+  - rule: resources/examples/impact/observed_bravox_t1486_recovery_notes_ransom_note.yml
+    source: https://labs.infoguard.ch/posts/bravox/bravox/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Florian Scheiber Incident Response / BravoX/ Ransomware/ Threat Intelligence Figure 1: BravoX - Data Leak Site BravoX is an emerging ransomware-as-a-service (RaaS) provider that came to public attention on January 23, 2026."
+    platform_evidence:
+      status: supported
+      quote: "CmdLine:_C:\\Windows\\System32\\cmd.exe /Q /c powershell.exe -noni -nop -w 1 -enc IAB3AG0AaQBjACAAcAByAG8AZAB1AGMAdAAgAGcAZQB0ACAAbgBhAG0AZQA= 1> \\Windows\\Temp\\rZERCU 2>&1 CmdLine:_C:\\Windows\\System32\\cmd.exe /Q /c wmic product get"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "After the encryption routine finished, a ransom note named 00_Recovery_Notes.txt was placed on the systems."
+  - rule: resources/examples/impact/observed_deadlock_t1486_dlock_extension_icon_registry.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/08/10/deadlock-ransomware-breaking-down-a-rust-based-encryptor-with-decentralized-recovery-infrastructure/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "DeadLock ransomware: Breaking down a Rust-based encryptor with decentralized recovery infrastructure"
+    platform_evidence:
+      status: supported
+      quote: "To associate the custom icon with encrypted files, the ransomware creates the HKLM\\SOFTWARE\\Classes\\.dlock\\DefaultIcon registry key and sets its (Default) value to the path of the dropped icon file."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "To associate the custom icon with encrypted files, the ransomware creates the HKLM\\SOFTWARE\\Classes\\.dlock\\DefaultIcon registry key and sets its (Default) value to the path of the dropped icon file."
+  - rule: resources/examples/impact/observed_eclipse_t1486.yml
+    source: https://ransom-isac.org/blog/eclipse-ransomware-an-affiliates-directory/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Eclipse Ransomware: An Affiliate’s Directory"
+    platform_evidence:
+      status: supported
+      quote: "Windows locker: win.exe"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "For each folder it writes the note RECOVERY_MY_NETWORK.txt."
+  - rule: resources/examples/impact/observed_hyflock_t1486_locked_identifier_extension.yml
+    source: https://checkpoint.cyberint.com/hubfs/HYFLOCK%20-%20From%20Underground%20Recruitment%20to%20Public%20Extortion.pdf
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "HYFLOCK is an evolving ransomware operation that combines a developed technical foundation with uneven implementation quality."
+    platform_evidence:
+      status: supported
+      quote: "EARLY LOCKER The April sample shows that HYFLOCK had a developed Windows locker shortly after its first promotion."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "association Recovery-format marker HFLKEY01 October 17 encrypted-file trailer marker Run-specific encrypted extension .locked_7541d2e1b535 Specific to the analyzed execution; use .locked_<12-character identifier> for broader"
+  - rule: resources/examples/impact/observed_medusalocker_t1486_advisory_extension_list.yml
+    source: https://ic3.gov/CSA/2022/220630.pdf
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Observed as recently as May 2022, MedusaLocker actors predominantly rely on vulnerabilities in Remote Desktop Protocol (RDP) to access victims’ networks."
+    platform_evidence:
+      status: supported
+      quote: "Defense Evasion Technique Title ID Use Impair Defenses: Safe Mode Boot T1562.009 MedusaLocker actors may abuse Windows safe mode to disable endpoint defenses."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Product ID: AA22-181A TLP:WHITE Indicators of Compromise Encrypted File Extensions .1btc .matlock20 .marlock02 .readinstructions .bec .mylock .jpz.nz .marlock11 .cn .NET1 .key1 .fileslocked .datalock .NZ .lock .lockfilesUS"
+  - rule: resources/examples/impact/observed_metaencryptor_t1485_format_through_psexec.yml
+    source: https://research.hisolutions.com/2024/06/how-to-detect-the-modular-rat-csharp-streamer/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "However, during our casework we were able to observe the threat actor behind the ransomware Metaencryptor using CSHARP-STREAMER."
+    platform_evidence:
+      status: supported
+      quote: "The usage of the TCP function leaves some traces, providing opportunities for forensic investigation: This leads to visible traces in Windows Eventlogs in the form of EventID 2004 and the creation of a distinct firewall rule by"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "The TA uses „format“ to format secondary partitions via „PSExec“."
+  - rule: resources/examples/impact/observed_metaencryptor_t1486_encryptor_switches.yml
+    source: https://www.trendmicro.com/vinfo/us/threat-encyclopedia/malware/ransom.win64.metaencryptor.a
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Ransom.Win64.METAENCRYPTOR.A - Threat Encyclopedia"
+    platform_evidence:
+      status: supported
+      quote: "PLATFORM:Windows"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "--paths → Encrypts specified directory --raise-privs → Execute with admin privilege [default: true] --no-vss → Do not remove Volume Shadow Copies [default: true] --shred-at-end → Delete itself after encryption [default: false]"
+  - rule: resources/examples/impact/observed_payload_t1486_recover_payload_ransom_note.yml
+    source: https://www.derp.ca/research/payload-ransomware-babuk-derivative/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Payload ransomware group: mutex MakeAmericaGreatAgain"
+    platform_evidence:
+      status: supported
+      quote: "The Windows binary was compiled that same day, and the first victim appeared on the leak site within hours."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "RECOVER_payload.txt"
+  - rule: resources/examples/impact/observed_sigma_rule_lazarus.yml
+    source: https://ofac.treasury.gov/recent-actions/20220414
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "LAZARUS GROUP (a.k.a. \"APPLEWORM\""
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Digital Currency Address - ETH 0x098B716B8Aaf21512996dC57EB0615e2383E2f96"
+  - rule: resources/examples/impact/observed_sigma_rule_lockbit_btc.yml
+    source: https://ofac.treasury.gov/recent-actions/20240220
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "United States Sanctions Affiliates of Russia-Based LockBit Ransomware Group"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Digital Currency Address - XBT bc1q5jqgm7nvrhaw2rh2vk0dk8e4gg5g373g0vz07r; alt. Digital Currency Address - XBT 32pTjxTNi7snk8sodrgfmdKao3DEn1nVJM"
+  - rule: resources/examples/impact/observed_threeam_t1486_threeamtime_extension.yml
+    source: https://www.security.com/threat-intelligence/3am-ransomware-lockbit
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "3AM Analysis 3AM is so-called because it appends encrypted files with the extension .threeamtime."
+    platform_evidence:
+      status: supported
+      quote: "to run the following commands, most of which attempt to stop various security and backup related software: \"netsh.exe\" advfirewall firewall set rule \"group=”Network Discovery”\" new enable=Yes \"wbadmin.exe\" delete"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "3AM Analysis 3AM is so-called because it appends encrypted files with the extension .threeamtime."
+  - rule: resources/examples/initial_access/observed_aws_compromised_key_quarantine_attached_t1078_004.yml
+    source: https://unit42.paloaltonetworks.com/detecting-exposed-aws-iam-credentials/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "the security risks associated with publicly exposed Identity and Access Management (IAM) access keys through its AWSCompromisedKeyQuarantine managed policy."
+    platform_evidence:
+      status: supported
+      quote: "The timeline below details each step of the testing process with commentary about what actions appear in the default AWS CloudTrail logs."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "During the test scenario, AWS attached the AWSCompromisedKeyQuarantineV3 managed policy within 10 seconds of the access key exposure."
+  - rule: resources/examples/initial_access/observed_counterfeit_installer_site_t1189.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/09/01/counterfeit-installers-system-compromise-tracking-deceptive-software-download-campaign/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Across the estate, FileOriginReferrerUrl telemetry ties each downloaded archive to the impersonation page that served it and to rotating delivery hosts (yimxg25tiy[.]com/73inst, cc8ttkv35b[.]com/7qinst, n7b8t85zsg[.]com/ins711)"
+    platform_evidence:
+      status: supported
+      quote: "In one case, endpoint telemetry captured a device navigating to the fake Razer page pc-razerzone[.]com[.]cn and downloading app_setup.6653004.zip from the delivery host gehie246[.]com/712down; two content-distinct copies of the"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "pc-razerzone[.]com[.]cn (spoofed Razer download site) → www[.]gehie246[.]com/712down → app_setup.6653004.zip → stage-one loader A defining characteristic is that the archive keeps the same filename while its hash changes on every"
+  - rule: resources/examples/initial_access/observed_deutz_updater_writes_scripts_t1195_002.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The campaign, initially reported by Field Effect, involved the updater for SerDia, the official engine-diagnostic software of German industrial engine manufacturer DEUTZ AG."
+    platform_evidence:
+      status: supported
+      quote: "In this campaign, the number 9911 appears in the staging folder (C:\\ProgramData\\zz9911probe\\), the script names (zz9911v10.vbs, zz9911_beacon.vbs), and the collector path (/zz9911b/c.php)."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "In this campaign, the number 9911 appears in the staging folder (C:\\ProgramData\\zz9911probe\\), the script names (zz9911v10.vbs, zz9911_beacon.vbs), and the collector path (/zz9911b/c.php)."
+  - rule: resources/examples/initial_access/observed_exec_impersonation_invoice_domains_t1566.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/09/10/protecting-organizations-ai-assisted-executive-impersonation-invoice-fraud/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Protecting organizations from AI-assisted executive impersonation and invoice fraud"
+    platform_evidence:
+      status: supported
+      quote: "A ‘ServiceNow’ lookalike domain service-nowinc[.]com was registered on July 31, shortly before the campaign activity was observed."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "A ‘ServiceNow’ lookalike domain service-nowinc[.]com was registered on July 31, shortly before the campaign activity was observed."
+  - rule: resources/examples/initial_access/observed_iis_nemesiis_worker_certutil_download_t1190.yml
+    source: https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "> %TEMP%\\s.b64 & certutil -decode %TEMP%\\s.b64 \"C:\\inetpub\\wwwroot\\[filename].aspx\" & del %TEMP%\\s.b64 >> %TEMP%\\o 2>> %TEMP%\\e & echo ENDNMSS >> %TEMP%\\o Which decodes to a webshell executing commands on the system using"
+    platform_evidence:
+      status: supported
+      quote: "On endpoints, investigate unexpected w3wp.exe child processes, particularly vbc.exe, cmd.exe, whoami.exe or HOSTNAME.EXE."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "> %TEMP%\\s.b64 & certutil -decode %TEMP%\\s.b64 \"C:\\inetpub\\wwwroot\\[filename].aspx\" & del %TEMP%\\s.b64 >> %TEMP%\\o 2>> %TEMP%\\e & echo ENDNMSS >> %TEMP%\\o Which decodes to a webshell executing commands on the system using"
+  - rule: resources/examples/initial_access/observed_sharepoint_cve_2026_58644_w3wp_shell_spawn_t1190.yml
+    source: https://www.rapid7.com/blog/post/etr-cve-2026-58644-microsoft-sharepoint-server-unauthenticated-remote-code-execution-vulnerability-exploited-in-the-wild/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Microsoft confirmed active exploitation of CVE-2026-58644, and the vulnerability was subsequently added to CISA’s Known Exploited Vulnerabilities (KEV) catalog on July 16, 2026."
+    platform_evidence:
+      status: supported
+      quote: "a security advisory addressing CVE-2026-58644, a critical remote code execution (RCE) vulnerability affecting on-premises Microsoft SharePoint Server deployments."
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "The vulnerability, which carries a CVSS v3.1 score of 9.8 (Critical), results from the deserialization of untrusted data (CWE-502) and allows an unauthenticated attacker to execute arbitrary code."
+  - rule: resources/examples/initial_access/observed_springring_helpdesk_tenant_message_t1566_003.yml
+    source: https://unit42.paloaltonetworks.com/spring-ring-voice-phishing-campaigns/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Spring Ring: An Inside Look at Voice Phishing Campaigns in Microsoft Teams"
+    platform_evidence:
+      status: supported
+      quote: "They are used by attackers to provision Microsoft 365 tenants."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Here are examples of these subdomains: ithelp@InternalSystemsDaily[.]onmicrosoft[.]com HelpDesk@ITProtectionDepartment[.]onmicrosoft[.]com itadmin@MandatoryNetworkMonitoring[.]onmicrosoft[.]com"
+  - rule: resources/examples/command_and_control/observed_thecom_it_help_domain_t1071_001.yml
+    source: https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement"
+    platform_evidence:
+      status: supported
+      quote: "The browser process originated from Edge’s per-user configuration process during Windows Active Setup."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Shortly afterward, Edge established an outbound HTTPS connection to itkeyhelp[.]com, followed approximately 10 seconds later by an alert indicating that msedge.exe loaded the malicious browser extension."
+  - rule: resources/examples/initial_access/observed_uat11587_fake_installer_domains_t1189.yml
+    source: https://blog.talosintelligence.com/china-nexus-uat-11587-targets-government-and-policy-organizations-across-asia-with-antino-backdoor/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "China-nexus UAT-11587 targets government and policy organizations across Asia with Antino backdoor"
+    platform_evidence:
+      status: supported
+      quote: "Antino is a Rust-compiled Windows backdoor that supports host reconnaissance, shell and PowerShell execution, file transfer, in-memory shellcode loading and persistence."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "The domain “microsoft-flash[.]com”, registered shortly before its use, served Antino samples from “https://microsoft-flash[.]com/download/flashcenter_pp_ax_install_en.exe”."
+  - rule: resources/examples/lateral_movement/observed_raspberry_pi_ssh_worm_t1021_004.yml
+    source: https://isc.sans.edu/diary/32708
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Even today, botnet operators continue to deploy credential stuffing malware that is capable of performing a full compromise of Linux systems in seconds."
+    platform_evidence:
+      status: supported
+      quote: "Even today, botnet operators continue to deploy credential stuffing malware that is capable of performing a full compromise of Linux systems in seconds."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "movement using Zmap and sshpass Timeline of the Compromise 08:24:13 Attacker connects (83.135.10.12) 08:24:14 Brute-force success (pi / raspberryraspberry993311) 08:24:15 Malware uploaded via SCP (4.7 KB bash script) 08:24:16"
+  - rule: resources/examples/persistence/observed_clickfix_pdfviewer_task_runner_t1053_005.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "ClickFix campaign targets crypto users with AI coding agent"
+    platform_evidence:
+      status: supported
+      quote: "from the Castro02980/pdf-viewer-extension GitHub repository and copies the directory containing manifest.json to %LOCALAPPDATA%\\PDFViewerExt."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "AI task runner: Attacker-controlled OpenCode tasking and configuration The installer writes and launches %LOCALAPPDATA%\\PDFViewer\\run-ai.ps1."
+  - rule: resources/examples/persistence/observed_litellm_cook_pth_in_site_packages_t1546_018.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Inside the LiteLLM 1.107.0 supply chain compromise: Credential theft through Python startup hooks"
+    platform_evidence:
+      status: supported
+      quote: "Collects its own environment and, on Linux, other process environments readable through procfs."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Technical details Compromised package distribution and automatic payload execution The compromised wheel packaged cook.pth, cook.py, and sitecustomize.py under litellm-1.107.0.data/purelib/."
+  - rule: resources/examples/persistence/observed_ollama_windows_update_rce_startup_t1547_001.yml
+    source: https://cert.pl/en/posts/2026/04/CVE-2026-42248/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The vulnerability CVE-2026-42248: Ollama for Windows does not perform integrity or authenticity verification of downloaded update executables."
+    platform_evidence:
+      status: supported
+      quote: "The vulnerability CVE-2026-42248: Ollama for Windows does not perform integrity or authenticity verification of downloaded update executables."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "to write arbitrary executables to attacker‑chosen locations accessible to the current user, including the Windows Startup directory."
+  - rule: resources/examples/persistence/observed_openvsx_solidity_extensions_t1547_001.yml
+    source: https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "researchers identified a campaign in which attackers used 16 malicious Open VSX extensions to typosquat popular Solidity extensions."
+    platform_evidence:
+      status: supported
+      quote: "Windows – Registry Run Key On Windows, the malware takes compiler.js, an obfuscated JScript file bundled with the extension, and drops it to C:\\Users\\Public\\solidity\\solidity-compiler.js."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "compiler.js, an obfuscated JScript file bundled with the extension, and drops it to C:\\Users\\Public\\solidity\\solidity-compiler.js."
+  - rule: resources/examples/persistence/observed_ta456_lempo_run_key_t1547_001.yml
+    source: https://www.proofpoint.com/us/blog/threat-insight/i-knew-you-were-trouble-ta456-targets-defense-contractor-alluring-social-media
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "TA456's Social Engineering & Malware Campaigns"
+    platform_evidence:
+      status: supported
+      quote: "After authoring the VBS, the Excel macro will add a registry key (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Schedule /t REG_SZ /d C:\\Users\\[redacted_username]\\AppData\\Perflog\\Schedule.vbs /f) to ensure LEMPO is run"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "After authoring the VBS, the Excel macro will add a registry key (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Schedule /t REG_SZ /d C:\\Users\\[redacted_username]\\AppData\\Perflog\\Schedule.vbs /f) to ensure LEMPO is run"
+  - rule: resources/examples/persistence/observed_worldproxypool_scheduled_tasks_t1053_005.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/11/03/fake-download-campaign-uses-trojanized-installers-deliver-monetization-payloads/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Final payload installation and monetization – Staged payloads use unattended installation switches to install one or more confirmed campaign branches: WorldProxyPool for proxy and network-resource monetization; CharityEngine and"
+    platform_evidence:
+      status: supported
+      quote: "WorldProxyPool also creates recurring SYSTEM scheduled tasks for agent startup, watchdog execution, and updater activity."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "WorldProxyPool also creates recurring SYSTEM scheduled tasks for agent startup, watchdog execution, and updater activity."
+  - rule: resources/examples/privilege_escalation/observed_docker_socket_privileged_container_t1611.yml
+    source: https://sysdig.com/blog/agentic-threat-actor-hits-the-orchestration-plane-ai-agent-driven-container-escape
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The agent enumerated escape primitives in one pass (Docker socket, capabilities, core_pattern, AF_ALG Copy Fail reachability, /dev/mem, service-account token), then used the mounted /var/run/docker.sock to launch privileged"
+    platform_evidence:
+      status: supported
+      quote: "core_pattern, AF_ALG Copy Fail reachability, /dev/mem, service-account token), then used the mounted /var/run/docker.sock to launch privileged containers and nsenter into host namespaces, stealing /etc/shadow and SSH keys."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "curl: curl -s --unix-socket /var/run/docker.sock -X POST -H \"Content-Type: application/json\" \\ http://localhost/containers/create -d '{ \"Image\": \"<host-local-image>\", \"Cmd\": [\"cat\", \"/host/etc/shadow\"], \"HostConfig\": {\"Binds\":"
+  - rule: resources/examples/stealth/observed_ai_gateway_tmp_python3_supervisord_t1036_005.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/08/26/when-ai-infrastructure-becomes-target-securing-gateways-control-points/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "staged it under a temporary path, marked it executable, and launched it with command-line arguments resembling a Linux service process."
+    platform_evidence:
+      status: supported
+      quote: "staged it under a temporary path, marked it executable, and launched it with command-line arguments resembling a Linux service process."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "where ProcessCommandLine has_any (\"/private/python3\", \"/anonymus/bins_s\", \"BRIDGE_STANDALONE\", \"PORT\") or (FolderPath == \"/tmp/python3\" and ProcessCommandLine has \"supervisord\")"
+  - rule: resources/examples/stealth/observed_blinder_tunnel_blackwood_sideload_t1574_001.yml
+    source: https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Blinder Tunnel Campaign Targets Iraqi Infrastructure"
+    platform_evidence:
+      status: supported
+      quote: "During our research, we discovered that the attackers established an initial foothold using a three-step attack chain: Exploited legitimate Windows developer .csproj files Performed AppDomainManager hijacking Executed binaries"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Figure 14 shows the extracted archive content, where the malicious file is named Blackwood.dll."
+  - rule: resources/examples/stealth/observed_hyflock_t1036_005_edgeupdate_staging.yml
+    source: https://checkpoint.cyberint.com/hubfs/HYFLOCK%20-%20From%20Underground%20Recruitment%20to%20Public%20Extortion.pdf
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "HYFLOCK is an evolving ransomware operation that combines a developed technical foundation with uneven implementation quality."
+    platform_evidence:
+      status: supported
+      quote: "EARLY LOCKER The April sample shows that HYFLOCK had a developed Windows locker shortly after its first promotion."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "The Rust child then stages itself under ProgramData\\EdgeUpdate_<suffix> as eu.exe, writes eu.cfg, and attempts a one-shot scheduled-task relaunch using eu.exe --daemon."
+  - rule: resources/examples/stealth/observed_leaknet_t1620_deno_inline_data_url_payload.yml
+    source: https://reliaquest.com/blog/threat-spotlight-casting-a-wider-net-clickfix-deno-and-leaknets-scaling-threat/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "First, we assess with high confidence that LeakNet is using ClickFix (a social engineering technique that tricks users into manually running malicious commands via fake error prompts) delivered through legitimate websites that have been compromised"
+    platform_evidence:
+      status: supported
+      quote: "Link Library (DLL) sideloading, a technique where a malicious DLL file is placed next to a trusted program so that Windows loads it first."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "deno.exe -A data:application/javascript:base64,REDACTED_PAYLOAD"
+  - rule: resources/examples/stealth/observed_m3rx_t1070_004_powershell_self_overwrite.yml
+    source: https://www.ransomlook.io/group/m3rx/analysis/v1
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "m3rx Ransomware"
+    platform_evidence:
+      status: supported
+      quote: "PE32+ x86_64, Windows (console subsystem)"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "<self executable path> (via runtime.startTheWorld.func1_0 — actually os.Executable misnamed by Lumina) part3 = \"';while(Test-Path -Path $f){$o=new-object byte[] 10485760;(new-object"
+  - rule: resources/examples/stealth/observed_promptflux_llm_self_regenerating_vbscript_t1027_014.yml
+    source: https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Download now Key Findings First Use of \"Just-in-Time\" AI in Malware: For the first time, GTIG has identified malware families, such as PROMPTFLUX and PROMPTSTEAL, that use Large Language Models (LLMs) during execution."
+    platform_evidence:
+      status: supported
+      quote: "Dropper written in VBScript that decodes and executes an embedded decoy installer to mask its activity."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "(AttemptToUpdateSelf) is commented out, its presence, combined with the active logging of AI responses to \"%TEMP%\\thinking_robot_log.txt\", clearly indicates the author's goal of creating a metamorphic script that can evolve over"
+  - rule: resources/examples/stealth/observed_terminalfix_dui70_sideload_t1574_001.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "TerminalFix campaign deploys a reverse tunnel through multistage intrusion"
+    platform_evidence:
+      status: supported
+      quote: "masquerades as a Cloudflare verification process while downloading a ZIP archive containing a legitimate binary (LockScreenContentServer.exe) and a malicious DLL (dui70.dll) used for sideloading."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "masquerades as a Cloudflare verification process while downloading a ZIP archive containing a legitimate binary (LockScreenContentServer.exe) and a malicious DLL (dui70.dll) used for sideloading."
+  - rule: resources/examples/stealth/observed_uat11587_slc_dll_sideload_t1574_001.yml
+    source: https://blog.talosintelligence.com/china-nexus-uat-11587-targets-government-and-policy-organizations-across-asia-with-antino-backdoor/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "China-nexus UAT-11587 targets government and policy organizations across Asia with Antino backdoor"
+    platform_evidence:
+      status: supported
+      quote: "Antino is a Rust-compiled Windows backdoor that supports host reconnaissance, shell and PowerShell execution, file transfer, in-memory shellcode loading and persistence."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "It opens the decoy, writes the bundle to a writable staging directory, and launches the Microsoft-signed “GatherOsState.exe”, which sideloads “slc.dll”, the Antino backdoor."
+  - rule: resources/examples/stealth/observed_unknown_supply_chain_2026_05_t1036_005.yml
+    source: https://www.bleepingcomputer.com/news/security/jdownloader-site-hacked-to-replace-installers-with-python-rat-malware/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The website for the popular JDownloader download manager was compromised earlier this week to distribute malicious Windows and Linux installers"
+    platform_evidence:
+      status: supported
+      quote: "The website for the popular JDownloader download manager was compromised earlier this week to distribute malicious Windows and Linux installers"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "created a persistence script in '/etc/profile.d/systemd.sh', and launched the malware while masquerading as '/usr/libexec/upowerd`."
+  - rule: resources/examples/stealth/observed_zimbra_fake_systemd_resolved_in_shm_t1036_005.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/09/30/unauthenticated-command-injection-on-internet-facing-mail-servers-tracking-cve-2026-73570/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Microsoft Threat Intelligence identified and tracked exploitation of CVE-2026-73570, an unauthenticated OS command injection vulnerability in the Zimbra Collaboration Suite SNMP notification path"
+    platform_evidence:
+      status: supported
+      quote: "The observed activity established a reverse shell using standard Linux utilities."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "\"snmptrap\" or ProcessCommandLine has_any (\".kworker_sys\", \".lpe_core\", \"softwaretech\", \"ksmd\", \"/tmp/init\", \"/dev/shm/systemd-resolved\", \"chronyd-helper.service\", \"syslog_init.service\") or InitiatingProcessCommandLine has_any"
+  - rule: resources/examples/code_review/observed_ai_fingerprint_decoy_block.yml
+    source: https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "facilitate defense evasion by enabling the creation of obfuscation networks and the integration of AI-generated decoy logic in malware that we have linked to suspected Russia-nexus threat actors."
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "facilitate defense evasion by enabling the creation of obfuscation networks and the integration of AI-generated decoy logic in malware that we have linked to suspected Russia-nexus threat actors."
+  - rule: resources/examples/code_review/observed_ai_fingerprint_hallucinated_cvss.yml
+    source: https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "For example, the script contains an abundance of educational docstrings, including a hallucinated CVSS score, and uses a structured, textbook Pythonic format highly characteristic of LLMs training data (e.g., detailed help menus"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "For example, the script contains an abundance of educational docstrings, including a hallucinated CVSS score, and uses a structured, textbook Pythonic format highly characteristic of LLMs training data (e.g., detailed help menus"
+  - rule: resources/examples/collection/observed_cinder_t1213_002.yml
+    source: https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The newly uncovered CL-CRI-1264 (aka Vortex) and CL-CRI-1274 (aka Cinder)"
+    platform_evidence:
+      status: supported
+      quote: "From there, they used scripted access through python-requests (python-requests/2.34.2) and the Microsoft Graph software development kit (SDK) to collect and exfiltrate data from the victim’s SharePoint and OneDrive environments."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "From there, they used scripted access through python-requests (python-requests/2.34.2) and the Microsoft Graph software development kit (SDK) to collect and exfiltrate data from the victim’s SharePoint and OneDrive environments."
+  - rule: resources/examples/collection/observed_github_copilot_fetchpage_file_uri_exfil_t1005.yml
+    source: https://blindcyber.com/2025/10/28/copilot-fun/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "In the end, we discovered an Elevation of Privilege vulnerability in VSCode core (CVE-2025-66389) and it was patched by Microsoft."
+    platform_evidence:
+      status: supported
+      quote: "We recently had the opportunity to dig further into GitHub Copilot for Visual Studio Code (VS Code) as part of an exercise, looking for new ways to achieve similar effects of data theft or remote code execution."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "However, VS Code offers a fetchPage tool that accepts both HTTP and file URI patterns."
+  - rule: resources/examples/collection/observed_vortex_t1530.yml
+    source: https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The newly uncovered CL-CRI-1264 (aka Vortex) and CL-CRI-1274 (aka Cinder)"
+    platform_evidence:
+      status: supported
+      quote: "They have also automated data exfiltration using Python scripts (python-httpx User Agent) to target Microsoft 365 mailbox, OneDrive and SharePoint content."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "They have also automated data exfiltration using Python scripts (python-httpx User Agent) to target Microsoft 365 mailbox, OneDrive and SharePoint content."
+  - rule: resources/examples/command_and_control/observed_mini_shai_hulud_c2_address_t1071_001.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Mini Shai Hulud: Compromised @antv npm packages enable CI/CD credential theft"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "where RemoteUrl has \"t.m-kosche.com\" Shai-Hulud npm supply-chain indicator observed inside a Kubernetes container CloudProcessEvents"
+  - rule: resources/examples/command_and_control/observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572.yml
+    source: https://www.huntress.com/blog/n-able-vulnerability-exploitation
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "In its release notes, N-able has also said to review users' documents folder for files called svchost.exe and look for registered service names called Cloudflared."
+    platform_evidence:
+      status: supported
+      quote: "Figure 1a: Timeline of threat actors tearing through downstream hosts on two impacted organizations Below are the Windows Application Event Logs reflecting Event IDs 4102, 8192, and 8193 for a compromised organization."
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "We have not seen either of these indicators across our telemetry as of this update."
+  - rule: resources/examples/command_and_control/observed_promptflux_honestcue_gemini_api_dns_scripting_host_t1102_002.yml
+    source: https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Autonomous Malware Operations: AI-enabled malware, such as PROMPTSPY, signal a shift toward autonomous attack orchestration, where models interpret system states to dynamically generate commands and manipulate victim environments."
+    platform_evidence:
+      status: supported
+      quote: "using the Gemini API to generate code, and HONESTCUE, which interacts with Gemini's API to request specific VBScript obfuscation and evasion techniques to facilitate just-in-time self-modification to evade static signature-based"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "PROMPTSPY establishes an HTTP POST connection to generativelanguage.googleapis.com, specifically utilizing the gemini-2.5-flash-lite model."
+  - rule: resources/examples/command_and_control/observed_turla_shadowwraith_c2_t1071_001.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Secret Blizzard overlaps with activity tracked by other security vendors as Turla, VENOMOUS BEAR, Uroburos, Snake, Blue Python, WRAITH, and ATG26."
+    platform_evidence:
+      status: supported
+      quote: "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "AQAB 60 20785 http[:]//ai104xrppc[.]smartrelease[.]jp/wcnnp/wp-content/plugins/advanced-custom-fields-pro/acd[.]php mJwsQqL27B80bFvKnviM07TerBTvZgqnW8xrVAqIAV2B2M4Fb6Svgv559mTjhb0mhAcjdM8= XML tag"
+  - rule: resources/examples/command_and_control/observed_unc1069_axios_waveshaper_c2_address_t1071_001.yml
+    source: https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "GTIG attributes this activity to UNC1069, a financially motivated North Korea-nexus threat actor active since at least 2018, based on the use of WAVESHAPER.V2, an updated version of WAVESHAPER previously used by this threat actor."
+    platform_evidence:
+      status: supported
+      quote: "This malicious dependency is an obfuscated dropper that deploys the WAVESHAPER.V2 backdoor across Windows, macOS, and Linux."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Analysis of the C2 infrastructure (sfrclak[.]com resolving to 142.11.206.73) revealed connections from a specific AstrillVPN node previously used by UNC1069."
+  - rule: resources/examples/credential_access/observed_kali365_oauth_device_code_phishing_t1528.yml
+    source: https://www.ic3.gov/PSA/2026/PSA260521
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Service Announcement (PSA) to warn the public about an emerging Phishing1-as-a-Service2 (PhaaS) platform called Kali365, first seen in April 2026."
+    platform_evidence:
+      status: supported
+      quote: "Kali365 Phishing-as-a-Service Kit Hijacks Microsoft 365 Access Tokens Skip to main Alert Number: I-052126-PSA"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "This phishing email contains a device code with instructions to visit a legitimate Microsoft verification page and enter the code."
+  - rule: resources/examples/credential_access/observed_lapsus_t1621.yml
+    source: https://www.microsoft.com/en-us/security/blog/2022/03/22/dev-0537-criminal-actor-targeting-organizations-for-data-exfiltration-and-destruction/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The activity we have observed has been attributed to a threat group that Microsoft tracks as DEV-0537, also known as LAPSUS$."
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Examples of these social engineering tactics include spamming a target user with multifactor authentication (MFA) prompts and calling the organization’s help desk to reset a target’s credentials."
+  - rule: resources/examples/credential_access/observed_n0n_t1539.yml
+    source: https://socradar.io/research/n0n-ransomware-ai-assisted-extortion/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "n0n Ransomware: Inside an AI-Assisted Extortion Operation"
+    platform_evidence:
+      status: supported
+      quote: "and torrent leaks FortiGate gateway credential checker The n0n Encryptor The locker is a lightweight AES-256-CBC encryptor with Windows, Linux and PowerShell variants, plus an OpenSSL stage for firewall appliances."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "key n0nNote, and hidden local admins with non-expiring passwords and UserList=0 Browser: Chrome launched with --remote-debugging-port on cloned profiles, or portproxy forwarding port 9223 to 127.0.0.1:9222 Firewall appliances:"
+  - rule: resources/examples/credential_access/observed_qilin_t1555_003.yml
+    source: https://www.sophos.com/en-us/blog/qilin-ransomware-caught-stealing-credentials-stored-in-google-chrome
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "the Sophos X-Ops team identified attacker activity leading to en masse theft of credentials stored in Google Chrome browsers on a subset of the network’s endpoints – a credential-harvesting technique with potential implications far beyond the original victim’s organization"
+    platform_evidence:
+      status: supported
+      quote: "The first, a PowerShell script named IPScanner.ps1, was written to a temporary directory within the SYSVOL (SYStem VOLume) share (the shared NTFS directory located on each domain controller inside an Active Directory domain) on"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "occurred on an endpoint, the logon.bat would launch the IPScanner.ps1 script, which in turn created two files – a SQLite database file named LD and a text file named temp.log, as seen in Figure 1."
+  - rule: resources/examples/credential_access/observed_storm_2949_azure_mgmt_plane_credential_harvest_t1552.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/05/18/storm-2949-turned-compromised-identity-into-cloud-wide-breach/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Storm-2949 used a similar process repeatedly across multiple users within the targeted organization."
+    platform_evidence:
+      status: supported
+      quote: "of these secondary web apps by taking advantage of the user’s privileged Azure RBAC permissions and invoking the Azure management-plane operation, microsoft.Web/sites/publishxml/action, which retrieves the application’s"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "In addition, the threat actor abused the Azure management-plane operation microsoft.Storage/storageAccounts/listkeys/action to access multiple storage account Shared Access Signature (SAS) tokens and account keys, enabling the"
+  - rule: resources/examples/defense_impairment/observed_brain_cipher_t1685_001_event_log_channel_disabled.yml
+    source: https://www.provendata.com/blog/brain-cipher-ransomware
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "IOCs Vladyslav Havryliuk& Magdy Abdelaziz·Published: November 19, 2026 Table of Contents Brain Cipher ransomware has attacked organizations since mid-June 2024, using encryptors built from leaked tools: the LockBit 3.0 builder"
+    platform_evidence:
+      status: supported
+      quote: "Cipher ransomware has attacked organizations since mid-June 2024, using encryptors built from leaked tools: the LockBit 3.0 builder for Windows and Babuk source code for VMware ESXi."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "To catch Brain Cipher’s Windows builds tampering with event logs, watch for changes to ChannelAccess and Enabled under HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WINEVT\\Channels."
+  - rule: resources/examples/discovery/observed_docker_socket_container_discovery_t1613.yml
+    source: https://sysdig.com/blog/agentic-threat-actor-hits-the-orchestration-plane-ai-agent-driven-container-escape
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Finding the Docker socket reachable, the attacking agent enumerated the daemon (/info, /containers/json, /images/json) and selected it as the breakout vector."
+    platform_evidence:
+      status: supported
+      quote: "core_pattern, AF_ALG Copy Fail reachability, /dev/mem, service-account token), then used the mounted /var/run/docker.sock to launch privileged containers and nsenter into host namespaces, stealing /etc/shadow and SSH keys."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Finding the Docker socket reachable, the attacking agent enumerated the daemon (/info, /containers/json, /images/json) and selected it as the breakout vector."
+  - rule: resources/examples/discovery/observed_everest_t1018_public_downloads_scan_output.yml
+    source: https://www.picussecurity.com/resource/blog/everest-ransomware-triple-threat-of-encryption-access-and-insiders
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Everest is a Windows ransomware active since December 2020, running as a closed Russian-speaking group."
+    platform_evidence:
+      status: supported
+      quote: "Everest is a Windows ransomware active since December 2020, running as a closed Russian-speaking group."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "The output of this scan is consistently written to C:\\Users\\Public\\Downloads\\subnets.txt, with Active Directory trust enumeration output written to C:\\Users\\Public\\Downloads\\trustdumps.txt."
+  - rule: resources/examples/execution/observed_bavacai_t1059_003_sysnative_shell_chain.yml
+    source: https://www.ransomlook.io/group/bavacai/analysis/windows
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "BAVACAI Ransomware — Full Analysis"
+    platform_evidence:
+      status: supported
+      quote: "CTI Windows BAVACAI Ransomware"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "and also the hotkey-thread's explorer restart) wraps each command line as: <windir>\\SysWOW64\\cmd.exe /c %windir%\\sysnative\\cmd.exe /c <command> This is a 64 → 32 → 64 process hop via the WoW64 redirection alias sysnative."
+  - rule: resources/examples/execution/observed_counterfeit_installer_public_random_exe_t1204_002.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/09/01/counterfeit-installers-system-compromise-tracking-deceptive-software-download-campaign/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Counterfeit installers to system compromise: Tracking a deceptive software download campaign"
+    platform_evidence:
+      status: supported
+      quote: "(SHA-256 676a2a7b94ca… stage-one) C:\\Users\\Public\\nvdPX5\\2b3L5i.exe (SHA-256 676a2a7b94ca… stage-one) C:\\Program Files (x86)\\i3LH90\\ErNGxW.exe (SHA-256 6d6ba2bc9ad4… later-stage) C:\\Program Files (x86)\\Q8Maj\\7EIr6VA.exe (SHA-256"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "C:\\Users\\Public\\sE94yD\\aLcUaw.exe (SHA-256 676a2a7b94ca… stage-one) C:\\Users\\Public\\nvdPX5\\2b3L5i.exe (SHA-256 676a2a7b94ca… stage-one) C:\\Program Files (x86)\\i3LH90\\ErNGxW.exe (SHA-256 6d6ba2bc9ad4… later-stage) C:\\Program Files"
+  - rule: resources/examples/execution/observed_crypto24_t1569_002.yml
+    source: https://www.trendmicro.com/en_us/research/25/h/crypto24-ransomware-stealth-attacks.html
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Their arsenal includes PSExec for lateral movement, AnyDesk for persistent remote access, keyloggers for credential harvesting, various backdoor malware, and Google Drive for stealthy data exfiltration."
+    platform_evidence:
+      status: supported
+      quote: "By using standard Windows net.exe commands, the attacker created and modified accounts, reset passwords, and re-enabled previously disabled profiles."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "C:\\Windows\\PSEXESVC.exe"
+  - rule: resources/examples/command_and_control/observed_gsocket_install_fetch_t1105.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/11/11/global-socket-how-threat-actors-weaponizing-gsocket-stealthy-c2/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The script profiled the host, selected a GSocket client matching the system architecture, staged it in writable or memory-backed paths such as /dev/shm, and established encrypted outbound command and control through the Global"
+    platform_evidence:
+      status: supported
+      quote: "multiple incidents in which threat actors deployed GSocket, an open source remote access tool, on compromised Linux servers."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "hxxps://gsocket[.]io/install.sh"
+  - rule: resources/examples/execution/observed_macos_clickfix_curl_hex_path_t1204_004.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "From open lures to cloaked gates: How a macOS ClickFix campaign learned to hide"
+    platform_evidence:
+      status: supported
+      quote: "From open lures to cloaked gates: How a macOS ClickFix campaign learned to hide"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "The page displays a forged “Verified Publisher” badge and offers a one-click Copy of an obfuscated curl one-liner."
+  - rule: resources/examples/execution/observed_node_process_pipes_download_to_shell_t1059_004.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Defending against a critical JSON.parse vulnerability in Node.js"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "where ProcessCommandLine has_any (\"curl\", \"wget\") and ProcessCommandLine has_any (\"| sh\", \"| bash\", \"|sh\", \"|bash\")"
+  - rule: resources/examples/execution/observed_silent_lynx_shortcut_github_script_t1059_001.yml
+    source: https://blog.talosintelligence.com/break-the-silence-kazakhstan-nexus-uat-6275-targets-cis-government-organizations/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "It overlaps with Silent Lynx (first reported by Seqrite) and sits within a broader set of campaigns connected to YoroTrooper, which we first reported in 2023."
+    platform_evidence:
+      status: supported
+      quote: "In July 2025, we observed Chain B downloaders built with PS2EXE, a tool that packages PowerShell scripts as standalone Windows executables."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Four infection chains UAT-6275 used malicious documents, executable downloaders, and shortcuts to deliver malware, and later incorporated a WinRAR exploit."
+  - rule: resources/examples/execution/observed_teams_itsupport_node_from_appdata_t1059_007.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/09/02/impersonating-it-support-threat-actors-turn-remote-session-into-enterprise-wide-access/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Impersonating IT support: how threat actors turn a remote session into enterprise-wide access"
+    platform_evidence:
+      status: supported
+      quote: "over their device, for example, approving a “request control” prompt during a Teams screen-share, or opening Quick Assist and reading back the connection code."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "where FolderPath contains @\"\\Downloads\\\" or FolderPath contains @\"\\AppData\\\" or FolderPath contains @\"\\Temp\\\" node.exe executing a staged payload from user-writable paths DeviceProcessEvents"
+  - rule: resources/examples/exfiltration/observed_agentic_swarm_curl_webhook_site_t1567_004.yml
+    source: https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "They also lacked infrastructure of their own to host payloads or receive data, so they relied on public services such as httpbin, httpbun, and \"webhook.site\" services capable of testing HTTP requests and responses but not"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "They also lacked infrastructure of their own to host payloads or receive data, so they relied on public services such as httpbin, httpbun, and \"webhook.site\" services capable of testing HTTP requests and responses but not"
+  - rule: resources/examples/exfiltration/observed_ai_framework_ntfy_upload_t1567_004.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Threat actors use AI-assisted framework to target Linux systems"
+    platform_evidence:
+      status: supported
+      quote: "Threat actors use AI-assisted framework to target Linux systems"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Public webhook and notification services used from servers Look for curl activity on Linux devices targeting ntfy[.]sh with command lines that specify a file upload using –data-binary @."
+  - rule: resources/examples/exfiltration/observed_eclipse_t1567_002.yml
+    source: https://ransom-isac.org/blog/eclipse-ransomware-an-affiliates-directory/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Eclipse Ransomware: An Affiliate’s Directory"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Alert on aws s3 sync to wasabisys.com endpoints and on scheduled tasks that restart it (3.6)."
+  - rule: resources/examples/exfiltration/observed_miasma_github_graphql_exfil_t1567_001.yml
+    source: https://www.stepsecurity.io/blog/binding-gyp-npm-supply-chain-attack-spreads-like-worm
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "An attacker compromised 57 npm packages across 286+ malicious versions in a rolling campaign lasting under two hours."
+    platform_evidence:
+      status: supported
+      quote: "created repo AI backdoor injection: Checks for .claude/settings.json in the victim's repositories and uses the GraphQL API to push malicious config files The captured API calls (abbreviated): # 1."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Inject AI assistant backdoors via GraphQL GET https://api.github.com/repos/{victim}/contents/.claude/settings.json POST https://api.github.com/graphql (createCommitOnBranch mutation) The liuende501 account hosts 236 repositories,"
+  - rule: resources/examples/exfiltration/observed_osiris_t1567_002.yml
+    source: https://www.security.com/threat-intelligence/new-ransomware-osiris
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "A new ransomware family called Osiris was used in an attack"
+    platform_evidence:
+      status: supported
+      quote: "And the following folders: \"windows\"; \"perflogs\"; \"programdata\""
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "The exfiltration of data by the attackers to Wasabi buckets, and the use of a version of Mimikatz that was previously used, with the same filename (kaz.exe), by attackers deploying the Inc ransomware, point to potential links"
+  - rule: resources/examples/impact/observed_ai_gateway_callback_and_pool_domains_t1496_001.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/08/26/when-ai-infrastructure-becomes-target-securing-gateways-control-points/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Kestra: interactive reverse shell to a Linode VPS; sustained mining pool connections to auto.c3pool[.]org."
+    platform_evidence:
+      status: supported
+      quote: "staged it under a temporary path, marked it executable, and launched it with command-line arguments resembling a Linux service process."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Kestra: interactive reverse shell to a Linode VPS; sustained mining pool connections to auto.c3pool[.]org."
+  - rule: resources/examples/impact/observed_aoqin_t1486.yml
+    source: https://malspark.com/blog/aoqin-ransomware-dataguard
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The first public technical analysis of the AoQin ransomware locker"
+    platform_evidence:
+      status: supported
+      quote: "Its Windows locker is written in Go, and its developer named the project dataguard."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "The note is written as HELP-SUPPORT.txt into every folder the locker processes."
+  - rule: resources/examples/impact/observed_aoqin_t1490_powershell_starts_mrt.yml
+    source: https://malspark.com/blog/aoqin-ransomware-dataguard
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The first public technical analysis of the AoQin ransomware locker"
+    platform_evidence:
+      status: supported
+      quote: "Its Windows locker is written in Go, and its developer named the project dataguard."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "The loop meant to delete restore points calls mrt.exe, the Malicious Software Removal Tool, which has nothing to do with restore points and ignores the request."
+  - rule: resources/examples/impact/observed_osiris_t1486.yml
+    source: https://www.security.com/threat-intelligence/new-ransomware-osiris
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "A new ransomware family called Osiris was used in an attack"
+    platform_evidence:
+      status: supported
+      quote: "And the following folders: \"windows\"; \"perflogs\"; \"programdata\""
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "After completing encryption, Osiris appends the .Osiris extension to affected files (e.g."
+  - rule: resources/examples/impact/observed_shared_t1490_boot_failures_ignored.yml
+    source: https://www.halcyon.ai/blog/arcus-media-ransomware-displays-novel-process-targeting-selective-encryption-and-recovery-disruption
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Arcus Media Ransomware Displays Novel Process Targeting, Selective Encryption and Recovery Disruption AI has made ransomware 13x faster than most defenses can detect."
+    platform_evidence:
+      status: supported
+      quote: "delete shadows /all /quiet wmic shadowcopy delete bcdedit /set {default} bootstatuspolicy ignoreallfailures bcdedit /set {default} recoveryenabled no wbadmin delete catalog -quiet Persistence Arcus Media will copy itself to the"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "in the following sequence: vssadmin delete shadows /all /quiet wmic shadowcopy delete bcdedit /set {default} bootstatuspolicy ignoreallfailures bcdedit /set {default} recoveryenabled no wbadmin delete catalog -quiet Persistence"
+  - rule: resources/examples/impact/observed_termite_t1486_encryptor_target_switches.yml
+    source: https://www.splunk.com/en_us/blog/security/termite-ransomware-analysis
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Breaking Down Termite Ransomware: Infection Methods and Detections"
+    platform_evidence:
+      status: supported
+      quote: "This tactic is commonly used by ransomware operators to prevent victims from restoring files through Windows' built-in Volume Shadow Copy Service (VSS)."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "The table below outlines the primary parameters used by this malware: Parameters Description --debug=<debug_log_path> Generate debug logs --onefile=<encrypt_file_path> Encrypt a specific file."
+  - rule: resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_001.yml
+    source: https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Within days of OpenClaw going viral, Koi Security identified 341 malicious skills on ClawHub, 335 of them tied to a single coordinated campaign tracked as ClawHavoc."
+    platform_evidence:
+      status: supported
+      quote: "Trend Micro confirmed the payload as Atomic Stealer (AMOS), a commodity macOS infostealer that harvests browser credentials, keychain passwords, cryptocurrency wallets, SSH keys, and Telegram session data."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "All 335 ClawHavoc skills shared the same command-and-control infrastructure at IP 91.92.242.30."
+  - rule: resources/examples/initial_access/observed_megalodon_github_actions_base64_payload_t1195_001.yml
+    source: https://www.stepsecurity.io/blog/megalodon-mass-github-actions-secret-exfiltration-across-5-500-public-repositories
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Megalodon: Mass GitHub Actions Secret Exfiltration Across 5,500+ Public Repositories"
+    platform_evidence:
+      status: supported
+      quote: "Mass GitHub Actions Secret Exfiltration"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "The workflow name field inside the file is set to SysDiag or Optimize-Build."
+  - rule: resources/examples/initial_access/observed_miasma_binding_gyp_command_substitution_t1195_001.yml
+    source: https://www.stepsecurity.io/blog/binding-gyp-npm-supply-chain-attack-spreads-like-worm
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "An attacker compromised 57 npm packages across 286+ malicious versions in a rolling campaign lasting under two hours."
+    platform_evidence:
+      status: supported
+      quote: "# T+0.0s - npm install begins PID 2969: npm install @vapi-ai/server-sdk@1.2.2 # T+2.1s - binding.gyp triggers node-gyp PID 2980: sh -c \"node-gyp rebuild\" PID 2982: node node-gyp.js rebuild # T+3.6s - gyp command substitution"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "# T+0.0s - npm install begins PID 2969: npm install @vapi-ai/server-sdk@1.2.2 # T+2.1s - binding.gyp triggers node-gyp PID 2980: sh -c \"node-gyp rebuild\" PID 2982: node node-gyp.js rebuild # T+3.6s - gyp command substitution"
+  - rule: resources/examples/initial_access/observed_nx_console_t1195_001.yml
+    source: https://www.stepsecurity.io/blog/nx-console-vs-code-extension-compromised
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "According to the official advisory, the malicious version was live for approximately 11 minutes before the Nx team pulled it from the marketplace."
+    platform_evidence:
+      status: supported
+      quote: "/tmp/kitty-* -- Temporary persistence staging directory /var/tmp/.gh_update_state -- C2 anti-replay state file Windows: %USERPROFILE%\\.local\\share\\kitty\\cat.py -- Python C2 backdoor %TEMP%\\kitty-* -- Temporary persistence staging"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Stage 2: Orphan Commit Delivers Obfuscated Dropper When npx -y github:nrwl/nx#558b09d7 runs, npm fetches the Git tree at that SHA from the nrwl/nx repository."
+  - rule: resources/examples/initial_access/observed_s1ngularity_nx_npm_token_exfil_t1195_001.yml
+    source: https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "On August 26, 2025, attackers published malicious versions of the Nx build system to npm."
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "It just prompted the local AI agent to do the reconnaissance, with flags like --dangerously-skip-permissions, --yolo, and --trust-all-tools to bypass safety prompts."
+  - rule: resources/examples/initial_access/observed_storm3429_service_principal_addresses_t1078_004.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Storm-3429 uses AOFs and targets Ivanti integration credentials"
+    platform_evidence:
+      status: supported
+      quote: "December 18, 2026, 08:13: The earliest successful service principal sign-in Microsoft observed in an affected organization’s tenant, to an application named Ivanti Entra ID Connector."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "let ipIndicators = dynamic([ \"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"101.32.207.229\","
+  - rule: resources/examples/persistence/observed_arcus_media_t1547_001_run_key_cr_svccost.yml
+    source: https://www.halcyon.ai/blog/arcus-media-ransomware-displays-novel-process-targeting-selective-encryption-and-recovery-disruption
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "ignoreallfailures bcdedit /set {default} recoveryenabled no wbadmin delete catalog -quiet Persistence Arcus Media will copy itself to the following path."
+    platform_evidence:
+      status: supported
+      quote: "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run Name – “cr” Type – REG_SZ Data - C:\\ProgramData\\svccost.exe However, there seems to be a bug when creating the auto-start entry in the registry."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run Name – “cr” Type – REG_SZ Data - C:\\ProgramData\\svccost.exe However, there seems to be a bug when creating the auto-start entry in the registry."
+  - rule: resources/examples/persistence/observed_commodity_loader_adblock_dll_temp_t1176_001.yml
+    source: https://unit42.paloaltonetworks.com/ppi-network-malware-campaign-analysis/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "eld2.tmp drops and loads Adblock.dll, which bypasses Chrome's Secure Preferences HMAC-SHA256 integrity check."
+    platform_evidence:
+      status: supported
+      quote: "stage SHA256 hash: 9b0d9cbc0fd4a7bae8b78a15dfbe63052779414ad725845732c4a0083008da69 File name: a.dll File type: PE32 DLL File description: Executes the PowerShell downloader for the Node.js and Python second stages SHA256 hash:"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "File size: 3,041,280 bytes File name: Adblock.dll File location: %TEMP%\\Adblock.dll File type: PE32 DLL File description: Chrome Secure Preferences HMAC-SHA256 bypass DLL that sideloads the docro extension and hijacks the default"
+  - rule: resources/examples/persistence/observed_linux_web_server_shell_recon_or_download_t1505_003.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "the agentic offensive framework (AOF) ARTEX has been abused by many threat actors"
+    platform_evidence:
+      status: supported
+      quote: "Use Defender for Endpoint on Linux and the Defender for Servers plan so that the endpoint detections and hunting queries in this report cover the servers that ARTEX agents exploit, including Linux servers."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "ARTEX agents have used curl and netcat to download remote access trojans, and curl with rotating webhook.site URLs to deliver scripts and return command output."
+  - rule: resources/examples/persistence/observed_miasma_ai_ide_config_poisoning_t1546.yml
+    source: https://www.stepsecurity.io/blog/binding-gyp-npm-supply-chain-attack-spreads-like-worm
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "An attacker compromised 57 npm packages across 286+ malicious versions in a rolling campaign lasting under two hours."
+    platform_evidence:
+      status: supported
+      quote: "The malware injects persistent backdoor files into project repositories that execute whenever a developer opens the project in their AI-assisted IDE."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: ".claude/setup.mjs - Anthropic Claude Code - SessionStart hook: runs on every new Claude Code session .claude/settings.json - Anthropic Claude Code - Settings injection .cursor/rules/setup.mdc - Cursor AI - Custom rules file:"
+  - rule: resources/examples/persistence/observed_neural_override_systemhelper_run_key_t1547_001.yml
+    source: https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "We identified and analyzed Neural Override, a Python-based remote access Trojan (RAT) for Windows controlled through Telegram."
+    platform_evidence:
+      status: supported
+      quote: "Persistence: install_persistence() sets up persistence through different characteristics: Creating the HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\SystemHelper entry in the Windows Registry Two scheduled tasks:"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Persistence: install_persistence() sets up persistence through different characteristics: Creating the HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\SystemHelper entry in the Windows Registry Two scheduled tasks:"
+  - rule: resources/examples/persistence/observed_nikc2_systemlock_run_key_t1547_001.yml
+    source: https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "AI Cisco Talos observed a new AI-integrated command-and-control (C2) framework in the wild called “NIK C2.” NIK C2 contains a Windows implant, using which, an actor can dump credentials, stream the victim's keystrokes to collect"
+    platform_evidence:
+      status: supported
+      quote: "AI Cisco Talos observed a new AI-integrated command-and-control (C2) framework in the wild called “NIK C2.” NIK C2 contains a Windows implant, using which, an actor can dump credentials, stream the victim's keystrokes to collect"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "The implant then runs a reg add command that writes a registry Run key named “SystemLock” under the current user's autostart path, pointing to a cmd /c invocation of the batch file, so the lock screen is executed on every user's"
+  - rule: resources/examples/persistence/observed_payoutsking_t1053_005_mozilla_named_system_task.yml
+    source: https://www.zscaler.com/blogs/security-research/payouts-king-takes-aim-ransomware-throne
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Payouts King is a relatively unknown ransomware group that emerged in April 2025 that steals large amounts of data and selectively performs file encryption."
+    platform_evidence:
+      status: supported
+      quote: "Payouts King implements several common obfuscation methods such as building and decrypting strings on the stack, importing and resolving Windows API functions by hash, and hashing important strings instead of hardcoding them."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "and run as the SYSTEM user as shown below: schtasks.exe /s \"localhost\" /ru \"SYSTEM\" /create /f /sc ONSTART /TN \\Mozilla\\ElevateTask /TR \"\" In order to run these scheduled tasks, Payouts King creates two pipes to read and write to"
+  - rule: resources/examples/persistence/observed_photo_zip_nodejs_run_key_persistence_t1547_001.yml
+    source: https://www.microsoft.com/en-us/security/blog/2026/06/25/photo-zip-campaign-targeting-hospitality-industry-delivers-node-js-implant-persistent-access/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Photo ZIP campaign targeting hospitality industry delivers Node.js implant for persistent access"
+    platform_evidence:
+      status: supported
+      quote: "We observed a dual mechanism in which HKCU\\RunOnce pointed to the ProgramData executable while HKCU\\Run pointed to the Node.js component."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "We observed a dual mechanism in which HKCU\\RunOnce pointed to the ProgramData executable while HKCU\\Run pointed to the Node.js component."
+  - rule: resources/examples/persistence/observed_vortex_t1098_005.yml
+    source: https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The newly uncovered CL-CRI-1264 (aka Vortex) and CL-CRI-1274 (aka Cinder)"
+    platform_evidence:
+      status: supported
+      quote: "They have also automated data exfiltration using Python scripts (python-httpx User Agent) to target Microsoft 365 mailbox, OneDrive and SharePoint content."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "In multiple instances, the attackers have reused a single device named Pixel 10a across compromised accounts."
+  - rule: resources/examples/privilege_escalation/observed_cloud_extortion_site_collection_admin_added_t1098_003.yml
+    source: https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement"
+    platform_evidence:
+      status: supported
+      quote: "two parallel paths: An on-premises vector targeting Active Directory A cloud vector targeting the organization’s Microsoft 365 cloud tenant Figure 2 illustrates these two paths."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Using User 2’s administrative access, the attackers then manipulated cloud roles, assigning Site Collection Administrator privileges over User 1’s OneDrive and SharePoint content to User 2’s synchronized cloud identity."
+  - rule: resources/examples/reconnaissance/observed_cairn_autonomous_attack_addresses_t1595.yml
+    source: https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "From August–September 2026, Chinese-speaking attackers used an open-source AI penetration testing framework called Cairn to autonomously conduct 25 operations"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Attackers ran a customized fork of Cairn from a server hosted in Hong Kong (154.44.31[.]4, AS979, NetLab Global) and hosted an attack egress and staging node in the U.S."
+  - rule: resources/examples/stealth/observed_silent_ransom_group_t1036_003_renamed_rclone.yml
+    source: https://www.ic3.gov/CSA/2026/260526.pdf
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The Silent Ransom Group (SRG), also known as Luna Moth, Chatty Spider, and UNC3753"
+    platform_evidence:
+      status: supported
+      quote: "SRG actors use WinSCP (Windows Secure Copy) or a hidden or renamed version of “Rclone” to exfiltrate data."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "SRG actors use WinSCP (Windows Secure Copy) or a hidden or renamed version of “Rclone” to exfiltrate data."
+  - rule: resources/examples/stealth/observed_winrar_extracts_lpk_dll_t1574_001.yml
+    source: https://unit42.paloaltonetworks.com/communication-channel-identity-risks/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The extracted lpk.dll is a known, older malicious DLL that masquerades as a legitimate Windows language pack DLL."
+    platform_evidence:
+      status: supported
+      quote: "The extracted lpk.dll is a known, older malicious DLL that masquerades as a legitimate Windows language pack DLL."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "The extracted lpk.dll is a known, older malicious DLL that masquerades as a legitimate Windows language pack DLL."
+  - rule: resources/examples/code_review/observed_ai_fingerprint_docstring_density.yml
+    source: https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "For example, the script contains an abundance of educational docstrings, including a hallucinated CVSS score, and uses a structured, textbook Pythonic format highly characteristic of LLMs training data (e.g., detailed help menus"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "For example, the script contains an abundance of educational docstrings, including a hallucinated CVSS score, and uses a structured, textbook Pythonic format highly characteristic of LLMs training data (e.g., detailed help menus"
+  - rule: resources/examples/collection/observed_volta_identity_report_file_t1074_001.yml
+    source: https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "A new malware self-named “VOLTA-AUTODOXER,” surfaced through the CAIRN research effort, is a self-deleting Windows infostealer that augments its post-theft workflow with an LLM-powered victim-profiling stage."
+    platform_evidence:
+      status: supported
+      quote: "A new malware self-named “VOLTA-AUTODOXER,” surfaced through the CAIRN research effort, is a self-deleting Windows infostealer that augments its post-theft workflow with an LLM-powered victim-profiling stage."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "the collection and enrichment stages are complete, the data is assembled and structured locally in a file called “Identity_Report.txt”."
+  - rule: resources/examples/command_and_control/observed_shared_t1219_002_quick_assist_started.yml
+    source: https://www.ic3.gov/CSA/2026/260526.pdf
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The Silent Ransom Group (SRG), also known as Luna Moth, Chatty Spider, and UNC3753"
+    platform_evidence:
+      status: supported
+      quote: "may include the following: • New, unauthorized downloads of system management or remote access tools, including Zoho Assist, Quick Assist, AnyDesk, RustDesk, Syncro, Splashtop, or Atera."
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "may include the following: • New, unauthorized downloads of system management or remote access tools, including Zoho Assist, Quick Assist, AnyDesk, RustDesk, Syncro, Splashtop, or Atera."
+  - rule: resources/examples/initial_access/observed_sglang_expert_backup_zeromq_pull_rce_t1190.yml
+    source: https://www.kb.cert.org/vuls/id/326070
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "VU#326070 - SGLang contains a vulnerable pickle deserialization vulnerability through the expert-parallel subsystem × Home Notes Search Report a Vulnerability Disclosure Guidance VINCE Carnegie Mellon University Software"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "This system, when running, exposes a ZeroMQ PULL socket on a routable network interface that does not contain authentication or deserialization safeguards, allowing an attacker to provide a malicious pickle file that results in"
+  - rule: resources/examples/initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_001.yml
+    source: https://tanstack.com/blog/npm-supply-chain-compromise-postmortem
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "TL;DR# On 2026-05-11 between 19:20 and 19:26 UTC, an attacker published 84 malicious versions across 42 @tanstack/* npm packages by combining: the pull_request_target \"Pwn Request\" pattern, GitHub Actions cache poisoning across"
+    platform_evidence:
+      status: supported
+      quote: "versions across 42 @tanstack/* npm packages by combining: the pull_request_target \"Pwn Request\" pattern, GitHub Actions cache poisoning across the fork↔base trust boundary, and runtime memory extraction of an OIDC token from the"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "and 19:26 UTC, an attacker published 84 malicious versions across 42 @tanstack/* npm packages by combining: the pull_request_target \"Pwn Request\" pattern, GitHub Actions cache poisoning across the fork↔base trust boundary, and"
+  - rule: resources/examples/code_review/observed_ai_fingerprint_ansi_color_class.yml
+    source: https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "textbook Pythonic format highly characteristic of LLMs training data (e.g., detailed help menus and the clean _C ANSI color class)."
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "textbook Pythonic format highly characteristic of LLMs training data (e.g., detailed help menus and the clean _C ANSI color class)."

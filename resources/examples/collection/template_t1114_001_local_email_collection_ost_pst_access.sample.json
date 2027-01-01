@@ -1,4 +1,8 @@
 [
   {"expect_match": true, "event": {"TargetFilename": "C:\\Users\\alex\\mail.pst", "Image": "C:\\Temp\\collector.exe"}},
-  {"expect_match": false, "event": {"TargetFilename": "C:\\Users\\alex\\mail.pst", "Image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\outlook.exe"}}
+  {"expect_match": false, "event": {"TargetFilename": "C:\\Users\\alex\\mail.pst", "Image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\outlook.exe"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"TargetFilename": "C:\\Users\\alex\\mail.pst", "Image": "C:\\Users\\Public\\outlook.exe"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"TargetFilename": "C:\\Users\\alex\\mail.ost", "Image": "C:\\Temp\\SearchIndexer.exe"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"TargetFilename": "C:\\Users\\alex\\mail.ost", "Image": "C:\\Program Files (x86)\\Microsoft Office\\Office16\\OUTLOOK.EXE"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"TargetFilename": "C:\\Users\\alex\\mail.ost", "Image": "C:\\Windows\\System32\\SearchIndexer.exe"}}
 ]

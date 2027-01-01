@@ -1,4 +1,4 @@
-title: Eclipse -- T1569.002 Remote Service Named ECLIPSE Plus Four Letters
+title: Eclipse - Remote Service Named ECLIPSE Plus Four Letters
 id: 4f0f1c5e-0a83-5b0e-9a55-3f6f7b1d2c41
 status: experimental
 description: >-
@@ -10,8 +10,9 @@ description: >-
 references:
 - https://ransom-isac.org/blog/eclipse-ransomware-an-affiliates-directory/
 - https://attack.mitre.org/techniques/T1569/002/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-26'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
@@ -30,5 +31,4 @@ tags:
 - attack.t1569.002
 - wrg.observed
 - wrg.observed.actor.eclipse
-- wrg.severity.high
 - wrg.tactic.execution

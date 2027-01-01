@@ -4,7 +4,7 @@ status: experimental
 description: 'msaRAT asks this Workers host for the relay configuration of its browser-driven C2 channel.'
 references:
 - https://blog.talosintelligence.com/chaos-msarat-living-off-the-browser-to-build-covert-c2-channel/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: dns_query
@@ -20,4 +20,3 @@ tags:
 - attack.command-and-control
 - attack.t1102
 - wrg.observed
-- wrg.severity.high

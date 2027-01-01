@@ -1,0 +1,60 @@
+title: Unsigned Executable Launched from Temp, Downloads or Installers
+id: 002bd902-f6ee-54dc-9693-235badec6aaf
+status: test
+description: >-
+  Generic pattern for MITRE ATT&CK T1204.002. An unsigned program or library is loaded from a Temp,
+  Downloads or Installers folder. A match does not show that a user opened the file.
+  Files in installer unpack folders under Temp are skipped
+  unless a Windows program loads them, so an attacker who starts their own program from a folder
+  with such a name is missed. It cites no incident and names no actor. The id of the observed_
+  rule that had the same detection is listed under related.
+references:
+- https://attack.mitre.org/techniques/T1204/002/
+author: WinstonRedGuard
+date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: a31fc9f4-13c6-57a1-9f9a-41e12740a46e
+  type: merged
+- id: c602c1d8-13aa-5b5c-a2e3-69632dbe2f45
+  type: merged
+- id: 212b9157-dfa0-5f93-985a-5518a727916d
+  type: merged
+- id: 45c99e9a-0546-5b8d-809d-151cd239d72e
+  type: merged
+- id: cc8b417f-0185-5026-98df-b99bfd056bed
+  type: merged
+logsource:
+  category: image_load
+  product: windows
+  definition: 'Requires Sysmon ImageLoad (event 7); the default Sysmon configuration does not collect it.'
+detection:
+  selection_unsigned_install:
+    ImageLoaded|contains:
+    - \AppData\Local\Temp\
+    - \Downloads\
+    - \Installers\
+    ImageLoaded|endswith:
+    - .exe
+    - .dll
+  filter_signed:
+    Signed: 'true'
+  # NSIS, Inno Setup and 7-Zip self-extractors unpack helpers into folders with
+  # these names. The names are easy to copy, so the exemption does not apply to
+  # a Windows program or to a program started from the NSIS plug-in folder.
+  filter_installer_folder:
+    ImageLoaded|re|i: '\\AppData\\Local\\Temp\\(?:\d+\\)?(?:ns[a-z0-9]+\.tmp\\.+\.dll$|is-[a-z0-9]+\.tmp\\|7zS[0-9a-f]+\\)'
+  loader_windows:
+    Image|startswith: 'C:\Windows\'
+  loader_in_nsis_folder:
+    Image|re|i: '\\AppData\\Local\\Temp\\(?:\d+\\)?ns[a-z0-9]+\.tmp\\'
+  condition: selection_unsigned_install and not filter_signed and not (filter_installer_folder and not 1 of loader_*)
+falsepositives:
+- Ordinary installers, which unpack unsigned helper libraries into the Temp folder
+- Users installing legitimate software downloaded from a vendor site rather than an internal repository
+- Developer tooling installed per-user, which is unsigned or signed by a small publisher
+level: low
+tags:
+- attack.t1204.002
+- wrg.template
+- wrg.tactic.execution

@@ -1,4 +1,4 @@
-title: PROMPTFLUX / HONESTCUE pattern -- Gemini API resolved by a scripting host -- T1102.002
+title: PROMPTFLUX or HONESTCUE Pattern - Gemini API Resolved by a Scripting Host
 id: 18100830-e9ec-4a11-b242-6cc2299c1736
 status: experimental
 description: |
@@ -26,8 +26,9 @@ references:
   - https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
   - https://attack.mitre.org/techniques/T1102/002/
   - https://attack.mitre.org/techniques/T1071/001/
-author: WRG-11
+author: WinstonRedGuard
 date: '2026-06-27'
+modified: '2027-01-01'
 logsource:
   category: dns_query
   product: windows
@@ -62,5 +63,4 @@ tags:
   - wrg.observed.family.honestcue
   - wrg.observed.ioc.generativelanguage_googleapis_com
   - wrg.observed.novel.llm_api_as_malware_capability
-  - wrg.severity.medium
   - wrg.tactic.command_and_control

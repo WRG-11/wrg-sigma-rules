@@ -1,4 +1,4 @@
-title: NVIDIA Triton Inference Server MLflow plugin -- T1005 model-name path traversal escapes model repository
+title: NVIDIA Triton MLflow Plugin - Path Traversal through the Model Name
 id: 7e7ddfef-5a65-4416-a264-85047fc2f840
 status: experimental
 description: |
@@ -15,18 +15,20 @@ description: |
   information disclosure.
 
   Detection logic flags an `mlflow deployments` create, update or delete for
-  the `triton` target whose `--name` holds `/` or `..`, the two the upstream
-  fix (NVIDIA/triton-inference-server commit 04af2a624) rejects.
+  the `triton` target whose `--name` holds `/` or is exactly `..`, the two the
+  upstream fix (triton-inference-server/server commit 04af2a624) rejects. A name that
+  only contains two dots, such as `model..1`, is accepted by the fix too.
 
   Aggregated from 1 first-party vendor security advisory (NVIDIA, via
-  NVIDIA's own product-security bulletin and NVD).
+  NVIDIA's own product-security bulletin and NVD), which lists versions 0.0
+  to 26.02 as affected and 26.03 as the update.
 references:
 - https://github.com/NVIDIA/product-security/tree/main/2026/5860
 - https://nvd.nist.gov/vuln/detail/CVE-2026-47487
 - https://attack.mitre.org/techniques/T1005/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: linux
@@ -43,7 +45,9 @@ detection:
     - ' update '
     - ' delete '
   selection_path_in_model_name:
-    CommandLine|re: '--name[= ]+["'']?[^ "'']*(/|\.\.)'
+    CommandLine|re:
+    - '--name[= ]+["'']?[^ "'']*/'
+    - '--name[= ]+["'']?\.\.(["''\s]|$)'
   condition: all of selection_*
 falsepositives:
 - A release that contains the fix, where the command fails and nothing is written
@@ -54,6 +58,5 @@ tags:
 - wrg.observed.source.nvidia_product_security_bulletin_5860
 - wrg.observed.vector.model_name_path_traversal
 - wrg.observed.vector.model_repository_escape
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.collection

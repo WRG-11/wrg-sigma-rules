@@ -1,0 +1,42 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/blob/flowise@3.0.13/packages/server/src/enterprise/routes/organization.route.ts",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/organization/update-subscription-plan",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/blob/flowise@3.0.13/packages/server/src/enterprise/routes/organization.route.ts",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/api/v1/organization/update-additional-seats",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/blob/flowise@3.0.13/packages/server/src/enterprise/routes/organization.route.ts",
+    "event": {
+      "cs-method": "GET",
+      "cs-uri-stem": "/api/v1/organization/plan-proration",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/blob/flowise@3.0.13/packages/server/src/enterprise/routes/organization.route.ts",
+    "event": {
+      "cs-method": "OPTIONS",
+      "cs-uri-stem": "/api/v1/organization/update-additional-seats",
+      "sc-status": 204
+    }
+  }
+]

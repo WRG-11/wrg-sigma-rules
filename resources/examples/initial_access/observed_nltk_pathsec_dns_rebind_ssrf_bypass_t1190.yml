@@ -1,10 +1,14 @@
-title: NLTK pathsec -- T1190 Python invocation that names NLTK loading (base)
+title: NLTK pathsec - Python Invocation That Names NLTK Loading (Base)
 name: nltk_rebind_python_process_base
 id: a398628a-116c-5e54-898d-2f877d4b3c8a
 status: experimental
 description: Base event match for the NLTK correlation below; not an alert on its own.
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+references:
+- https://github.com/nltk/nltk/security/advisories/GHSA-qvv7-cg9c-w4x3
+- https://attack.mitre.org/techniques/T1190/
+author: WinstonRedGuard
 date: '2026-08-11'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: linux
@@ -22,13 +26,17 @@ level: informational
 tags:
 - attack.t1190
 ---
-title: NLTK pathsec -- T1190 Python connection to an internal address (base)
+title: NLTK pathsec - Python Connection to an Internal Address (Base)
 name: nltk_rebind_internal_connection_base
 id: 35bce866-765f-5625-a90f-ea68aafec79f
 status: experimental
 description: Base event match for the NLTK correlation below; not an alert on its own.
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+references:
+- https://github.com/nltk/nltk/security/advisories/GHSA-qvv7-cg9c-w4x3
+- https://attack.mitre.org/techniques/T1190/
+author: WinstonRedGuard
 date: '2026-08-11'
+modified: '2027-01-01'
 logsource:
   category: network_connection
   product: linux
@@ -47,7 +55,7 @@ level: informational
 tags:
 - attack.t1190
 ---
-title: NLTK pathsec urlopen -- T1190 DNS rebinding defeats the documented SSRF filter even under strict ENFORCE mode
+title: NLTK pathsec urlopen - DNS Rebinding Defeats the SSRF Filter
 id: 304e059b-eae4-4c07-be62-fee2ab900758
 status: experimental
 description: |
@@ -83,12 +91,13 @@ description: |
   GHSA and NVD, citing the exact function names, the two independent
   resolution code paths, and a runnable proof of concept with a
   loopback-only secret marker), fixed in NLTK 3.10.0 (PR #3582, verified via live GitHub changelog lookup, 2026-09-04 -- the rule's original authoring predates the vendor's patch release; this note corrects a stale claim, not the detection logic itself).
+  A Python process that loads NLTK data and then reaches an internal service matches too; the rule does not show a changed DNS answer.
 references:
 - https://github.com/nltk/nltk/security/advisories/GHSA-qvv7-cg9c-w4x3
 - https://attack.mitre.org/techniques/T1190/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 correlation:
   type: temporal
   rules:
@@ -111,13 +120,12 @@ falsepositives:
 - Review for environment-specific tuning before
   deployment; a script that downloads a corpus and also talks to a local
   service within the window matches this rule
-level: medium
+level: low
 tags:
 - attack.t1190
 - wrg.observed.cve.cve_2026_12075
 - wrg.observed.source.nltk_ghsa_qvv7_cg9c_w4x3
 - wrg.observed.vector.dns_rebinding_ssrf_filter_bypass
 - wrg.observed.vector.validation_connection_resolution_mismatch
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access

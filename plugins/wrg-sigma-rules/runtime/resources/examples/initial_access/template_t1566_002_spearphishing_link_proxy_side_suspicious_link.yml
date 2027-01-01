@@ -1,14 +1,18 @@
-title: Template -- Spearphishing Link (proxy-side suspicious link)
+title: Account-Warning E-mail with a Verification Link
 id: 47c1be88-2c30-54b6-93ed-61dd7049a167
 status: experimental
-description: Canonical sigma detection template for MITRE ATT&CK T1566.002 (Spearphishing Link (proxy-side suspicious link)).
-  Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
-  before deployment.
+description: >-
+  Generic pattern for MITRE ATT&CK T1566.002. An e-mail combines an account-warning subject with
+  a link that has a verification path. It cites no incident and names no actor. The id of the
+  observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1566/002/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-22'
+modified: '2027-01-01'
+related:
+- id: ab46b7fb-30b0-52c1-81c4-b34f4daf3450
+  type: merged
 logsource:
   category: email
 detection:

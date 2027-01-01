@@ -1,6 +1,6 @@
-title: Template -- Web scanner user-agent in HTTP access logs
+title: Web Scanner User-Agent in HTTP Access Logs
 id: 63b6ba50-eb67-5076-bade-690ce0ff0993
-status: experimental
+status: test
 description: >-
   Canonical Sigma detection template for MITRE ATT&CK T1595.002 (Active
   Scanning: Vulnerability Scanning). Detects HTTP access logs where the
@@ -12,8 +12,10 @@ description: >-
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1595/002/
-author: WinstonRedGuard -- sigma plugin canonical templates
+- https://attack.mitre.org/techniques/T1595/003/
+author: WinstonRedGuard
 date: '2026-09-16'
+modified: '2027-01-01'
 logsource:
   category: webserver
 detection:
@@ -36,5 +38,6 @@ falsepositives:
 level: low
 tags:
 - attack.t1595.002
+- attack.t1595.003
 - wrg.template
 - wrg.tactic.reconnaissance

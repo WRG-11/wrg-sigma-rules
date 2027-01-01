@@ -1,41 +1,58 @@
-<!--
-Companion detection note covering three Sigma correlation rules for six unrelated named actors; two
-of the rules are shared (merged 2026-09-30 from single-actor files with identical logic):
-- resources/examples/credential_access/observed_dragonforce_t1003.yml
-- resources/examples/credential_access/observed_shared_t1552_printer_credential_page_burst.yml (shared rule; merged 2026-09-30 from single-actor files)
-- resources/examples/credential_access/observed_shared_t1110_failed_logon_burst_per_source.yml (shared rule; merged 2026-09-30 from single-actor files)
-All three are Sigma correlation pairs (a `status: test` base event-match rule + a `type: event_count`
-correlation document).
-Detection/defense only, no exploit/PoC reproduced.
--->
+# Three Burst Rules for Credential Theft: LSASS Memory, Failed Logons and Printer Pages
 
-# Credential-Access Correlation Rules for Six Actors: LSASS Dumping, Failed-Logon Bursts, and Printer-Credential Harvesting
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [template_t1003_001_lsass_memory_repeated_opens](../../resources/examples/credential_access/template_t1003_001_lsass_memory_repeated_opens.yml) | `009c0389-99c6-5961-a32e-1a7448f41128` | medium | T1003.001 |
+| [template_t1110_brute_force_high_volume_failed_logons](../../resources/examples/credential_access/template_t1110_brute_force_high_volume_failed_logons.yml) | `7db69aef-0d9d-5fc3-882e-3e683d7320bf` | medium | T1110 |
+| [template_t1552_printer_credential_page_burst](../../resources/examples/credential_access/template_t1552_printer_credential_page_burst.yml) | `364580e5-b172-5928-8970-f43b3adb9cac` | medium | T1552 |
+<!-- /NOTE-RULES -->
 
-Correlation-rule-pair detections for six named actors, covering three distinct credential-access mechanisms: LSASS dumping (one actor), failed-logon bursts (three actors, one rule) and printer-credential harvesting (two actors). The Gentlemen and ShinyHunters, and Shai-Hulud and "Unknown", each had byte-identical rules and since 2026-09-30 share one rule per pair.
+Each rule counts an event that can be ordinary on its own and alerts when it repeats. All three are generic, all three are `medium`, and none of them points to an actor.
 
-## What each rule actually detects
+## What each rule looks for
 
-1. DragonForce: LSASS memory-access burst (T1003, `process_access`). Base match: a process opening `lsass.exe` with one of three specific `GrantedAccess` masks (`0x1010`, `0x1410`, `0x1438`), access rights consistent with reading LSASS's in-memory credential material, the same technique behind Mimikatz-style credential dumping. Correlation: the SAME `SourceImage` performing more than 5 such accesses within 5 minutes; a single LSASS read can be a legitimate EDR/AV agent or authorized diagnostic tool; a burst from one process is not. DragonForce itself is a well-documented ransomware-as-a-service "cartel" (Barracuda MSP + Trend Micro + Sophos), with a specific citation to the 2025 Co-op and M&S (Marks & Spencer) UK retail breaches.
+**1. One process opens LSASS again and again (T1003.001).** LSASS is the Windows process that holds logon secrets.
 
-2. LAPSUS$ (tag removed), 3. The Gentlemen, and 5. ShinyHunters: one failed-logon burst rule (T1110). `observed_shared_t1110_failed_logon_burst_per_source.yml` matches `EventID 4625` with `LogonType` 2, 3 or 10 and fires when the same `IpAddress` produces 11 or more failures within 10 minutes (`gte: 11`, `service: security`). LAPSUS$ had a separate file with the same logic under `category: authentication`; that is not a Sigma log source, so it was merged into the shared rule. The LAPSUS$ tag was removed on 2026-12-26: the sources describe bought and stolen credentials, not password guessing; The Gentlemen is a newer ransomware operator (Check Point's research writeup, plus a SystemBC C2 server takedown revealing 1,570 victims) tied to a 2026 Romanian energy-sector breach; ShinyHunters is tied to the AT&T (73M customers), Snowflake-adjacent and Instructure breaches and is the subject of a DOJ criminal charge plus an FBI PSA (I-051526-PSA, 2026-05-15).
+- **Event:** Sysmon event 10 with a `TargetImage` ending in `\lsass.exe` and `GrantedAccess` `0x1010`, `0x1410` or `0x1438`. `C:\Windows\System32\MRT.exe` and `C:\Windows\System32\wbem\WmiPrvSE.exe` are left out.
+- **Alert:** more than 5 in 5 minutes for one `Computer` and one `SourceImage`.
+- **Needs:** a Sysmon configuration that records access to LSASS. The default one does not.
 
-**4. Shai-Hulud (npm worm) and 6. Unknown (tj-actions/reviewdog GHA Supply-chain 2025-03) — printer/scanner administrative-credential harvesting (T1552, `proxy`).** The two rules were byte-identical and since 2026-09-30 are one rule, `observed_shared_t1552_printer_credential_page_burst.yml`, distinct from this corpus's other Shai-Hulud rules (see `nx-shai-hulud-npm-worm-cluster-detection-2026-09-04.md`): base match is a proxy request whose URI stem hits a printer/scanner administrative-credential endpoint (`/addrbook`, `/kmaddrbook`, `/cgi-bin/dynamic`, `/getPassword`, `/network/smb`, `/getSMBCredentials`, `/scanner/credentials`) — these are real, documented multifunction-printer/scanner API paths that expose stored SMB/network credentials when reached without authentication, EXCLUDING requests carrying an ordinary browser user-agent (so a human clicking through a printer's admin web UI doesn't fire this — the exclusion targets automated/scripted access specifically). Correlation: the same `cs-uri-stem` hit 6+ times within 10 minutes. This is a genuinely narrow, distinctive signature — unlike the identical-across-actors clusters, this one actually encodes a specific technique (harvesting credentials cached on networked printer/scanner devices, a real and somewhat under-appreciated credential-access vector) rather than a generic placeholder. The "Unknown" actor (added 2026-09-04) shares its identity with two other techniques already in this corpus (T1078 and T1567 — see this corpus's T1078-logon-anomaly note and the exfil-host-burst note) and is sourced from Unit42, Wiz, CISA, and StepSecurity covering the March 2025 `tj-actions/changed-files` GitHub Action supply-chain compromise (CVE-2025-30066).
+**2. Many failed logons from one address (T1110).**
 
-## Known limitations (per rule)
+- **Event:** Windows Security event 4625 with `LogonType` 2, 3 or 10.
+- **Alert:** more than 10 in 10 minutes for one `IpAddress`.
 
-**DragonForce (T1003)** cannot distinguish a malicious LSASS dump from legitimate EDR/AV or authorized ProcDump/Windows-Error-Reporting activity generating the same access-mask pattern — its own falsepositives field names this explicitly; an environment running security tooling that legitimately reads LSASS memory repeatedly needs a process-image allowlist before this rule is deployable without excessive noise.
+**3. A printer page that holds credentials or settings, requested again and again (T1552).**
 
-The Gentlemen/ShinyHunters (T1110) both risk false positives from a user whose cached credentials retry from multiple devices simultaneously after a password change, or from shared egress infrastructure (VPN concentrator, NAT gateway) aggregating many distinct users' failed logons behind one source IP: the rule's falsepositives section name these scenarios explicitly. None of the actor labels can be told apart by this logic, or from any other brute-force attempt: the actor label on a hit reflects only which corpus entry happened to cite this generic technique first, not evidence the SPECIFIC named actor is responsible.
+- **Event:** a `POST` to the Kyocera address book, `/ws/km-wsdl/setting/address_book`, or any request to a Lexmark or Dell settings page under `/cgi-bin/dynamic/config/`. Requests with a browser user agent are left out for the settings pages only, because an administrator opens those in a browser. The Kyocera address returns stored SMB and FTP credentials without a login on models with CVE-2022-1026.
+- **Alert:** 6 in 10 minutes for one `cs-uri-stem`.
+- **Needs:** a proxy or gateway that sees traffic to printers and records the user agent.
 
-**Shai-Hulud's and the "Unknown" actor's printer-credential rules** need a proxy log source that actually captures internal traffic to printer/scanner management interfaces, which many environments don't route through a monitored proxy at all (multifunction devices are often reached directly on the LAN). Even where it does apply, the user-agent-based browser exclusion is easily defeated by an attacker who simply sets a browser-shaped user-agent string on their scripted request.
+## What they miss
+
+- **LSASS:** a tool that opens LSASS once. Five recorded credential dumps did exactly that and did not match. Other access masks are missed too.
+- **Failed logons:** guessing that is slow or spread over many addresses.
+- **Printer pages:** printers that are reached directly on the local network, and a settings-page script that sends a browser user agent.
+
+## Ordinary use that matches
+
+- **LSASS:** security products and diagnostic tools. Exclude the ones you know by full path.
+- **Failed logons:** a user who changed a password while several devices still hold the old one, and many users behind one VPN or NAT address.
+- **Printer pages:** inventory tools. The count is per client (`src_ip`) and page, not per printer.
+
+In the clean Windows recordings this project uses, the LSASS rule matched once and the failed-logon rule did not match (6,410,875 events from seven machines, counted on 2027-01-01). The recordings hold no proxy log, so the printer rule is not measured. See [rule-evidence.json](../rule-evidence.json).
 
 ## What to do with a hit
 
-1. DragonForce (T1003): treat as a strong credential-theft-in-progress signal once your own EDR/security-tooling processes are excluded; LSASS access-burst from an unrecognized process is high-confidence malicious.
-2. The Gentlemen/ShinyHunters (T1110): standard brute-force response; verify against shared-egress/VPN infrastructure before escalating, then rate-limit or block the source; this signature generalizes far beyond any one named actor, so treat a hit as "a brute-force burst occurred," not attribution to a specific group.
-3. Shai-Hulud/"Unknown" (T1552): if any networked printer/scanner/MFP in your environment exposes one of the listed admin API paths without authentication, this is a real, fixable exposure independent of whether either specific campaign is present; verify and lock down printer/scanner admin interfaces as a standing hardening item, not just a detection target.
-4. Deploy the three rules against the log sources each requires (process_access; Windows `security` logon events for T1110; proxy).
+1. **LSASS:** identify the program in `SourceImage`. If nobody knows it, treat the credentials used on that host as stolen.
+2. **Failed logons:** check whether the address is your own VPN or NAT. If it is not, block it, and look for a successful logon from the same address.
+3. **Printer pages:** find the client, then close the page. A printer that gives out stored credentials without a login is a problem with or without an attacker.
+
+## Where the rules came from
+
+They were written after reports about DragonForce (LSASS), LAPSUS$, The Gentlemen and ShinyHunters (failed logons), and Shai-Hulud and the `tj-actions/changed-files` compromise (printer pages). The detections are generic, so the group tags were removed.
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection across six named-actor credential-access techniques. References: [Barracuda: DragonForce Ransomware Cartel](https://blog.barracuda.com/2025/06/09/dragonforce-ransomware-cartel-vs--everybody), [Trend Micro: DragonForce Ransomware Spotlight](https://www.trendmicro.com/vinfo/us/security/news/ransomware-spotlight/ransomware-spotlight-dragonforce), [MITRE ATT&CK: LAPSUS$ (G1004)](https://attack.mitre.org/groups/G1004/), [Check Point Research: Thus Spoke The Gentlemen](https://research.checkpoint.com/2026/thus-spoke-the-gentlemen/), [The Hacker News: SystemBC C2 server reveals 1,570 victims](https://thehackernews.com/2026/04/systembc-c2-server-reveals-1570-victims.html), [StepSecurity: binding.gyp npm supply chain attack](https://www.stepsecurity.io/blog/binding-gyp-npm-supply-chain-attack-spreads-like-worm), [FBI PSA I-051526-PSA (ShinyHunters)](https://www.ic3.gov/PSA/2026/PSA260515), [Unit42: GitHub Actions supply chain attack](https://unit42.paloaltonetworks.com/github-actions-supply-chain-attack/), [Wiz: tj-actions/changed-files supply chain attack](https://www.wiz.io/blog/github-action-tj-actions-changed-files-supply-chain-attack-cve-2025-30066).*
+*Detection content from WinstonRedGuard (WRG-11). References: [Trend Micro: DragonForce Ransomware Spotlight](https://www.trendmicro.com/vinfo/us/security/news/ransomware-spotlight/ransomware-spotlight-dragonforce), [Check Point Research: Thus Spoke The Gentlemen](https://research.checkpoint.com/2026/thus-spoke-the-gentlemen/), [FBI PSA I-051526-PSA (ShinyHunters)](https://www.ic3.gov/PSA/2026/PSA260515).*

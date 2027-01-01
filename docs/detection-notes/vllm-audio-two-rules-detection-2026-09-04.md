@@ -1,14 +1,11 @@
-<!--
-Companion detection note covering TWO sibling Sigma rules against vllm-project/vllm's audio endpoints,
-both CVSS 6.5, both memory-exhaustion DoS bugs reached through different mechanisms on the same routes:
-- resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499.yml
-- resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml
-Advisory sources: GHSA-6pr9-rp53-2pmc / GHSA-v82g-2437-67m2, both fetched via
-`gh api repos/vllm-project/vllm/security-advisories/<id>` (CVSS 6.5 confirmed live for both).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Two vLLM Audio-Endpoint Memory-Exhaustion Bugs (CVSS 6.5 each)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_vllm_audio_decompression_bomb_t1499_004](../../resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499_004.yml) | `f4286f0f-0639-4c83-bd16-62e4a7006c21` | low | T1499.004 |
+| [observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499_004](../../resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499_004.yml) | `b0de60f7-5dec-495b-913c-1675234a258d` | low | T1499.004 |
+<!-- /NOTE-RULES -->
 
 Two vLLM DoS vulnerabilities on the same audio-transcription routes, both reaching memory exhaustion but through mechanistically distinct paths — worth reading together because the two failure shapes are opposite ends of "the size check didn't work."
 
@@ -16,7 +13,7 @@ Two vLLM DoS vulnerabilities on the same audio-transcription routes, both reachi
 
 **1. The check happens too late (CVE-2026-55646).** `/v1/audio/transcriptions` and `/v1/audio/translations` call `request.file.read()` to fully materialize an uploaded file into memory BEFORE the documented `VLLM_MAX_AUDIO_CLIP_FILESIZE_MB` limit (default 25MB) is checked — the check happens later, in the speech-to-text preprocessing step. A caller submits a multipart upload far larger than the limit; vLLM allocates memory proportional to the FULL uploaded size before the request is ever rejected as too large. The size check exists and works, it's just positioned after the expensive operation instead of before it.
 
-**2. The check measures the wrong quantity (CVE-2026-54233).** The compressed-upload size limit is enforced correctly and BEFORE decoding — but it only bounds the COMPRESSED size, never the DECODED PCM output size, a classic decompression-bomb shape. The advisory's own measured ratio: a 25MB OPUS file (comfortably within the compressed limit) expands to approximately 14.9GB of float32 PCM at decode time. A caller submitting an ordinary, size-compliant compressed file still exhausts server memory.
+**2. The check measures the wrong quantity (CVE-2026-54233).** The compressed-upload size limit is enforced correctly and BEFORE decoding — but it only bounds the COMPRESSED size, never the DECODED PCM output size, a classic decompression-bomb shape. The advisory's own measured ratio: a 25MB OPUS file (comfortably within the compressed limit) decodes to about 5.7GB of float32 PCM, and a second copy brings the peak memory of one request to about 14.9GB. A caller submitting an ordinary, size-compliant compressed file still exhausts server memory.
 
 ## The shared lesson
 

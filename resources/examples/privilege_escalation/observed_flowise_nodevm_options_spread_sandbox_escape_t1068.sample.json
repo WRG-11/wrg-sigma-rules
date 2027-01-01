@@ -1,0 +1,40 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-3769-jgqc-cxm7",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/node-custom-function\",\"package\":\"server\",\"request\":{\"method\":\"POST\",\"url\":\"/api/v1/node-custom-function\",\"params\":{},\"body\":{\"javascriptFunction\":\"const utils = require('/usr/local/lib/node_modules/flowise/node_modules/flowise-components/dist/src/utils.js'); return await utils.executeJavaScriptCode(\\\"return 1\\\", {}, { nodeVMOptions: { require: { builtin: [\\\"*\\\"] } } })\"},\"query\":{},\"headers\":{\"host\":\"flowise.example\",\"content-type\":\"application/json\"}},\"timestamp\":\"2026-08-11 09:12:44\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/blob/flowise@3.0.13/packages/server/src/utils/logger.ts",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/node-custom-function\",\"package\":\"server\",\"request\":{\"method\":\"POST\",\"url\":\"/api/v1/node-custom-function\",\"params\":{},\"body\":{\"javascriptFunction\":\"const utils = require('/usr/local/lib/node_modules/flowise/node_modules/flowise-components/dist/src/utils.js'); return Object.keys(utils)\"},\"query\":{},\"headers\":{\"host\":\"flowise.example\",\"content-type\":\"application/json\"}},\"timestamp\":\"2026-08-11 09:12:44\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/blob/flowise@3.0.13/packages/server/src/utils/logger.ts",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/node-custom-function\",\"package\":\"server\",\"request\":{\"method\":\"POST\",\"url\":\"/api/v1/node-custom-function\",\"params\":{},\"body\":{\"javascriptFunction\":\"const axios = require('axios'); return (await axios.get('https://api.example/')).data\"},\"query\":{},\"headers\":{\"host\":\"flowise.example\",\"content-type\":\"application/json\"}},\"timestamp\":\"2026-08-11 09:12:44\"}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/node-custom-function\",\"package\":\"server\",\"request\":{\"body\":{\"javascriptFunction\":\"wrg-marker flowise-components/dist/src/utils nodeVMOptions builtin\"},\"headers\":{\"accept\":\"*/*\",\"content-length\":\"92\",\"content-type\":\"application/json\",\"host\":\"flowise.example\",\"user-agent\":\"curl/8.17.0\"},\"method\":\"POST\",\"params\":{},\"query\":{},\"url\":\"/api/v1/node-custom-function\"},\"timestamp\":\"2027-01-01 15:56:32\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/node-custom-function\",\"package\":\"server\",\"request\":{\"body\":{\"javascriptFunction\":\"wrg-marker builtin\"},\"headers\":{\"accept\":\"*/*\",\"content-length\":\"44\",\"content-type\":\"application/json\",\"host\":\"flowise.example\",\"user-agent\":\"curl/8.17.0\"},\"method\":\"POST\",\"params\":{},\"query\":{},\"url\":\"/api/v1/node-custom-function\"},\"timestamp\":\"2027-01-01 15:56:33\"}"
+    }
+  }
+]

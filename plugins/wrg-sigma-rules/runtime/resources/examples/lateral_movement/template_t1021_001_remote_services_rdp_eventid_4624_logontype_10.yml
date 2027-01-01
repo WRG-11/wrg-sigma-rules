@@ -1,14 +1,23 @@
-title: Template -- Remote Services (RDP / EventID 4624 LogonType 10)
+title: RDP Logon (Logon Type 10)
 id: 846ef798-a33a-5857-a3c8-5fff979b3b90
-status: experimental
-description: Canonical sigma detection template for MITRE ATT&CK T1021.001 (Remote Services (RDP / EventID 4624 LogonType
-  10)). Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
-  before deployment.
+status: test
+description: >-
+  Generic pattern for MITRE ATT&CK T1021.001. Every successful RDP logon. A match
+  does not show misuse: administrators match until you add your own known accounts or addresses. It cites no incident
+  and names no actor. The id of the observed_ rule that had the same detection is listed under
+  related.
 references:
 - https://attack.mitre.org/techniques/T1021/001/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-22'
+modified: '2027-01-01'
+related:
+- id: 7e953a9f-ccd1-54a2-b4d6-91881245bb12
+  type: merged
+- id: e47013b3-6368-52ef-8176-959ca9f0808e
+  type: merged
+- id: a4a2805c-f310-5361-919e-52c71da2fe57
+  type: merged
 logsource:
   product: windows
   service: security

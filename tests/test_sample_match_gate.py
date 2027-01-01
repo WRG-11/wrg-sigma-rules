@@ -331,3 +331,38 @@ def test_an_absent_field_still_matches_null_in_a_list() -> None:
     assert gate.rule_fires(rule, {"Other": "x"}) is True
     assert gate.rule_fires(rule, {"Header": "-"}) is True
     assert gate.rule_fires(rule, {"Header": "Bearer x"}) is False
+
+
+def _per_log_source() -> list[dict]:
+    docs: list[dict] = []
+    for system in ("linux", "windows"):
+        names = [f"{system}_{step}" for step in ("a", "b")]
+        docs += [{"name": n, "detection": {"s": {"Image": n}, "condition": "s"}} for n in names]
+        docs.append({"correlation": {"type": "temporal", "rules": names, "timespan": "5m"}})
+    return docs
+
+
+def _pair(one: str, two: str) -> list[dict]:
+    return [{"Image": one, "timestamp": "2027-01-01T12:00:00+00:00"},
+            {"Image": two, "timestamp": "2027-01-01T12:01:00+00:00"}]
+
+
+@pytest.mark.parametrize(
+    ("one", "two", "expected"),
+    [("linux_a", "linux_b", True), ("windows_a", "windows_b", True), ("linux_a", "windows_b", False)],
+)
+def test_each_correlation_in_a_file_can_fire_on_its_own(one: str, two: str, expected: bool) -> None:
+    assert gate._correlation_fires(_per_log_source(), _pair(one, two)) is expected
+
+
+@pytest.mark.parametrize("fires", ["linux", "windows"])
+def test_an_unsupported_correlation_is_an_error_even_when_another_one_fires(fires: str) -> None:
+    docs = _per_log_source()
+    docs[5 if fires == "linux" else 2]["correlation"]["type"] = "unknown"
+    with pytest.raises(gate.EvaluatorError):
+        gate._correlation_fires(docs, _pair(f"{fires}_a", f"{fires}_b"))
+
+
+def test_a_file_without_a_correlation_is_an_error_not_a_silent_no() -> None:
+    with pytest.raises(gate.EvaluatorError):
+        gate._correlation_fires(_per_log_source()[:2], _pair("linux_a", "linux_b"))

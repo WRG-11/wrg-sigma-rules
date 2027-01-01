@@ -1,5 +1,6 @@
 [
   {"expect_match": true, "event": {"cs-user-agent": "sqlmap/1.8.4#stable (https://sqlmap.org)", "cs-uri-stem": "/login.php"}},
   {"expect_match": true, "event": {"cs-user-agent": "Mozilla/5.0 (compatible; Nuclei - Open-source project (github.com/projectdiscovery/nuclei))", "cs-uri-stem": "/.git/config"}},
-  {"expect_match": false, "event": {"cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36", "cs-uri-stem": "/login.php"}}
+  {"expect_match": false, "event": {"cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36", "cs-uri-stem": "/login.php"}},
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://doi.org/10.5281/zenodo.18861762 (CAM-LDS, M. Landauer et al., CC BY 4.0; manifestations_filtered.zip, steps/1_autostart_localaccount-3/videoserver/logs/access.log.2)", "event": {"cs-method": "GET", "cs-uri-stem": "/", "cs-user-agent": "Mozilla/5.00 (Nikto/2.1.5) (Evasions:None) (Test:getinfo)", "sc-status": 302}}
 ]

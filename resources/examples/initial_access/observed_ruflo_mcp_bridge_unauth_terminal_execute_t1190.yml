@@ -1,4 +1,4 @@
-title: Ruflo MCP bridge -- T1190 unauthenticated tools/call to terminal_execute
+title: Ruflo MCP Bridge - Unauthenticated tools/call to terminal_execute
 id: 73fa19fa-dda1-497e-8ce0-3bba528a3651
 status: experimental
 description: |
@@ -33,9 +33,9 @@ references:
 - https://github.com/ruvnet/ruflo/pull/2521
 - https://github.com/ruvnet/ruflo/releases/tag/v3.16.3
 - https://attack.mitre.org/techniques/T1190/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: webserver
   definition: 'MCP sends JSON-RPC in the body of an HTTP POST, so this needs a web server or reverse proxy log that records cs-body and cs(Authorization); the standard Sigma webserver fields do not include them. Do not use this rule if the header is not logged: an authorized call would match too.'
@@ -71,6 +71,5 @@ tags:
 - wrg.observed.source.ruflo_ghsa_c4hm_4h84_2cf3
 - wrg.observed.vector.mcp_protocol_unauth_tool_call
 - wrg.observed.technique.mcp_server_own_threat_model
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.initial_access

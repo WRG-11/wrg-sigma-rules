@@ -1,0 +1,26 @@
+title: Cloudflare Blocked an L7 DDoS Attack
+id: 8394c08c-046d-4a5d-a642-d10a9bc5adbd
+status: experimental
+description: Detect a Cloudflare Firewall Events record where the L7 DDoS control blocked a request. This is a product-specific canonical telemetry pattern, not an attribution claim.
+references:
+- https://attack.mitre.org/techniques/T1499/002/
+- https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/firewall_events/
+author: WinstonRedGuard
+date: '2026-09-10'
+modified: '2027-01-01'
+logsource:
+  category: firewall
+  product: cloudflare
+detection:
+  selection_l7_ddos_block:
+    Source: l7ddos
+    Action: block
+  condition: selection_l7_ddos_block
+falsepositives:
+- An approved DDoS exercise against a non-production zone deliberately triggers the protection
+- A large flash-crowd event is classified as L7 DDoS by the provider and requires incident review
+level: medium
+tags:
+- attack.t1499.002
+- wrg.template
+- wrg.tactic.impact

@@ -1,6 +1,6 @@
-title: Template -- Scheduled Task created by a scripting host
+title: Scheduled Task Created by a Scripting Host
 id: 85eb2588-ca4d-5295-a442-741bddb14715
-status: experimental
+status: test
 description: Canonical sigma detection template for MITRE ATT&CK T1053.005
   (Scheduled Task). Scheduled tasks are one of the most-used persistence
   mechanisms precisely because creating one is a normal administrative act --
@@ -13,8 +13,9 @@ description: Canonical sigma detection template for MITRE ATT&CK T1053.005
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1053/005/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-07-29'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

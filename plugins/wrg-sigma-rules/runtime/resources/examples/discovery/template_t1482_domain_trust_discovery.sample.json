@@ -1,7 +1,20 @@
 [
   {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\nltest.exe", "CommandLine": "nltest.exe /domain_trusts /all_trusts"}},
-  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\netdom.exe", "CommandLine": "netdom.exe query trust /domain:corp.example"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\netdom.exe", "CommandLine": "netdom.exe query trust /domain:corp.example"}},
   {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -c Get-ADTrust -Filter *"}},
-  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\nltest.exe", "CommandLine": "nltest.exe /dsgetdc:corp.example"}},
-  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\netdom.exe", "CommandLine": "netdom.exe query fsmo"}}
+  {"expect_match": false, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\nltest.exe", "CommandLine": "nltest.exe /dsgetdc:corp.example"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\netdom.exe", "CommandLine": "netdom.exe query fsmo"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\nltest.exe", "CommandLine": "nltest.exe /trusted_domains"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\netdom.exe", "CommandLine": "netdom.exe trust corp.local /domain:partner.local /verify"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe", "CommandLine": "pwsh.exe -Command Get-ADTrust -Filter *"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Temp\\SharpHound.exe", "CommandLine": "SharpHound.exe -c All"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe Invoke-BloodHound -CollectionMethod All"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Temp\\collector.exe", "CommandLine": "collector.exe --CollectionMethods All"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\dsquery.exe", "CommandLine": "dsquery.exe * -filter \"(objectClass=trustedDomain)\" -attr *"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Temp\\AdFind.exe", "CommandLine": "AdFind.exe -f \"(objectClass=trustedDomain)\""}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Temp\\a.exe", "CommandLine": "a.exe -gcb -sc trustdmp"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd.exe /c echo /domain_trusts"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\dsquery.exe", "CommandLine": "dsquery.exe user -name alex"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"Image": "C:\\Temp\\AdFind.exe", "CommandLine": "AdFind.exe -f \"(objectClass=user)\""}},
+  {"expect_match": false, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\netdom.exe", "CommandLine": "netdom.exe query dc"}}
 ]

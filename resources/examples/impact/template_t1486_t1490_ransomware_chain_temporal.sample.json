@@ -1,6 +1,7 @@
 [
   {
     "expect_match": true,
+    "origin": "synthetic",
     "events": [
       {
         "Computer": "sample-host",
@@ -17,6 +18,7 @@
   },
   {
     "expect_match": false,
+    "origin": "synthetic",
     "events": [
       {
         "Computer": "sample-host",
@@ -33,6 +35,7 @@
   },
   {
     "expect_match": false,
+    "origin": "synthetic",
     "events": [
       {
         "Computer": "sample-host",
@@ -45,6 +48,42 @@
         "Image": "C:\\Windows\\system32\\msiexec.exe",
         "TargetFilename": "C:\\Python27\\tcl\\tcl8.5\\encoding\\cp1254.enc",
         "timestamp": "2026-09-11T12:02:00+00:00"
+      }
+    ]
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "events": [
+      {
+        "Image": "C:\\Windows\\System32\\vssadmin.exe",
+        "CommandLine": "vssadmin.exe delete shadows /all /quiet",
+        "Computer": "WS01",
+        "timestamp": "2026-01-01T00:00:00Z"
+      },
+      {
+        "Image": "C:\\Users\\Public\\a.exe",
+        "TargetFilename": "C:\\Data\\tcl8\\report.docx.enc",
+        "Computer": "WS01",
+        "timestamp": "2026-01-01T00:05:00Z"
+      }
+    ]
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "events": [
+      {
+        "Image": "C:\\Windows\\System32\\vssadmin.exe",
+        "CommandLine": "vssadmin.exe delete shadows /all /quiet",
+        "Computer": "WS01",
+        "timestamp": "2026-01-01T00:00:00Z"
+      },
+      {
+        "Image": "C:\\Users\\Public\\a.exe",
+        "TargetFilename": "C:\\Program Files\\Python312\\tcl\\tcl8.6\\encoding\\cp1254.enc",
+        "Computer": "WS01",
+        "timestamp": "2026-01-01T00:05:00Z"
       }
     ]
   }

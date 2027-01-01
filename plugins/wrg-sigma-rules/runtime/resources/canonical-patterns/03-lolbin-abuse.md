@@ -1,20 +1,16 @@
 # Pattern 3 -- Living-off-the-land binary abuse
 
-**MITRE coverage**: T1218 family (Signed Binary Proxy Execution),
-T1218.011 (rundll32), T1218.010 (regsvr32), T1059 (Command and
-Scripting Interpreter), T1036.005 (Masquerading: Match Legitimate
-Name).
+**MITRE coverage**: T1218.005 (Mshta), T1218.010 (Regsvr32), T1218.011
+(Rundll32), T1105 (Ingress Tool Transfer), T1140 (Deobfuscate/Decode Files or
+Information).
 
 **Detection type**: `process_creation`.
 
 ## What it detects
 
-Adversary use of legitimate signed Windows / Linux binaries to
-execute malicious code -- "living off the land". Common LOLBins
-include `certutil.exe` (download), `mshta.exe` (script execution),
-`regsvr32.exe` (squiblydoo COM hijack), `rundll32.exe` (COM scriptlet
-execution), `installutil.exe` (.NET payload execution), and the
-`csript`/`wscript` family.
+A program that ships with Windows, started with arguments that make it download,
+decode or run someone else's code. The program itself is genuine, so its name
+alone says nothing. The arguments are the signal.
 
 ## Canonical detection shape
 
@@ -23,80 +19,75 @@ logsource:
   category: process_creation
   product: windows
 detection:
-  selection_lolbin_image:
-    Image|endswith:
-    - '\certutil.exe'
-    - '\mshta.exe'
-    - '\regsvr32.exe'
-    - '\rundll32.exe'
-    - '\installutil.exe'
-    - '\msbuild.exe'
-    - '\cscript.exe'
-    - '\wscript.exe'
-  selection_suspicious_args:
+  selection_certutil:
+    Image|endswith: '\certutil.exe'
     CommandLine|contains:
-    - '-urlcache'
-    - '-decode'
-    - 'javascript:'
-    - 'vbscript:'
-    - 'scrobj.dll'
+    - 'urlcache'
+    - 'decode'
+  selection_mshta:
+    Image|endswith: '\mshta.exe'
+    CommandLine|contains:
     - 'http://'
     - 'https://'
-  filter_canonical_path:
-    Image|startswith:
-    - 'C:\Windows\System32\'
-    - 'C:\Windows\SysWOW64\'
-  condition: |
-    selection_lolbin_image and selection_suspicious_args
-    and filter_canonical_path
+    - 'javascript:'
+    - 'vbscript:'
+  selection_regsvr32:
+    Image|endswith: '\regsvr32.exe'
+    CommandLine|contains: 'scrobj.dll'
+  selection_rundll32:
+    Image|endswith: '\rundll32.exe'
+    CommandLine|contains: 'javascript:'
+  condition: 1 of selection_*
 ```
 
 ## Why it works
 
-- **LOLBin image selection** enumerates the most-abused signed binaries.
-  The `endswith` match catches both 32-bit and 64-bit copies plus
-  any masqueraded copy (see Pattern 2 / T1036.005).
-- **Suspicious args selection** filters for the specific argument
-  patterns that turn a legitimate LOLBin invocation into a malicious
-  one. `-urlcache` + `-decode` are signature certutil download flags;
-  `javascript:` / `vbscript:` are mshta script-protocol triggers;
-  `scrobj.dll` is the regsvr32 squiblydoo signature.
-- **Canonical path filter** keeps the rule firing only on legitimate
-  signed copies in `System32` / `SysWOW64`. A masqueraded
-  `certutil.exe` running from `C:\Users\<user>\AppData\` will fail
-  this filter and be caught by Pattern 2 (Masquerading) instead.
+Each selection ties one program to its own arguments:
+
+- `certutil -urlcache` can download a file, and `certutil -decode` turns Base64
+  back into one.
+- `mshta` runs a page from the web, or script text given on the command line.
+- `regsvr32` with `scrobj.dll` runs a scriptlet, which can come from the web.
+- `rundll32 javascript:` runs script text.
+
+The [LOLBAS project](https://lolbas-project.github.io/) lists these commands and
+many more.
+
+## What it misses
+
+- A renamed copy. Sysmon event 1 also has `OriginalFileName`, which keeps the
+  name from the file's version data.
+- `rundll32` with an ordinary DLL. That needs the folder of the DLL: see the
+  T1218.011 rule below.
+- `msbuild.exe` and `installutil.exe`. If you add them, do not limit the rule to
+  `System32` and `SysWOW64`: they are under `C:\Windows\Microsoft.NET\`.
 
 ## False positives
 
-- **IT automation scripts**: `certutil` legitimately downloads CRLs
-  + intermediate certificates as part of TLS validation. Filter by
-  parent process being a known service / scheduled task.
-- **Patch management**: `msbuild.exe` is used by Visual Studio + dev
-  tools; filter by parent process if developer workstations are in
-  scope.
-- **Office macros**: `wscript.exe` / `cscript.exe` legitimately run
-  from Office automation. Whitelist by parent process pattern.
+- Administrators use `certutil` with certificates and revocation lists, and some
+  scripts use it to decode a file.
+- Internal tools written as HTML applications, opened with `mshta` from a web
+  server.
+
+Leave out the exact parent and command of the known job.
 
 ## Reference rules from corpus
 
-- `stealth/template_t1036_005_masquerading_match_legitimate_name_anomalous_path.yml`
-- `execution/template_t1059_command_and_scripting_interpreter_generic_shell_spawn.yml`
-- `execution/template_t1204_001_user_execution_malicious_link_click_follow_through.yml`
+- `stealth/template_t1218_011_rundll32_user_writable_dll.yml`
+- `credential_access/template_t1187_webdav_forced_authentication.yml`
+- `initial_access/observed_iis_nemesiis_worker_certutil_download_t1190.yml`
 
 ## Specialisations
 
-- **Squiblydoo (T1218.010)**: focus on `regsvr32.exe` +
-  `/s /u /i:http://...` + `scrobj.dll` co-occurrence as a single
-  selection clause.
-- **HTA execution (T1218.005)**: focus on `mshta.exe` with `.hta`
-  file argument from a non-Office parent.
-- **InstallUtil .NET payload (T1218.004)**: focus on
-  `installutil.exe` + `/logfile=` + `/U` flag pattern.
+- InstallUtil (T1218.004): `installutil.exe` with `/U` and `/logfile=`.
+- MSBuild (T1127.001): `msbuild.exe` with a project file in a folder that a user
+  can write to. On a developer computer this is ordinary work.
+- A copy that only borrows the name of a system program (T1036.005) is a
+  different question: see
+  `stealth/template_t1036_005_masquerading_match_legitimate_name_anomalous_path.yml`.
 
 ## Severity guidance
 
-LOLBin abuse is typically **medium** to **high**. The fidelity
-depends on the specific binary + argument pattern combination:
-`certutil -urlcache -split -f http://...` is **high** (almost
-exclusively malicious); `rundll32` with no arguments is **low**
-(too common in legitimate Windows operation).
+Start at `medium`. Use `high` for an argument that ordinary use does not need,
+such as `rundll32 javascript:`, or when a web server or an Office program
+started the process. A rule on the program name alone is `low` at most.

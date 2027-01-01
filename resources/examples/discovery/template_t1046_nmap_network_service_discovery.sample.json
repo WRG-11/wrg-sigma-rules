@@ -2,5 +2,12 @@
   {"expect_match": true, "event": {"Image": "C:\\Program Files (x86)\\Nmap\\nmap.exe", "CommandLine": "nmap.exe -sS -p 1-1024 10.0.0.0/24"}},
   {"expect_match": true, "event": {"Image": "C:\\Program Files (x86)\\Nmap\\nmap.exe", "CommandLine": "nmap.exe -sV 10.0.0.12"}},
   {"expect_match": false, "event": {"Image": "C:\\Program Files (x86)\\Nmap\\nmap.exe", "CommandLine": "nmap.exe --version"}},
-  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\PING.EXE", "CommandLine": "ping.exe -n 1 10.0.0.12"}}
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\PING.EXE", "CommandLine": "ping.exe -n 1 10.0.0.12"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Tools\\nxc.exe", "CommandLine": "nxc.exe smb 10.0.0.0/24"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Tools\\netexec.exe", "CommandLine": "netexec.exe smb 10.0.0.0/24"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Tools\\masscan.exe", "CommandLine": "masscan.exe -p445 10.0.0.0/8 --rate 1000"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Users\\alex\\AppData\\Local\\Temp\\Advanced IP Scanner 2\\advanced_ip_scanner.exe", "CommandLine": "advanced_ip_scanner.exe /portable C:/Users/alex/Downloads/"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Program Files (x86)\\Advanced Port Scanner\\advanced_port_scanner.exe", "CommandLine": "advanced_port_scanner.exe"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\ping.exe", "CommandLine": "ping.exe 10.0.0.1"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\notepad.exe", "CommandLine": "notepad.exe C:\\Tools\\nmap.exe.txt"}}
 ]

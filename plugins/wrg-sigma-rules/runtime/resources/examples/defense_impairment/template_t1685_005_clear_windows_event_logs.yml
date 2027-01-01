@@ -1,4 +1,4 @@
-title: Template -- Clear Windows Event Logs
+title: Clear Windows Event Logs
 id: 47a715c7-e3d7-443c-8c32-c811a17f07fe
 status: experimental
 description: >-
@@ -6,8 +6,9 @@ description: >-
   or PowerShell. Clearing logs can remove forensic evidence after intrusion.
 references:
   - https://attack.mitre.org/techniques/T1685/005/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-17'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

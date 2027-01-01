@@ -1,0 +1,63 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/sgl-project/sglang/security/advisories/GHSA-cpqq-22v3-2wfm",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/init_weights_send_group_for_remote_instance"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/sgl-project/sglang/security/advisories/GHSA-cpqq-22v3-2wfm",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/send_weights_to_remote_instance"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/sgl-project/sglang/security/advisories/GHSA-cpqq-22v3-2wfm",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/init_weights_update_group"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/sgl-project/sglang/security/advisories/GHSA-cpqq-22v3-2wfm",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/update_weights_from_distributed"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/sgl-project/sglang/security/advisories/GHSA-cpqq-22v3-2wfm",
+    "event": {
+      "cs-method": "GET",
+      "cs-uri-stem": "/get_weights_by_name"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/generate"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/destroy_weights_update_group"
+    }
+  }
+]

@@ -5,7 +5,7 @@ status: experimental
 description: 'MacSync Stealer beacons to /dynamic\?txd= and uploads its archive to /gate\?buildtxd= with curl; the paths stayed the same while the domains rotated.'
 references:
 - https://www.microsoft.com/en-us/security/blog/2026/08/18/hunting-macsync-stealer-infrastructure-through-behavioral-pivots/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: process_creation
@@ -24,4 +24,3 @@ tags:
 - attack.exfiltration
 - attack.t1041
 - wrg.observed
-- wrg.severity.high

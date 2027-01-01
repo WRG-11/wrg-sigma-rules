@@ -1,0 +1,17 @@
+[
+  {
+    "expect_match": true,
+    "event": {
+      "DestinationHostname": "content.dropboxusercontent.com",
+      "DestinationPort": 443
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "DestinationHostname": "updates.example.com",
+      "DestinationPort": 443
+    }
+  }
+]

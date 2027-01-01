@@ -8,6 +8,7 @@
   },
   {
     "expect_match": true,
+    "origin": "synthetic",
     "event": {
       "cs-host": "pinot.example.com",
       "cs(Authorization)": "-",
@@ -23,6 +24,7 @@
   },
   {
     "expect_match": false,
+    "origin": "synthetic",
     "event": {
       "cs-host": "other-mcp.example.com",
       "cs-body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"list_tables\",\"arguments\":{}}}"

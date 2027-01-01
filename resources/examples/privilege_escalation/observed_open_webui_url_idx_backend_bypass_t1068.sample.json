@@ -1,0 +1,49 @@
+[
+  {
+    "expect_match": true,
+    "event": {
+      "cs-uri-stem": "/ollama/api/chat/3"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-uri-stem": "/ollama/api/chat"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/ollama/v1/chat/completions/3"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/ollama/v1/completions/3"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/ollama/v1/messages/3"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/ollama/v1/responses/3"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/ollama/v1/chat/completions"
+    }
+  }
+]

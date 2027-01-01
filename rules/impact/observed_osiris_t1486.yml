@@ -1,11 +1,12 @@
-title: Osiris - File Created With the .Osiris Extension
+title: Osiris - File Created with the .Osiris Extension
 id: bcb159a2-d71a-5bb2-85c1-7b31645c7565
 status: experimental
 description: The encryptor appends .Osiris to the files it encrypts (Symantec Threat Hunter Team).
 references:
 - https://www.security.com/threat-intelligence/new-ransomware-osiris
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: windows
@@ -21,5 +22,4 @@ tags:
 - attack.t1486
 - wrg.observed
 - wrg.observed.actor.osiris
-- wrg.severity.medium
 - attack.impact

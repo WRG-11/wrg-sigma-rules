@@ -1,4 +1,4 @@
-title: Flowise Custom MCP -- T1059 x-request-from header spoof unsandboxed RCE
+title: Flowise Custom MCP - Unsandboxed RCE through a Spoofed x-request-from Header
 id: 21f85004-8415-4d75-8fe1-004eb9dfcd1e
 status: experimental
 description: |
@@ -32,9 +32,9 @@ references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-6933-jpx5-q87q
 - https://www.vulncheck.com/advisories/flowise-unsandboxed-remote-code-execution-via-custom-mcp
 - https://attack.mitre.org/techniques/T1059/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: webserver
   definition: 'Needs a webserver log that records cs(x-request-from); the standard Sigma webserver fields do not include it.'
@@ -51,12 +51,14 @@ falsepositives:
   trusts the `x-request-from` header for internal-request classification
   -- a matching request on a fixed deployment reflects a rejected attempt,
   not successful exploitation
-- Legitimate internal service-to-service calls that happen to set this
-  header for unrelated reasons on an unpatched deployment -- if the log
+- The Flowise web interface. It sends this header and value with every
+  call (read in the source of 3.0.5), so a signed-in user who edits a Custom
+  MCP node matches. Look for a session cookie on the request
+- Other internal calls that set this header on an unpatched deployment -- if the log
   source can capture the request body, correlate with a
   `mcpServerConfig.command` value outside a known-safe allow-list to
   confirm exploitation rather than routine internal traffic
-level: high
+level: medium
 tags:
 - attack.t1059
 - wrg.observed.cve.cve_2025_71336
@@ -64,6 +66,5 @@ tags:
 - wrg.observed.source.vulncheck_corroboration
 - wrg.observed.vector.internal_request_header_spoof
 - wrg.observed.vector.mcp_config_command_injection
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.execution

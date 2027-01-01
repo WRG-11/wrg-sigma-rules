@@ -15,8 +15,8 @@ authors:
   - name: "WRG-11"
 repository-code: "https://github.com/WRG-11/wrg-sigma-rules"
 license: MIT
-version: 2.1.0
-date-released: "2026-09-30"
+version: 3.0.0
+date-released: "2027-01-02"
 keywords:
   - sigma-rules
   - detection-engineering

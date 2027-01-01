@@ -22,6 +22,7 @@
   },
   {
     "expect_match": false,
+    "origin": "synthetic",
     "event": {
       "Image": "/usr/local/bin/flowise",
       "DestinationIp": "::ffff:203.0.113.10"

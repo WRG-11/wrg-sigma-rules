@@ -1,6 +1,6 @@
-title: Photo ZIP campaign Node.js implant persistence via HKCU Run key -- T1547.001
+title: Photo ZIP Campaign - Node.js Implant Persistence through an HKCU Run Key
 id: 67677963-fa59-43c3-ac46-a70db515e83a
-status: test
+status: experimental
 description: |
   Detects the persistence mechanism of the Photo ZIP campaign reported by
   Microsoft on 2026-06-25 (unattributed; hospitality-sector phishing that
@@ -10,8 +10,8 @@ description: |
   under ProgramData and is refreshed on each execution.
 
   Detection logic flags a Run or RunOnce registry value whose data references a
-  user-space Node.js path (AppData\Local\Nodejs) or a node.exe launch of a
-  local .js file. A user profile auto-starting node.exe against a local script
+  user-space Node.js path (AppData\Local\Nodejs) or names both node.exe and a
+  .js file. A user profile auto-starting node.exe against a local script
   out of a Run key is uncommon outside this implant; pair with the campaign C2
   indicators (for example the .cfd photo-NNNN domains or the documented C2 IPs)
   for confirmation.
@@ -21,9 +21,9 @@ references:
   - https://www.microsoft.com/en-us/security/blog/2026/06/25/photo-zip-campaign-targeting-hospitality-industry-delivers-node-js-implant-persistent-access/
   - https://attack.mitre.org/techniques/T1547/001/
   - https://attack.mitre.org/techniques/T1059/007/
-author: WRG-11
+author: WinstonRedGuard
 date: 2026-06-28
-modified: '2026-12-29'
+modified: '2027-01-02'
 logsource:
   category: registry_set
   product: windows
@@ -32,11 +32,13 @@ detection:
     TargetObject|contains:
       - \Software\Microsoft\Windows\CurrentVersion\Run\
       - \Software\Microsoft\Windows\CurrentVersion\RunOnce\
-  selection_nodejs_payload:
-    Details|contains:
-      - \AppData\Local\Nodejs\
+  selection_nodejs_folder:
+    Details|contains: \AppData\Local\Nodejs\
+  selection_node_runs_script:
+    Details|contains|all:
       - node.exe
-  condition: selection_run_key and selection_nodejs_payload
+      - .js
+  condition: selection_run_key and (selection_nodejs_folder or selection_node_runs_script)
 falsepositives:
   - Legitimate Node.js or Electron desktop applications that register a Run key
     auto-start; confirm the referenced path and the binary publisher before
@@ -50,5 +52,4 @@ tags:
   - wrg.observed
   - wrg.observed.campaign.photo_zip_nodejs_implant
   - wrg.observed.novel.nodejs_userspace_run_key_persistence
-  - wrg.severity.high
   - wrg.tactic.persistence

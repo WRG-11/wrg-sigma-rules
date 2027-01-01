@@ -1,4 +1,4 @@
-title: mcp-pinot -- T1190 unauthenticated 0.0.0.0 bind confused-deputy Pinot cluster access
+title: mcp-pinot - Unauthenticated Access to the Pinot Cluster through a 0.0.0.0 Bind
 id: cd3d05d0-72c8-40a3-b06c-aa7f2e93695f
 status: experimental
 description: |
@@ -41,9 +41,9 @@ references:
 - https://github.com/startreedata/mcp-pinot/security/advisories/GHSA-73cv-556c-w3g6
 - https://github.com/startreedata/mcp-pinot/commit/1c7d3f9cd384854bf72c127d230bdb32299475ad
 - https://attack.mitre.org/techniques/T1190/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: webserver
   definition: 'MCP sends JSON-RPC in the body of an HTTP POST, so this needs a web server or reverse proxy log that records cs-body and cs(Authorization); the standard Sigma webserver fields do not include them. Do not use this rule if the header is not logged: an authorized call would match too.'
@@ -94,6 +94,5 @@ tags:
 - wrg.observed.source.startreedata_ghsa_73cv_556c_w3g6
 - wrg.observed.vector.mcp_confused_deputy_server_credential
 - wrg.observed.vector.oauth_disabled_by_default
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.initial_access

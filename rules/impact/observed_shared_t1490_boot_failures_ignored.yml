@@ -1,16 +1,17 @@
-title: Boot Failures Set to Be Ignored With Bcdedit
+title: Boot Failures Set to Be Ignored with Bcdedit
 id: de2a3947-3d12-5baa-9f6d-2a26cd9712cc
 status: experimental
 description: >-
-  Shared detection for 2 actors with an observed T1490 incident: arcus_media, bavacai. The boot
-  status policy is set to ignore all failures, so Windows no longer opens its recovery environment
-  by itself. The logic is a generic pattern, so a hit does not say which actor, if any, is
-  responsible.
+  Shared detection for 2 actors with an observed T1490 incident: arcus_media, bavacai. Both
+  analyses print the command this rule looks for: bcdedit sets the boot status policy to ignore
+  all failures, so Windows no longer opens its recovery environment by itself. Administrators
+  use the same command, so a hit does not say which actor, if any, is responsible.
 references:
 - https://www.halcyon.ai/blog/arcus-media-ransomware-displays-novel-process-targeting-selective-encryption-and-recovery-disruption
 - https://www.ransomlook.io/group/bavacai/analysis/windows
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
@@ -30,4 +31,3 @@ tags:
 - wrg.observed
 - wrg.observed.actor.arcus_media
 - wrg.observed.actor.bavacai
-- wrg.severity.medium

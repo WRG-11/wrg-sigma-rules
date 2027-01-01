@@ -87,8 +87,19 @@ Every rule:
       need `origin_ref`, the address of the source or the name of the log
       package; do not add the log itself. Entries you wrote by hand say
       `synthetic`; a rule with only those stays `experimental`
+- [ ] Every new or changed entry in a `.sample.json` has an `origin`, also for an experimental rule. CI
+      rejects one without it; `UNLABELLED_SAMPLE_BASELINE.json` lists the older ones and only gets shorter
 - [ ] ATT&CK technique in `tags:` (e.g. `attack.t1071`); the coverage
       resource ignores rules without one
+- [ ] The title says what the rule finds, as `Subject - What Happens` or only the second half: at most
+      110 characters, capitals as in a headline, no technique number (that is a tag) and no `Template`.
+      The base event of a correlation ends with `(Base)`. Write program names the way the program does.
+      This follows the
+      [SigmaHQ title conventions](https://github.com/SigmaHQ/sigma-specification/blob/main/sigmahq/sigmahq-title-convention.md)
+      (`tests/test_rule_titles_and_author.py`)
+- [ ] `author` is one name. Use the name you want to be credited with and add it to `AUTHORS` in that
+      test. What the rule is built from goes into the description and `references`, not into `author`
+- [ ] A changed title, detection, level or log source gets today's date in `modified`
 - [ ] Passes `validate_rule` (pySigma round-trip + linter)
 - [ ] Every selected field exists in the declared log source. A `proxy`,
       `webserver` or `file_access` rule that needs more names the field in
@@ -98,10 +109,19 @@ Every rule:
       (`tests/test_sigma_spec_conformance.py`)
 - [ ] `python scripts/regenerate_index.py` run so `resources/examples/INDEX.json`
       lists the rule, and `python readme_stamp.py` run so the README counts match
-- [ ] `python scripts/logsource_table.py` run so the README log source table counts
+- [ ] `python scripts/logsource_table.py` run so the README and `docs/log-sources.md` count
       the change; a new source, event ID or field goes into `scripts/logsource_defaults.yml`
 - [ ] `python scripts/product_table.py` run so `docs/rules-by-product.md` lists the rule;
       a new product goes into `scripts/products.yml`
+- [ ] `python scripts/ai_attack_table.py` run so `docs/ai-attack-index.md` is current; a rule
+      about an AI application goes under its attack in `scripts/ai_attacks.yml`
+- [ ] `python scripts/rule_evidence.py` run so `docs/rule-evidence.md` and its JSON file are current.
+      A new rule shows "not measured" and a changed detection "measured on an older version"; that
+      is correct, so leave `scripts/clean_windows_counts.json` alone. Only when a rule file is
+      removed, delete its id there
+- [ ] `python scripts/detection_note_rules.py` run so the notes in `docs/detection-notes/` show the
+      current name, level and techniques of the rule
+- [ ] `python scripts/upgrade_page.py` run so `docs/upgrade-from-2.1.0.md` lists the change
 - [ ] `python scripts/sync_codex_runtime.py` run so the Codex package and `rules/`
       carry the same corpus (CI fails when they differ)
 - [ ] `python -m pytest -q` green

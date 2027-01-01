@@ -3,5 +3,6 @@
   {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -c Get-Process | Sort-Object CPU"}},
   {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\wbem\\wmic.exe", "CommandLine": "wmic.exe process list brief"}},
   {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -c Get-Service"}},
-  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\wbem\\wmic.exe", "CommandLine": "wmic.exe os get caption"}}
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\wbem\\wmic.exe", "CommandLine": "wmic.exe os get caption"}},
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip (Security event 4688; NewProcessName and ParentProcessName are written as Image and ParentImage)", "event": {"Image": "C:\\Windows\\System32\\tasklist.exe", "CommandLine": "tasklist  /svc ", "ParentImage": "C:\\Windows\\System32\\cmd.exe"}}
 ]

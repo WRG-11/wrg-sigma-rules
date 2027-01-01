@@ -1,12 +1,10 @@
-<!--
-Companion detection note for the NVIDIA Triton MLflow plugin model-name traversal Sigma rule.
-Accuracy source: resources/examples/collection/observed_nvidia_triton_mlflow_model_name_traversal_t1005.yml
-Source: NVIDIA's own security bulletin, fetched directly via
-`gh api repos/NVIDIA/product-security/contents/2026/5860/5860.md`.
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor bulletin already published.
--->
-
 # Detecting the NVIDIA Triton MLflow Plugin Path Traversal (CVE-2026-47487, CVSS 4.4)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_nvidia_triton_mlflow_model_name_traversal_t1005](../../resources/examples/collection/observed_nvidia_triton_mlflow_model_name_traversal_t1005.yml) | `7e7ddfef-5a65-4416-a264-85047fc2f840` | medium | T1005 |
+<!-- /NOTE-RULES -->
 
 NVIDIA Triton Inference Server's MLflow plugin let a caller-supplied model name reach outside the model repository — a straightforward path-traversal bug in a plugin that manages model artifacts.
 
@@ -16,7 +14,7 @@ The Triton MLflow plugin accepts a caller-supplied model name that's used to bui
 
 ## The detection signal
 
-The plugin is a client of the MLflow deployments command line, not a network service. The rule flags an `mlflow deployments` create, update or delete for the `triton` target whose `--name` holds `/` or `..`, the two the upstream fix (commit `04af2a624`) rejects.
+The plugin is a client of the MLflow deployments command line, not a network service. The rule flags an `mlflow deployments` create, update or delete for the `triton` target whose `--name` holds `/` or is exactly `..`, the two the upstream fix (commit `04af2a624`) rejects.
 
 ## Known limitation
 

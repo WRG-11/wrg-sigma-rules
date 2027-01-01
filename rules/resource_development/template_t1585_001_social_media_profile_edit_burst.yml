@@ -1,0 +1,76 @@
+title: Repeated Profile Edits with a Senior or Press Job Title (Base)
+name: wrg_3c5e55c0da7459b5
+id: 3c5e55c0-da74-59b5-96ab-fc6ca37e996b
+status: experimental
+description: >-
+  Base event of the correlation below. One event on its own is not the alert.
+author: WinstonRedGuard
+date: '2026-08-23'
+modified: '2027-01-02'
+logsource:
+  category: proxy
+  definition: "Needs a TLS-inspecting proxy that records src_ip and cs-body. It only sees profile preparation done from hosts you monitor; an actor building a persona on their own infrastructure leaves nothing in your logs."
+detection:
+  selection_profile_host:
+    cs-host:
+    - linkedin.com
+    - x.com
+    - twitter.com
+    - facebook.com
+    - github.com
+    - medium.com
+  selection_profile_subdomain:
+    cs-host|endswith:
+    - .linkedin.com
+    - .x.com
+    - .twitter.com
+    - .facebook.com
+    - .github.com
+    - .medium.com
+  selection_brand_persona_profile_edit:
+    cs-uri-stem|contains:
+    - /profile/edit
+    - /settings/profile
+    - /me/edit
+    - /i/profile
+    - /edit-profile
+    cs-body|re: .*(displayName|bio|company|jobTitle|title)=.*(CEO|CFO|CTO|director|VP|founder|spokesperson|journalist|reporter|professor|researcher|analyst).*
+  filter_corporate_brand_tooling:
+    c-useragent|contains:
+    - BrandProtection
+    - ExecutiveBranding
+    - RecruiterAPI
+    - HRTooling
+  condition: (selection_profile_host or selection_profile_subdomain) and selection_brand_persona_profile_edit and not filter_corporate_brand_tooling
+level: informational
+tags:
+- attack.t1585.001
+---
+title: Repeated Profile Edits with a Senior or Press Job Title
+id: 0406f2bb-4bd0-5d83-84a0-f5f3ef9c989e
+status: experimental
+description: >-
+  Generic pattern for MITRE ATT&CK T1585.001. One client sends six profile edits with a senior or
+  press job title to one social media host in 30 minutes. It cites no incident and names no actor.
+references:
+- https://attack.mitre.org/techniques/T1585/001/
+author: WinstonRedGuard
+date: '2026-08-23'
+modified: '2027-01-02'
+correlation:
+  type: event_count
+  rules:
+  - wrg_3c5e55c0da7459b5
+  group-by:
+  - src_ip
+  - cs-host
+  timespan: 30m
+  condition:
+    gte: 6
+falsepositives:
+- Approved branding, software deployment, or security-validation workflows can produce the same profile or execution-path telemetry.
+level: medium
+tags:
+- attack.t1585.001
+- wrg.correlation
+- wrg.template

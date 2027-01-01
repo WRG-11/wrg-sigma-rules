@@ -1,36 +1,42 @@
-title: IIS Worker Leads To A certutil Download
+title: IIS Worker Leads to a certutil Download
 id: 771030a2-70ce-53a6-aa9c-8071fc886734
 status: experimental
-description: 'After exploiting NemesIIS (CVE-2026-142748) attackers ran certutil from the IIS worker process to fetch or decode the next stage.'
+description: >-
+  After exploiting NemesIIS (CVE-2026-142748) attackers used certutil on the web server to
+  download the next stage or to decode a web shell. Talos prints a command that decodes a file
+  into the web root; Unit 42 and Microsoft report certutil downloads.
+
+  certutil has to be started by the IIS worker process, or by a cmd.exe that runs as an
+  application pool account or names the web root.
 references:
 - https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/
 - https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
 - https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
 detection:
-  selection_parent:
-    ParentImage|endswith:
-    - '\w3wp.exe'
-    - '\cmd.exe'
   selection_tool:
     Image|endswith: '\certutil.exe'
     CommandLine|contains:
     - '-urlcache'
     - '-decode'
-  selection_stage:
-    CommandLine|contains:
-    - 'http'
-    - '\Windows\Temp\'
-  condition: all of selection_*
+  selection_worker:
+    ParentImage|endswith: '\w3wp.exe'
+  selection_shell_pool:
+    ParentImage|endswith: '\cmd.exe'
+    User|startswith: 'IIS APPPOOL\'
+  selection_shell_webroot:
+    ParentImage|endswith: '\cmd.exe'
+    CommandLine|contains: '\inetpub\wwwroot\'
+  condition: selection_tool and (selection_worker or 1 of selection_shell_*)
 falsepositives:
-- 'An administrator script started from a command prompt that fetches a certificate.'
+- 'A deployment script that decodes a file into the web root.'
 level: high
 tags:
 - attack.initial-access
 - attack.t1190
 - wrg.observed
-- wrg.severity.high

@@ -1,14 +1,11 @@
-<!--
-Companion detection note covering TWO sibling Sigma rules against 1Panel-dev/MaxKB's code sandbox, both
-disclosed together, both defeating a different half of the sandbox's security model:
-- resources/examples/stealth/observed_maxkb_frame_introspection_result_spoofing_t1036.yml
-- resources/examples/defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1685.yml
-Advisory sources: GHSA-f3c8-p474-xwfv (CVSS 3.1) / GHSA-w9g4-q3gm-6q6w (CVSS 5.0), both fetched via
-`gh api repos/1Panel-dev/MaxKB/security-advisories/<id>`.
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Two MaxKB Code-Sandbox Escapes: Trusting the Wrong Channel (CVSS 3.1-5.0)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_maxkb_frame_introspection_result_spoofing_t1036](../../resources/examples/stealth/observed_maxkb_frame_introspection_result_spoofing_t1036.yml) | `9441f01c-1156-4adb-9ec3-32762c0bdb97` | medium | T1036 |
+| [observed_maxkb_sendto_fastopen_sandbox_bypass_t1687](../../resources/examples/defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1687.yml) | `793358d6-34e9-48f8-b678-141f2f95d7d7` | medium | T1687 |
+<!-- /NOTE-RULES -->
 
 MaxKB's code sandbox enforces two different security properties — result integrity and network isolation — and both disclosed bugs work by finding a channel the enforcement mechanism didn't know to watch.
 
@@ -24,7 +21,7 @@ Both bugs are "the enforcement mechanism assumed one specific API surface was th
 
 ## The detection signals
 
-- #1 (application logsource): sandboxed output showing the frame-introspection idiom (`_getframe`, `f_code.co_consts`) together with a raw `os.write(1` followed by `sys.exit(0)`.
+- #1 (application logsource): submitted tool code, as written to MaxKB's debug log, with the frame-introspection idiom (`_getframe` or `f_code.co_consts`) together with `os.write(1` or `sys.exit(0)`. The order of the calls is not checked.
 - #2 (network-connection logsource): a TCP connection from the `sandbox` account to a loopback or link-local address. The tool code runs from a file, so `MSG_FASTOPEN` appears in no command line; a connection that reaches a blocked address shows the hooked `connect()` was bypassed.
 
 ## Known limitations (per rule)

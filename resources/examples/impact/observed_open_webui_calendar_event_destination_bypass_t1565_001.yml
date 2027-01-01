@@ -1,4 +1,4 @@
-title: Open WebUI calendar event update -- T1565.001 unchecked destination calendar_id moves events across owners
+title: Open WebUI Calendar Event Update - Event Moved Into the Calendar of Another Owner
 id: 6a9dcf6e-9e0f-47fc-a16f-712531ac5972
 status: experimental
 description: |
@@ -28,9 +28,9 @@ description: |
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-f3g7-59qc-pqg6
 - https://attack.mitre.org/techniques/T1565/001/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: webserver
   definition: 'Needs a web server or reverse proxy log that records cs-body; the standard Sigma webserver fields do not include it.'
@@ -58,6 +58,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_f3g7_59qc_pqg6
 - wrg.observed.vector.unchecked_destination_field
 - wrg.observed.vector.sibling_endpoint_inconsistent_authz
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.impact

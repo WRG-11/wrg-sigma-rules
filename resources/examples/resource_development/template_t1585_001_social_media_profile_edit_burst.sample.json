@@ -1,0 +1,260 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "events": [
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "displayName=CEO"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "displayName=CEO"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "displayName=CEO"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "displayName=CEO"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "displayName=CEO"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "displayName=CEO"
+      }
+    ]
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "events": [
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "displayName=CEO"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "displayName=CEO"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "displayName=CEO"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "displayName=CEO"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "displayName=CEO"
+      }
+    ]
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "events": [
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "x.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "x.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "x.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "x.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "x.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "x.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      }
+    ]
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "events": [
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "netflix.com",
+        "cs-uri-stem": "/settings/profile",
+        "cs-body": "jobTitle=CEO",
+        "c-useragent": "Mozilla/5.0"
+      }
+    ]
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "events": [
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "jobTitle=CEO"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "jobTitle=CEO"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "jobTitle=CEO"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "jobTitle=CEO"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "jobTitle=CEO"
+      },
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "jobTitle=CEO"
+      }
+    ]
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "events": [
+      {
+        "src_ip": "192.0.2.10",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "jobTitle=CEO"
+      },
+      {
+        "src_ip": "192.0.2.11",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "jobTitle=CEO"
+      },
+      {
+        "src_ip": "192.0.2.12",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "jobTitle=CEO"
+      },
+      {
+        "src_ip": "192.0.2.13",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "jobTitle=CEO"
+      },
+      {
+        "src_ip": "192.0.2.14",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "jobTitle=CEO"
+      },
+      {
+        "src_ip": "192.0.2.15",
+        "cs-host": "linkedin.com",
+        "cs-uri-stem": "/profile/edit",
+        "cs-body": "jobTitle=CEO"
+      }
+    ]
+  }
+]

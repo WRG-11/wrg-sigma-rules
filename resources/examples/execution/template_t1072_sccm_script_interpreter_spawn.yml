@@ -1,4 +1,4 @@
-title: Template -- SCCM Client Spawning Script Interpreters
+title: SCCM Client Spawning Script Interpreters
 id: 69843217-84cc-4cd0-b0ea-6fd41ba14846
 status: experimental
 description: >-
@@ -7,8 +7,9 @@ description: >-
   commands across managed endpoints.
 references:
   - https://attack.mitre.org/techniques/T1072/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-17'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

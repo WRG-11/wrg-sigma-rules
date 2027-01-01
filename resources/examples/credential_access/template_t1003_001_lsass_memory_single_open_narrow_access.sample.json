@@ -4,5 +4,6 @@
   {"expect_match": true, "event": {"SourceImage": "C:\\Temp\\tool.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x143a"}},
   {"expect_match": false, "event": {"SourceImage": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1410"}},
   {"expect_match": false, "event": {"SourceImage": "C:\\Windows\\System32\\svchost.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1000"}},
-  {"expect_match": false, "event": {"SourceImage": "C:\\Temp\\tool.exe", "TargetImage": "C:\\Windows\\System32\\notepad.exe", "GrantedAccess": "0x1010"}}
+  {"expect_match": false, "event": {"SourceImage": "C:\\Temp\\tool.exe", "TargetImage": "C:\\Windows\\System32\\notepad.exe", "GrantedAccess": "0x1010"}},
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/credential_access/host/empire_mimikatz_logonpasswords.zip", "event": {"SourceImage": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "TargetImage": "C:\\windows\\system32\\lsass.exe", "GrantedAccess": "0x1010"}}
 ]

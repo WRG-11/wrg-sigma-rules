@@ -1,0 +1,4 @@
+[
+  {"expect_match": true, "origin": "synthetic", "event": {"TargetFilename": "C:\\Users\\a\\AppData\\Local\\Temp\\Identity_Report.txt"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"TargetFilename": "C:\\Users\\a\\Documents\\report.txt"}}
+]

@@ -1,31 +1,30 @@
-title: LLM-typical decoy / padding code structure
+title: LLM-Typical Decoy / Padding Code Structure
 id: 67764bde-a15e-58a9-b8b0-c7a2cdf84762
 status: experimental
-description: 'Detects code blocks that serve no functional purpose -- unused helper functions, sentinel constants, demonstration
-  scaffolding -- that LLM output emits to pad the file towards a target length. Often appears alongside hallucinated CVSS
-  or prompt-artifact signals.'
+description: 'Detects two things in a Python function: a parameter that is never used, or more than twice as many
+  comment lines as code lines. Google reports malware padded with unused code that a model wrote and commented. The
+  detector does not check whether the code has a purpose. The rule matches every finding about a function and leaves
+  out findings about unused imports. One finding does not prove that a model wrote the code.'
 references:
 - https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
-author: WinstonRedGuard -- sigma plugin ai-fingerprint observed rules
+author: WinstonRedGuard
 date: '2026-05-13'
+modified: '2027-01-01'
 logsource:
   category: code_review
   product: wrg_ai_fingerprint
 detection:
   selection:
     detector: decoy_block
-    evidence|contains:
-    - unused helper _padding_helper()
+    evidence|startswith: 'function '
   condition: selection
 falsepositives:
-- Legitimate dead code awaiting cleanup
-- Defensive scaffolding (feature flags, deprecation shims)
-level: medium
+- Callbacks and overridden methods that must accept a parameter they do not use
+- Short functions with a long comment that explains them
+level: low
 tags:
-- attack.t1027.005
-- attack.t1622
+- attack.t1027.016
 - wrg.ai_fingerprint
 - wrg.detector.decoy_block
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.code_review

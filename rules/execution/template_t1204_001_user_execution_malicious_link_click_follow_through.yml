@@ -1,0 +1,48 @@
+title: Link Opened from Webmail or a Messaging Site to a Login-Themed Host
+id: 116db48d-ac21-5299-9738-6847a0b1ded1
+status: experimental
+description: >-
+  Generic pattern for MITRE ATT&CK T1204.001. A link opened from webmail or a messaging site
+  leads to a host with a login or account word in its name. It cites no incident and names no
+  actor. The id of the observed_ rule that had the same detection is listed under related.
+references:
+- https://attack.mitre.org/techniques/T1204/001/
+author: WinstonRedGuard
+date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: 445f61ce-f2f1-5605-b652-0180148b4a58
+  type: merged
+logsource:
+  category: proxy
+  definition: 'cs-referrer: Squid''s own log format has no referrer. Log it, for example with the combined format, or the rule stays quiet. A proxy sees the referrer of an HTTPS request only when it decrypts the traffic.'
+detection:
+  selection_link_click_msg_referer:
+    cs-referrer|contains:
+    - outlook.com
+    - mail.google.com
+    - linkedin.com/messaging
+    - linkedin.com/in/
+    - twitter.com/messages
+    - facebook.com/messages
+    - web.whatsapp.com
+    - signal.org
+    cs-host|re: .*(verify|secure|update|reset|signin|login|recovery|unlock|account|portal)[-.].*
+  filter_corporate_collab:
+    cs-host|endswith:
+    - .sharepoint.com
+    - .slack.com
+    - .teams.microsoft.com
+    - .zoom.us
+    - .atlassian.net
+    - .docusign.net
+    - .adobesign.com
+  condition: selection_link_click_msg_referer and not filter_corporate_collab
+falsepositives:
+- Users following legitimate shortened links from newsletters and vendor mail
+- Link-rewriting mail security products, which cause every clicked URL to appear as a redirect chain
+level: medium
+tags:
+- attack.t1204.001
+- wrg.template
+- wrg.tactic.execution

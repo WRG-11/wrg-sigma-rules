@@ -16,5 +16,6 @@
       "CommandLine": "schtasks.exe /create /tn Maintenance /tr C:\\Program Files\\Vendor\\maint.exe /sc daily",
       "User": "NT AUTHORITY\\SYSTEM"
     }
-  }
+  },
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/lateral_movement/host/schtask_create.zip", "event": {"Image": "C:\\Windows\\System32\\schtasks.exe", "CommandLine": "schtasks  /create /F /tn \\Microsoft\\Windows\\SoftwareProtectionPlatform\\EventCacheManager /tr \"C:\\Windows\\system32\\cmd.exe /C C:\\Windows\\System32\\notepad.exe\" /sc ONSTART /ru system /S WORKSTATION6", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "THESHIRE\\pgustavo"}}
 ]

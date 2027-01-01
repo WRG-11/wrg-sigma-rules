@@ -1,17 +1,12 @@
-<!--
-Companion detection note covering FOUR CVEs, three of them with a Sigma rule, in the same project (open-webui/open-webui),
-continuing the ownership/authorization theme from open-webui-access-control-detection-2026-09-04.md at a
-lower CVSS band -- grouped by shared mechanism (a caller-supplied identifier or response field skips the
-ownership/scope check other similar paths already enforce):
-- resources/examples/collection/observed_open_webui_image_url_file_id_ocr_exfil_t1005.yml
-- resources/examples/credential_access/observed_open_webui_tool_source_field_readmission_t1552.yml
-- resources/examples/collection/observed_open_webui_cache_serve_prefix_traversal_t1005.yml
-Advisory sources: GHSA-wch8-mhj5-9frg / GHSA-3r7g-q6cg-q2vx / GHSA-6xhv-rxhv-pwm4 / GHSA-j2c8-v969-8r5c,
-all fetched via `gh api repos/open-webui/open-webui/security-advisories/<id>`.
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Four More Open WebUI Disclosure Bugs (CVSS 4.3-6.5)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_open_webui_image_url_file_id_ocr_exfil_t1213](../../resources/examples/collection/observed_open_webui_image_url_file_id_ocr_exfil_t1213.yml) | `ebfea9e7-5c66-43b5-911e-60ad247335b4` | low | T1213 |
+| [observed_open_webui_tool_source_field_readmission_t1552](../../resources/examples/credential_access/observed_open_webui_tool_source_field_readmission_t1552.yml) | `5ee0593d-4e73-42ea-a462-210f1ccfc18f` | low | T1552 |
+| [observed_open_webui_cache_serve_prefix_traversal_t1005](../../resources/examples/collection/observed_open_webui_cache_serve_prefix_traversal_t1005.yml) | `f690c421-8839-4a1f-a2d2-f38eb543a14d` | medium | T1005 |
+<!-- /NOTE-RULES -->
 
 Four more Open WebUI vulnerabilities in the same "a caller-supplied value reaches something it wasn't authorized to touch" family already covered in this corpus's other Open WebUI access-control note, at a lower severity band — each still a real confidentiality loss.
 

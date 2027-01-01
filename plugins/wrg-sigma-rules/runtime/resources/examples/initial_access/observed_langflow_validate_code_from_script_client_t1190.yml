@@ -1,5 +1,5 @@
 # Not verified against the log source documentation: cs-method, cs-uri-stem, cs-user-agent
-title: Langflow Code Check Called By A Client That Is Not A Browser
+title: Langflow Code Check Called by a Client That Is Not a Browser
 id: c1e6a9b8-4f27-4e59-b0a4-7d1c93e5f862
 status: experimental
 description: |
@@ -11,8 +11,9 @@ references:
 - https://github.com/langflow-ai/langflow/security/advisories/GHSA-rvqx-wpfh-mfx7
 - https://github.com/advisories/GHSA-g22f-v6f7-2hrh
 - https://www.ibm.com/support/pages/node/7278927
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: 'webserver'
   definition: 'Access log of Langflow or of the reverse proxy in front of it, with the user agent.'
@@ -35,4 +36,3 @@ tags:
 - cve.2026-0770
 - cve.2026-9198
 - wrg.observed
-- wrg.severity.medium

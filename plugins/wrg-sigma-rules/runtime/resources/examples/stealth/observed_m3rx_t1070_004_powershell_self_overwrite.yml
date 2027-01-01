@@ -1,4 +1,4 @@
-title: m3rx - PowerShell Overwrites a File With Random Bytes Until It Can Be Deleted
+title: m3rx - PowerShell Overwrites a File with Random Bytes Until It Can Be Deleted
 id: aaa441cc-ae56-5b9e-8fa7-d1fb7f0f03e9
 status: experimental
 description: >-
@@ -6,8 +6,9 @@ description: >-
   exists. RansomLook reports that the m3rx encryptor deletes itself with this command.
 references:
 - https://www.ransomlook.io/group/m3rx/analysis/v1
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
@@ -34,4 +35,3 @@ tags:
 - attack.execution
 - wrg.observed
 - wrg.observed.actor.m3rx
-- wrg.severity.high

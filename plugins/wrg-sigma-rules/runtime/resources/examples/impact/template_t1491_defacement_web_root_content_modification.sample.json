@@ -1,0 +1,12 @@
+[
+  {"expect_match": true, "event": {"TargetFilename": "C:\\inetpub\\wwwroot\\index.aspx", "Image": "C:\\Windows\\System32\\cmd.exe"}},
+  {"expect_match": true, "event": {"TargetFilename": "/var/www/html/index.php", "Image": "/usr/bin/bash"}},
+  {"expect_match": false, "event": {"TargetFilename": "C:\\inetpub\\wwwroot\\index.aspx", "Image": "C:\\Windows\\System32\\inetsrv\\w3wp.exe"}},
+  {"expect_match": false, "event": {"TargetFilename": "C:\\Users\\dev\\Documents\\notes.txt", "Image": "C:\\Windows\\System32\\cmd.exe"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"TargetFilename": "C:\\inetpub\\wwwroot\\index.aspx", "Image": "C:\\Users\\Public\\w3wp.exe"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"TargetFilename": "/var/www/html/index.php", "Image": "/tmp/nginx"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"TargetFilename": "/var/www/html/index.php", "Image": "/dev/shm/apache2"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"TargetFilename": "/var/www/html/index.php", "Image": "/usr/sbin/apache2"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"TargetFilename": "C:\\xampp\\htdocs\\index.php", "Image": "C:\\xampp\\apache\\bin\\httpd.exe"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"TargetFilename": "/usr/share/nginx/html/index.html", "Image": "/usr/sbin/nginx"}}
+]

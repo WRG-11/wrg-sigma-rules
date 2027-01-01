@@ -1,4 +1,4 @@
-title: Open WebUI URL ingest -- T1190 NAT64-wrapped IPv4 bypasses is_global SSRF filter
+title: Open WebUI URL Ingest - NAT64-Wrapped IPv4 Address Bypasses the SSRF Filter
 id: 1b7edf98-641b-4186-8d3d-10469ec86f74
 status: experimental
 description: |
@@ -18,13 +18,6 @@ description: |
   URL-to-markdown conversion, or web-search content retrieval, with the
   internal response body returned to the requesting user.
 
-  This corpus already carries a Pydantic AI rule for a structurally
-  identical class of bug (`CVE-2026-46678`/`CVE-2026-48782`-style IPv6
-  transition-encoding blocklist bypass is NOT yet in this corpus, but the
-  underlying pattern -- checking the wrapper form instead of the
-  unwrapped target -- recurs across multiple SSRF-protection
-  implementations); this rule is Open WebUI's own specific instance.
-
   Detection logic flags a URL-ingestion request whose body carries an address
   in the NAT64 well-known prefix `64:ff9b:`. Other transition encodings the fix
   also rejects are not covered.
@@ -35,9 +28,9 @@ references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-8x5v-cpv7-8jjp
 - https://github.com/open-webui/open-webui/commit/1717b493d83c86afa82aa8bc50139250852dd2f3
 - https://attack.mitre.org/techniques/T1190/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: webserver
   definition: "Needs a request log of the Open WebUI server that records cs-body; the standard Sigma webserver fields do not include it."
@@ -67,6 +60,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_8x5v_cpv7_8jjp
 - wrg.observed.vector.nat64_transition_encoding_bypass
 - wrg.observed.vector.literal_check_vs_unwrapped_target
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access

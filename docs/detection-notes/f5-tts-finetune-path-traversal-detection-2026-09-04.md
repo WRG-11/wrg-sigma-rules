@@ -1,12 +1,10 @@
-<!--
-Companion detection note for the F5-TTS finetune project_name path-traversal Sigma rule.
-Accuracy source: resources/examples/collection/observed_f5_tts_finetune_project_name_traversal_t1005.yml
-Fix source: https://github.com/SWivid/F5-TTS/pull/1294 (fetched via `gh api repos/SWivid/F5-TTS/pulls/1294`;
-no CVSS score or GHSA exists for this one -- fixed via a direct PR, not a formal advisory).
-Detection/defense only, no exploit/PoC reproduced beyond what the merged fix's own PoC already published.
--->
-
 # Detecting the F5-TTS Finetune Path-Traversal Directory Write (CVE-2026-43624, CVSS 8.8)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_f5_tts_finetune_project_name_traversal_t1190](../../resources/examples/initial_access/observed_f5_tts_finetune_project_name_traversal_t1190.yml) | `cde84e76-a05f-4492-a06b-acbdd1fe3fd9` | medium | T1190 |
+<!-- /NOTE-RULES -->
 
 F5-TTS's finetune Gradio handlers passed a caller-supplied `project_name` straight into a path join with no containment check — a well-known Python footgun that let an unauthenticated caller write attacker-controlled directories anywhere the server process could reach.
 

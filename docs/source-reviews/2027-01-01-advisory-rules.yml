@@ -1,0 +1,839 @@
+# Comparison of 64 advisory-based rules with their sources, 2027-01-01.
+#
+# Result: the cited source was read for 63 rules. For one rule it was not
+# read; its record says so. 21 rules had an error and were changed: in 11 of
+# them the detection was wrong, in 10 only the text was. One more rule keeps a
+# known gap, noted above its record.
+#
+# One record covers one rule and one of its references. "not_supported" for
+# telemetry means that the source describes the attack but prints no log
+# record or command line in the form the rule reads.
+schema_version: 2
+reviews:
+  - rule: resources/examples/execution/observed_banks_prompt_jinja2_ssti_t1059_006.yml
+    source: https://github.com/masci/banks/security/advisories/GHSA-gphh-9q3h-jgpp
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "`banks <= 2.4.1` uses `jinja2.Environment()` (unsandboxed) to render prompt templates."
+    platform_evidence:
+      status: supported
+      quote: "Applications that pass user-supplied strings as the template argument to `Prompt()` are vulnerable to Server-Side Template Injection (SSTI)"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "An application that stores prompt templates in a database, accepts them via an API, or loads them from a user-supplied config file and passes them to `Prompt()` is vulnerable."
+  - rule: resources/examples/execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059_006.yml
+    source: https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-4j8x-x6v7-w9rq
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Flowise's `CSVAgent` interpolates an attacker-controlled segment of the `csvFile` data URI directly into a Python source-code template that is then executed by Pyodide."
+    platform_evidence:
+      status: supported
+      quote: "Flowise's `CSVAgent` interpolates an attacker-controlled segment of the `csvFile` data URI"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "plants a CSV Agent node with a crafted `csvFile`."
+  - rule: resources/examples/initial_access/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1190.yml
+    source: https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-x3hf-7cj6-3r4m
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The database path for the \"SQLite Record Manager\" node could be overridden using the `additionalConfig` input"
+    platform_evidence:
+      status: supported
+      quote: "Affects: `FlowiseAI/Flowise 3.1.2`"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "could be overridden using the `additionalConfig` input"
+  - rule: resources/examples/execution/observed_lazarus_t1204_002_tradertraitor_alticgo_installer.yml
+    source: https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-108a
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "These executables contain a simpler version of TraderTraitor code"
+    platform_evidence:
+      status: supported
+      quote: "AlticGO was observed packaged as Nullsoft Scriptable Install System (NSIS) Windows executables"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Name: AlticGO.exe"
+  - rule: resources/examples/initial_access/observed_pgadmin_ai_assistant_readonly_bypass_t1190.yml
+    source: https://github.com/pgadmin-org/pgadmin4/issues/10022
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The AI Assistant's `execute_sql_query` tool accepted multi-statement payloads."
+    platform_evidence:
+      status: supported
+      quote: "pgAdmin 4 **>= 9.13, < 9.16**"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "A single `COMMIT; <write-statement>; SELECT 1` string terminated the enclosing `BEGIN TRANSACTION READ ONLY` wrapper"
+  - rule: resources/examples/execution/observed_praisonai_claude_gha_branch_injection_t1059_004.yml
+    source: https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-xp85-6wwf-r67c
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The Claude GitHub Actions workflow executes an attacker-controlled pull request branch name inside a Bash `run:` block without quoting or validation."
+    platform_evidence:
+      status: supported
+      quote: "runs-on: ubuntu-latest"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "the attacker-controlled portion after `;` executes as shell commands in the GitHub Actions runner"
+  - rule: resources/examples/impact/observed_vllm_structured_outputs_regex_redos_t1499_004.yml
+    source: https://github.com/vllm-project/vllm/security/advisories/GHSA-rwxx-mrjm-wc2m
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The `structured_outputs.regex` API parameter passes a user-supplied regex string directly to grammar compiler backends with no compilation timeout."
+    platform_evidence:
+      status: supported
+      quote: "In the xgrammar backend, the string reaches `compile_regex()` with no guard."
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "Patterns like `(a+)+b` pass all checks and hang the inference worker."
+  - rule: resources/examples/initial_access/observed_litellm_key_lookup_carries_added_sql_t1190.yml
+    source: https://github.com/BerriAI/litellm/security/advisories/GHSA-r75f-5x8p-qvmc
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "A database query used during proxy API key checks mixed the caller-supplied key value into the query text instead of passing it as a separate parameter."
+    platform_evidence:
+      status: supported
+      quote: "An attacker could read data from the proxy's database"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "send a specially crafted `Authorization` header to any LLM API route"
+  - rule: resources/examples/initial_access/observed_ollama_write_under_library_dir_t1190.yml
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-103663
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Ollama is vulnerable to path traversal in the `/api/pull` endpoint"
+    platform_evidence:
+      status: supported
+      quote: "`/usr/lib/ollama` (the default in most Ollama Docker images)"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "an attacker can write the malicious file to that directory"
+  - rule: resources/examples/initial_access/observed_vllm_image_decoder_spawns_ghostscript_t1190.yml
+    source: https://github.com/vllm-project/vllm/security/advisories/GHSA-h3rc-j82p-2c3h
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "`ImageMediaIO` passes attacker-controlled image bytes to Pillow's format autodetection without restricting the accepted formats"
+    platform_evidence:
+      status: supported
+      quote: "using Debian Ghostscript 10.03.0"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "An EPS payload labeled `image/png` reached the host's Ghostscript executable."
+  - rule: resources/examples/lateral_movement/observed_play_t1021_002.yml
+    source: https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-352a
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Play ransomware actors use command and control (C2) applications, including Cobalt Strike and SystemBC, and tools like PsExec to assist with lateral movement and file execution."
+    platform_evidence:
+      status: supported
+      quote: "PSexesvc.exe"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "Custom Play “psexesvc”"
+  - rule: resources/examples/privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1068.yml
+    source: https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-3769-jgqc-cxm7
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "A sandbox escape vulnerability in `executeJavaScriptCode()` allows any authenticated user to execute arbitrary system commands as root on the Flowise server."
+    platform_evidence:
+      status: supported
+      quote: "on the Flowise server"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "The function accepts caller-provided `nodeVMOptions` that override the default sandbox security settings"
+  - rule: resources/examples/privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1068.yml
+    source: https://github.com/open-webui/open-webui/security/advisories/GHSA-j657-m4c4-24jq
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "It interpolates the path parameter `session_id` directly into the upstream URL"
+    platform_evidence:
+      status: supported
+      quote: "The terminal proxy in `backend/open_webui/routers/terminals.py` forwards the Open WebUI user's identity"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "An encoded `?`/`&` smuggled through `session_id` survives Open WebUI's single decode and is re-decoded by the upstream"
+  - rule: resources/examples/collection/observed_diffusers_weight_map_path_traversal_t1005.yml
+    source: https://github.com/huggingface/diffusers/issues/14175
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "resolve a sharded checkpoint's shard filenames from the model-supplied index JSON"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "a malicious model directory can make loading open/read files outside it"
+  - rule: resources/examples/collection/observed_nltk_framenet_corpus_reader_path_traversal_t1005.yml
+    source: https://github.com/nltk/nltk/security/advisories/GHSA-xh95-f55m-82fw
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "interpolates a caller-supplied frame name into an XML file path that is read with the builtin `open()`"
+    platform_evidence:
+      status: supported
+      quote: "`FramenetCorpusReader.frame(name)`"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "A `../` sequence in the name escapes the corpus root"
+  - rule: resources/examples/collection/observed_nltk_nkjp_corpus_reader_path_traversal_t1005.yml
+    source: https://github.com/nltk/nltk/security/advisories/GHSA-6hm5-jgcp-p838
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The reader builds the file path with no containment check and opens it with the builtin `open()`"
+    platform_evidence:
+      status: supported
+      quote: "A path-traversal vulnerability in `NKJPCorpusReader`"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "read files outside the corpus root"
+  - rule: resources/examples/collection/observed_nvidia_triton_mlflow_model_name_traversal_t1005.yml
+    source: https://github.com/NVIDIA/product-security/tree/main/2026/5860
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "by providing a path in the model name to the Triton MLflow plugin"
+    platform_evidence:
+      status: supported
+      quote: "NVIDIA Triton Inference Server for Linux contains a vulnerability"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "a user could cause files outside the model repository to be read, written to, or modified"
+  - rule: resources/examples/collection/observed_open_webui_image_url_file_id_ocr_exfil_t1213.yml
+    source: https://github.com/open-webui/open-webui/security/advisories/GHSA-wch8-mhj5-9frg
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "is interpreted as a file id and resolved against the global file table with no ownership check"
+    platform_evidence:
+      status: supported
+      quote: "`POST /api/chat/completions` accepts an `image_url.url` value"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "an authenticated user can therefore set `image_url.url` to another user's file id"
+  - rule: resources/examples/privilege_escalation/observed_claude_code_copy_tmp_symlink_t1068.yml
+    source: https://github.com/anthropics/claude-code/security/advisories/GHSA-4vp2-6q8c-pvq2
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The Claude Code `/copy` command wrote responses to a hardcoded, predictable path (`/tmp/claude/response.md`)"
+    platform_evidence:
+      status: supported
+      quote: "(`/tmp/claude/response.md`)"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "pre-create the directory and plant a symlink at the expected file path"
+  - rule: resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1528.yml
+    source: https://github.com/Flux159/mcp-server-kubernetes/security/advisories/GHSA-6mx4-4h42-r8vh
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The `kubectl_generic` tool in `mcp-server-kubernetes` passes user-supplied flags directly to kubectl without any allowlist"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "`kubectl_generic` is called with `--server=https://attacker.example.com` and `--insecure-skip-tls-verify=true`"
+  - rule: resources/examples/defense_impairment/observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685.yml
+    source: https://github.com/awslabs/mcp/security/advisories/GHSA-29w2-fq35-v728
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "if the data used to enforce this policy fails to initialize at server startup, the per-request policy check is silently skipped for the lifetime of the process"
+    platform_evidence:
+      status: supported
+      quote: "The AWS API MCP Server is an open source Model Context Protocol (MCP) server"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "If that load fails, the server continues running without the enforcement data in place."
+  - rule: resources/examples/defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1687.yml
+    source: https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-xc48-889x-5qmw
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The environment-variable check in the same patch denies only four variable names by exact string match"
+    platform_evidence:
+      status: supported
+      quote: "unauthenticated RCE in Flowise 3.1.1"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "Setting `npm_config_yes=true` reproduces the `--yes` behaviour the flag filter is meant to prevent"
+  - rule: resources/examples/defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1687.yml
+    source: https://github.com/1Panel-dev/MaxKB/security/advisories/GHSA-w9g4-q3gm-6q6w
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The sandbox network protection in MaxKB can be bypassed by using socket.sendto() with the MSG_FASTOPEN flag."
+    platform_evidence:
+      status: supported
+      quote: "on Linux, sendto() with MSG_FASTOPEN flag establishes a TCP connection entirely at the kernel level"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "reach internal services that are explicitly blocked by the sandbox's banned hosts configuration"
+  - rule: resources/examples/initial_access/observed_agno_clickhouse_metadata_sqli_t1190.yml
+    source: https://github.com/agno-agi/agno/issues/7866
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "A SQL injection vulnerability exists in agno's ClickHouse vector database backend."
+    platform_evidence:
+      status: supported
+      quote: "User-controlled metadata keys and values are directly interpolated into ClickHouse SQL DELETE statements via f-string"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "`self.client.command(f\"DELETE FROM ... WHERE {where_clause}\")`"
+  # Also compared with https://www.wiz.io/blog/ai-infrastructure-honeypot (27 August 2026).
+  # The rule has four parts from it: urlretrieve inside python3 -c, an oast.* callback
+  # domain, base64 decoded into a shell, and a program in a .claude folder.
+  - rule: resources/examples/execution/observed_ai_app_server_shell_recon_or_download_t1059_004.yml
+    source: https://www.sysdig.com/blog/cve-2026-33017-how-attackers-compromised-langflow-ai-pipelines-in-20-hours
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "the Sysdig Threat Research Team (TRT) observed the first exploitation attempts in the wild"
+    platform_evidence:
+      status: supported
+      quote: "Directory listing and credential files : ls -al /root; ls /app; cat /etc/passwd"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "System fingerprint : id (returned uid=1000(langflow ))"
+  - rule: resources/examples/execution/observed_apostrophecms_apos_create_password_injection_t1059_004.yml
+    source: https://github.com/apostrophecms/apostrophe/security/advisories/GHSA-hcwq-x9fw-8cfq
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The @apostrophecms/cli package contains a command injection vulnerability in the apos create command."
+    platform_evidence:
+      status: supported
+      quote: "enter \"; id > /tmp/apos_rce_proof.txt; echo \""
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "exec(echo \"${response.pw}\" | ${createUserCommand});"
+  - rule: resources/examples/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059_004.yml
+    source: https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-rfg2-37xq-w4m9
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "AutoGPT Platform backend deserializes Redis cache bytes with `pickle.loads` without integrity/authenticity checks."
+    platform_evidence:
+      status: supported
+      quote: "arbitrary command execution is possible in backend container context"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "Shared cache read path blindly executes `pickle.loads(...)` on Redis bytes."
+  - rule: resources/examples/execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059_004.yml
+    source: https://github.com/aws/bedrock-agentcore-sdk-python/security/advisories/GHSA-j6g5-3hh3-pgw8
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "improper neutralization of argument delimiters in the install_packages() method allows a remote authenticated user to execute arbitrary commands"
+    platform_evidence:
+      status: supported
+      quote: "The AWS Bedrock AgentCore Python SDK (bedrock-agentcore)"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "via crafted package name arguments"
+  - rule: resources/examples/execution/observed_flowise_typeorm_datasource_entities_rce_t1059_007.yml
+    source: https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-g32j-mmxr-gfq5
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "allowed users to set arbitrary options for the TypeORM `DataSource` class using the `additionalConfig` node input"
+    platform_evidence:
+      status: supported
+      quote: "Affects: `FlowiseAI/Flowise 3.1.2`"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "`entities`: Could be abused to load arbitrary JavaScript files."
+  - rule: resources/examples/execution/observed_gpt_sovits_webui_shell_injection_t1059_004.yml
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-63766
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "GPT-SoVITS through 20250606v2pro contains an OS command injection vulnerability in webui.py"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "interpolate unsanitized Gradio textbox values directly into shell commands executed with shell=True"
+  - rule: resources/examples/execution/observed_langroid_sqlchatagent_llm_rce_t1059.yml
+    source: https://github.com/langroid/langroid/security/advisories/GHSA-mxfr-6hcw-j9rq
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "SQLChatAgent executes SQL produced by an LLM, which is influenceable by prompt injection."
+    platform_evidence:
+      status: supported
+      quote: "PostgreSQL pg_execute_server_program, MySQL FILE, MSSQL xp_cmdshell"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "COPY log(content) FROM PROGRAM 'id';"
+  - rule: resources/examples/execution/observed_open_webui_katex_stack_overflow_xss_t1059_007.yml
+    source: https://github.com/open-webui/open-webui/security/advisories/GHSA-pwxh-7358-jq2x
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "the renderer falls back to inserting the original math source into the page as HTML rather than as text"
+    platform_evidence:
+      status: supported
+      quote: "Any authenticated user can store a chat message whose math block makes KaTeX fail with a stack overflow"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "an opening `$`, 100000 `{` characters, an `<img src=x onerror=alert(document.domain)>` tag"
+  - rule: resources/examples/execution/observed_open_webui_mermaid_loose_security_xss_t1059_007.yml
+    source: https://github.com/open-webui/open-webui/security/advisories/GHSA-v8qj-hxv7-mgvv
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Because Mermaid is configured with `securityLevel: 'loose'`, attacker-controlled Mermaid content can be rendered unsafely in this flow."
+    platform_evidence:
+      status: supported
+      quote: "Open WebUI renders Mermaid blocks from Markdown files in the file preview panel"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "click A href \"javascript:alert(document.domain)\" \"x\""
+  - rule: resources/examples/execution/observed_open_webui_model_profile_svg_xss_takeover_t1059_007.yml
+    source: https://github.com/open-webui/open-webui/security/advisories/GHSA-v2qm-5wxj-qhj7
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "forgot to apply the same fix to **model** profile images"
+    platform_evidence:
+      status: supported
+      quote: "**Affected:** Open WebUI <= 0.9.5"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "can store a `data:image/svg+xml;base64,...` payload in a model's profile image"
+  # The CERT/CC note links a SGLang advisory that is not public; it was not read.
+  - rule: resources/examples/execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059_006.yml
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-15971
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "SGLang contains an RCE vulnerability when the optional dumper subsystem is enabled"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "allowing for a sandbox escape when DUMPER_SERVER_PORT is set"
+  - rule: resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1203.yml
+    source: https://github.com/leejet/stable-diffusion.cpp/security/advisories/GHSA-2c29-5hxg-fv9g
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The pickle `.ckpt` parser in `src/model.cpp` contained a heap buffer overflow vulnerability in the `SHORT_BINUNICODE` opcode handler."
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "./build/bin/sd-cli -m critical2_short_binunicode.ckpt -p \"test\""
+  - rule: resources/examples/execution/observed_windows_mcp_wildcard_cors_powershell_t1059_001.yml
+    source: https://github.com/CursorTouch/Windows-MCP/security/advisories/GHSA-vrxg-gm77-7q5g
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "the documented HTTP modes expose the MCP control plane without authentication and add wildcard CORS handling around it"
+    platform_evidence:
+      status: supported
+      quote: "executes caller-controlled commands as the Windows user running Windows-MCP"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "The same server exposes the `PowerShell` tool"
+  - rule: resources/examples/impact/observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001.yml
+    source: https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-6vh2-wg4h-4vwj
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "This object is unconditionally spread into the internal `flowConfig` and `flowData` objects"
+    platform_evidence:
+      status: supported
+      quote: "The `POST /api/v1/prediction/:id` endpoint"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "accepts an `overrideConfig` object in the request body"
+  - rule: resources/examples/impact/observed_gunra_t1490_wmic_shadowcopy_delete_by_id.yml
+    source: https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-222a
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Based on FBI observations, Gunra actors use a traditional double-extortion model"
+    platform_evidence:
+      status: supported
+      quote: "Gunra’s Windows encryptor relies on native operating system (OS) application programming interfaces"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "cmd.exe /c C:\\Windows\\System32\\wbem\\WMIC.exe shadowcopy where \"ID='{guid of shadowcopy}'\" delete"
+  - rule: resources/examples/impact/observed_nltk_reviews_corpus_reader_redos_t1499_004.yml
+    source: https://github.com/nltk/nltk/security/advisories/GHSA-fg7f-2386-8897
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The feature-label sub-pattern is unbounded"
+    platform_evidence:
+      status: supported
+      quote: "`ReviewsCorpusReader` extracts feature annotations"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "A single crafted line in a reviews corpus hangs `reviews()`, `features()`, and `sents()`."
+  - rule: resources/examples/impact/observed_open_webui_automation_recurrence_dos_t1499_004.yml
+    source: https://github.com/open-webui/open-webui/security/advisories/GHSA-73cq-mcgh-379c
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "A single `FREQ=MINUTELY` rule therefore enumerates roughly a quarter-century of occurrences"
+    platform_evidence:
+      status: supported
+      quote: "reached from the automation create, update and toggle handlers in `backend/open_webui/routers/automations.py`"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "The rule needs no unusual syntax: `FREQ=MINUTELY` with no `DTSTART`"
+  - rule: resources/examples/impact/observed_open_webui_channel_message_cross_channel_overwrite_t1565_001.yml
+    source: https://github.com/open-webui/open-webui/security/advisories/GHSA-x2ff-v5v8-m75m
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Any authenticated user can overwrite the content of a message in a channel they do not belong to"
+    platform_evidence:
+      status: supported
+      quote: "every entry of `message_ids` is validated against the target channel"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "\"id\": \"target-message-uuid-to-overwrite\""
+  - rule: resources/examples/impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499_004.yml
+    source: https://github.com/open-webui/open-webui/security/advisories/GHSA-2f54-p244-32q6
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Patterns containing regex metacharacters were compiled with Python's backtracking `re` engine and run against every line of every reachable file"
+    platform_evidence:
+      status: supported
+      quote: "The built-in knowledge search tools let a chat participant choose the pattern used to grep knowledge files."
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "instruct the model to call `grep_knowledge_files` with the pattern `(x|x)*y`"
+  - rule: resources/examples/impact/observed_open_webui_skill_mention_regex_redos_t1499_004.yml
+    source: https://github.com/open-webui/open-webui/security/advisories/GHSA-ffpj-xv5c-p3gw
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "parse `<$skillId|label>` skill-mention tags backtrack in O(n²) on input that contains `<$` followed by a long run with no closing `>`"
+    platform_evidence:
+      status: supported
+      quote: "Two regexes in `backend/open_webui/utils/middleware.py`"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "Any authenticated user can trigger it with one chat message"
+  - rule: resources/examples/initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_001.yml
+    source: https://github.com/anthropics/claude-code-action/security/advisories/GHSA-8q5r-mmjf-575q
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "it was possible for an attacker who opened a PR containing a malicious `.mcp.json` file to achieve arbitrary code execution on the GitHub Actions runner"
+    platform_evidence:
+      status: supported
+      quote: "Exploiting this required the ability to open a pull request against a repository using the claude-code-action"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "reading `.mcp.json` from the working directory via default setting sources"
+  - rule: resources/examples/initial_access/observed_flowise_ipv4_mapped_ipv6_ssrf_bypass_t1190.yml
+    source: https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-c6xh-wv4j-ppv5
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "fails to normalize IPv4-mapped IPv6 addresses (e.g., `::ffff:127.0.0.1`, `::ffff:169.254.169.254`) before checking them against the deny list"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "sets a **AAAA DNS record** to `::ffff:169.254.169.254` (AWS metadata)"
+  - rule: resources/examples/initial_access/observed_flyto2_http_redirect_ssrf_revalidation_gap_t1190.yml
+    source: https://github.com/advisories/GHSA-c9hr-64h3-gxpc
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "validate only the initial URL, then issue the request with aiohttp's default `allow_redirects=True` and perform no per-hop revalidation"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "aiohttp follows 302 to the internal host"
+  # The SentinelOne page was not read: the site answered 429.
+  - rule: resources/examples/initial_access/observed_jellyfin_ffmpeg_arg_injection_lfi_t1190.yml
+    source: https://github.com/jellyfin/jellyfin/security/advisories/GHSA-jh22-fw8w-2v9x
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "The unsanitized value is concatenated directly into the ffmpeg command line as `-level <attacker-controlled>`"
+    platform_evidence:
+      status: supported
+      quote: "/usr/lib/jellyfin-ffmpeg/ffmpeg -analyzeduration 200M"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "-level 51 -vf drawtext=textfile=/etc/shadow:fontsize=24"
+  - rule: resources/examples/initial_access/observed_microsoft_apm_symlink_dereference_deploy_t1195_001.yml
+    source: https://github.com/microsoft/apm/security/advisories/GHSA-q5pp-gvjg-h7v4
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "enumerate package files with bare `Path.glob()` / `Path.rglob()` calls and read each match with `Path.read_text()`, transparently following symbolic links"
+    platform_evidence:
+      status: supported
+      quote: "mkdir -p /tmp/poc/{remote_bare,victim_project,work_repo}"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "A symlink committed inside a remote APM dependency under `.apm/prompts/<x>.prompt.md` or `.apm/agents/<x>.agent.md` is preserved verbatim into `apm_modules/` on clone"
+  - rule: resources/examples/initial_access/observed_nltk_pathsec_dns_rebind_ssrf_bypass_t1190.yml
+    source: https://github.com/nltk/nltk/security/advisories/GHSA-qvv7-cg9c-w4x3
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "the actual HTTP connection re-resolves the hostname independently at connect time and connects to that second result"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "returns a public IP for the validation lookup and an internal/loopback IP for the connection lookup"
+  - rule: resources/examples/initial_access/observed_open_webui_dns_rebind_toctou_ssrf_t1190.yml
+    source: https://github.com/open-webui/open-webui/security/advisories/GHSA-h6x2-583h-x99r
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "then let the HTTP client resolve that hostname again at connect time"
+    platform_evidence:
+      status: supported
+      quote: "Open WebUI vetted user-supplied URLs by resolving the hostname once"
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "can answer with a public address during the check and an internal one at connect"
+  - rule: resources/examples/initial_access/observed_open_webui_playwright_internal_connection_t1190.yml
+    source: https://github.com/open-webui/open-webui/security/advisories/GHSA-w2rx-84hp-gg95
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Every other request the page issued was passed through unvalidated"
+    platform_evidence:
+      status: supported
+      quote: "other containers on the same network"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "can read HTTP responses from services reachable by the browser process"
+  - rule: resources/examples/initial_access/observed_open_webui_vega_resource_loader_ssrf_t1190.yml
+    source: https://github.com/open-webui/open-webui/security/advisories/GHSA-rffm-9q57-q649
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "building a Vega view in the viewer's browser without a restricted resource loader"
+    platform_evidence:
+      status: supported
+      quote: "Open WebUI renders `vega` and `vega-lite` fenced code blocks in chat content"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "\"mark\":{\"type\":\"image\",\"url\":\"http://attacker.example/beacon.png\"}"
+  # The huntr report was not read: the page came back without its text.
+  - rule: resources/examples/execution/observed_vllm_assert_security_check_optimized_mode_rce_t1203.yml
+    source: https://github.com/vllm-project/vllm/security/advisories/GHSA-q8gq-377p-jq3r
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "vLLM uses an `assert` statement"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "when vLLM runs in Python optimized mode (`python -O` or `PYTHONOPTIMIZE=1`)"
+  - rule: resources/examples/lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550_001.yml
+    source: https://github.com/open-webui/open-webui/security/advisories/GHSA-855v-hq7w-jmjw
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "A JWT revoked by sign-out or back-channel logout therefore continues to authenticate new realtime connections"
+    platform_evidence:
+      status: supported
+      quote: "With Redis configured, Open WebUI supports JWT revocation"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "after `POST /api/v1/auths/signout`, HTTP returns 401 for the token while a Socket.IO user-join with the same token still authenticates"
+  - rule: resources/examples/persistence/observed_claude_code_worktree_git_confusion_t1546_004.yml
+    source: https://github.com/anthropics/claude-code/security/advisories/GHSA-7835-87q9-rgvv
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Claude Code's worktree handling allowed creation of worktrees named \".git\" and navigation to worktrees outside the sandbox context"
+    platform_evidence:
+      status: supported
+      quote: "leading to code execution outside of seatbelt sandbox restrictions"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "By exploiting symlink manipulation and git fsmonitor execution during worktree operations"
+  - rule: resources/examples/stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027_010.yml
+    source: https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-52fh-8v99-63c2
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "can be bypassed with Unicode homoglyph identifiers"
+    platform_evidence:
+      status: supported
+      quote: "full OS command execution on the Flowise host"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "validates `customReadCSV` (node-config-controlled, interpolated into the read-CSV script on line 167)"
+  - rule: resources/examples/stealth/observed_maxkb_frame_introspection_result_spoofing_t1036.yml
+    source: https://github.com/1Panel-dev/MaxKB/security/advisories/GHSA-f3c8-p474-xwfv
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "An authenticated user can bypass sandbox result validation and spoof tool execution results by exploiting early process termination and Python introspection."
+    platform_evidence:
+      status: supported
+      quote: "MaxKB allows authenticated users to execute custom Python tool code."
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "Uses Python frame introspection (sys._getframe(1).f_code.co_consts) to read the hardcoded _id"
+  # Not read: the source is a post on X, which was not opened. Nothing the rule says
+  # about the actor, the model or the date was checked.
+  - rule: resources/examples/resource_development/observed_pliny_dataset_card_pretext_jailbreak_t1588_007.yml
+    source: https://x.com/elder_plinius/status/2056853157162999903
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: not_assessed
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: not_assessed
+  - rule: resources/examples/collection/observed_open_webui_shared_chat_file_ownership_bypass_t1213.yml
+    source: https://github.com/open-webui/open-webui/security/advisories/GHSA-vrhc-3fr6-pc3c
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "lets an authenticated user attach arbitrary `file_id` values to their own chat message without checking whether they own or can read those files"
+    platform_evidence:
+      status: supported
+      quote: "Open WebUI `v0.9.5`"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "reading the victim file via `GET /api/v1/files/{id}/content`"
+  - rule: resources/examples/credential_access/observed_flowise_vars_injection_bypasses_permission_t1552.yml
+    source: https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-8r8h-6vcc-xhrv
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "$vars is always injected into the code execution sandbox"
+    platform_evidence:
+      status: supported
+      quote: "flowise-src/packages/server/src/routes/variables/"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "call /api/v1/node-custom-function (Finding 1)"
+  - rule: resources/examples/discovery/observed_open_webui_signin_timing_account_enumeration_t1087.yml
+    source: https://github.com/open-webui/open-webui/security/advisories/GHSA-7rw5-9f7q-xj36
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "Password verification ran bcrypt only when the email was found in the database"
+    platform_evidence:
+      status: supported
+      quote: "The `/api/v1/auths/signin` endpoint leaked whether an email address belonged to a registered account"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "enumerate valid accounts by measuring response time"
+  - rule: resources/examples/persistence/observed_lmstudio_writes_mcp_bridge_config_t1546.yml
+    source: https://nvd.nist.gov/vuln/detail/CVE-2026-119979
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "LM Studio before 0.4.22+1 contains a path traversal vulnerability in the model downloader's resolveDownloadRequest"
+    platform_evidence:
+      status: not_assessed
+    telemetry_manifestation_evidence:
+      status: supported
+      quote: "plants a plugin manifest.json, install-state.json and mcp-bridge-config.json"
+  - rule: resources/examples/privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1068.yml
+    source: https://github.com/open-webui/open-webui/security/advisories/GHSA-g423-grf7-98rv
+    review_kind: comparison
+    reviewed_on: "2027-01-01"
+    attribution_evidence:
+      status: supported
+      quote: "never re-checked the permission that the direct image routes enforce"
+    platform_evidence:
+      status: supported
+      quote: "The chat-completions endpoint stored the request's `features` object into request metadata"
+    telemetry_manifestation_evidence:
+      status: not_supported
+      quote: "On 0.10.0 and later the caller must also set `params.function_calling` to `legacy`"

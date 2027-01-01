@@ -1,5 +1,6 @@
 [
   {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\wbem\\wmic.exe", "CommandLine": "wmic.exe /node:10.0.0.21 process call create \"cmd.exe /c whoami\""}},
   {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\wbem\\wmic.exe", "CommandLine": "wmic.exe process call create \"notepad.exe\""}},
-  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\wbem\\wmic.exe", "CommandLine": "wmic.exe /node:10.0.0.21 os get caption"}}
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\wbem\\wmic.exe", "CommandLine": "wmic.exe /node:10.0.0.21 os get caption"}},
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/lateral_movement/host/empire_wmic_add_user_backdoor.zip", "event": {"Image": "C:\\Windows\\System32\\wbem\\WMIC.exe", "CommandLine": "\"C:\\windows\\System32\\Wbem\\WMIC.exe\" /node:WORKSTATION6 process call create \"net user /add backdoor paw0rd1\"", "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"}}
 ]

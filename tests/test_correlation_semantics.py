@@ -40,10 +40,10 @@ def _rule(name: str) -> str:
     return matches[0].read_text(encoding="utf-8")
 
 
-EVENT_COUNT = "observed_medusa_t1005.yml"  # gt 5 in 10m by Image
+EVENT_COUNT = "template_t1005_archive_or_powershell_on_user_documents_burst.yml"  # gt 5 in 10m by Image
 VALUE_COUNT = "template_t1110_003_password_spraying_distinct_account_count.yml"  # >15 users/30m
 TEMPORAL = "template_t1486_t1490_ransomware_chain_temporal.yml"  # 30m, two log types
-TEMPORAL_ORDERED = "observed_clawhavoc_claude_skills_t1195_002.yml"  # 5m, both process_creation
+TEMPORAL_ORDERED = "observed_clawhavoc_claude_skills_t1195_001.yml"  # 5m, both process_creation
 
 
 def _convert(name: str, target: str) -> dict:
@@ -152,7 +152,7 @@ def test_splunk_gt_threshold_is_kept() -> None:
 
 # ----------------------------------------------------------------- scope
 def test_plain_rules_carry_no_correlation_semantics_field() -> None:
-    result = _convert("observed_shared_t1190_web_server_spawns_shell.yml", "splunk")
+    result = _convert("template_t1190_exploit_public_facing_application_webshell_spawn.yml", "splunk")
     assert "correlation_semantics" not in result
 
 

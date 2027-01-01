@@ -1,11 +1,11 @@
-title: Template -- MFA request generation (prompt burst) (base)
+title: Burst of Failed MFA Prompts (Base)
 name: t1621_mfa_request_failed_base
 id: b0b7f7a4-3c5e-5f43-9a0e-4f6c2d8e1a17
 status: experimental
 description: A sign-in whose MFA request failed. One event on its own is not the alert.
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   product: azure
   service: signinlogs
@@ -18,7 +18,7 @@ level: informational
 tags:
 - attack.t1621
 ---
-title: Template -- MFA request generation (prompt burst)
+title: Burst of Failed MFA Prompts
 id: a2d94b0e-7c16-5a8b-b2f3-91c4e0d65b28
 related:
 - id: cb7a28a8-78f0-52c6-bc9d-0bbfc44bc05b
@@ -35,9 +35,9 @@ description: |
 references:
 - https://attack.mitre.org/techniques/T1621/
 - https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/azure/signin_logs/azure_mfa_interrupted.yml
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-22'
+modified: '2027-01-01'
 correlation:
   type: event_count
   rules:

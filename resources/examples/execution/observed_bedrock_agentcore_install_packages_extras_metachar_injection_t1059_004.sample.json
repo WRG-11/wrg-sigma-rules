@@ -1,0 +1,34 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/aws/bedrock-agentcore-sdk-python/blob/v1.18.0/src/bedrock_agentcore/tools/code_interpreter_client.py",
+    "event": {
+      "Message": "Installing packages: requests[$(id)]"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/aws/bedrock-agentcore-sdk-python/blob/v1.18.0/src/bedrock_agentcore/tools/code_interpreter_client.py",
+    "event": {
+      "Message": "Installing packages: pandas celery[redis;id]"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/aws/bedrock-agentcore-sdk-python/blob/v1.18.0/src/bedrock_agentcore/tools/code_interpreter_client.py",
+    "event": {
+      "Message": "Installing packages: celery[redis,auth] pandas>=2.0"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/aws/bedrock-agentcore-sdk-python/blob/v1.18.0/src/bedrock_agentcore/tools/code_interpreter_client.py",
+    "event": {
+      "Message": "Invalid package name: requests[$(id)"
+    }
+  }
+]

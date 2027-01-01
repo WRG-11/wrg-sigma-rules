@@ -1,15 +1,14 @@
-<!--
-Companion detection note covering two LAPSUS$-labelled Sigma rules. The cited
-Microsoft report documents the actor's identity-centric access tradecraft, but
-does NOT establish either rule's log selection or correlation threshold. These remain test-tier review hypotheses, not actor
-attribution on a hit.
-- resources/examples/credential_access/observed_lapsus_t1621.yml
-- resources/examples/initial_access/observed_lapsus_t1199.yml
-Primary source: https://www.microsoft.com/en-us/security/blog/2022/03/22/dev-0537-criminal-actor-targeting-organizations-for-data-exfiltration-and-destruction/
-No exploit or PoC involved; defensive documentation only.
--->
-
 # LAPSUS$ Identity and Trusted-Relationship Rules: Evidentiary Boundaries
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_lapsus_t1621](../../resources/examples/credential_access/observed_lapsus_t1621.yml) | `e7c05a1b-2f94-5d36-8b7a-63d8f1c4a059` | medium | T1621 |
+| [template_t1199_trusted_relationship_third_party_contractor_pivot](../../resources/examples/initial_access/template_t1199_trusted_relationship_third_party_contractor_pivot.yml) | `4cc5062a-9b25-528b-a811-1cdbd0ac9e14` | low | T1199 |
+<!-- /NOTE-RULES -->
+
+> **Changed on 2027-01-01.** The trusted-relationship rule is a generic pattern and no longer carries a
+> LAPSUS$ tag. Only the MFA rule is tied to the group.
 
 Microsoft tracks DEV-0537 as LAPSUS$ and reports identity-centred activity:
 credential and MFA-approval acquisition, compromised credentials used against
@@ -24,10 +23,10 @@ is not evidence that an individual Windows Security event identifies LAPSUS$.
 MITRE records that LAPSUS$ spammed users with MFA prompts (T1621); the result code
 and description follow the SigmaHQ rule "Multifactor Authentication Interrupted".
 The five-in-ten-minutes threshold is a starting value, not one taken from the
-source. An earlier T1556 version counted permission changes on objects named
+source. An earlier version counted permission changes on objects named
 "MFA", which a prompt burst does not produce.
 
-**`observed_lapsus_t1199.yml`** matches a successful Kerberos Windows logon
+**`template_t1199_trusted_relationship_third_party_contractor_pivot.yml`** matches a successful Kerberos Windows logon
 (4624, type 3 or 10) except one by a computer account with a source address. This is a generic
 remote-logon heuristic. The source documents supplier and partner access as one
 possible route, but it does not show that the resulting sign-in is Kerberos,
@@ -45,8 +44,8 @@ either rule. MITRE ATT&CK technique labels provide taxonomy, not telemetry
 proof.
 
 Accordingly, neither rule should be used for attribution. A hit means only
-that the local environment saw the generic condition described above. Keep the
-rules at `status: test` until a source-backed telemetry manifestation and a
+that the local environment saw the generic condition described above. Treat
+both rules as starting points until a source-backed telemetry manifestation and a
 real-environment tuning result exist.
 
 ## Triage guidance

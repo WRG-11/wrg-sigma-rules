@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "origin": "synthetic", "events": [{"Message": "POST /api/v1/auths/signout", "user_id": "u1", "timestamp": "2026-12-22T12:00:00+00:00"}, {"Message": "socket.io user-join", "user_id": "u1", "timestamp": "2026-12-22T12:05:00+00:00"}]},
+  {"expect_match": false, "origin": "synthetic", "events": [{"Message": "socket.io user-join", "user_id": "u1", "timestamp": "2026-12-22T12:00:00+00:00"}, {"Message": "POST /api/v1/auths/signout", "user_id": "u1", "timestamp": "2026-12-22T12:05:00+00:00"}]},
+  {"expect_match": false, "origin": "synthetic", "events": [{"Message": "POST /api/v1/auths/signout", "user_id": "u1", "timestamp": "2026-12-22T12:00:00+00:00"}, {"Message": "socket.io user-join", "user_id": "u2", "timestamp": "2026-12-22T12:05:00+00:00"}]}
+]

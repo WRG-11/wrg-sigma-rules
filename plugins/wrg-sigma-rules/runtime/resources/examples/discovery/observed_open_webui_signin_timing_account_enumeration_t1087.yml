@@ -1,15 +1,20 @@
-title: Open WebUI signin -- request (base)
+title: Open WebUI Sign-in - Request (Base)
 name: open_webui_signin_request_base
 id: 5b0e7a92-3c4d-5f18-a6b2-9d1c8e4f7a20
 status: experimental
 description: A sign-in request; not an alert on its own.
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+references:
+- https://github.com/open-webui/open-webui/security/advisories/GHSA-7rw5-9f7q-xj36
+- https://github.com/open-webui/open-webui/commit/993e74912199c66c522f08ec81abe31d76985e39
+- https://github.com/open-webui/open-webui/pull/26385
+- https://attack.mitre.org/techniques/T1087/
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   category: authentication
   product: open_webui
-  definition: Needs one record per sign-in request with the caller address as src_ip and the submitted address as email.
+  definition: Needs the Open WebUI audit log with AUDIT_LOG_LEVEL=REQUEST (default NONE), with source_ip carried as src_ip and the submitted address extracted from request_object as email. From v0.12.0 on the audit log leaves out the body of sign-in requests, so there the address has to come from another log (read in v0.9.5 and v0.12.0).
 detection:
   selection_signin_endpoint:
     Message|contains: /api/v1/auths/signin
@@ -18,7 +23,7 @@ level: informational
 tags:
 - attack.t1087
 ---
-title: Open WebUI signin -- T1087 bcrypt-only-on-match timing reveals registered email addresses
+title: Open WebUI Sign-in - Response Timing Reveals Registered E-mail Addresses
 id: 39cb81ff-e77b-461e-a182-7b09f4bb18f0
 status: experimental
 description: |
@@ -50,9 +55,9 @@ references:
 - https://github.com/open-webui/open-webui/commit/993e74912199c66c522f08ec81abe31d76985e39
 - https://github.com/open-webui/open-webui/pull/26385
 - https://attack.mitre.org/techniques/T1087/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2027-01-01'
 correlation:
   type: value_count
   rules:
@@ -82,6 +87,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_7rw5_9f7q_xj36
 - wrg.observed.vector.timing_side_channel
 - wrg.observed.vector.bcrypt_only_on_match
-- wrg.severity.low
 - wrg.observed
 - wrg.tactic.discovery

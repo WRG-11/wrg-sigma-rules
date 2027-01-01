@@ -1,0 +1,42 @@
+[
+  {
+    "expect_match": true,
+    "event": {
+      "Message": "{\"function_calling\":\"legacy\",\"features\":{\"image_generation\":true}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "Message": "{\"function_calling\":\"native\",\"features\":{\"image_generation\":true}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"verb\": \"POST\", \"request_uri\": \"/api/chat/completions\", \"request_object\": \"{\\\"params\\\": {\\\"function_calling\\\": \\\"legacy\\\"}, \\\"features\\\": {\\\"image_generation\\\": true}}\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"verb\": \"POST\", \"request_uri\": \"/api/chat/completions\", \"request_object\": \"{\\\"params\\\": {\\\"function_calling\\\": \\\"native\\\"}, \\\"features\\\": {\\\"image_generation\\\": true}}\"}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"id\": \"bc486f97-c4a1-4fc0-835a-cdefe72bf4f4\", \"timestamp\": 1798819305, \"user\": {\"id\": \"3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\", \"email\": \"user@example.com\", \"role\": \"user\", \"name\": \"Trial user\"}, \"audit_level\": \"REQUEST\", \"verb\": \"POST\", \"request_uri\": \"http://chat.example/api/chat/completions\", \"response_status_code\": null, \"source_ip\": \"192.0.2.10\", \"user_agent\": null, \"request_object\": \"{\\\"model\\\": \\\"wrg-marker\\\", \\\"messages\\\": [{\\\"role\\\": \\\"user\\\", \\\"content\\\": \\\"wrg-marker\\\"}], \\\"features\\\": {\\\"image_generation\\\": true}, \\\"params\\\": {\\\"function_calling\\\": \\\"legacy\\\"}}\", \"response_object\": \"\", \"extra\": {}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"id\": \"383d1d21-3a5d-4c0a-9976-39b4d12b778c\", \"timestamp\": 1798819305, \"user\": {\"id\": \"3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\", \"email\": \"user@example.com\", \"role\": \"user\", \"name\": \"Trial user\"}, \"audit_level\": \"REQUEST\", \"verb\": \"POST\", \"request_uri\": \"http://chat.example/api/chat/completions\", \"response_status_code\": null, \"source_ip\": \"192.0.2.10\", \"user_agent\": null, \"request_object\": \"{\\\"model\\\": \\\"wrg-marker\\\", \\\"messages\\\": [{\\\"role\\\": \\\"user\\\", \\\"content\\\": \\\"wrg-marker\\\"}], \\\"features\\\": {\\\"image_generation\\\": false}, \\\"params\\\": {\\\"function_calling\\\": \\\"legacy\\\"}}\", \"response_object\": \"\", \"extra\": {}}"
+    }
+  }
+]

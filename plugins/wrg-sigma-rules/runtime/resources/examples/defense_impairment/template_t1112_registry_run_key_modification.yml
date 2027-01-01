@@ -1,4 +1,4 @@
-title: Template -- Registry Run key modification through Reg.exe
+title: Registry Run Key Modification through Reg.exe
 id: 9cab42a1-3ec4-58ef-985c-6533249d8094
 status: experimental
 description: >-
@@ -9,8 +9,10 @@ description: >-
   to your environment before deployment.
 references:
 - https://attack.mitre.org/techniques/T1112/
-author: WinstonRedGuard -- sigma plugin canonical templates
+- https://attack.mitre.org/techniques/T1547/001/
+author: WinstonRedGuard
 date: '2026-09-16'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
@@ -29,5 +31,6 @@ falsepositives:
 level: medium
 tags:
 - attack.t1112
+- attack.t1547.001
 - wrg.template
 - wrg.tactic.defense_impairment

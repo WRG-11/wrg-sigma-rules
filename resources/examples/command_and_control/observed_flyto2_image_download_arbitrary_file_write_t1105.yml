@@ -1,4 +1,4 @@
-title: Flyto2 Core image.download -- T1105 attacker-hosted bytes land outside the sandbox because the path check's base is caller-controlled
+title: Flyto2 Core image.download - Downloaded File Written Outside the Sandbox
 id: 138c0966-8764-4279-8dc6-52ec65c33d19
 status: experimental
 description: |
@@ -17,11 +17,12 @@ description: |
   and the base it is validated against. The HTTP response body --
   fully attacker-controlled bytes, since the URL is only SSRF-checked,
   not content-checked -- is then written verbatim to that path.
-  `image.convert`, `image.resize`, `document.excel_write`,
-  `document.pdf_fill_form` and several other file-writing modules share
-  the same caller-controlled-base pattern, though their content is
-  format-constrained; `image.download` is the strongest because the
+  Twelve other file-writing modules write to a caller-supplied path with
+  no check at all, though their content is format-constrained; `image.download` is the strongest because the
   written bytes are arbitrary.
+
+  The same modules can be called through the `execute_module` tool of the MCP
+  endpoint `/mcp`.
 
   Detection logic flags an `image.download` (or sibling file-writing
   module) invocation whose `output_dir` parameter is a filesystem root
@@ -42,27 +43,28 @@ description: |
 references:
 - https://github.com/advisories/GHSA-2956-977x-2w3r
 - https://attack.mitre.org/techniques/T1105/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: webserver
-  definition: 'Needs request logging that records in `cs-body` the body of POST /v1/execute and /v1/workflow/run; Flyto2 does not write module parameters itself (read in v2.26.6).'
+  definition: 'Needs request logging that records in `cs-body` the body of POST /v1/execute, /v1/workflow/run and /mcp; Flyto2 does not write module parameters itself (read in v2.26.6).'
 detection:
   selection_module_request:
     cs-method: POST
     cs-uri-stem|endswith:
     - /v1/execute
     - /v1/workflow/run
+    - /mcp
   selection_file_writing_module:
     # nginx writes a quote as \x22, so the pattern is given in both spellings.
     cs-body|re:
-    - '"(image\.download|image\.convert|image\.resize|excel\.write|pdf\.fill_form)"'
-    - '\\x22(image\.download|image\.convert|image\.resize|excel\.write|pdf\.fill_form)\\x22'
+    - '"(image\.(download|convert|resize|crop|compress|rotate|watermark|qrcode_generate)|excel\.write|pdf\.(fill_form|to_word)|word\.to_pdf|browser\.pagination)"'
+    - '\\x22(image\.(download|convert|resize|crop|compress|rotate|watermark|qrcode_generate)|excel\.write|pdf\.(fill_form|to_word)|word\.to_pdf|browser\.pagination)\\x22'
   selection_path_outside_the_sandbox:
     cs-body|re:
-    - '"(output_dir|output_path|output|path)"\s*:\s*"(/"|/(etc|home|root)[/"]|[^"]*\.\.[/\\])'
-    - '\\x22(output_dir|output_path|output|path)\\x22\s*:\s*\\x22(/\\x22|/(etc|home|root)(/|\\x22)|([^\\]|\\x([^2]|2[^2]))*\.\.(/|\\x5C))'
+    - '"(output_dir|output_path|output|path|checkpoint_path)"\s*:\s*"(/"|/(etc|home|root)[/"]|[^"]*\.\.[/\\])'
+    - '\\x22(output_dir|output_path|output|path|checkpoint_path)\\x22\s*:\s*\\x22(/\\x22|/(etc|home|root)(/|\\x22)|([^\\]|\\x([^2]|2[^2]))*\.\.(/|\\x5C))'
   condition: all of selection_*
 falsepositives:
 - A deployment already upgraded past the fix, where every file-writing
@@ -84,6 +86,5 @@ tags:
 - wrg.observed.source.flyto_core_ghsa_2956_977x_2w3r
 - wrg.observed.vector.caller_controlled_validation_base
 - wrg.observed.vector.arbitrary_file_write_outside_sandbox
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.command_and_control

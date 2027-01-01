@@ -1,4 +1,4 @@
-title: Template -- Security service stopped through command-line tooling
+title: Security Service Stopped through Command-Line Tooling
 id: 0f5e2c97-f67b-5e7d-9ed9-8e02a2717ea5
 status: experimental
 description: >-
@@ -9,8 +9,10 @@ description: >-
   your environment before deployment.
 references:
 - https://attack.mitre.org/techniques/T1489/
-author: WinstonRedGuard -- sigma plugin canonical templates
+- https://attack.mitre.org/techniques/T1685/
+author: WinstonRedGuard
 date: '2026-09-16'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
@@ -39,5 +41,6 @@ falsepositives:
 level: high
 tags:
 - attack.t1489
+- attack.t1685
 - wrg.template
 - wrg.tactic.impact

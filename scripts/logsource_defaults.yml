@@ -1,6 +1,6 @@
 # Which log sources a stock installation writes, and what turns the others on.
 #
-# scripts/logsource_table.py reads this file and writes the table in README.md.
+# scripts/logsource_table.py reads this file and writes docs/log-sources.md.
 # It stops on a source, an event ID or a field that is not listed here, so a new
 # rule cannot land in a group nobody chose.
 #
@@ -24,7 +24,7 @@ rows:
   turn_on: "Nothing for {covered} rules. The other {short} read a user agent, a referrer, a body or a response header that Squid's own format leaves out."
   docs: {Squid: "http://www.squid-cache.org/Doc/config/logformat/"}
   sources: ["-/proxy/-"]
-  fields: [c-uri, cs-uri-stem, cs-host, sc-status]
+  fields: [cs-method, c-uri, cs-uri-stem, cs-host, sc-status]
   extra: [c-useragent, cs-referrer, cs-body, sc(Location)]
 - name: Windows Security log
   group: stock
@@ -59,6 +59,7 @@ rows:
   rules:
     - observed_litellm_key_lookup_carries_added_sql_t1190
     - observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685
+    - observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1068
 - name: Windows process creation
   group: setting
   turn_on: "Process creation auditing (event 4688) with the command line. {short} of these rules read a field that only Sysmon or an EDR records."
@@ -96,30 +97,30 @@ rows:
   docs: {Open WebUI: "https://docs.openwebui.com/reference/env-configuration"}
   sources: [open_webui/authentication/-]
   rules:
-    - observed_open_webui_automation_recurrence_dos_t1499
+    - observed_open_webui_automation_recurrence_dos_t1499_004
     - observed_open_webui_channel_message_cross_channel_overwrite_t1565_001
-    - observed_open_webui_chat_features_image_gen_permission_bypass_t1548
-    - observed_open_webui_image_url_file_id_ocr_exfil_t1005
+    - observed_open_webui_chat_features_image_gen_permission_bypass_t1068
+    - observed_open_webui_image_url_file_id_ocr_exfil_t1213
     - observed_open_webui_katex_stack_overflow_xss_t1059_007
     - observed_open_webui_mermaid_loose_security_xss_t1059_007
     - observed_open_webui_model_profile_svg_xss_takeover_t1059_007
-    - observed_open_webui_shared_chat_file_ownership_bypass_t1005
-    - observed_open_webui_skill_mention_regex_redos_t1499
+    - observed_open_webui_shared_chat_file_ownership_bypass_t1213
+    - observed_open_webui_skill_mention_regex_redos_t1499_004
     - observed_open_webui_vega_resource_loader_ssrf_t1190
 - name: Request logs of other applications and databases
   group: setting
   turn_on: The request or query log of that product, named in each rule
   sources: [clickhouse/application/-, database/application/-, postgresql/application/-]
   rules:
-    - observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059
-    - observed_flowise_nodevm_options_spread_sandbox_escape_t1611
+    - observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059_006
+    - observed_flowise_nodevm_options_spread_sandbox_escape_t1068
     - observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001
-    - observed_flowise_python_validator_unicode_homoglyph_bypass_t1027
-    - observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059
-    - observed_flowise_typeorm_datasource_entities_rce_t1059
+    - observed_flowise_python_validator_unicode_homoglyph_bypass_t1027_010
+    - observed_flowise_sqlite_recordmanager_database_path_override_rce_t1190
+    - observed_flowise_typeorm_datasource_entities_rce_t1059_007
     - observed_flowise_vars_injection_bypasses_permission_t1552
     - observed_flyto2_env_interpolation_denylist_bypass_t1552
-    - observed_vllm_structured_outputs_regex_redos_t1499
+    - observed_vllm_structured_outputs_regex_redos_t1499_004
 - name: GitHub audit, Microsoft Graph activity and firewall logs
   group: setting
   turn_on: GitHub Enterprise Cloud for the audit API, a diagnostic setting and Entra ID P1 for Graph, connection logging on the firewall
@@ -130,13 +131,12 @@ rows:
   turn_on: You supply the records. These rules read custom application events, source code, email, blockchain or CI data
   sources: [wrg_ai_fingerprint/code_review/-, mcp_db_server/application/-, blockchain/transaction/-, python/application/-, zeek/proxy/-, "-/email/-", librechat/application/-, any/authentication/-, github/ci_pipeline/-, fastgpt/application/-, ragflow/application/-, agenticmail/application/-, github/application/-, llm_gateway/application/prompt_log, any/host/-]
   rules:
-    - observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059
-    - observed_flowise_mcp_npm_config_yes_env_bypass_t1685
+    - observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059_004
+    - observed_flowise_mcp_npm_config_yes_env_bypass_t1687
     - observed_flyto2_image_download_arbitrary_file_write_t1105
     - observed_flyto2_sibling_modules_missing_ssrf_guard_t1190
     - observed_nltk_framenet_corpus_reader_path_traversal_t1005
     - observed_nltk_nkjp_corpus_reader_path_traversal_t1005
-    - observed_nltk_reviews_corpus_reader_redos_t1499
-    - observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499
-    - observed_open_webui_realtime_revoked_jwt_accepted_t1550
-    - observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548
+    - observed_nltk_reviews_corpus_reader_redos_t1499_004
+    - observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499_004
+    - observed_open_webui_realtime_revoked_jwt_accepted_t1550_001

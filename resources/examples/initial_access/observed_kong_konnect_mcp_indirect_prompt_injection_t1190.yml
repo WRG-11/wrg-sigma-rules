@@ -1,4 +1,4 @@
-title: Kong Konnect MCP server -- T1190 analytics-metadata indirect prompt injection + path manipulation
+title: Kong Konnect MCP Server - Indirect Prompt Injection in Analytics Metadata and Path Manipulation
 id: b209d809-128b-4fa0-a3dd-c677af195f64
 status: experimental
 description: |
@@ -34,9 +34,9 @@ description: |
 references:
 - https://github.com/Kong/mcp-konnect/security/advisories/GHSA-7767-3m3w-2p44
 - https://attack.mitre.org/techniques/T1190/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-26'
+modified: '2027-01-01'
 logsource:
   category: webserver
 detection:
@@ -74,6 +74,5 @@ tags:
 - wrg.observed.source.kong_ghsa_7767_3m3w_2p44
 - wrg.observed.vector.mcp_analytics_indirect_prompt_injection
 - wrg.observed.vector.header_delivered_instruction_content
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.initial_access

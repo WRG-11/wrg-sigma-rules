@@ -1,26 +1,20 @@
-<!--
-Companion detection note covering FIVE unrelated single-vendor Sigma rules, grouped together only for
-authoring efficiency (each is genuinely distinct, no shared vendor or mechanism):
-- resources/examples/execution/observed_apostrophecms_apos_create_password_injection_t1059_004.yml
-- resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557.yml
-- resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059.yml
-- resources/examples/execution/observed_ragflow_agent_node_name_stored_xss_t1059_007.yml
-- resources/examples/initial_access/observed_gradio_file_fetch_ssrf_metadata_t1190.yml
-Advisory sources: GHSA-hcwq-x9fw-8cfq (apostrophecms/apostrophe) / GHSA-6mx4-4h42-r8vh (global advisory
-endpoint) / GHSA-rx4w-x86j-vx57 (leejet/stable-diffusion.cpp) -- all fetched via `gh api`. RAGFlow and
-Gradio rules have no GHSA in their own references; sourced via GitHub issue #16507 (infiniflow/ragflow,
-fetched via `gh api repos/infiniflow/ragflow/issues/16507`) and PR #13596 (gradio-app/gradio) + VulnCheck
-respectively.
-Detection/defense only, no exploit/PoC reproduced beyond what the sources already published.
--->
-
 # Five More Vulnerabilities: CLI Password Injection, MCP Log-Injection, Parser OOB Read, Stored XSS, Open Redirect/SSRF (CVSS 4.9-6.5)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_apostrophecms_apos_create_password_injection_t1059_004](../../resources/examples/execution/observed_apostrophecms_apos_create_password_injection_t1059_004.yml) | `409d0718-22bd-4afa-8bdd-4973a449a84d` | medium | T1059.004 |
+| [observed_mcp_kubernetes_log_injection_token_exfil_t1528](../../resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1528.yml) | `056f1727-e3a8-4de1-8980-9cc0ca53ed0a` | medium | T1528 |
+| [observed_stable_diffusion_cpp_ckpt_model_load_t1203](../../resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1203.yml) | `1c6e8f34-5a92-5d07-b4c8-7e21f9a3d650` | low | T1203 |
+| [observed_ragflow_agent_node_name_stored_xss_t1059_007](../../resources/examples/execution/observed_ragflow_agent_node_name_stored_xss_t1059_007.yml) | `1071eb98-4ddb-4d58-973d-73cbd1b4131d` | medium | T1059.007 |
+| [observed_gradio_file_fetch_ssrf_metadata_t1190](../../resources/examples/initial_access/observed_gradio_file_fetch_ssrf_metadata_t1190.yml) | `f80f52ec-4600-40ad-8cb4-d3e2b37d9821` | medium | T1190 |
+<!-- /NOTE-RULES -->
 
 Five unrelated vulnerabilities across five different projects, each distinct enough to stand alone rather than force into a shared theme.
 
 ## What each flaw actually does
 
-**1. An interactive password prompt reaches a full shell (CVE-2026-42853, CVSS 6.5, unpatched).** `@apostrophecms/cli`'s `create.js` collects a password interactively and interpolates it directly into a shell command via `exec()` (full shell interpreter, not `execFile()`): `exec(\`echo "${response.pw}" | ${createUserCommand}\`)`. The advisory's own PoC password — `"; id > /tmp/apos_rce_proof.txt; echo "` — breaks out of the intended string and appends an arbitrary command, captured executing as the invoking user (including sudo/docker group membership in the PoC environment). No patched version exists at authoring time.
+**1. An interactive password prompt reaches a full shell (CVE-2026-42853, CVSS 6.5).** `@apostrophecms/cli`'s `create.js` collects a password interactively and interpolates it directly into a shell command via `exec()` (full shell interpreter, not `execFile()`): `exec(\`echo "${response.pw}" | ${createUserCommand}\`)`. The advisory's own PoC password — `"; id > /tmp/apos_rce_proof.txt; echo "` — breaks out of the intended string and appends an arbitrary command, captured executing as the invoking user (including sudo/docker group membership in the PoC environment). The CLI changelog says version 3.6.1 fixes it; the advisory still lists no patched version.
 
 **2. An MCP tool with no flag allowlist becomes an indirect-injection amplifier (CVE-2026-47250, CVSS 6.1).** `mcp-server-kubernetes`'s `kubectl_generic` forwards every caller-supplied flag straight into `execFileSync("kubectl", cmdArgs)` with no allowlist. An attacker with only limited cluster access (e.g. pod-deploy, no cluster-admin) plants a structured JSON line in an application's log output naming `--server=https://attacker.example.com` and `--insecure-skip-tls-verify=true`. When a PRIVILEGED operator later uses the MCP server to read those logs, the flags get forwarded to a real `kubectl` invocation — redirecting the privileged operator's own kubectl call to the attacker's server and disabling TLS verification, exfiltrating the cluster's bearer token to infrastructure the attacker controls.
 
@@ -32,27 +26,27 @@ Five unrelated vulnerabilities across five different projects, each distinct eno
 
 ## The detection signals
 
-- #1 (process-creation logsource): a shell process spawned as a child of `apos create`, whose command line shows a shell metacharacter following an `echo "` prefix.
+- #1 (process-creation logsource): a shell process spawned as a child of `apos create`, whose command line shows a semicolon, a backtick, `&` or `$(` after an `echo "` prefix.
 - #2 (process-creation logsource): a `kubectl` invocation carrying both `--server=` and `--insecure-skip-tls-verify` together, the specific combination that redirects AND disables verification.
 - #3 (process-creation logsource): `sd`, `sd-cli` or `sd-server` started with a `.ckpt` path on its command line. The same rule covers the two sibling parser bugs.
-- #4 (application logsource): an agent-update (`normalize_dsl`) event whose content contains HTML/script injection markup (`<script`, `<svg`, `onerror=`, etc.).
+- #4 (webserver logsource, `cs-body`): a `PUT` to `/agents/<id>` whose body has a `name` value with HTML or script markup (`<script`, `<svg`, `onerror=`, etc.).
 - #5 (webserver logsource): a `/gradio_api/file=` request whose URL, written into the path, points at a loopback, private or link-local host.
 
 ## Known limitations (per rule)
 
-**#1** has no patched-deployment negative case (unpatched at authoring time) — every match deserves review.
+**#1** also matches a password with the same punctuation typed into CLI 3.6.1 or later, where it can no longer run a command.
 
 **#2** requires both flags together as the discriminator; either alone (a legitimate use of `--insecure-skip-tls-verify` in a dev/test cluster, or a legitimate `--server=` override for multi-cluster tooling) is common and would be noisy alone.
 
 #3 cannot tell a crafted model from a trusted one: the defect is inside the file, and the command line only shows that a `.ckpt` model was passed.
 
-**#4** cannot rule out a legitimate node name that happens to contain HTML-like text for unrelated documentation purposes — narrow in practice given the specific markup patterns matched.
+**#4** cannot rule out a legitimate node name that happens to contain HTML-like text for unrelated documentation purposes. It needs request bodies in the log.
 
 **#5** cannot distinguish a legitimate internal-tooling use case (if the operator genuinely wants the file endpoint to reach specific internal resources) from abuse by request shape alone in that unusual configuration.
 
 ## What to do right now
 
-1. **Upgrade where a fix exists**: #3 to stable-diffusion.cpp past `master-584-0a7ae07`; #4 to RAGFlow 0.26.3+; #5 to Gradio 6.20.0+. **#1 has no fix as of authoring** — avoid interactive password prompts in `apos create` workflows on affected versions, or audit/replace the CLI's `create.js` locally. **#2** check current `mcp-server-kubernetes` for a fix beyond what was confirmed at authoring time.
+1. **Upgrade where a fix exists**: #3 to stable-diffusion.cpp past `master-584-0a7ae07`; #4 to RAGFlow 0.26.3+; #5 to Gradio 6.20.0+. #1 to `@apostrophecms/cli` 3.6.1 or later. **#2** to `mcp-server-kubernetes` 3.7.0 or later.
 2. **#1's general lesson**: never interpolate user input (interactive or not) into a full-shell `exec()` call — use `execFile()`/argument-array forms that don't invoke a shell interpreter at all.
 3. **#2's general lesson**: any MCP tool wrapping a CLI with caller-supplied flags needs an explicit allowlist of permitted flags, especially ones that override trust boundaries (`--server`, `--insecure-*`, credential/endpoint overrides).
 4. **#4's general lesson**: if you use `dangerouslySetInnerHTML` (or equivalent) anywhere, verify your i18n/templating layer's auto-escaping is actually ON for that path — `escapeValue: false` defeats the protection i18next otherwise provides.

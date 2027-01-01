@@ -5,7 +5,7 @@ status: experimental
 description: 'The Neural Override RAT persists through a Run value named SystemHelper.'
 references:
 - https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 modified: '2026-12-29'
 logsource:
@@ -22,4 +22,3 @@ tags:
 - attack.persistence
 - attack.t1547.001
 - wrg.observed
-- wrg.severity.high

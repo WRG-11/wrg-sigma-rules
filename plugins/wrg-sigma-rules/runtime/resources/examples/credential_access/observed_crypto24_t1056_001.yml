@@ -6,7 +6,7 @@ description: A command line that names the WinMainSvc service, which Trend Micro
   This is one actor's service name, not a general keylogging signature.
 references:
 - https://www.trendmicro.com/en_us/research/25/h/crypto24-ransomware-stealth-attacks.html
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 modified: '2026-12-25'
 logsource:
@@ -23,6 +23,5 @@ tags:
 - attack.t1056.001
 - wrg.observed
 - wrg.observed.actor.crypto24
-- wrg.severity.high
 - attack.collection
 - attack.credential-access

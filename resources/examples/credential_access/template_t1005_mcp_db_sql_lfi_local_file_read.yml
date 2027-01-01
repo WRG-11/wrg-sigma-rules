@@ -1,4 +1,4 @@
-title: MCP DB-Server SQL Abuse -- Local File Read via DuckDB read_text/read_blob to Sensitive Path (T1005)
+title: MCP Database Server SQL Abuse - Sensitive Local File Read through DuckDB read_text or read_blob
 id: 6762c99f-81ad-44ca-bce4-a6ee09f0e1ed
 status: experimental
 description: 'Detects local file disclosure (LFI) through an MCP database server
@@ -32,9 +32,9 @@ references:
   - https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
   - https://attack.mitre.org/techniques/T1005/
   - https://attack.mitre.org/techniques/T1552/001/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-06-08'
-modified: '2026-12-29'
+modified: '2027-01-01'
 tags:
   - attack.collection
   - attack.t1005

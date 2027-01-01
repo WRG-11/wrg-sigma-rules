@@ -1,0 +1,24 @@
+[
+  {
+    "expect_match": true,
+    "event": {
+      "cs-uri-stem": "/update_weights_from_disk",
+      "cs-method": "POST"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-uri-stem": "/generate",
+      "cs-method": "POST"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/update_weights_from_huggingface",
+      "cs-method": "POST"
+    }
+  }
+]

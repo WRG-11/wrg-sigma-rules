@@ -1,30 +1,30 @@
 # Pattern 4 -- C2 beaconing network signal
 
-**MITRE coverage**: T1071 (Application Layer Protocol), T1071.001
-(HTTP/HTTPS), T1572 (Protocol Tunneling), T1090 (Proxy), T1567
-(Exfiltration Over Web Service).
+**MITRE coverage**: T1071.001 (Web Protocols), T1071.004 (DNS).
 
-Detection type: `network_connection`, `dns_query` and `proxy` logs.
+Detection type: `network_connection` and `dns_query`.
 
 ## What it detects
 
-Command-and-control beaconing patterns: regular-interval outbound
-connections to attacker infrastructure, DNS tunneling (high-volume
-TXT/CNAME records, lookalike domains), and jitter-modulated beacon
-patterns designed to evade time-window-based correlation.
+A program on your computer that keeps calling out: a script host that connects
+to one web address again and again, or a process that puts data into long DNS
+names.
 
 ## Canonical detection shape
 
 A Sigma rule has exactly one `logsource`, so each log source below is its own
-rule. The documents are separated by `---`.
+rule. The documents are separated by `---`. Each base event is followed by the
+correlation that counts it.
 
 ```yaml
-# Scripting hosts using web ports -- Sysmon NetworkConnect (event 3, off by default)
+# A script host using a web port -- Sysmon NetworkConnect (event 3, off by default)
+title: Script Host Web Connection (Base)
+name: script_host_web_base
 logsource:
   category: network_connection
   product: windows
 detection:
-  selection_c2_http:
+  selection:
     DestinationPort:
     - 80
     - 443
@@ -32,86 +32,89 @@ detection:
     - 8443
     Image|endswith:
     - '\powershell.exe'
-    - '\cmd.exe'
     - '\wscript.exe'
     - '\mshta.exe'
     - '\rundll32.exe'
-    - '\regsvr32.exe'
-  condition: selection_c2_http
+  condition: selection
 ---
-# Very long DNS labels -- Sysmon DnsQuery (event 22)
+# More than 30 connections from one computer to one host in 30 minutes
+title: Script Host Making Repeated Web Connections
+correlation:
+  type: event_count
+  rules:
+  - script_host_web_base
+  group-by:
+  - Computer
+  - DestinationHostname
+  timespan: 30m
+  condition:
+    gt: 30
+---
+# A very long first DNS label -- Sysmon DnsQuery (event 22)
+title: Long DNS Label (Base)
+name: long_dns_label_base
 logsource:
   category: dns_query
   product: windows
 detection:
-  selection_dns_tunnel:
-    QueryName|re: '(^|\.)[a-z0-9]{32,}\.'
-  condition: selection_dns_tunnel
+  selection:
+    QueryName|re: '^[A-Za-z0-9]{32,}\.'
+  condition: selection
 ---
-# Lookalike brand domains -- web proxy log
-logsource:
-  category: proxy
-detection:
-  selection_lookalike_domain:
-    cs-host|re: '.*(microsoft|google|amazon|apple|github)-[a-z0-9]{6,}\.[a-z]+'
-  filter_known_safe:
-    cs-host|endswith:
-    - '.windowsupdate.microsoft.com'
-    - '.github.com'
-    - '.googleapis.com'
-  condition: selection_lookalike_domain and not filter_known_safe
+# More than 200 different long names from one process in 5 minutes
+title: Many Long Unique DNS Names from One Process
+correlation:
+  type: value_count
+  rules:
+  - long_dns_label_base
+  group-by:
+  - Computer
+  - Image
+  timespan: 5m
+  condition:
+    field: QueryName
+    gt: 200
 ```
 
 ## Why it works
 
-- C2 HTTP selection ties outbound web traffic to specific high-risk
-  processes (scripting interpreters + LOLBins). Most legitimate HTTPS
-  traffic comes from browsers + signed apps; these processes are
-  anomalous.
-- DNS tunnel selection uses a regex on QueryName to detect the
-  long-subdomain pattern typical of DNS tunneling
-  (`<base64-data>.attacker.tld`). The `>=32 chars` threshold filters
-  out legitimate-but-long DNS labels.
-- Lookalike domain selection catches typosquatted brand domains
-  used in phishing + C2 hosting. Combine with parental process
-  filter to reduce false positives.
-- Aggregation (not shown in the basic shape): add an `event_count`
-  correlation grouped by `DestinationHostname`, for example more than 30
-  in 30 minutes, to fire on beacon-like bursts rather than single
-  connections.
+- One connection from PowerShell proves nothing, so the first correlation counts
+  many to the same host.
+- DNS tunnelling writes data into the name itself. That gives many different
+  names with long first labels. The second correlation counts different names,
+  not queries.
+
+## What it misses
+
+- The rhythm. These correlations count events in a window; they do not measure
+  that the events come at equal intervals.
+- A slow beacon that stays under the count.
+- A beacon from a program that is not in the list, or that hides inside a
+  browser.
+- DNS over HTTPS sent by the program itself, which leaves no DNS event.
+- Long names with a hyphen or an underscore in the first label.
 
 ## False positives
 
-- **Browser update checks**: legitimate browser components beacon to
-  update servers (Chrome, Firefox, Edge). Whitelist by signed binary
-  + known update host.
-- **Telemetry agents**: APM + crash-reporter agents beacon home.
-  Whitelist by user-agent / known telemetry host.
-- **CDN provisioning**: cloud workloads pull configuration from CDN
-  hosts that look subdomain-encoded. Whitelist by signed binary +
-  cloud-provider FQDN suffix.
+- Software deployment and license checks that use PowerShell over port 443.
+- Monitoring, telemetry and content networks that look up many generated names.
+
+Leave out the full path of the program together with the host name it calls.
 
 ## Reference rules from corpus
 
-- `command_and_control/template_t1071_application_layer_protocol_c2_over_http_https.yml`
-- `exfiltration/template_t1567_exfiltration_over_web_service_mega_anonfiles_host.yml`
-- `impact/template_t1657_financial_theft_extortion_crypto_mixer_payout.yml`
-- `resource_development/template_t1583_001_acquire_infrastructure_domains_lookalike_domain.yml`
+- `command_and_control/template_t1071_001_script_host_repeated_web_connections.yml`
+- `command_and_control/template_t1071_004_dns_tunneling_exfil_high_volume_unique_subdomain.yml`
 
 ## Specialisations
 
-- **Cobalt Strike beacon detection**: pivot to specific beacon
-  jitter pattern (e.g., 60s +/- 15% interval) using a custom
-  correlation rule.
-- **DNS-over-HTTPS C2**: replace `selection_c2_http` with TLS-SNI-
-  layer detection on DoH provider hosts.
-- **Tor exit node beaconing**: pivot to known Tor exit IP list as
-  a dynamic selection.
+- A server named in a report: match its name in `dns_query` or `proxy` instead
+  of counting.
+- Files sent to a sharing site (T1567): see
+  `exfiltration/template_t1567_exfiltration_over_web_service_mega_anonfiles_host.yml`.
 
 ## Severity guidance
 
-C2 beaconing is typically **high** to **critical** -- it is a
-late-kill-chain signal indicating successful initial access +
-persistence. Lower to **medium** for single connections without
-aggregation; raise to **critical** when correlated with a recent
-file-event signal (Pattern 1 or Pattern 2).
+- A base event alone: `informational`.
+- A burst: `medium`. Deployment and monitoring tools make bursts too.
+- A server named in a report: `high`, as long as nobody else uses the address.

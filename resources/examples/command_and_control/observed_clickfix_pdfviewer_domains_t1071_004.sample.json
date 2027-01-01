@@ -1,4 +1,0 @@
-[
-  {"expect_match": true, "event": {"QueryName": "pt.macbookboost.pro"}},
-  {"expect_match": false, "event": {"QueryName": "www.example.org"}}
-]

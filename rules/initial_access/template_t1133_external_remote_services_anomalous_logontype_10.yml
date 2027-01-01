@@ -1,0 +1,39 @@
+title: RDP Logon from a Public Address
+id: 119fe7d2-73b3-5033-a2af-a62e482e5f9f
+status: experimental
+description: >-
+  Generic pattern for MITRE ATT&CK T1133. An RDP logon comes from an address outside the private
+  ranges. It cites no incident and names no actor. The id of the observed_ rule that had the
+  same detection is listed under related.
+references:
+- https://attack.mitre.org/techniques/T1133/
+author: WinstonRedGuard
+date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: 06132b2b-d662-593c-afba-a574591e4abe
+  type: merged
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_remote_service:
+    EventID: 4624
+    LogonType: 10
+  filter_internal_range:
+    IpAddress|cidr:
+    - '10.0.0.0/8'
+    - '172.16.0.0/12'
+    - '192.168.0.0/16'
+    - '127.0.0.0/8'
+  filter_no_source_address:
+    IpAddress: '-'
+  condition: selection_remote_service and not 1 of filter_*
+falsepositives:
+- Remote and hybrid staff connecting through the sanctioned remote-access path
+- Vendor support sessions arranged in advance
+level: medium
+tags:
+- attack.t1133
+- wrg.template
+- wrg.tactic.initial_access

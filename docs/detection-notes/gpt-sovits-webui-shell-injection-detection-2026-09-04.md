@@ -1,24 +1,22 @@
-<!--
-Companion detection note for the GPT-SoVITS webui shell-injection Sigma rule.
-Accuracy source: resources/examples/execution/observed_gpt_sovits_webui_shell_injection_t1059.yml
-Advisory sources: https://github.com/RVC-Boss/GPT-SoVITS/issues/2793 (fetched directly via
-`gh api repos/RVC-Boss/GPT-SoVITS/issues/2793`) + VulnCheck corroborating write-up.
-Detection/defense only, no exploit/PoC reproduced beyond what the GitHub issue already published.
--->
-
 # Detecting the GPT-SoVITS WebUI Shell-Injection RCE (CVE-2026-63766, CVSS 9.3)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_gpt_sovits_webui_shell_injection_t1059_004](../../resources/examples/execution/observed_gpt_sovits_webui_shell_injection_t1059_004.yml) | `53c82bfe-38aa-4f89-9232-1188d89f4b69` | medium | T1059.004 |
+<!-- /NOTE-RULES -->
 
 GPT-SoVITS's training/preprocessing WebUI runs by default on `0.0.0.0` with no authentication, and four of its handlers build shell commands by string-interpolating path values a visitor types into a Gradio textbox.
 
 ## What the flaw actually does
 
-The ASR handler in `webui.py` (around lines 376-395) builds a command string like `'"%s" -s tools/asr/funasr/funasr_asr.py -i "%s" -o "%s" ...' % (python_exec, asr_inp_dir, asr_opt_dir)` and runs it with `Popen(cmd, shell=True)`. The slice, denoise, and uvr5 handlers repeat the identical pattern with their own textbox-sourced paths. The one sanitizer in the path, `clean_path()` in `tools/my_utils.py`, strips leading/trailing whitespace and quote characters and normalizes slashes — it does not touch `"`, `;`, `` ` ``, or `$()`. A path value containing a `"` followed by a shell metacharacter breaks out of the intended quoted argument and runs an arbitrary trailing command as the WebUI's own process user. The reporter confirmed this against the real sanitizer and command builder: an injected `;touch ...` ran.
+The ASR handler in `webui.py` (around lines 376-395) builds a command string like `'"%s" -s tools/asr/funasr/funasr_asr.py -i "%s" -o "%s" ...' % (python_exec, asr_inp_dir, asr_opt_dir)` and runs it with `Popen(cmd, shell=True)`. The slice, denoise, and uvr5 handlers repeat the identical pattern with their own textbox-sourced paths. The one sanitizer in the path, `clean_path()` in `tools/my_utils.py`, strips leading/trailing whitespace and quote characters and normalizes slashes — it does not touch a `"` inside the value, `;`, `` ` ``, or `$()`. A path value containing a `"` followed by a shell metacharacter breaks out of the intended quoted argument and runs an arbitrary trailing command as the WebUI's own process user. The reporter confirmed this against the real sanitizer and command builder: an injected `;touch ...` ran.
 
 Because the WebUI binds to every interface by default and requires no login, this is unauthenticated remote code execution on any network-reachable instance — a visitor just needs to type a crafted string into a path field and click the corresponding start button.
 
 ## The detection signal
 
-The corpus rule (`execution/observed_gpt_sovits_webui_shell_injection_t1059.yml`) looks for a process spawned as a child of `webui.py` whose command line matches a quoted argument immediately followed by a semicolon and more content — the exact `"<path>" ... "; <injected>"` shape `clean_path()`'s incomplete filtering allows. The process-lineage condition (parent is the webui process) is what keeps this from matching ordinary shell usage elsewhere on the host.
+The corpus rule (`execution/observed_gpt_sovits_webui_shell_injection_t1059_004.yml`) looks for a process spawned as a child of `webui.py` whose command line has a quoted argument immediately followed by a semicolon and more content, or a command substitution (`$(` or a backtick) inside a quoted argument. `clean_path()`'s incomplete filtering allows both. The process-lineage condition (parent is the webui process) is what keeps this from matching ordinary shell usage elsewhere on the host.
 
 ## Known limitation
 
@@ -32,4 +30,4 @@ No patched version was confirmed at the time this rule and note were written —
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of a publicly reported, unpatched-at-authoring vulnerability. References: [RVC-Boss/GPT-SoVITS issue #2793](https://github.com/RVC-Boss/GPT-SoVITS/issues/2793), [VulnCheck corroborating write-up](https://www.vulncheck.com/advisories/gpt-sovits-20250606v2pro-os-command-injection-via-webui-py).*
+*Detection content from WinstonRedGuard (WRG-11). Defensive detection of a publicly reported, unpatched-at-authoring vulnerability. References: RVC-Boss/GPT-SoVITS issue #2793 (no longer available on 2027-01-01), [VulnCheck corroborating write-up](https://www.vulncheck.com/advisories/gpt-sovits-20250606v2pro-os-command-injection-via-webui-py).*

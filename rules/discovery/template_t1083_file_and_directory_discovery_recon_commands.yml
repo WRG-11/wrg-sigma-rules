@@ -1,13 +1,13 @@
-title: Template -- File and Directory Discovery (recon commands)
+title: File and Directory Discovery Commands
 id: 46df2d03-93bb-55e3-89f7-8b77ab9c657d
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1083 (File and Directory Discovery (recon commands)). Synthetic
   exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment before deployment.
 references:
 - https://attack.mitre.org/techniques/T1083/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

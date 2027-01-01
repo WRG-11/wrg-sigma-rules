@@ -1,0 +1,57 @@
+title: Network or RDP Logon with Most Computer Accounts Left Out
+id: fc76de4b-2390-51e2-9139-9de3120d8e1e
+status: test
+description: >-
+  Generic pattern for MITRE ATT&CK T1078. A network or RDP logon, successful or failed, with
+  most computer accounts left out. A match does not show that the account was misused: ordinary
+  logons match until you add your own known accounts or addresses. A logon with a stolen computer account is missed. It cites no
+  incident and names no actor. The id of the observed_ rule that had the same detection is
+  listed under related.
+references:
+- https://attack.mitre.org/techniques/T1078/
+author: WinstonRedGuard
+date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: b9b55a5e-e741-5685-bd8e-bdd6f28611f4
+  type: merged
+- id: abe6b6cc-8877-549d-88cc-9f055175b318
+  type: merged
+- id: c1081084-e2c8-5867-8a32-201d4af9afec
+  type: merged
+- id: b6d23664-a6e7-583a-b2fc-f54bd7ef04e6
+  type: merged
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_logon:
+    EventID:
+    - 4624
+    - 4625
+    LogonType:
+    - 3
+    - 10
+  # Computers log on to each other all the time. A computer logon without a
+  # source address stays in, because it cannot be told from a service account.
+  filter_computer_account:
+    TargetUserName|endswith: $
+  no_source_address:
+    IpAddress: '-'
+  # Windows logs this on its own host at start-up.
+  filter_local_anonymous:
+    TargetUserName: ANONYMOUS LOGON
+    IpAddress: '-'
+  condition: selection_logon and not (filter_computer_account and not no_source_address) and not filter_local_anonymous
+falsepositives:
+- Service accounts that sign in over the network on a schedule; tune by source address
+  or an exact account list, not by a name prefix
+- Authorized administrators opening RDP sessions (LogonType 10) for maintenance; tune
+  by known jump hosts or source addresses, not by account name
+- Administrators working a planned maintenance window outside business hours
+- Staff in another timezone, or on call, whose normal hours differ from the baseline
+level: low
+tags:
+- attack.t1078
+- wrg.template
+- wrg.tactic.initial_access

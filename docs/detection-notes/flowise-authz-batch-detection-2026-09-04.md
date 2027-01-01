@@ -1,30 +1,21 @@
-<!--
-Companion detection note covering EIGHT sibling Sigma rules against FlowiseAI/Flowise, all authorization/
-tenant-isolation bugs from the same vendor disclosure round:
-- resources/examples/collection/observed_flowise_upsert_history_server_wide_disclosure_t1005.yml
-- resources/examples/credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1552.yml
-- resources/examples/credential_access/observed_flowise_oauth2_refresh_whitelisted_token_leak_t1528.yml
-- resources/examples/credential_access/observed_flowise_vars_injection_bypasses_permission_t1552.yml
-- resources/examples/impact/observed_flowise_chatflow_delete_resource_type_confusion_t1485.yml
-- resources/examples/impact/observed_flowise_files_endpoint_missing_permission_check_t1485.yml
-- resources/examples/impact/observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001.yml
-- resources/examples/privilege_escalation/observed_flowise_stripe_subscription_idor_t1548.yml
-Advisory sources: GHSA-fr6g-7cq8-fg82 / GHSA-wch5-xp77-fxg4 / GHSA-qgvm-j2hm-6m38 / GHSA-8r8h-6vcc-xhrv /
-GHSA-p5w8-m249-4r4v / GHSA-wp74-f5hh-5f3r / GHSA-6vh2-wg4h-4vwj / GHSA-gmmw-qg98-6j6p, all fetched via
-`gh api repos/FlowiseAI/Flowise/security-advisories/<id>`.
-RESOLVED freshness note (2026-09-04): all eight corpus rules originally stated "not yet fixed at time
-of publication." Live GHSA data confirmed patched_versions "3.1.3" for all eight, and the rules'
-`description:` fields were corrected accordingly the same day -- the same freshness gap found in this
-corpus's NLTK rules. If deploying these rules, they now correctly state the fix version; the "no
-negative case" limitation no longer applies once a deployment is confirmed at 3.1.3+.
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Eight Flowise Authorization/Tenant-Isolation Bugs
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_flowise_upsert_history_server_wide_disclosure_t1213](../../resources/examples/collection/observed_flowise_upsert_history_server_wide_disclosure_t1213.yml) | `5543b378-7692-4cb0-a12d-31035d38db55` | low | T1213 |
+| [observed_flowise_oauth2_credential_workspace_scoping_missing_t1528](../../resources/examples/credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1528.yml) | `ac15e91b-b8f2-43f9-9355-ec2ea61037d5` | low | T1528 |
+| [observed_flowise_oauth2_refresh_whitelisted_token_leak_t1528](../../resources/examples/credential_access/observed_flowise_oauth2_refresh_whitelisted_token_leak_t1528.yml) | `f7ffd0c7-6505-43ca-9cc6-c5e5100400f9` | low | T1528 |
+| [observed_flowise_vars_injection_bypasses_permission_t1552](../../resources/examples/credential_access/observed_flowise_vars_injection_bypasses_permission_t1552.yml) | `6f8e56bf-e3a7-431c-9c46-23edbdc47f8e` | low | T1552 |
+| [observed_flowise_chatflow_delete_resource_type_confusion_t1485](../../resources/examples/impact/observed_flowise_chatflow_delete_resource_type_confusion_t1485.yml) | `d44a6e94-1293-442d-9fdc-9c4ee19a5a8d` | low | T1485 |
+| [observed_flowise_files_endpoint_missing_permission_check_t1485](../../resources/examples/impact/observed_flowise_files_endpoint_missing_permission_check_t1485.yml) | `9aebf1ca-b66c-4646-abf8-a3e2bbb23d11` | low | T1485 |
+| [observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001](../../resources/examples/impact/observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001.yml) | `fa4195ff-8d78-49b8-8523-193007c6bc01` | low | T1565.001 |
+| [observed_flowise_stripe_subscription_idor_t1068](../../resources/examples/privilege_escalation/observed_flowise_stripe_subscription_idor_t1068.yml) | `0469d862-8142-4da8-b9f1-02a6bdf99e0f` | low | T1068 |
+<!-- /NOTE-RULES -->
 
 Eight Flowise vulnerabilities from the same disclosure round, unified by one theme: a workspace, organization, or resource-type boundary that should have scoped an operation didn't, in eight different endpoints.
 
-**Freshness note before anything else**: all eight rules originally described these as unpatched at authoring time (2026-08-11). Live GHSA data confirmed `patched_versions: "3.1.3"` for all eight, and the rules' descriptions were corrected accordingly (2026-09-04) — a deployment confirmed at Flowise 3.1.3+ now correctly reads as fixed.
+All eight are fixed in Flowise 3.1.3, according to the vendor's advisories (read on 2026-09-04). On that version or later a hit is an attempt or ordinary use.
 
 ## What each flaw actually does
 
@@ -50,7 +41,7 @@ Every one of these eight is "an identifier or resource reference crossed a tenan
 
 ## The detection signals
 
-- **#1 (webserver logsource):** `GET /api/v1/upsert-history` — flags every call.
+- **#1 (webserver logsource):** `GET /api/v1/upsert-history` without an id — flags every such call. The web interface asks for one flow and does not match.
 - **#2 (webserver logsource):** any request to `/api/v1/oauth2-credential/{authorize,callback,refresh}/`.
 - **#3 (webserver logsource):** `POST` to `/api/v1/oauth2-credential/refresh/`.
 - **#4 (application logsource):** `/api/v1/node-custom-function` request whose body references `$vars`.
@@ -61,7 +52,9 @@ Every one of these eight is "an identifier or resource reference crossed a tenan
 
 ## Known limitations (shared pattern)
 
-**All eight flag every request to their endpoint** rather than confirmed cross-tenant access — web server/application logs typically cannot see the caller's granted permissions, workspace/organization assignment, or the target resource's actual owner. Every one needs application-level authorization logs correlated against the request to distinguish a real violation from routine, legitimately-scoped use.
+**None of the eight shows that data of another tenant was reached.** #2, #3, #5, #6 and #8 match every request to their endpoint. #1 matches only requests without an id, #4 only requests that mention `$vars`, and #7 only requests that set one of the three fields. Web server and application logs typically cannot see the caller's granted permissions, workspace/organization assignment, or the target resource's actual owner. To tell a violation from ordinary use, compare the hit with the authorization logs of the application.
+
+**#4 and #7** read the Flowise request log and need `DEBUG=true`. Without it Flowise leaves the request body out, whatever `LOG_LEVEL` says (read in 3.0.13).
 
 ## What to do right now
 

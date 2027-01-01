@@ -1,35 +1,28 @@
-title: Import of a documented AI-hallucinated (slopsquatting) package name
+title: Import of a Documented AI-Hallucinated (Slopsquatting) Package Name
 id: ba9168d9-c764-56fa-9414-ecf3523d3d50
 status: experimental
-description: 'Detects an `import`/`from...import` statement naming a specific, independently-documented package name that
-  LLM coding assistants are known to hallucinate (e.g. huggingface_cli -- the real package is huggingface_hub). Curated seed
-  list, not a heuristic: each entry traces to a cited, confirmed-nonexistent-at-discovery package. A hit means the code names
-  a package with no legitimate reason to exist, which is exactly the shape of a supply-chain compromise (slopsquatting: an
-  attacker registers the invented name and ships malware to whoever installs it). Per-hit confidence is high without requiring
-  co-occurrence, same reasoning as ai_provenance -- a literal match against a definitively-known-fake name is near-zero-FP
-  by construction.'
+description: 'Detects a Python import of a package name that AI models are known to invent. The list has one name
+  today, huggingface_cli. A researcher registered huggingface-cli as an empty package and reported more than 30,000
+  downloads in three months. An attacker could register an invented name the same way and put malware in it. The rule
+  matches every finding this detector writes. One finding does not prove that a model wrote the code.'
 references:
-- https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
-author: WinstonRedGuard -- sigma plugin ai-fingerprint templates
+- https://www.lasso.security/blog/ai-package-hallucinations
+author: WinstonRedGuard
 date: '2026-08-04'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: code_review
   product: wrg_ai_fingerprint
 detection:
   selection:
     detector: hallucinated_import
-    evidence|contains:
-    - 'hallucinated package import: ''huggingface_cli'''
   condition: selection
 falsepositives:
-- None expected for a listed name -- if it becomes a real, legitimately-registered package after the entry was added, remove
-  the entry rather than suppress at the rule level
+- A module in your own project that has the same name
 level: medium
 tags:
-- attack.t1195.002
+- attack.t1195.001
 - wrg.ai_fingerprint
 - wrg.detector.hallucinated_import
-- wrg.severity.high
 - wrg.template
 - wrg.tactic.code_review

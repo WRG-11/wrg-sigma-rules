@@ -1,0 +1,141 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "events": [
+      {
+        "Computer": "host-01.example",
+        "Image": "\\7z.exe",
+        "CommandLine": "\\Users\\"
+      },
+      {
+        "Computer": "host-01.example",
+        "Image": "\\7z.exe",
+        "CommandLine": "\\Users\\"
+      },
+      {
+        "Computer": "host-01.example",
+        "Image": "\\7z.exe",
+        "CommandLine": "\\Users\\"
+      },
+      {
+        "Computer": "host-01.example",
+        "Image": "\\7z.exe",
+        "CommandLine": "\\Users\\"
+      },
+      {
+        "Computer": "host-01.example",
+        "Image": "\\7z.exe",
+        "CommandLine": "\\Users\\"
+      },
+      {
+        "Computer": "host-01.example",
+        "Image": "\\7z.exe",
+        "CommandLine": "\\Users\\"
+      }
+    ]
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "events": [
+      {
+        "Computer": "host-01.example",
+        "Image": "\\7z.exe",
+        "CommandLine": "\\Users\\"
+      },
+      {
+        "Computer": "host-01.example",
+        "Image": "\\7z.exe",
+        "CommandLine": "\\Users\\"
+      },
+      {
+        "Computer": "host-01.example",
+        "Image": "\\7z.exe",
+        "CommandLine": "\\Users\\"
+      },
+      {
+        "Computer": "host-01.example",
+        "Image": "\\7z.exe",
+        "CommandLine": "\\Users\\"
+      },
+      {
+        "Computer": "host-01.example",
+        "Image": "\\7z.exe",
+        "CommandLine": "\\Users\\"
+      }
+    ]
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "events": [
+      {
+        "Computer": "host-01.example",
+        "Image": "C:\\Program Files\\7-Zip\\7z.exe",
+        "CommandLine": "7z.exe a out.7z C:\\Users\\victim\\Documents\\"
+      },
+      {
+        "Computer": "host-01.example",
+        "Image": "C:\\Program Files\\7-Zip\\7z.exe",
+        "CommandLine": "7z.exe a out.7z C:\\Users\\victim\\Documents\\"
+      },
+      {
+        "Computer": "host-01.example",
+        "Image": "C:\\Program Files\\7-Zip\\7z.exe",
+        "CommandLine": "7z.exe a out.7z C:\\Users\\victim\\Documents\\"
+      },
+      {
+        "Computer": "host-01.example",
+        "Image": "C:\\Program Files\\7-Zip\\7z.exe",
+        "CommandLine": "7z.exe a out.7z C:\\Users\\victim\\Documents\\"
+      },
+      {
+        "Computer": "host-01.example",
+        "Image": "C:\\Program Files\\7-Zip\\7z.exe",
+        "CommandLine": "7z.exe a out.7z C:\\Users\\victim\\Documents\\"
+      },
+      {
+        "Computer": "host-01.example",
+        "Image": "C:\\Program Files\\7-Zip\\7z.exe",
+        "CommandLine": "7z.exe a out.7z C:\\Users\\victim\\Documents\\"
+      }
+    ]
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "events": [
+      {
+        "Computer": "host-01.example",
+        "Image": "C:\\Program Files\\7-Zip\\7z.exe",
+        "CommandLine": "7z.exe a out.7z C:\\Users\\victim\\Documents\\"
+      },
+      {
+        "Computer": "host-02.example",
+        "Image": "C:\\Program Files\\7-Zip\\7z.exe",
+        "CommandLine": "7z.exe a out.7z C:\\Users\\victim\\Documents\\"
+      },
+      {
+        "Computer": "host-03.example",
+        "Image": "C:\\Program Files\\7-Zip\\7z.exe",
+        "CommandLine": "7z.exe a out.7z C:\\Users\\victim\\Documents\\"
+      },
+      {
+        "Computer": "host-04.example",
+        "Image": "C:\\Program Files\\7-Zip\\7z.exe",
+        "CommandLine": "7z.exe a out.7z C:\\Users\\victim\\Documents\\"
+      },
+      {
+        "Computer": "host-05.example",
+        "Image": "C:\\Program Files\\7-Zip\\7z.exe",
+        "CommandLine": "7z.exe a out.7z C:\\Users\\victim\\Documents\\"
+      },
+      {
+        "Computer": "host-06.example",
+        "Image": "C:\\Program Files\\7-Zip\\7z.exe",
+        "CommandLine": "7z.exe a out.7z C:\\Users\\victim\\Documents\\"
+      }
+    ]
+  }
+]

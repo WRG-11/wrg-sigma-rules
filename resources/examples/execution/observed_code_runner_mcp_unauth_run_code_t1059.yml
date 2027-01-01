@@ -1,4 +1,4 @@
-title: Code Runner MCP Server -- T1059 unauthenticated run-code tool executes arbitrary source
+title: Code Runner MCP Server - Unauthenticated run-code Tool Executes Arbitrary Source
 id: f756b13d-c36e-4541-bb87-19c673791910
 status: experimental
 description: |
@@ -32,9 +32,9 @@ description: |
 references:
 - https://cert.pl/en/posts/2026/05/CVE-2026-5029
 - https://attack.mitre.org/techniques/T1059/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: webserver
   definition: 'MCP sends JSON-RPC in the body of an HTTP POST, so this needs a web server or reverse proxy log that records cs-body and cs(Authorization); the standard Sigma webserver fields do not include them. Do not use this rule if the header is not logged: an authorized call would match too.'
@@ -72,6 +72,5 @@ tags:
 - wrg.observed.source.cert_pl_writeup
 - wrg.observed.vector.mcp_unauth_arbitrary_code_execution
 - wrg.observed.vector.no_patch_available
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.execution

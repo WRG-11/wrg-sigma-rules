@@ -1,28 +1,15 @@
-<!--
-Companion detection note covering FOUR more sibling Sigma rules against open-webui/open-webui, distinct
-mechanisms not fitting this corpus's other Open WebUI theme notes -- the final batch closing out this
-corpus's Open WebUI coverage for now.
-- resources/examples/initial_access/observed_open_webui_milvus_collection_name_injection_t1190.yml
-- resources/examples/discovery/observed_open_webui_signin_timing_account_enumeration_t1087.yml
-- resources/examples/stealth/observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1027.yml
-- resources/examples/lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550.yml
-Advisory sources: GHSA-p5cp-r7rg-qpxc / GHSA-7rw5-9f7q-xj36 / GHSA-frvj-c5qp-xj4w / GHSA-855v-hq7w-jmjw,
-all fetched via `gh api repos/open-webui/open-webui/security-advisories/<id>`.
-RESOLVED corrections (2026-09-04) -- sixth and seventh CVSS/status discrepancies found in this corpus:
-- terminal-proxy-9x-encoding rule: description originally said CVSS 6.8 and "not yet fixed"; advisory
-  says CVSS 7.7 and patched >= 0.10.0 -- corrected in the rule file.
-- realtime-revoked-jwt rule: description originally said CVSS 5.9; advisory says CVSS 7.1 -- corrected
-  in the rule file (this rule already correctly stated "fixed in v0.10.0").
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Four More Open WebUI Bugs: Incomplete Fixes and Split Enforcement (CVSS 5.3-7.7)
 
-Four more Open WebUI vulnerabilities closing out this corpus's coverage of the project for now — no single shared mechanism, but three of the four share a specific, useful shape: a PRIOR fix or a DIFFERENT surface got a control right, and this bug is where that control didn't reach.
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_open_webui_milvus_collection_name_injection_t1190](../../resources/examples/initial_access/observed_open_webui_milvus_collection_name_injection_t1190.yml) | `fc142bf8-d437-424b-8ca6-bdea71f52959` | medium | T1190 |
+| [observed_open_webui_signin_timing_account_enumeration_t1087](../../resources/examples/discovery/observed_open_webui_signin_timing_account_enumeration_t1087.yml) | `39cb81ff-e77b-461e-a182-7b09f4bb18f0` | low | T1087 |
+| [observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1190](../../resources/examples/initial_access/observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1190.yml) | `1f2e3d4c-5b6a-4978-8c9d-0a1b2c3d4e51` | high | T1190 |
+| [observed_open_webui_realtime_revoked_jwt_accepted_t1550_001](../../resources/examples/lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550_001.yml) | `4c5d6e7f-8091-4a23-bc3d-4e5f60718293` | low | T1550.001 |
+<!-- /NOTE-RULES -->
 
-## A note on severity (see file header)
-
-Two more CVSS/status discrepancies were found while sourcing this note — the sixth and seventh identified in this corpus today. The terminal-proxy-9x-encoding rule's description states CVSS 6.8 and "not yet fixed"; the advisory's live data says **CVSS 7.7** and **patched since 0.10.0**. The realtime-revoked-jwt rule states CVSS 5.9; the advisory says **CVSS 7.1**. This note uses the advisories' own numbers throughout.
+Four Open WebUI vulnerabilities without one shared mechanism. Three of the four have the same shape: a PRIOR fix or a DIFFERENT surface got a control right, and this bug is where that control didn't reach.
 
 ## What each flaw actually does
 
@@ -30,20 +17,20 @@ Two more CVSS/status discrepancies were found while sourcing this note — the s
 
 **2. A performance property becomes a side channel (CVE-2026-59218, CVSS 5.3).** Signin looks up a submitted email and only runs bcrypt verification when a matching record EXISTS. Bcrypt is deliberately slow — that's the point of using it — so registered-account attempts take measurably longer than attempts against a never-registered email, letting an unauthenticated caller enumerate valid accounts purely from response latency, no password guessing needed.
 
-**3. An 8-round decode cap against a 9-round-encoded payload, again (CVE-2026-59221, CVSS 7.7 — corrected above).** This is itself an incomplete fix for an EARLIER traversal bug (GHSA-r2wg-2mcr-66rv) in the same function. `_sanitize_proxy_path()` decodes a path parameter for up to 8 `unquote()` rounds before checking for traversal — a path encoded 9 times still carries one layer of percent-encoding after 8 rounds, so the check runs against literal `%2E%2E%2F` text and passes; the upstream terminal server then decodes it itself and reconstructs the traversal.
+**3. An 8-round decode cap against a 9-round-encoded payload, again (CVE-2026-59221, CVSS 7.7).** This is itself an incomplete fix for an EARLIER traversal bug (GHSA-r2wg-2mcr-66rv) in the same function. `_sanitize_proxy_path()` decodes a path parameter for up to 8 `unquote()` rounds before checking for traversal — a path encoded 9 times still carries one layer of percent-encoding after 8 rounds, so the check runs against literal `%2E%2E%2F` text and passes; the upstream terminal server then decodes it itself and reconstructs the traversal.
 
-**4. HTTP enforces revocation, realtime doesn't (CVE-2026-59219, CVSS 7.1 — corrected above).** HTTP auth correctly rejects a JWT recorded as revoked in Redis (sign-out or OIDC back-channel logout). Socket.IO connect/join paths and the terminal WebSocket first-message auth validate the token with `decode_token()` only — signature and expiry, never the Redis revocation keys. A token revoked by the exact action meant to kill it keeps authenticating new realtime connections.
+**4. HTTP enforces revocation, realtime doesn't (CVE-2026-59219, CVSS 7.1).** HTTP auth correctly rejects a JWT recorded as revoked in Redis (sign-out or OIDC back-channel logout). Socket.IO connect/join paths and the terminal WebSocket first-message auth validate the token with `decode_token()` only — signature and expiry, never the Redis revocation keys. A token revoked by the exact action meant to kill it keeps authenticating new realtime connections.
 
 ## The shared lesson (for #1, #3, #4)
 
-Three of these four are the same meta-lesson from a different angle than this corpus's other Open WebUI batches: it's not enough to fix a vulnerability once — verify the fix covers every CONFIGURATION VARIANT (#1: multitenancy mode specifically), every ENCODING DEPTH an attacker can push to (#3: round 9 when the cap is 8), and every SURFACE that needs the same check (#4: realtime paths alongside HTTP). An incomplete fix that closes the common case looks identical to a complete fix until someone checks the uncommon one.
+Three of these four are the same lesson from a different angle than the other Open WebUI notes here: it's not enough to fix a vulnerability once — verify the fix covers every CONFIGURATION VARIANT (#1: multitenancy mode specifically), every ENCODING DEPTH an attacker can push to (#3: round 9 when the cap is 8), and every SURFACE that needs the same check (#4: realtime paths alongside HTTP). An incomplete fix that closes the common case looks identical to a complete fix until someone checks the uncommon one.
 
 ## The detection signals
 
 - #1 (webserver logsource): a POST to `/api/v1/retrieval/query/collection` or `/query/doc` whose body names a collection containing a single quote. The names travel in the JSON body, and the injection needs the quote to leave the Milvus string.
-- #2 (authentication logsource): a burst of `/api/v1/auths/signin` requests from one source targeting many distinct emails in a short window, a coarse volume proxy, since Sigma cannot natively express a latency-comparison condition.
+- #2 (authentication logsource): sign-in attempts from one source with more than 20 different e-mail addresses in 10 minutes, a stand-in by volume, since Sigma cannot natively express a latency-comparison condition.
 - #3 (webserver logsource): a terminal-proxy request path holding a dot or slash percent-encoded nine or more times (`%` followed by eight or more `25`).
-- #4 (application logsource): a `/api/v1/auths/signout` event followed by a Socket.IO/terminal-WebSocket connect event, the coarse pairing signal, since correlating a specific revoked `jti` with a subsequent connection needs application-level logging most sources don't capture.
+- #4 (application logsource): a sign-out followed by a realtime connection of the same user (`user_id`) within one hour. A user who signs out and in again matches too. Tying one revoked `jti` to a later connection needs application logs that most systems do not keep.
 
 ## Known limitations (per rule)
 
@@ -53,7 +40,7 @@ Three of these four are the same meta-lesson from a different angle than this co
 
 #3 needs the request path as received: a proxy that decodes or normalises it before logging hides the payload.
 
-**#4** flags the coarser "both event classes appeared" signal rather than confirming the SAME `jti` was involved in both — application-level `jti` correlation would be a stronger signal where available. Also inapplicable to deployments with no Redis configured, since per-token revocation isn't supported there at all.
+**#4** ties the two events to one user, not to one token (`jti`) — application-level `jti` correlation would be a stronger signal where available. Also inapplicable to deployments with no Redis configured, since per-token revocation isn't supported there at all.
 
 All four: on a deployment upgraded past its fix (#1: 0.9.6+, #2 and #4: 0.10.0+, #3: 0.10.0+), a matching event reflects rejected/inert behavior.
 

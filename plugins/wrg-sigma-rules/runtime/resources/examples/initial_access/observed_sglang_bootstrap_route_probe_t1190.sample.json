@@ -1,4 +1,5 @@
 [
   {"expect_match": true, "event": {"cs-uri-stem": "/route", "cs-uri-query": "prefill_dp_rank=-1&prefill_cp_rank=-1"}},
-  {"expect_match": false, "event": {"cs-uri-stem": "/route", "cs-uri-query": "from=ankara&to=izmir"}}
+  {"expect_match": false, "event": {"cs-uri-stem": "/route", "cs-uri-query": "from=ankara&to=izmir"}},
+  {"expect_match": true, "origin": "documented", "origin_ref": "https://github.com/sgl-project/sglang/issues/45008", "event": {"cs-uri-stem": "/route", "cs-uri-query": "prefill_dp_rank=-1&prefill_cp_rank=-1&target_tp_rank=-1&target_pp_rank=-1"}}
 ]

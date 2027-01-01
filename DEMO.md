@@ -4,48 +4,36 @@ End-to-end demonstration of the `validate_rule` and `convert_rule` MCP tools
 and the coverage resource, using rules from the plugin's published corpus
 (none of them `stable`; see the README's Rule status section). Demos 1-3 use **Mini Shai-Hulud npm supply chain C2 egress**
 (Microsoft Threat Intelligence, 2026-05-20; rule
-`observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml`); demos 4-6 use the
+`observed_mini_shai_hulud_npm_supply_chain_c2_t1071_001.yml`); demos 4-6 use the
 rules named in each section.
 
 Captured with pySigma 2.x (+ `pysigma-backend-splunk`,
 `pysigma-backend-elasticsearch`, `pysigma-backend-opensearch` and the sysmon
-pipeline). All outputs are real tool invocations, not hand-edited.
+pipeline). The outputs are from real tool calls; some leave out fields such as `config_used`.
+`tests/test_demo_outputs.py` runs the calls again and compares.
 
 ---
 
 ## Input -- sigma YAML rule (corpus member)
 
 ```yaml
-title: Mini Shai-Hulud -- T1071 npm supply chain C2 egress to m-kosche.com IOC
+title: Mini Shai-Hulud - npm Supply Chain C2 Egress to m-kosche.com
 id: 6d9183d6-562c-5445-987a-1df5f450f9af
 status: experimental
-description: 'Campaign-bound sigma detection for Mini Shai-Hulud npm supply chain
-  attack (Microsoft Threat Intelligence, 2026-05-20). Detects outbound C2 communication
-  to the m-kosche.com domain family (apex + wildcard subdomains; published IOC
-  t.m-kosche.com). The address that domain resolved to is covered by the separate
-  rule observed_mini_shai_hulud_c2_address_t1071. Initial infection vector:
-  compromised npm packages (antv family confirmed; Bun preinstall hook activation
-  + SLSA provenance forge) -- post-install egress to credential-theft + worm
-  propagation C2 endpoint. The rule adds a SIEM-side detection layer for log
-  enrichment and retrospective hunting.
+description: >-
+  DNS lookup of m-kosche.com or a name under it. Microsoft lists t.m-kosche.com as the command
+  server of the Mini Shai-Hulud compromise of npm packages in the antv family (2026-05-20). A
+  preinstall hook runs the payload with Bun, steals CI/CD credentials and spreads to more
+  packages.
 
-  Aggregated from 1 active campaign disclosure 2026-05-20 (Microsoft Threat
-  Intelligence).
-
-  Related rules: Mini Shai-Hulud is the 1st vector (npm package compromise) of the Nx campaign cluster;
-  cross-reference observed_s1ngularity_nx_npm_token_exfil_t1195_002.yml (2nd
-  vector; CLI installer), observed_nx_console_t1195_002.yml (3rd vector; VS
-  Code extension), and observed_clawhavoc_claude_skills_t1195_002.yml (4th
-  vector; Claude Code Skills) in the same corpus for campaign-wide detection
-  coverage.'
+  The address the domain resolved to is in the separate rule
+  observed_mini_shai_hulud_c2_address_t1071_001.
 references:
-- https://attack.mitre.org/techniques/T1071/
-- https://attack.mitre.org/techniques/T1195/002/
-- https://attack.mitre.org/techniques/T1041/
+- https://attack.mitre.org/techniques/T1071/001/
 - https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard
 date: '2026-05-22'
-modified: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   category: dns_query
   product: windows
@@ -62,16 +50,11 @@ falsepositives:
 - The security team's own verification lookups after this rule fires
 level: high
 tags:
-- attack.t1071
-- attack.t1195.002
-- attack.t1041
+- attack.t1071.001
 - wrg.observed.campaign.mini_shai_hulud
-- wrg.observed.cluster.nx_campaign_4_vector
-- wrg.observed.cluster.nx_campaign_4_vector_complete
 - wrg.observed.ioc.m_kosche_com_domain_family
 - wrg.observed.ioc.ip_185_95_159_32
 - wrg.observed.vector.npm_supply_chain_bun_preinstall_hook
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.command_and_control
 ```
@@ -94,8 +77,8 @@ extraction. Deterministic; no LLM call at tool layer.
   "pysigma_available": true,
   "linter_warnings": [],
   "mitre_coverage": {
-    "techniques": ["T1071", "T1195.002", "T1041"],
-    "count": 3
+    "techniques": ["T1071.001"],
+    "count": 1
   },
   "target_backend": "default",
   "strict": false
@@ -115,8 +98,8 @@ extraction. Deterministic; no LLM call at tool layer.
   `falsepositives_placeholder`: an analyst triaging the alert learns nothing
   from it. Enrichment tooling and the security team's own verification
   lookups genuinely do resolve an IOC domain, so those are named instead.
-- `mitre_coverage` -- 3 MITRE ATT&CK techniques extracted from rule tags
-  (T1071 C2, T1195.002 supply chain compromise, T1041 exfiltration).
+- `mitre_coverage` -- one MITRE ATT&CK technique extracted from the rule tags
+  (T1071.001, command and control over web protocols).
 
 ---
 
@@ -134,7 +117,7 @@ Sigma YAML -> Splunk SPL query, via pySigma 2.X +
   "target": "splunk",
   "warnings": [],
   "metadata": {
-    "title": "Mini Shai-Hulud -- T1071 npm supply chain C2 egress to m-kosche.com IOC",
+    "title": "Mini Shai-Hulud - npm Supply Chain C2 Egress to m-kosche.com",
     "id": "6d9183d6-562c-5445-987a-1df5f450f9af",
     "level": "high",
     "logsource": "SigmaLogSource(category='dns_query', product='windows', service=None, definition=None, source=None, custom_attributes=None)"
@@ -165,7 +148,7 @@ Sigma YAML -> Elasticsearch Lucene query, via pySigma 2.X +
   "target": "elasticsearch",
   "warnings": [],
   "metadata": {
-    "title": "Mini Shai-Hulud -- T1071 npm supply chain C2 egress to m-kosche.com IOC",
+    "title": "Mini Shai-Hulud - npm Supply Chain C2 Egress to m-kosche.com",
     "id": "6d9183d6-562c-5445-987a-1df5f450f9af",
     "level": "high",
     "logsource": "SigmaLogSource(category='dns_query', product='windows', service=None, definition=None, source=None, custom_attributes=None)"
@@ -189,14 +172,14 @@ A sigma rule is written against abstract logsource taxonomy
 what a SIEM actually stores is a pySigma *processing pipeline*'s job. Without
 one, the emitted query keeps the field names and drops the event selection.
 
-Rule: `resources/examples/execution/template_t1059_001_powershell_encoded_command_execution.yml`
+Rule: `resources/examples/command_and_control/template_t1090_001_netsh_portproxy_configuration.yml`
 
 Without a pipeline:
 
 ```json
 {
   "ok": true,
-  "query": "(Image=\"*\\\\powershell.exe\" (CommandLine IN (\"* -enc *\", \"* -EncodedCommand *\", \"* -e *\")) NOT (ParentImage=\"*\\\\CcmExec.exe\" CommandLine=\"* -NoProfile -EncodedCommand *\")) OR (Image=\"*\\\\conhost.exe\" CommandLine=\"*--headless*\" CommandLine=\"*powershell*\")",
+  "query": "Image=\"*\\\\netsh.exe\" CommandLine=\"*portproxy*\" CommandLine=\"* add *\"",
   "pipelines_applied": []
 }
 ```
@@ -206,14 +189,14 @@ With `config={"pipeline": "sysmon"}`:
 ```json
 {
   "ok": true,
-  "query": "EventID=1 ((Image=\"*\\\\powershell.exe\" (CommandLine IN (\"* -enc *\", \"* -EncodedCommand *\", \"* -e *\")) NOT (ParentImage=\"*\\\\CcmExec.exe\" CommandLine=\"* -NoProfile -EncodedCommand *\")) OR (Image=\"*\\\\conhost.exe\" CommandLine=\"*--headless*\" CommandLine=\"*powershell*\"))",
+  "query": "EventID=1 Image=\"*\\\\netsh.exe\" CommandLine=\"*portproxy*\" CommandLine=\"* add *\"",
   "pipelines_applied": ["sysmon"]
 }
 ```
 
 The difference is the leading `EventID=1`. Without it the query matches *any*
 event carrying an `Image` field, not just process creation -- it runs, returns
-results, and is scoped wrong. <!-- METRIC:windows_product_count -->196<!-- /METRIC:windows_product_count --> of the <!-- METRIC:sigma_rule_count -->412<!-- /METRIC:sigma_rule_count --> corpus rules
+results, and is scoped wrong. <!-- METRIC:windows_product_count -->176<!-- /METRIC:windows_product_count --> of the <!-- METRIC:sigma_rule_count -->389<!-- /METRIC:sigma_rule_count --> corpus rules
 are `product: windows`, so this is the common case rather than an edge one.
 
 ---
@@ -247,14 +230,14 @@ Rule: `resources/examples/credential_access/template_t1110_brute_force_high_volu
 This is a backend limit, not a defect in the rule, and the envelope says so
 rather than returning a bare parse error that reads as "your rule is broken".
 The Lucene-family targets (`elastic`, `kibana`, `wazuh`, `opensearch`) all
-share it: measured across the corpus, they convert <!-- METRIC:lucene_convert_count -->379<!-- /METRIC:lucene_convert_count --> of
-<!-- METRIC:sigma_rule_count -->412<!-- /METRIC:sigma_rule_count --> rules, and all four fail on exactly the same set: the
-<!-- METRIC:correlation_rule_count -->33<!-- /METRIC:correlation_rule_count --> correlation rules, and on nothing else. For Elastic, the
+share it: measured across the corpus, they convert <!-- METRIC:lucene_convert_count -->360<!-- /METRIC:lucene_convert_count --> of
+<!-- METRIC:sigma_rule_count -->389<!-- /METRIC:sigma_rule_count --> rules, and all four fail on exactly the same set: the
+<!-- METRIC:correlation_rule_count -->29<!-- /METRIC:correlation_rule_count --> correlation rules, and on nothing else. For Elastic, the
 correlation route is `esql` or `eql` from the same backend package.
-`splunk` and `opensearch-ppl` convert all <!-- METRIC:sigma_rule_count -->412<!-- /METRIC:sigma_rule_count -->.
-`esql` converts <!-- METRIC:esql_convert_count -->405<!-- /METRIC:esql_convert_count -->: every rule except the
-<!-- METRIC:temporal_ordered_rule_count -->7<!-- /METRIC:temporal_ordered_rule_count --> `temporal_ordered` correlations.
-`eql` converts <!-- METRIC:eql_convert_count -->406<!-- /METRIC:eql_convert_count -->: it has no form for `value_count` or for
+`splunk` and `opensearch-ppl` convert all <!-- METRIC:sigma_rule_count -->389<!-- /METRIC:sigma_rule_count -->.
+`esql` converts <!-- METRIC:esql_convert_count -->381<!-- /METRIC:esql_convert_count -->: every rule except the
+<!-- METRIC:temporal_ordered_rule_count -->8<!-- /METRIC:temporal_ordered_rule_count --> `temporal_ordered` correlations.
+`eql` converts <!-- METRIC:eql_convert_count -->383<!-- /METRIC:eql_convert_count -->: it has no form for `value_count` or for
 unordered `temporal` correlations.
 
 Converting is not the same as keeping the rule. The same rule on
@@ -301,10 +284,10 @@ stale against the rules. Reading it returns markdown beginning:
 ```markdown
 ## Summary
 
-- Rules: 412
-- Rules from a cited source (observed_*): 297
-- Pattern rules (template_*): 115
-- Distinct ATT&CK techniques covered: 135
+- Rules: 389
+- Rules from a cited source (observed_*): 264
+- Pattern rules (template_*): 125
+- Distinct ATT&CK techniques covered: 140
 - Tactic groupings: 16
 ```
 
@@ -328,21 +311,22 @@ from tools.validate_rule.validate_rule import validate_rule_body
 from tools.convert_rule.convert_rule import convert_rule_body
 from tools.resources.coverage_resource import coverage_matrix_body
 
-rule = open('resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml', encoding='utf-8').read()
+rule = open('resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071_001.yml', encoding='utf-8').read()
 
 print(json.dumps(validate_rule_body(rule), indent=2))
 print(json.dumps(convert_rule_body(rule, target='splunk'), indent=2))
 print(json.dumps(convert_rule_body(rule, target='elasticsearch'), indent=2))
 
 # Demo 4 -- the same rule with and without a processing pipeline
-enc = open('resources/examples/execution/template_t1059_001_powershell_encoded_command_execution.yml', encoding='utf-8').read()
-print(convert_rule_body(enc, target='splunk')['query'])
-print(convert_rule_body(enc, target='splunk', config={'pipeline': 'sysmon'})['query'])
+proxy = open('resources/examples/command_and_control/template_t1090_001_netsh_portproxy_configuration.yml', encoding='utf-8').read()
+print(convert_rule_body(proxy, target='splunk')['query'])
+print(convert_rule_body(proxy, target='splunk', config={'pipeline': 'sysmon'})['query'])
 
 # Demo 5 -- a correlation rule on a backend that cannot express it
 corr = open('resources/examples/credential_access/template_t1110_brute_force_high_volume_failed_logons.yml', encoding='utf-8').read()
 print(json.dumps(convert_rule_body(corr, target='splunk'), indent=2))
 print(json.dumps(convert_rule_body(corr, target='elastic'), indent=2))
+print(json.dumps(convert_rule_body(corr, target='opensearch-ppl'), indent=2))
 
 # Demo 6 -- the coverage resource
 print(coverage_matrix_body())

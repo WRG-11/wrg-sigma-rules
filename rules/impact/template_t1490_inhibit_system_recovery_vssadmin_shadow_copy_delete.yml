@@ -1,0 +1,54 @@
+title: Shadow Copy or Backup Catalog Deletion, or System Restore Turned Off
+id: 977c50e2-39a8-5ea9-bc63-693dd6bc7f9d
+status: test
+description: >-
+  Generic pattern for MITRE ATT&CK T1490. A command deletes shadow copies or the backup catalog,
+  or turns System Restore off in the registry. It cites no incident and names no actor. The id
+  of the observed_ rule that had the same detection is listed under related.
+references:
+- https://attack.mitre.org/techniques/T1490/
+author: WinstonRedGuard
+date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: 3c7f562d-76c0-5c10-8ddc-d191c28080c7
+  type: merged
+- id: 438370f3-2bdb-594b-9bb4-acbe47a5600f
+  type: merged
+- id: 0ba93cfb-cb40-5203-bf04-44fff7049c7d
+  type: merged
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_vss_delete:
+    Image|endswith:
+    - \vssadmin.exe
+    - \wmic.exe
+    - \wbadmin.exe
+    CommandLine|contains:
+    - delete shadows
+    - shadowcopy delete
+    - delete catalog
+  selection_restore_policy_key:
+    Image|endswith: \reg.exe
+    CommandLine|contains|all:
+    - ' add '
+    - \SystemRestore
+  selection_restore_policy_name:
+    CommandLine|contains:
+    - DisableSR
+    - DisableConfig
+  selection_restore_policy_on:
+    CommandLine|re|i: '/d\s+"?(0x0*)?1([^A-Za-z0-9_]|$)'
+  condition: selection_vss_delete or (selection_restore_policy_key and selection_restore_policy_name and selection_restore_policy_on)
+falsepositives:
+- Backup software pruning old shadow copies at the end of a job, which is its documented behaviour
+- Disk-space maintenance scripts clearing shadow storage on constrained volumes
+- Imaging and sysprep workflows during machine build
+- Gold-image or VDI build scripts that turn System Restore off on purpose
+level: medium
+tags:
+- attack.t1490
+- wrg.template
+- wrg.tactic.impact

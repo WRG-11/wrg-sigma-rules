@@ -1,13 +1,13 @@
-<!--
-Companion detection note covering three observed-rule entries: what each one can and
-cannot tell you.
-- resources/examples/stealth/observed_unknown_supply_chain_2026_05_t1036_005.yml
-- resources/examples/lateral_movement/observed_play_t1021_002.yml
-- resources/examples/resource_development/observed_apt45_t1588.yml
-No exploit or PoC involved; defensive documentation only.
--->
-
 # JDownloader, Play and Threat-Intelligence Lookup Rules: what they can tell you
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_unknown_supply_chain_2026_05_t1036_005](../../resources/examples/stealth/observed_unknown_supply_chain_2026_05_t1036_005.yml) | `ee545b17-b3cb-5a2b-855a-4e42ffbc15a7` | high | T1036.005 |
+| [observed_play_t1021_002](../../resources/examples/lateral_movement/observed_play_t1021_002.yml) | `ae84d470-e68f-5cf2-85f2-475f8d18a8ba` | high | T1021.002 |
+| [template_t1681_threat_intel_lookup_dns](../../resources/examples/reconnaissance/template_t1681_threat_intel_lookup_dns.yml) | `e794c455-fa53-5332-8cc3-8c8ad888b563` | low | T1681 |
+| [template_t1036_005_masquerading_match_legitimate_name_anomalous_path](../../resources/examples/stealth/template_t1036_005_masquerading_match_legitimate_name_anomalous_path.yml) | `7f460b66-5960-575e-8c4d-8be90a222317` | medium | T1036.005 |
+<!-- /NOTE-RULES -->
 
 Until 2026-12-26 all three rules matched generic behavior that their reports do not describe.
 The first two now match something their report names. The third names no actor any more. The
@@ -37,10 +37,10 @@ hash in process logs. It needs SHA-256 logging and catches that one build only: 
 has another hash, and the rule stays silent. The earlier rule
 counted opens of administrative shares, which the advisory does not mention.
 
-Threat-intelligence lookup, T1588. The rule matches DNS queries for malware-analysis sites
+Threat-intelligence lookup, T1681. The rule matches DNS queries for malware-analysis sites
 from a program that is not a browser. It used to carry an APT45 tag. The report cited for it
 says APT45 sent an AI model thousands of prompts to analyse CVEs; it does not mention
-these sites or any DNS activity, so the tag and the link are gone. The file keeps its name.
+these sites or any DNS activity, so the tag and the link are gone. Since 2027-01-01 the file has a `template_` name.
 
 Neither of the first two rules has been tried on a recorded attack.
 

@@ -1,0 +1,43 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/blob/flowise@3.0.13/packages/server/src/routes/files/index.ts",
+    "event": {
+      "cs-method": "GET",
+      "cs-uri-stem": "/api/v1/files",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/blob/flowise@3.0.13/packages/server/src/routes/files/index.ts",
+    "event": {
+      "cs-method": "DELETE",
+      "cs-uri-stem": "/api/v1/files",
+      "cs-uri-query": "path=reports/q2.pdf",
+      "sc-status": 200
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/blob/flowise@3.0.13/packages/server/src/routes/files/index.ts",
+    "event": {
+      "cs-method": "OPTIONS",
+      "cs-uri-stem": "/api/v1/files",
+      "sc-status": 204
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/blob/flowise@3.0.13/packages/server/src/routes/files/index.ts",
+    "event": {
+      "cs-method": "GET",
+      "cs-uri-stem": "/api/v1/chatflows",
+      "sc-status": 200
+    }
+  }
+]

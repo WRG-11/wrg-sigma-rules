@@ -1,6 +1,6 @@
-title: Template -- UAC bypass via auto-elevating binary
+title: UAC Bypass via Auto-Elevating Binary
 id: 4697aab6-f752-5dcf-b9f2-f1e654416387
-status: experimental
+status: test
 description: >-
   Canonical sigma detection template for MITRE ATT&CK T1548.002
   (Abuse Elevation Control Mechanism: Bypass User Account Control). A small set
@@ -14,8 +14,9 @@ description: >-
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1548/002/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-07-29'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

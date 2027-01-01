@@ -1,14 +1,10 @@
-<!--
-Companion detection note for the agno ClickHouse metadata SQL-injection Sigma rule.
-Accuracy source: resources/examples/execution/observed_agno_clickhouse_metadata_sqli_t1059.yml
-Fix source: https://github.com/agno-agi/agno/issues/7866 (fetched via `gh api repos/agno-agi/agno/issues/7866`),
-fix PR https://github.com/agno-agi/agno/pull/7883. No GHSA exists for this one -- fixed via a direct
-issue+PR, corroborated by VulnCheck.
-Detection/defense only, no exploit/PoC reproduced beyond what the issue report's own code citation already
-published.
--->
-
 # Detecting the agno ClickHouse Metadata SQL Injection (CVE-2026-10105, CVSS 8.7)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_agno_clickhouse_metadata_sqli_t1190](../../resources/examples/initial_access/observed_agno_clickhouse_metadata_sqli_t1190.yml) | `9295f215-9f6d-47ad-a853-2f00af651f92` | medium | T1190 |
+<!-- /NOTE-RULES -->
 
 agno's ClickHouse vector-store backend built a `DELETE` statement's `WHERE` clause with unescaped f-string interpolation of caller-supplied metadata — a textbook SQL injection in an AI-agent framework's data layer.
 
@@ -18,11 +14,11 @@ agno's ClickHouse vector-store backend built a `DELETE` statement's `WHERE` clau
 
 ## The detection signal
 
-The corpus rule flags a `JSONExtractString(toString(filters)` predicate whose value operand contains a SQL boolean-tautology or comment idiom (`' OR '`, `'='`, `--`, `/*`) — this is the exact function call the vulnerable code path builds, so its presence alongside an injection idiom is a tight signal rather than a generic "SQL keyword in a query" heuristic.
+The corpus rule flags a `JSONExtractString(toString(filters)` predicate whose value operand contains a SQL boolean-tautology or comment idiom (`' OR '`, `'='`, `--`, `/*`) — this is the exact function call the vulnerable code path builds, so the rule does not match SQL keywords in other queries.
 
 ## Known limitation
 
-This rule requires database or application query-log content, which many infrastructure log sources do not capture by default. A legitimate metadata value that coincidentally contains one of the matched substrings (e.g. a document title containing `--`) is possible but narrow in practice, given the specific `JSONExtractString` function-call context also required.
+This rule requires database or application query-log content, which many infrastructure log sources do not capture by default. A legitimate metadata value that coincidentally contains one of the matched substrings (e.g. a document title containing `--`) also matches. How often that happens is not measured.
 
 ## What to do right now
 

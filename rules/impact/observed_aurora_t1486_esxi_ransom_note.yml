@@ -1,4 +1,4 @@
-title: Aurora -- Ransom Note Written on a Linux or ESXi Host
+title: Aurora - Ransom Note Written on a Linux or ESXi Host
 id: 1fb76515-8354-5f14-a5cb-d2eef0f60146
 status: experimental
 description: Detects the ransom note file the Aurora encryptor drops on Linux and ESXi hosts. Gambit Security's
@@ -7,8 +7,9 @@ description: Detects the ransom note file the Aurora encryptor drops on Linux an
   under way.
 references:
 - https://gambit.security/blog-posts/aurora-ransomware-targets-esxi-abuses-cursor-agent-for-exploitation
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-11-06'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: linux
@@ -25,5 +26,4 @@ tags:
 - attack.t1486
 - wrg.observed
 - wrg.observed.actor.aurora
-- wrg.severity.high
 - wrg.tactic.impact

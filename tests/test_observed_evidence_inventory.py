@@ -6,6 +6,8 @@ import importlib.util
 import sys
 from pathlib import Path
 
+import pytest
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "observed_evidence_inventory.py"
@@ -107,6 +109,8 @@ def test_inventory_marks_mitre_only_rules_without_inferring_quality(tmp_path: Pa
         "with_structured_source_review": 0,
         "with_complete_source_review": 0,
         "with_explicit_source_review_boundary": 0,
+        "compared_with_source": 0,
+        "not_compared_with_source": 1,
         "awaiting_human_source_review": 1,
     }
 
@@ -236,10 +240,11 @@ def test_inventory_uses_a_cited_structured_source_review(tmp_path: Path) -> None
     reviews = tmp_path / "reviews"
     reviews.mkdir()
     reviews.joinpath("example.yml").write_text(
-        "schema_version: 1\n"
+        "schema_version: 2\n"
         "reviews:\n"
         "- rule: resources/examples/initial_access/observed_example.yml\n"
         "  source: https://vendor.example/advisory\n"
+        "  review_kind: human\n"
         "  reviewed_on: '2026-09-17'\n"
         "  attribution_evidence:\n"
         "    status: supported\n"
@@ -260,6 +265,7 @@ def test_inventory_uses_a_cited_structured_source_review(tmp_path: Path) -> None
     assert records[0]["telemetry_manifestation_evidence"] == "not_assessed"
     assert records[0]["source_review"] == {
         "source": "https://vendor.example/advisory",
+        "review_kind": "human",
         "reviewed_on": "2026-09-17",
         "record": "example.yml",
         "evidence": {
@@ -278,10 +284,11 @@ def test_source_review_rejects_claim_without_nonempty_quote(tmp_path: Path) -> N
     reviews = tmp_path / "reviews"
     reviews.mkdir()
     reviews.joinpath("invalid.yml").write_text(
-        "schema_version: 1\n"
+        "schema_version: 2\n"
         "reviews:\n"
         "- rule: resources/examples/initial_access/observed_example.yml\n"
         "  source: https://vendor.example/advisory\n"
+        "  review_kind: human\n"
         "  reviewed_on: '2026-09-17'\n"
         "  attribution_evidence: {status: supported, quote: ''}\n"
         "  platform_evidence: {status: not_assessed}\n"
@@ -301,10 +308,11 @@ def test_source_review_rejects_an_oversized_evidence_quote(tmp_path: Path) -> No
     reviews = tmp_path / "reviews"
     reviews.mkdir()
     reviews.joinpath("oversized.yml").write_text(
-        "schema_version: 1\n"
+        "schema_version: 2\n"
         "reviews:\n"
         "- rule: resources/examples/initial_access/observed_example.yml\n"
         "  source: https://vendor.example/advisory\n"
+        "  review_kind: human\n"
         "  reviewed_on: '2026-09-17'\n"
         f"  attribution_evidence: {{status: supported, quote: {'x' * 1001}}}\n"
         "  platform_evidence: {status: not_assessed}\n"
@@ -325,10 +333,11 @@ def test_source_review_rejects_unknown_or_ambiguous_fields(tmp_path: Path) -> No
     reviews.mkdir()
     path = reviews / "invalid.yml"
     path.write_text(
-        "schema_version: 1\n"
+        "schema_version: 2\n"
         "reviews:\n"
         "- rule: resources/examples/initial_access/observed_example.yml\n"
         "  source: https://vendor.example/advisory\n"
+        "  review_kind: human\n"
         "  reviewed_on: '2026-09-17'\n"
         "  reviewer: anonymous\n"
         "  attribution_evidence: {status: not_assessed}\n"
@@ -365,10 +374,11 @@ def test_source_review_rejects_invalid_date_and_url(tmp_path: Path) -> None:
     reviews = tmp_path / "reviews"
     reviews.mkdir()
     reviews.joinpath("invalid.yml").write_text(
-        "schema_version: 1\n"
+        "schema_version: 2\n"
         "reviews:\n"
         "- rule: resources/examples/initial_access/observed_example.yml\n"
         "  source: https://\n"
+        "  review_kind: human\n"
         "  reviewed_on: '2026-02-30'\n"
         "  attribution_evidence: {status: not_assessed}\n"
         "  platform_evidence: {status: not_assessed}\n"
@@ -399,10 +409,11 @@ def test_source_review_rejects_plain_http_source_urls(tmp_path: Path) -> None:
     reviews = tmp_path / "reviews"
     reviews.mkdir()
     reviews.joinpath("plain-http.yml").write_text(
-        "schema_version: 1\n"
+        "schema_version: 2\n"
         "reviews:\n"
         "- rule: resources/examples/initial_access/observed_example.yml\n"
         "  source: http://vendor.example/advisory\n"
+        "  review_kind: human\n"
         "  reviewed_on: '2026-09-17'\n"
         "  attribution_evidence: {status: not_assessed}\n"
         "  platform_evidence: {status: not_assessed}\n"
@@ -425,10 +436,11 @@ def test_source_review_rejects_authority_credentials_and_invalid_ports(
     reviews.mkdir()
     path = reviews / "invalid.yml"
     template = (
-        "schema_version: 1\n"
+        "schema_version: 2\n"
         "reviews:\n"
         "- rule: resources/examples/initial_access/observed_example.yml\n"
         "  source: {source}\n"
+        "  review_kind: human\n"
         "  reviewed_on: '2026-09-17'\n"
         "  attribution_evidence: {{status: not_assessed}}\n"
         "  platform_evidence: {{status: not_assessed}}\n"
@@ -452,10 +464,11 @@ def test_source_review_rejects_future_dates_and_path_traversal(tmp_path: Path) -
     reviews.mkdir()
     path = reviews / "invalid.yml"
     path.write_text(
-        "schema_version: 1\n"
+        "schema_version: 2\n"
         "reviews:\n"
         "- rule: resources/examples/../initial_access/observed_example.yml\n"
         "  source: https://vendor.example/advisory\n"
+        "  review_kind: comparison\n"
         "  reviewed_on: '2099-01-01'\n"
         "  attribution_evidence: {status: not_assessed}\n"
         "  platform_evidence: {status: not_assessed}\n"
@@ -530,3 +543,69 @@ def test_inventory_rejects_review_source_absent_from_rule(tmp_path: Path) -> Non
         assert "URL absent from the rule references" in str(exc)
     else:  # pragma: no cover - assertion guard
         raise AssertionError("expected an unlisted source-review URL to be rejected")
+
+
+def _reviewed_summary(tmp_path: Path, kind_line: str, status: str) -> dict[str, int]:
+    rule = tmp_path / "examples" / "impact" / "observed_example.yml"
+    rule.parent.mkdir(parents=True, exist_ok=True)
+    rule.write_text(
+        "title: Example\nreferences:\n- https://vendor.example/advisory\n",
+        encoding="utf-8",
+    )
+    outcome = f"{{status: {status}" + ("" if status == "not_assessed" else ", quote: text") + "}"
+    reviews = tmp_path / "reviews"
+    reviews.mkdir(exist_ok=True)
+    reviews.joinpath("example.yml").write_text(
+        "schema_version: 2\n"
+        "reviews:\n"
+        "- rule: resources/examples/impact/observed_example.yml\n"
+        "  source: https://vendor.example/advisory\n"
+        f"{kind_line}"
+        "  reviewed_on: '2026-09-17'\n"
+        f"  attribution_evidence: {outcome}\n"
+        f"  platform_evidence: {outcome}\n"
+        f"  telemetry_manifestation_evidence: {outcome}\n",
+        encoding="utf-8",
+    )
+    loaded = inventory.load_source_reviews(reviews)
+    return inventory.summarize(
+        inventory.build_inventory(tmp_path / "examples", tmp_path / "notes", loaded)
+    )
+
+
+@pytest.mark.parametrize(
+    ("kind", "status", "compared", "awaiting"),
+    [
+        ("comparison", "supported", 1, 1),
+        ("comparison", "not_supported", 1, 1),
+        ("comparison", "not_assessed", 0, 1),
+        ("human", "supported", 1, 0),
+        ("human", "not_assessed", 0, 1),
+    ],
+)
+def test_only_a_complete_human_review_ends_the_wait_for_one(
+    tmp_path: Path, kind: str, status: str, compared: int, awaiting: int
+) -> None:
+    summary = _reviewed_summary(tmp_path, f"  review_kind: {kind}\n", status)
+
+    assert summary["compared_with_source"] == compared
+    assert summary["not_compared_with_source"] == 1 - compared
+    assert summary["awaiting_human_source_review"] == awaiting
+
+
+@pytest.mark.parametrize(
+    "kind_line", ["", "  review_kind: reviewer\n", "  review_kind:\n", "  review_kind: [human]\n"]
+)
+def test_source_review_rejects_a_missing_or_unknown_kind(
+    tmp_path: Path, kind_line: str
+) -> None:
+    with pytest.raises(ValueError, match="review_kind must be comparison or human"):
+        _reviewed_summary(tmp_path, kind_line, "supported")
+
+
+def test_source_review_rejects_the_schema_without_a_kind(tmp_path: Path) -> None:
+    reviews = tmp_path / "reviews"
+    reviews.mkdir()
+    reviews.joinpath("old.yml").write_text("schema_version: 1\nreviews: []\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="schema_version must be 2"):
+        inventory.load_source_reviews(reviews)

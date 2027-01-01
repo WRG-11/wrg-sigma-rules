@@ -45,8 +45,8 @@ coverage -- computed from the corpus at read time, so it cannot be stale.
 Steps 1 and 2 are then already done and you start at Step 3.
 
 For any other corpus, use `Read` on each discovered rule and
-`mcp__plugin_wrg-sigma-rules_wrg-sigma-rules__validate_rule` to extract the
-`tags:` block (specifically `attack.txxxx` entries).
+`mcp__plugin_wrg-sigma-rules_wrg-sigma-rules__validate_rule` to read
+the techniques from `mitre_coverage` in its result.
 
 Note what that resource is and is not: it is the "what we have" half only.
 The ATT&CK Enterprise matrix is deliberately not vendored in this repo (a
@@ -63,9 +63,12 @@ For each rule, extract:
 - ATT&CK technique IDs (from `tags:`)
 - Sub-technique granularity (e.g. T1059 vs T1059.001 vs T1059.003)
 
-Output a compact matrix: rows = ATT&CK tactics (TA0001 Initial Access ...
-TA0040 Impact), columns = covered / partial / not covered, cell = count of
-rules.
+Count rules per technique and per tactic. Use the tactic names of the ATT&CK
+release the rules follow. This corpus follows v19, which has no Defense Evasion:
+it was split into Stealth (TA0005) and Defense Impairment (TA0112).
+
+A tag shows what the author claimed. Open a few rules and check that the
+detection fits the tag before you call a technique covered.
 
 ### Step 3 -- Identify gaps
 
@@ -98,9 +101,9 @@ Output format (markdown):
 - Candidate gaps within supplied scope: <top 5, or "not assessed">
 
 ### Coverage by tactic
-| Tactic | Covered | Partial | Candidate missing (supplied scope only) | Rule count |
-|---|---|---|---|---|
-| TA0001 Initial Access | 3 | 2 | 8 | 5 |
+| Tactic | Techniques covered | Candidate missing (supplied scope only) | Rule count |
+|---|---|---|---|
+| TA0001 Initial Access | 3 | 8 | 5 |
 ...
 
 When comparison scope is not supplied, write `not assessed` in the candidate
@@ -141,8 +144,8 @@ Do not auto-launch -- operator drives.
 ## Anti-patterns (do not do)
 
 - Claiming coverage based on rule existence without validating that the rule
-  actually loads and tags ATT&CK techniques (use `mcp__plugin_wrg-sigma-rules_wrg-sigma-rules__validate_rule`
-  to extract `tags:` cleanly)
+  actually loads and tags ATT&CK techniques (`mcp__plugin_wrg-sigma-rules_wrg-sigma-rules__validate_rule`
+  reports both)
 - Calling an unversioned external ATT&CK total, a named actor, or a generic
   technique description evidence of a missing coverage requirement
 - Recommending detection for techniques the user's environment cannot

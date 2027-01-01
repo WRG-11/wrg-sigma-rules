@@ -1,13 +1,10 @@
-<!--
-Companion detection note for the Flowise Custom MCP header-spoof RCE Sigma rule.
-Accuracy source: resources/examples/execution/observed_flowise_custom_mcp_header_spoof_rce_t1059.yml
-Advisory sources: https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-6933-jpx5-q87q (fetched via
-`gh api repos/FlowiseAI/Flowise/security-advisories/GHSA-6933-jpx5-q87q`) and VulnCheck's corroborating
-write-up (fetched directly, PoC payload wording confirmed there).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
--->
-
 # Detecting the Flowise Custom MCP Header-Spoof RCE (CVE-2025-71336, CVSS 9.3)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_flowise_custom_mcp_header_spoof_rce_t1059](../../resources/examples/execution/observed_flowise_custom_mcp_header_spoof_rce_t1059.yml) | `21f85004-8415-4d75-8fe1-004eb9dfcd1e` | medium | T1059 |
+<!-- /NOTE-RULES -->
 
 Flowise's Custom MCP feature exists to launch local MCP servers by running an OS command the operator configures. Before 3.0.6, that feature was reachable by anyone who could send one crafted header — no authentication needed on a default installation.
 
@@ -19,9 +16,11 @@ Once past that check, the request body's `mcpServerConfig.command`/`args` fields
 
 ## The detection signal
 
-The corpus rule (`execution/observed_flowise_custom_mcp_header_spoof_rce_t1059.yml`) requires all three conditions in the same request: the `customMCP` node-load-method path, the `x-request-from: internal` header, and a `POST` method. Any one alone is common (internal service calls legitimately set custom headers; the endpoint path alone says nothing about intent); the combination is what an exploit attempt needs.
+The corpus rule (`execution/observed_flowise_custom_mcp_header_spoof_rce_t1059.yml`) requires all three conditions in the same request: the `customMCP` node-load-method path, the `x-request-from: internal` header, and a `POST` method. An exploit attempt needs all three, but so does the web interface of Flowise; see the limitation below.
 
 ## Known limitation
+
+The Flowise web interface sends `x-request-from: internal` with every call (read in the source of 3.0.5). A signed-in user who edits a Custom MCP node therefore matches, and the rule is `medium` for that reason. Look for a session cookie on the request.
 
 On an unpatched deployment, the rule cannot tell a forged header from a genuine internal call that happens to carry it for unrelated reasons — the advisory's own fix removes trust in the header entirely rather than validating it more strictly, which is a signal that no header value is reliably trustworthy pre-fix. If your log source captures request bodies, correlate a match against `mcpServerConfig.command` naming anything outside a known-safe launcher allowlist before treating it as confirmed exploitation rather than routine internal traffic.
 

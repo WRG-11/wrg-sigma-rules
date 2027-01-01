@@ -5,7 +5,7 @@ status: experimental
 description: 'The hosting and staging servers of the autonomous attack campaign Unit 42 describes.'
 references:
 - https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: firewall
@@ -22,4 +22,3 @@ tags:
 - attack.reconnaissance
 - attack.t1595
 - wrg.observed
-- wrg.severity.medium

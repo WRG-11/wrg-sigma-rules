@@ -1,9 +1,9 @@
-title: GitHub Copilot fetchPage -- T1005 file:// URI workspace-boundary bypass + JSON-schema exfiltration
+title: GitHub Copilot fetchPage - Workspace Boundary Bypass through a file:// Address
 id: 6a740ee0-39d8-4364-9e41-c5599f297310
 status: experimental
 description: |
-  Detection for CVE-2025-66389, GitHub Copilot 1.372.0's `fetchPage` tool
-  accepting `file://` URIs without the workspace-boundary check its own
+  Detection for CVE-2025-66389, in which the `fetchPage` tool that GitHub
+  Copilot calls in VS Code accepts `file://` URIs without the workspace-boundary check its own
   `readFile` tool enforces (per `fetchPageTool.ts:152`,
   microsoft/vscode-copilot-chat).
 
@@ -13,8 +13,7 @@ description: |
   workspace/open-tab containment check. This lets an indirect prompt
   injection (content the agent reads from elsewhere, not a direct user
   instruction) steer Copilot into fetching a local path outside the
-  workspace -- the write-up's example target is `file:///etc/passwd` --
-  without the user-approval gate this action would otherwise require for
+  workspace without the user-approval gate this action would otherwise require for
   untrusted web URLs. The documented exfiltration path chains this with a
   second VS Code behavior: content written into a JSON file's `$schema`
   field triggers an automatic IntelliSense fetch of that schema URL, so an
@@ -38,9 +37,9 @@ references:
 - https://blindcyber.com/2025/10/28/copilot-fun/
 - https://github.com/microsoft/vscode-copilot-chat/
 - https://attack.mitre.org/techniques/T1005/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: file_access
   product: windows
@@ -78,6 +77,5 @@ tags:
 - wrg.observed.source.blindcyber_writeup
 - wrg.observed.vector.file_uri_tool_scope_bypass
 - wrg.observed.vector.json_schema_exfiltration
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.collection

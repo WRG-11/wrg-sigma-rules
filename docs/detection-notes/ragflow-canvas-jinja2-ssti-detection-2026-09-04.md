@@ -1,15 +1,12 @@
-<!--
-Companion detection note for the RAGFlow Canvas Jinja2 SSTI Sigma rule.
-Accuracy source: resources/examples/execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml
-Advisory source: https://github.com/infiniflow/ragflow/security/advisories/GHSA-wpg4-h5g2-jxm6 (fetched
-via `gh api repos/infiniflow/ragflow/security-advisories/GHSA-wpg4-h5g2-jxm6`; CVSS 9.9 and "no patched
-version" confirmed live -- the advisory's own vulnerabilities[].patched_versions field is empty).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
--->
+# Detecting the RAGFlow Canvas Jinja2 SSTI RCE (CVE-2026-45312, CVSS 9.9)
 
-# Detecting the RAGFlow Canvas Jinja2 SSTI RCE (CVE-2026-45312, CVSS 9.9, UNPATCHED)
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_ragflow_canvas_jinja2_ssti_t1059_006](../../resources/examples/execution/observed_ragflow_canvas_jinja2_ssti_t1059_006.yml) | `4581f6a5-5f77-4eb6-a9e8-512c6d3ce9db` | high | T1059.006 |
+<!-- /NOTE-RULES -->
 
-RAGFlow's citation-prompt generator renders a user-controlled field through an unsandboxed Jinja2 environment. Any authenticated user — including a brand-new, self-registered account on a default installation — can reach full remote code execution through it, and no fix exists as of this writing.
+RAGFlow's citation-prompt generator renders a user-controlled field through an unsandboxed Jinja2 environment. Any authenticated user — including a brand-new, self-registered account on a default installation — can reach full remote code execution through it. The advisory lists no patched version. The source of 0.25.0 (2026-04-21) renders these prompts in a sandboxed environment; the source of 0.24.0 does not.
 
 ## What the flaw actually does
 
@@ -24,21 +21,21 @@ The advisory's own PoC payload, placed inside `<CITATION_GUIDELINES>` tags in th
 
 ## The detection signal
 
-The corpus rule (`execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml`) requires two things together: a request to `/v1/canvas/set` or `/v1/canvas/completion`, and a body containing one of Jinja2/Python's sandbox-escape idioms — `__globals__`, `__builtins__`, `__import__`, `__subclasses__`, `__mro__`. These dunder-attribute names are what any working Jinja2 SSTI payload needs to reach `os.popen` or equivalent, independent of the exact payload wording; they have no legitimate reason to appear inside a citation-guidelines prompt field.
+The corpus rule (`execution/observed_ragflow_canvas_jinja2_ssti_t1059_006.yml`) requires two things together: a request to `/v1/canvas/set` or `/v1/canvas/completion`, and a body containing one of Jinja2/Python's sandbox-escape idioms — `__globals__`, `__builtins__`, `__import__`, `__subclasses__`, `__mro__`. The payload above contains three of them. A payload that builds such a name from pieces, for example `'__glo' ~ 'bals__'`, does not contain it as text and is missed.
 
 ## Known limitation
 
-This is one of the rarer cases in this corpus where there is **no patched-deployment negative case to lean on** — the advisory states "Patched versions: None" as of authoring. Every match on any RAGFlow version currently deserves manual review; do not assume a specific version range is safe. Separately, this rule needs a log source that captures POST body content, since the payload lives in the request body, not the URL — and a security researcher's own authorized testing against a lab instance is indistinguishable from real exploitation by log content alone.
+On 0.25.0 or later a match shows an attempt against a sandboxed environment. That the sandbox stops every payload was not tested, and the advisory does not confirm the version, so review the match anyway. Separately, this rule needs a log source that captures POST body content, since the payload lives in the request body, not the URL — and a security researcher's own authorized testing against a lab instance is indistinguishable from real exploitation by log content alone.
 
 ## What to do right now
 
-Because there is no fix to apply yet, the mitigations are operational:
+Upgrade to 0.25.0 or later. Until then, the mitigations are operational:
 
 1. **Disable self-registration**, or restrict Canvas creation to trusted, vetted users — the entire attack chain starts with "any registered user can build a workflow."
 2. If you cannot restrict registration, **audit or disable the LLM component's `cite=true` default** on Canvas workflows accessible to untrusted users, since the citation-prompt path is the specific trigger.
 3. Deploy the detection rule above against any log source that captures RAGFlow's Canvas API request bodies.
-4. Watch for infiniflow's fix and upgrade as soon as one ships — this note should be revisited once a patched version exists, since the "no negative case" limitation above will change.
+4. Check the advisory again: it may name a patched version later.
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of a vendor-disclosed, currently unpatched vulnerability. Reference: [infiniflow/ragflow Security Advisory GHSA-wpg4-h5g2-jxm6](https://github.com/infiniflow/ragflow/security/advisories/GHSA-wpg4-h5g2-jxm6).*
+*Detection content from WinstonRedGuard (WRG-11). Defensive detection of a vendor-disclosed vulnerability. Reference: [infiniflow/ragflow Security Advisory GHSA-wpg4-h5g2-jxm6](https://github.com/infiniflow/ragflow/security/advisories/GHSA-wpg4-h5g2-jxm6).*

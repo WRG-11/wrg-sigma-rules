@@ -1,4 +1,4 @@
-title: Template -- Sensitive security artifacts deleted from the command line
+title: Sensitive Security Artifacts Deleted from the Command Line
 id: f91b10c0-8087-5644-9f45-89bd99d4e53d
 status: experimental
 description: >-
@@ -9,8 +9,9 @@ description: >-
   your environment before deployment.
 references:
 - https://attack.mitre.org/techniques/T1070/004/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-16'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

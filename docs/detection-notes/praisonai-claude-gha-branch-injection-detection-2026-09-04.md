@@ -1,12 +1,10 @@
-<!--
-Companion detection note for the PraisonAI Claude GitHub Action branch-injection Sigma rule.
-Accuracy source: resources/examples/execution/observed_praisonai_claude_gha_branch_injection_t1059_004.yml
-Advisory source: https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-xp85-6wwf-r67c (fetched
-via `gh api repos/MervinPraison/PraisonAI/security-advisories/GHSA-xp85-6wwf-r67c`; CVSS 10.0 confirmed live).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
--->
-
 # Detecting the PraisonAI Claude GitHub Action Branch-Name Injection (CVE-2026-48168, CVSS 10.0)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_praisonai_claude_gha_branch_injection_t1059_004](../../resources/examples/execution/observed_praisonai_claude_gha_branch_injection_t1059_004.yml) | `3cd2c2df-3646-4703-acba-41204032dd94` | high | T1059.004 |
+<!-- /NOTE-RULES -->
 
 PraisonAI's bundled Claude-response GitHub Action ran an unquoted shell command built from a pull request's branch name — and triggered on any `@claude` comment, from anyone, with no check on who was commenting.
 
@@ -16,7 +14,7 @@ The workflow's `claude-response` job ran `git fetch origin pull/${{ github.event
 
 The advisory's own proof-of-concept branch name uses `${IFS}` (the shell's internal field separator variable) to smuggle spaces past naive filtering, and writes an attacker-controlled entry into `$GITHUB_PATH` — poisoning which binaries later steps in the same job resolve when they run. That job held `contents: write`, `pull-requests: write`, `issues: write`, and `id-token: write` — a fork PR's branch name alone was enough to reach all four.
 
-This is the same root shape as three other GitHub-Actions-supply-chain rules already in this corpus (attacker PR content reaching a privileged CI execution context) — the distinguishing detail here is that the injection vector is the branch **name** itself, not a file the PR ships, which is why it is filed under execution (T1059.004) rather than initial_access.
+The injection vector is the branch **name** itself, not a file in the pull request. That is why the rule is filed under execution (T1059.004).
 
 ## The detection signal
 

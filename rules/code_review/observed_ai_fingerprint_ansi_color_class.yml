@@ -1,29 +1,28 @@
-title: LLM-typical ANSI color helper class pattern
+title: LLM-Typical ANSI Color Helper Class Pattern
 id: bafcf74a-952a-5b9f-85cd-fab0ef49bc09
 status: experimental
-description: 'Detects the recurring ''Colors'' helper class with hardcoded ANSI escape sequences (RED, GREEN, RESET, ...).
-  Almost every LLM-generated CLI re-emits this exact pattern; production code typically uses `colorama` or `rich` instead.'
+description: 'Detects a Python class named Colors, Ansi, Style, TermColors or ColorCodes (or a close variant) that
+  holds three or more ANSI color codes. Google describes such a class in an exploit script it believes was written
+  with an AI model. That class was named _C, a name this detector does not look for. The rule matches every finding
+  this detector writes. One finding does not prove that a model wrote the code.'
 references:
 - https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
-author: WinstonRedGuard -- sigma plugin ai-fingerprint observed rules
+author: WinstonRedGuard
 date: '2026-05-13'
+modified: '2027-01-01'
 logsource:
   category: code_review
   product: wrg_ai_fingerprint
 detection:
   selection:
     detector: ansi_color_class
-    evidence|contains:
-    - 'class Colors: RED = ''\033[91m'''
   condition: selection
 falsepositives:
-- Pre-LLM scripts that genuinely use raw ANSI escape codes
-- Embedded systems with no terminal library available
+- Scripts and command-line tools where a person wrote their own color class
 level: informational
 tags:
-- attack.t1027
+- attack.t1588.007
 - wrg.ai_fingerprint
 - wrg.detector.ansi_color_class
-- wrg.severity.informational
 - wrg.observed
 - wrg.tactic.code_review

@@ -23,7 +23,7 @@ examples). Two kinds of entries are meaningful:
   shown to reject anything, which is exactly the asymmetry this gate is
   built to catch.
 
-Where a sample comes from (optional, on any entry):
+Where a sample comes from (every new entry has to say it):
 
 * ``"origin": "capture"`` -- the event was taken from a recorded log.
 * ``"origin": "documented"`` -- its fields were copied from the log example in
@@ -77,6 +77,7 @@ Usage:
     python scripts/sample_match_gate.py --require-new-samples --baseline path/to/reviewed-baseline.json
     python scripts/sample_match_gate.py --require-new-experimental-samples --experimental-baseline resources/examples/EXPERIMENTAL_SAMPLE_EXCEPTION_BASELINE.json
     python scripts/sample_match_gate.py --require-origin --origin-baseline resources/examples/ORIGIN_UNKNOWN_BASELINE.json
+    python scripts/sample_match_gate.py --require-new-sample-origin --sample-origin-baseline resources/examples/UNLABELLED_SAMPLE_BASELINE.json
     python scripts/sample_match_gate.py --json out.json
 
 The repository CI uses the stricter ``--require-samples`` path for
@@ -92,12 +93,19 @@ whose origin is ``capture`` or ``documented``. ``ORIGIN_UNKNOWN_BASELINE.json``
 lists the rules that were ``test`` before the field existed. A listed rule may
 stay unknown, but not synthetic, and it has to leave the list once its origin is
 known, its status changes or its file is gone.
+
+``--require-new-sample-origin`` asks every sample, of any rule, for an ``origin``.
+``UNLABELLED_SAMPLE_BASELINE.json`` lists the samples that were written before this
+was asked, each by a hash of what it says. A new or changed sample is not on the
+list and fails. A listed sample that got an origin or was removed has to leave;
+``--prune-sample-origin-baseline`` takes those out and never adds one.
 """
 from __future__ import annotations
 
 import ast
 
 import argparse
+import hashlib
 from datetime import datetime, timedelta
 from fnmatch import fnmatchcase
 from operator import ge, gt, le, lt
@@ -406,6 +414,11 @@ def _origin_error(case: dict[str, Any]) -> str | None:
     return None
 
 
+def _sample_digest(case: dict[str, Any]) -> str:
+    """Identify a sample by what it says, so that an edited one counts as new."""
+    return hashlib.sha256(json.dumps(case, sort_keys=True).encode()).hexdigest()[:16]
+
+
 def _rule_origin(cases: list[Any]) -> str:
     """The best origin among the samples that must match.
 
@@ -431,6 +444,7 @@ class RuleCheck:
     sample_results: list[str] = field(default_factory=list)
     ok: bool = True
     origin: str = ORIGIN_UNKNOWN
+    unlabelled: dict[str, int] = field(default_factory=dict)  # digest -> position in the file
 
 
 def _load_docs(path: Path) -> list[dict[str, Any]]:
@@ -442,11 +456,18 @@ def _load_docs(path: Path) -> list[dict[str, Any]]:
 
 
 def _correlation_fires(docs: list[dict[str, Any]], events: list[dict[str, Any]]) -> bool:
-    """Evaluate the repository-supported correlation shapes over *events*."""
-    correlation_doc = next((doc for doc in reversed(docs) if "correlation" in doc), None)
-    if not correlation_doc:
+    """Evaluate the repository-supported correlation shapes over *events*.
+
+    A file may hold one correlation per log source. The sample fires when one of
+    them does; each is evaluated, so an unsupported one is never skipped.
+    """
+    correlations = [doc["correlation"] for doc in docs if "correlation" in doc]
+    if not correlations:
         raise EvaluatorError("correlation document not found")
-    correlation = correlation_doc["correlation"]
+    return any([_one_correlation_fires(docs, correlation, events) for correlation in correlations])
+
+
+def _one_correlation_fires(docs: list[dict[str, Any]], correlation: Any, events: list[dict[str, Any]]) -> bool:
     if not isinstance(correlation, dict):
         raise EvaluatorError("correlation must be an object")
     correlation_type = correlation.get("type")
@@ -741,6 +762,8 @@ def check_rule(rule_path: Path) -> RuleCheck:
                 f"case[{i}]: ERR (expect_match must be a boolean)"
             )
             continue
+        if "origin" not in case:
+            check.unlabelled[_sample_digest(case)] = i
         if problem := _origin_error(case):
             check.ok = False
             check.sample_results.append(f"case[{i}]: ERR ({problem})")
@@ -800,6 +823,27 @@ def _load_baseline(path: Path, field: str) -> set[str]:
     return set(rules)
 
 
+def _load_sample_baseline(path: Path) -> dict[str, set[str]]:
+    """Read the samples that may stay without an origin: rule path -> digests."""
+    try:
+        samples = json.loads(path.read_text(encoding="utf-8"))["samples"]
+        if not all(isinstance(d, str) for digests in samples.values() for d in digests):
+            raise TypeError("digests must be strings")
+        return {rule: set(digests) for rule, digests in samples.items()}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise ValueError(f"could not read the sample origin baseline {path}: {exc!r}") from exc
+
+
+def _prune_sample_baseline(path: Path, listed: dict[str, set[str]], checks: list[RuleCheck]) -> int:
+    """Keep only the listed samples that still have no origin. Return how many left."""
+    now = {c.relpath: c.unlabelled for c in checks}
+    kept = {rule: sorted(digests & now.get(rule, {}).keys()) for rule, digests in sorted(listed.items())}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["samples"] = {rule: digests for rule, digests in kept.items() if digests}
+    path.write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return sum(map(len, listed.values())) - sum(map(len, kept.values()))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--require-samples", action="store_true",
@@ -818,6 +862,12 @@ def main(argv: list[str] | None = None) -> int:
                         help="fail status:test rules without a sourced matching sample, unless in --origin-baseline")
     parser.add_argument("--origin-baseline", metavar="PATH", default=None,
                         help="status:test rules that predate the origin field; entries may only leave")
+    parser.add_argument("--require-new-sample-origin", action="store_true",
+                        help="fail any sample without an origin, unless in --sample-origin-baseline")
+    parser.add_argument("--sample-origin-baseline", metavar="PATH", default=None,
+                        help="samples that predate the rule above; entries may only leave")
+    parser.add_argument("--prune-sample-origin-baseline", action="store_true",
+                        help="take settled samples out of --sample-origin-baseline and stop")
     parser.add_argument("--json", metavar="PATH", default=None)
     args = parser.parse_args(argv)
 
@@ -832,6 +882,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.require_origin and not args.origin_baseline:
         parser.error("--require-origin requires --origin-baseline")
+    if (args.require_new_sample_origin or args.prune_sample_origin_baseline) and not args.sample_origin_baseline:
+        parser.error("the sample origin options require --sample-origin-baseline")
 
     rule_paths = sorted(EXAMPLES_DIR.rglob("*.yml"))
     checks = [check_rule(path) for path in rule_paths]
@@ -870,6 +922,27 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError as exc:
             print(f"[sample-match-gate] ERROR: {exc}", file=sys.stderr)
             return 2
+    old_samples: dict[str, set[str]] = {}
+    if args.sample_origin_baseline:
+        try:
+            old_samples = _load_sample_baseline(Path(args.sample_origin_baseline))
+        except ValueError as exc:
+            print(f"[sample-match-gate] ERROR: {exc}", file=sys.stderr)
+            return 2
+    if args.prune_sample_origin_baseline:
+        gone = _prune_sample_baseline(Path(args.sample_origin_baseline), old_samples, checks)
+        print(f"[sample-match-gate] {gone} sample(s) left the baseline")
+        return 0
+    new_unlabelled = [
+        f"{c.relpath} case[{i}]"
+        for c in checks for digest, i in c.unlabelled.items() if digest not in old_samples.get(c.relpath, set())
+    ]
+    unlabelled_now = {c.relpath: c.unlabelled for c in checks}
+    settled_samples = [
+        f"{rule} {digest}"
+        for rule, digests in sorted(old_samples.items())
+        for digest in sorted(digests - unlabelled_now.get(rule, {}).keys())
+    ]
     test_rules = [c for c in checks if c.status == "test"]
     without_origin = [
         c for c in test_rules
@@ -952,6 +1025,16 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  no source ({c.origin}): {c.relpath}")
         for relpath in settled:
             print(f"  remove from the baseline: {relpath}")
+        return 1
+    if args.require_new_sample_origin and (new_unlabelled or settled_samples):
+        print(
+            f"\n[sample-match-gate] FAIL: {len(new_unlabelled)} new sample(s) without an origin, "
+            f"{len(settled_samples)} baseline entries that no longer belong there"
+        )
+        for sample in new_unlabelled:
+            print(f"  say where it comes from (capture, documented or synthetic): {sample}")
+        for sample in settled_samples:
+            print(f"  remove with --prune-sample-origin-baseline: {sample}")
         return 1
     print("\n[sample-match-gate] ok")
     return 0

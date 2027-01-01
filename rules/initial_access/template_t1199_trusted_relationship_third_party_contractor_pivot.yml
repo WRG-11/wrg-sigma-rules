@@ -1,0 +1,42 @@
+title: Kerberos Network or RDP Logon
+id: 4cc5062a-9b25-528b-a811-1cdbd0ac9e14
+status: test
+description: >-
+  Generic pattern for MITRE ATT&CK T1199. A successful Kerberos network or RDP logon. A match
+  does not show that the account belongs to a partner: every such logon matches until you add your
+  partner accounts or addresses. A logon
+  with a stolen computer account is missed. It cites no incident and names no actor. The id of
+  the observed_ rule that had the same detection is listed under related.
+references:
+- https://attack.mitre.org/techniques/T1199/
+author: WinstonRedGuard
+date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: c521dac3-17f0-506a-99c3-ae45f3a4819d
+  type: merged
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_trusted_logon:
+    EventID: 4624
+    LogonType:
+    - 3
+    - 10
+    AuthenticationPackageName: Kerberos
+  # Computers log on to each other all the time. A computer logon without a
+  # source address stays in, because it cannot be told from a service account.
+  filter_computer_account:
+    TargetUserName|endswith: $
+  no_source_address:
+    IpAddress: '-'
+  condition: selection_trusted_logon and not (filter_computer_account and not no_source_address)
+falsepositives:
+- Genuine contractor and managed-service-provider access under an existing agreement
+- Partner integrations authenticating on a schedule from their own infrastructure
+level: low
+tags:
+- attack.t1199
+- wrg.template
+- wrg.tactic.initial_access

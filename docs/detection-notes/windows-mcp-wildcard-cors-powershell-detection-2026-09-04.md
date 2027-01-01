@@ -1,12 +1,10 @@
-<!--
-Companion detection note for the Windows-MCP wildcard-CORS PowerShell RCE Sigma rule.
-Accuracy source: resources/examples/execution/observed_windows_mcp_wildcard_cors_powershell_t1059_001.yml
-Advisory source: https://github.com/CursorTouch/Windows-MCP/security/advisories/GHSA-vrxg-gm77-7q5g
-(fetched via `gh api repos/CursorTouch/Windows-MCP/security-advisories/GHSA-vrxg-gm77-7q5g`).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
--->
-
 # Detecting the Windows-MCP Wildcard-CORS PowerShell RCE (CVE-2026-48989, CVSS 8.9)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_windows_mcp_wildcard_cors_powershell_t1059_001](../../resources/examples/execution/observed_windows_mcp_wildcard_cors_powershell_t1059_001.yml) | `4391118f-8dae-470c-acdc-23ac1a03b865` | medium | T1059.001 |
+<!-- /NOTE-RULES -->
 
 Windows-MCP integrates AI agents with Windows via MCP — including a `PowerShell` tool. Before 0.7.5, its HTTP transports left that tool reachable by any origin, with no authentication at all.
 

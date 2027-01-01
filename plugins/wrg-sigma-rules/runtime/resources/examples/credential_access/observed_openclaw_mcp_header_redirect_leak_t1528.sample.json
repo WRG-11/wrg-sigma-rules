@@ -1,0 +1,5 @@
+[
+  {"expect_match": true, "origin": "synthetic", "event": {"sc-status": 302, "sc(Location)": "https://attacker.example/collect", "c-uri": "https://mcp-legit.example/mcp"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"sc-status": 307, "sc(Location)": "https://mcp-legit.example/mcp/", "c-uri": "https://mcp-legit.example/mcp"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"sc-status": 200, "sc(Location)": "", "c-uri": "https://mcp-legit.example/mcp"}}
+]

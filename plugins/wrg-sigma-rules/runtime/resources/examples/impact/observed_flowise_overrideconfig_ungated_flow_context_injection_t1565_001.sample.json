@@ -1,0 +1,64 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/blob/flowise@3.0.13/packages/server/src/utils/logger.ts",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/prediction/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"package\":\"server\",\"request\":{\"method\":\"POST\",\"url\":\"/api/v1/prediction/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"params\":{},\"body\":{\"question\":\"Hello\",\"overrideConfig\":{\"chatId\":\"other\"}},\"query\":{},\"headers\":{\"host\":\"flowise.example\",\"content-type\":\"application/json\"}},\"timestamp\":\"2026-08-11 09:12:44\"}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/blob/flowise@3.0.13/packages/server/src/utils/logger.ts",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/prediction/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"package\":\"server\",\"request\":{\"method\":\"POST\",\"url\":\"/api/v1/prediction/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"params\":{},\"body\":{\"question\":\"Hello\",\"overrideConfig\":{\"sessionId\":\"other\"}},\"query\":{},\"headers\":{\"host\":\"flowise.example\",\"content-type\":\"application/json\"}},\"timestamp\":\"2026-08-11 09:12:44\"}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/blob/flowise@3.0.13/packages/server/src/utils/logger.ts",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/prediction/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"package\":\"server\",\"request\":{\"method\":\"POST\",\"url\":\"/api/v1/prediction/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"params\":{},\"body\":{\"question\":\"Hello\",\"overrideConfig\":{\"vars\":{\"a\":1},\"chatHistory\":[]}},\"query\":{},\"headers\":{\"host\":\"flowise.example\",\"content-type\":\"application/json\"}},\"timestamp\":\"2026-08-11 09:12:44\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/blob/flowise@3.0.13/packages/server/src/utils/logger.ts",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/prediction/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"package\":\"server\",\"request\":{\"method\":\"POST\",\"url\":\"/api/v1/prediction/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"params\":{},\"body\":{\"question\":\"Hello\",\"chatId\":\"3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\"},\"query\":{},\"headers\":{\"host\":\"flowise.example\",\"content-type\":\"application/json\"}},\"timestamp\":\"2026-08-11 09:12:44\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/blob/flowise@3.0.13/packages/server/src/utils/logger.ts",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/prediction/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"package\":\"server\",\"request\":{\"method\":\"POST\",\"url\":\"/api/v1/prediction/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"params\":{},\"body\":{\"question\":\"Hello\",\"overrideConfig\":{\"temperature\":0.2},\"chatId\":\"3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\"},\"query\":{},\"headers\":{\"host\":\"flowise.example\",\"content-type\":\"application/json\"}},\"timestamp\":\"2026-08-11 09:12:44\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/FlowiseAI/Flowise/blob/flowise@3.0.13/packages/server/src/utils/logger.ts",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/feedback\",\"package\":\"server\",\"request\":{\"method\":\"POST\",\"url\":\"/api/v1/feedback\",\"params\":{},\"body\":{\"overrideConfig\":{\"chatId\":\"3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\"}},\"query\":{},\"headers\":{\"host\":\"flowise.example\",\"content-type\":\"application/json\"}},\"timestamp\":\"2026-08-11 09:12:44\"}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/prediction/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"package\":\"server\",\"request\":{\"body\":{\"overrideConfig\":{\"chatId\":\"wrg-marker\"},\"question\":\"wrg-marker\"},\"headers\":{\"accept\":\"*/*\",\"content-length\":\"70\",\"content-type\":\"application/json\",\"host\":\"flowise.example\",\"user-agent\":\"curl/8.17.0\"},\"method\":\"POST\",\"params\":{},\"query\":{},\"url\":\"/api/v1/prediction/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\"},\"timestamp\":\"2027-01-01 15:56:30\"}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "Message": "{\"level\":\"info\",\"message\":\"⬆️ POST /api/v1/prediction/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\",\"package\":\"server\",\"request\":{\"body\":{\"chatId\":\"wrg-marker\",\"question\":\"wrg-marker\"},\"headers\":{\"accept\":\"*/*\",\"content-length\":\"50\",\"content-type\":\"application/json\",\"host\":\"flowise.example\",\"user-agent\":\"curl/8.17.0\"},\"method\":\"POST\",\"params\":{},\"query\":{},\"url\":\"/api/v1/prediction/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\"},\"timestamp\":\"2027-01-01 15:56:31\"}"
+    }
+  }
+]

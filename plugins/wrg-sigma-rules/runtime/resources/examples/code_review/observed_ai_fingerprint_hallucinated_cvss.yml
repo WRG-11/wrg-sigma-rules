@@ -1,31 +1,29 @@
-title: AI-generated code with hallucinated CVSS reference
+title: CVSS Score or CVE ID in a Python Comment or Docstring
 id: f6df2c93-3e57-5bf7-b3c4-0aa7322c7423
 status: experimental
-description: 'Detects source-code comments or docstrings that cite a CVSS score / CVE identifier in a free-text context typical
-  of LLM output (no surrounding security review or threat-model framing). Hallucinated CVSS references are a known signature
-  of LLM-generated security tooling.'
+description: 'Detects a CVSS score or a CVE ID in a Python comment or a multi-line string. Google found an invented
+  CVSS score in an exploit script it believes was written with an AI model. The detector does not check whether the
+  score or the ID is real, and it also reports lines that name their source. The rule matches every finding this
+  detector writes. One finding does not prove that a model wrote the code.'
 references:
 - https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
-author: WinstonRedGuard -- sigma plugin ai-fingerprint observed rules
+author: WinstonRedGuard
 date: '2026-05-13'
+modified: '2027-01-01'
 logsource:
   category: code_review
   product: wrg_ai_fingerprint
 detection:
   selection:
     detector: hallucinated_cvss
-    evidence|contains:
-    - '# CVSS 9.8 critical (hallucinated)'
   condition: selection
 falsepositives:
-- Legitimate security audit notes citing real CVSS scores
-- Vulnerability databases or SBOM tooling source
-level: medium
+- Comments that cite a real CVE or CVSS score, for example next to a security fix
+- Source code of vulnerability scanners and databases
+level: low
 tags:
-- attack.t1027
-- attack.t1059
+- attack.t1588.007
 - wrg.ai_fingerprint
 - wrg.detector.hallucinated_cvss
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.code_review

@@ -5,7 +5,7 @@ description: Detects successful registration, update or removal of a user's secu
 references:
 - https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
 - https://attack.mitre.org/techniques/T1556/006/
-author: Detection Engineering
+author: WinstonRedGuard
 date: '2026-11-06'
 modified: '2026-12-25'
 logsource:

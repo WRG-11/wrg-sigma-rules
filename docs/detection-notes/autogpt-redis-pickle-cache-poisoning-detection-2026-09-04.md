@@ -1,13 +1,10 @@
-<!--
-Companion detection note for the AutoGPT Platform Redis cache pickle-deserialization RCE Sigma rule.
-Accuracy source: resources/examples/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059.yml
-Advisory source: https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-rfg2-37xq-w4m9
-(fetched via `gh api repos/Significant-Gravitas/AutoGPT/security-advisories/GHSA-rfg2-37xq-w4m9`; CVSS 7.6
-confirmed live).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
--->
-
 # Detecting AutoGPT's Redis Cache Pickle-Deserialization RCE (CVE-2026-33233, CVSS 7.6)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_autogpt_redis_pickle_cache_poisoning_rce_t1059_004](../../resources/examples/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059_004.yml) | `dfa33719-b279-452b-89c1-d3f62c2801b8` | medium | T1059.004 |
+<!-- /NOTE-RULES -->
 
 AutoGPT Platform's cache layer trusted its own Redis-stored bytes to be safe to deserialize with `pickle` — a design that turns any way of writing to that Redis key into remote code execution.
 
@@ -17,7 +14,7 @@ The backend's cache layer writes values to Redis with `pickle.dumps(...)` and re
 
 ## The detection signal
 
-The corpus rule flags the resulting host-level artifact: a Python process attributed to the AutoGPT backend spawning a child process as a direct consequence of a cache read — legitimate cache reads never spawn subprocesses, so any subprocess creation immediately following a `cache.py` read call in the same process is the anomaly this bug makes possible.
+The corpus rule flags the resulting host-level artifact: a Python process of the AutoGPT backend that starts a shell. Process events do not show the cache read, so the rule cannot tie the shell to one. It covers the entry points of the official container (`rest`, `executor` and others under `/app/autogpt_platform/backend`) and `python -m backend.`, with any Python 3 version in the image name.
 
 ## Known limitation
 

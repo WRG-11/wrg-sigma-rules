@@ -1,4 +1,4 @@
-title: Lazarus -- TraderTraitor AlticGO Application Executed on Windows
+title: Lazarus - TraderTraitor AlticGO Application Executed on Windows
 id: a06c1a91-a2ad-5cb0-b3d5-6eafd218c677
 status: experimental
 description: Detects execution of the AlticGO application, one of the TraderTraitor trojanized cryptocurrency
@@ -8,8 +8,9 @@ description: Detects execution of the AlticGO application, one of the TraderTrai
   that drops the payload.
 references:
 - https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-108a
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-11-06'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
@@ -28,5 +29,4 @@ tags:
 - attack.t1204.002
 - wrg.observed
 - wrg.observed.actor.lazarus
-- wrg.severity.high
 - wrg.tactic.execution

@@ -1,4 +1,4 @@
-title: Langroid SQLChatAgent -- T1059 LLM-generated SQL COPY-FROM-PROGRAM RCE via prompt injection
+title: Langroid SQLChatAgent - RCE through LLM-Generated COPY FROM PROGRAM SQL
 id: f5edabe7-0354-4126-8e9f-75ad90061442
 status: experimental
 description: |
@@ -37,9 +37,9 @@ description: |
 references:
 - https://github.com/langroid/langroid/security/advisories/GHSA-mxfr-6hcw-j9rq
 - https://attack.mitre.org/techniques/T1059/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: application
   product: database
@@ -75,6 +75,5 @@ tags:
 - wrg.observed.source.langroid_ghsa_mxfr_6hcw_j9rq
 - wrg.observed.vector.llm_generated_sql_prompt_injection
 - wrg.observed.vector.dialect_specific_rce_primitive
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.execution

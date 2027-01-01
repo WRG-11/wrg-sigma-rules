@@ -1,4 +1,5 @@
 [
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/SigmaHQ/sigma/tree/master/regression_data/rules/windows/process_creation/proc_creation_win_python_base64_encoded_execution", "event": {"Image": "C:\\Users\\xodih\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "CommandLine": "\"C:\\Users\\xodih\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe\"  -c \"import base64; exec(base64.b64decode('aW1wb3J0IHN1YnByb2Nlc3M7IHN1YnByb2Nlc3MuUG9wZW4oJ2NhbGMuZXhlJyk='))\"", "ParentImage": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.PythonManager_26.1.240.0_x64__qbz5n2kfra8p0\\python3.exe"}},
   {"expect_match": true, "event": {"Image": "C:\\Python312\\python.exe", "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "python.exe C:\\tools\\report.py"}},
   {"expect_match": true, "event": {"Image": "C:\\Python312\\python.exe", "ParentImage": "C:\\Windows\\explorer.exe", "CommandLine": "python.exe -c \"import base64;exec(base64.b64decode('cHJpbnQoMSk='))\""}},
   {"expect_match": false, "event": {"Image": "C:\\Python312\\python.exe", "ParentImage": "C:\\Windows\\explorer.exe", "CommandLine": "python.exe -c \"import base64;print(base64.b64encode(b'a'))\""}},
@@ -6,5 +7,9 @@
   {"expect_match": false, "event": {"Image": "C:\\Python312\\python.exe", "ParentImage": "C:\\Windows\\explorer.exe", "CommandLine": "python.exe -c \"exec(open('report.py').read())\""}},
   {"expect_match": false, "event": {"Image": "C:\\Python312\\python.exe", "ParentImage": "C:\\Windows\\explorer.exe", "CommandLine": "python.exe C:\\tools\\grep.py base64 exec("}},
   {"expect_match": false, "event": {"Image": "C:\\tools\\pytool.exe", "ParentImage": "C:\\Windows\\explorer.exe", "CommandLine": "pytool.exe -c \"import base64;exec(base64.b64decode('cHJpbnQoMSk='))\""}},
-  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\notepad.exe", "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "notepad.exe"}}
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\notepad.exe", "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "notepad.exe"}},
+  {"expect_match": true, "event": {"Image": "C:\\Python312\\python.exe", "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"}},
+  {"expect_match": true, "event": {"Image": "C:\\Python312\\pythonw.exe", "ParentImage": "C:\\Windows\\System32\\mshta.exe"}},
+  {"expect_match": false, "event": {"Image": "C:\\Python312\\python.exe", "ParentImage": "C:\\Windows\\explorer.exe"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Python312\\python.exe", "ParentImage": "C:\\Program Files\\PowerShell\\7\\pwsh.exe", "CommandLine": "python.exe C:\\tools\\report.py"}}
 ]

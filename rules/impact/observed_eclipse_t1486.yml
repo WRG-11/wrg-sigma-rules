@@ -6,7 +6,7 @@ description: The ransom note RECOVERY_MY_NETWORK.txt or the marker C:\ProgramDat
 references:
 - https://ransom-isac.org/blog/eclipse-ransomware-an-affiliates-directory/
 - https://www.atos.ai/en/news-insights/blog/TRC-eclipse-ransomware-tradecraft-exposed-through-leaked-c2-server
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: file_event
@@ -24,5 +24,4 @@ tags:
 - attack.t1486
 - wrg.observed
 - wrg.observed.actor.eclipse
-- wrg.severity.high
 - attack.impact

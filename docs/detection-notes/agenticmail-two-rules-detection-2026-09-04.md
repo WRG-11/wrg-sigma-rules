@@ -1,13 +1,10 @@
-<!--
-Companion detection note covering TWO CVEs in the same product (AgenticMail). The first has a Sigma rule;
-the rule for the second was removed on 2026-12-29:
-- resources/examples/initial_access/observed_agenticmail_mcp_http_unauth_masterkey_tools_t1190.yml
-Advisory sources: GHSA-63gr-g7jc-v8rg / GHSA-fq4x-789w-jg5h, both fetched via
-`gh api repos/agenticmail/agenticmail/security-advisories/<id>`.
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
--->
-
 # Detecting Two AgenticMail Vulnerabilities: Auth Gaps in an AI Agent's Own Mailbox (CVSS 8.2-8.7)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_agenticmail_mcp_http_unauth_masterkey_tools_t1190](../../resources/examples/initial_access/observed_agenticmail_mcp_http_unauth_masterkey_tools_t1190.yml) | `f7150f60-b9e8-4436-bb3c-c72c82efa4d7` | medium | T1190 |
+<!-- /NOTE-RULES -->
 
 AgenticMail gives AI agents real email addresses and lets them act through both an MCP tool interface and an inbound-email bridge. Two CVEs in the same product family show what happens when the AUTHENTICATION layer around an AI agent's privileged actions has gaps — one on the tool-call side, one on the email-trigger side.
 
@@ -23,7 +20,7 @@ Both bugs are "an authentication check exists somewhere in this system, and a sp
 
 ## The detection signals
 
-- #1 (webserver logsource): an unauthenticated (no `Authorization` header) request to the `/mcp` endpoint naming one of the master-key-protected tools (`setup_email_relay`, `setup_email_domain`, `delete_agent`, `cleanup_agents`, `send_test_email`).
+- #1 (webserver logsource): an unauthenticated (no `Authorization` header) request to the `/mcp` endpoint naming one of the master-key-protected tools (all 12 names in `MASTER_KEY_TOOLS` of 0.9.26, among them `setup_email_relay`, `delete_agent` and the `setup_guide` of the PoC).
 - #2: no rule. The function names the rule looked for exist only in the code. The line AgenticMail does write is the same for every wake-up, so the rule was removed on 2026-12-29.
 
 ## Known limitations (per rule)

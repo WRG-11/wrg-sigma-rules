@@ -3,15 +3,16 @@ id: 6499bdf4-3115-5584-93bb-a587dddd962d
 status: experimental
 description: >-
   The Enabled value of a Windows event log channel is set to 0 by a program other than
-  wevtutil.exe. Two analyses report that Brain Cipher samples do this. Installers register new
+  the wevtutil.exe of Windows. Two analyses report that Brain Cipher samples do this. Installers register new
   channels as disabled through wevtutil.exe, so its writes are left out; an attacker who uses that
   tool is missed. One event can be an administrator; many channels within a minute is the signal
   to look for.
 references:
 - https://www.provendata.com/blog/brain-cipher-ransomware
 - https://shinkensec.com/2025/05/24/brain-cipher-ransomware/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: registry_set
   product: windows
@@ -21,7 +22,9 @@ detection:
     TargetObject|endswith: '\Enabled'
     Details: 'DWORD (0x00000000)'
   filter_wevtutil:
-    Image|endswith: '\wevtutil.exe'
+    Image:
+    - 'C:\Windows\System32\wevtutil.exe'
+    - 'C:\Windows\SysWOW64\wevtutil.exe'
   condition: selection_channel and not filter_wevtutil
 falsepositives:
 - >-
@@ -32,4 +35,3 @@ tags:
 - attack.defense-impairment
 - wrg.observed
 - wrg.observed.actor.brain_cipher
-- wrg.severity.medium

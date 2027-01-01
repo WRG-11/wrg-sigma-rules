@@ -1,16 +1,10 @@
-<!--
-Companion detection note for the Gradio FileExplorer path-traversal Sigma rule.
-Accuracy source: resources/examples/collection/observed_gradio_fileexplorer_path_traversal_t1005.yml
-Fix source: https://github.com/gradio-app/gradio/pull/13437 (fetched via
-`gh api repos/gradio-app/gradio/pulls/13437`). The PR body references GHSA-qqr5-x4m8-g4gq by name --
-that advisory returns 404 on both the repo-scoped and global GitHub advisories API as of this writing
-(not yet publicly queryable), so this note relies on the PR's own detailed body plus VulnCheck's
-corroborating write-up rather than the advisory itself.
-Detection/defense only, no exploit/PoC reproduced beyond what the merged fix's own PoC description
-already published.
--->
-
 # Detecting the Gradio FileExplorer Path-Traversal Arbitrary File Read (CVE-2026-49119, CVSS 8.7)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_gradio_fileexplorer_path_traversal_t1005](../../resources/examples/collection/observed_gradio_fileexplorer_path_traversal_t1005.yml) | `dbb4174e-3ec6-4c2a-92a7-1a7c39231328` | medium | T1005 |
+<!-- /NOTE-RULES -->
 
 Gradio's `FileExplorer` component had two separate code paths for reading files — one safe, one not — and the unsafe one was reachable, unauthenticated, from any app that used the component without `auth=`.
 
@@ -34,4 +28,4 @@ The rule needs request bodies. It names only common system directories for the a
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of a vendor-disclosed, now-patched vulnerability. References: [gradio-app/gradio PR #13437](https://github.com/gradio-app/gradio/pull/13437), [VulnCheck corroborating write-up](https://www.vulncheck.com/advisories/gradio-path-traversal-via-fileexplorer-preprocess).*
+*Detection content from WinstonRedGuard (WRG-11). Defensive detection of a vendor-disclosed, now-patched vulnerability. References: [gradio-app/gradio PR #13437](https://github.com/gradio-app/gradio/pull/13437), which names the advisory GHSA-qqr5-x4m8-g4gq, [VulnCheck corroborating write-up](https://www.vulncheck.com/advisories/gradio-path-traversal-via-fileexplorer-preprocess).*

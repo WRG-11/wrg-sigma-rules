@@ -1,12 +1,29 @@
-title: Template -- Data Encrypted for Impact (ransomware extension marker) -- extension write (base)
+title: Burst of File Writes with Ransomware Extensions (Base)
 name: t1486_ransomware_extension_marker_base
 id: b8dc85b5-b548-543e-b98f-f6fbcf8d6978
 status: experimental
 description: Base event match for the T1486 ransomware-extension burst correlation
   below -- a single known-ransomware-extension write, on its own, is not the alert.
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-23'
+modified: '2027-01-02'
+related:
+- id: ada5b41c-fc7e-5e17-96e1-c26a44342add
+  type: merged
+- id: 46a96a47-1c5a-5f2d-9f52-193e805db153
+  type: merged
+- id: 09881c80-e6d4-5f91-8092-fd445bf394db
+  type: merged
+- id: 043f09c0-2425-5a4b-a47a-e10cd7ee0a62
+  type: merged
+- id: 0b242091-f213-5554-adc7-4b4ce700aa93
+  type: merged
+- id: c08cdd5b-b7e4-5ac8-b398-91d6d5ec544c
+  type: merged
+- id: 1e852b36-19a3-5812-b126-00b2cb94c519
+  type: merged
+- id: 57e85575-14d4-5b52-87ec-c471f444164f
+  type: merged
 logsource:
   category: file_event
   product: windows
@@ -21,31 +38,50 @@ detection:
     - .alphv
     - .akira
     - .clop
-  # Tcl, which ships with Python, stores its character tables as .enc files.
+  # Tcl, which ships with Python, stores its character tables as .enc files. An encrypted
+  # document keeps its first extension (report.docx.enc) and is not skipped.
   filter_tcl_encodings:
-    TargetFilename|contains: \tcl8
-    TargetFilename|endswith: .enc
+    TargetFilename|re|i: '\\tcl8\.\d\\encoding\\[^\\.]+\.enc$'
   condition: selection_extension and not filter_tcl_encodings
 level: informational
 tags:
 - attack.t1486
 ---
-title: Template -- Data Encrypted for Impact (ransomware extension marker)
+title: Burst of File Writes with Ransomware Extensions
 id: 50910b77-4319-5543-ba9e-71c82dd60560
 status: experimental
-description: Canonical sigma detection template for MITRE ATT&CK T1486 (Data Encrypted for Impact (ransomware extension marker)).
-  Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
-  before deployment.
+description: >-
+  Generic pattern for MITRE ATT&CK T1486. One program on one computer writes more than 20 files
+  with a known ransomware extension in five minutes. It cites no incident and names no actor. The
+  id of the observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1486/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-23'
+modified: '2027-01-02'
+related:
+- id: 16a5ebac-7159-5d15-bfe6-a4eb736ac53b
+  type: merged
+- id: 13fc531e-840a-551a-b228-67ce8371c006
+  type: merged
+- id: 1d928cd0-9d90-51f5-a2b4-bc7583167440
+  type: merged
+- id: 6693e894-87b6-5343-9ddf-ac84bcdd33f0
+  type: merged
+- id: efbeef2b-d376-5c9d-9aa4-9f76997bf18a
+  type: merged
+- id: dfaa58ce-d357-5dc6-abe8-ed9d0f379843
+  type: merged
+- id: a014006e-f760-5f70-9b60-426bc20b8b62
+  type: merged
+- id: bda90b09-0a7b-588b-9fa2-85a4bd90a3db
+  type: merged
 correlation:
   type: event_count
   rules:
   - t1486_ransomware_extension_marker_base
   group-by:
+  - Computer
   - Image
   timespan: 5m
   condition:

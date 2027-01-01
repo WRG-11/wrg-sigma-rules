@@ -1,6 +1,6 @@
-title: Template -- Rundll32 loading a DLL from a user-writable path
+title: Rundll32 Loading a DLL from a User-Writable Path
 id: bfa09052-9fcb-58a6-9801-328bbb75c092
-status: experimental
+status: test
 description: >-
   Canonical Sigma detection template for MITRE ATT&CK T1218.011 (System
   Binary Proxy Execution: Rundll32). Detects rundll32 loading a DLL from a
@@ -9,10 +9,13 @@ description: >-
   rundll32 invocation shape. Synthetic exemplar from the WinstonRedGuard
   threat-intel corpus -- no actor binding; review and bind to your environment
   before deployment.
+  The path may also belong to a file handed to a system DLL, such as a control panel item opened
+  through shell32.dll. The "Open with" window of Windows is skipped.
 references:
 - https://attack.mitre.org/techniques/T1218/011/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-16'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
@@ -27,7 +30,10 @@ detection:
     - '\Windows\Tasks\'
   selection_dll_entrypoint:
     CommandLine|contains: '.dll,'
-  condition: selection_rundll32 and selection_user_writable_dll and selection_dll_entrypoint
+  # Windows shows its "Open with" window this way; the user's file is only an argument.
+  filter_open_with_window:
+    CommandLine|startswith: '"C:\Windows\system32\rundll32.exe" C:\Windows\system32\shell32.dll,OpenAs_RunDLL '
+  condition: selection_rundll32 and selection_user_writable_dll and selection_dll_entrypoint and not filter_open_with_window
 falsepositives:
 - Per-user installed software that invokes a plugin DLL through rundll32 from
   a user profile, particularly legacy desktop applications or updater helpers

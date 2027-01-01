@@ -1,0 +1,27 @@
+title: Crypto Wallet Interacts with a Listed Mixer Address
+id: ba8ddef6-769d-5972-83be-6cac159bbb41
+status: experimental
+description: Template for detecting wallet interactions with known cryptocurrency mixer services (Tornado Cash, Blender.io,
+  Sinbad, ChipMixer, etc.). A match shows a payment to a listed address, not that the money was stolen.
+  It matches nothing until you add the mixer addresses you track.
+references:
+- https://attack.mitre.org/techniques/T1657/
+author: WinstonRedGuard
+date: '2026-05-21'
+modified: '2027-01-01'
+logsource:
+  product: blockchain
+  category: transaction
+  definition: Replace <MIXER_ADDRESS> with the mixer contract addresses you track; as shipped the rule matches nothing.
+detection:
+  selection:
+    counterparty_address: <MIXER_ADDRESS>
+  condition: selection
+level: low
+tags:
+- attack.impact
+- attack.t1657
+- wrg.template
+- wrg.tactic.impact
+falsepositives:
+- Legitimate privacy-preserving usage (research, journalism, dissident)

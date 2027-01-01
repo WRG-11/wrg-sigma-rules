@@ -4,7 +4,7 @@ status: experimental
 description: 'The NIK C2 implant registers a fake lock screen under a Run value named SystemLock.'
 references:
 - https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 modified: '2026-12-29'
 logsource:
@@ -24,4 +24,3 @@ tags:
 - attack.persistence
 - attack.t1547.001
 - wrg.observed
-- wrg.severity.high

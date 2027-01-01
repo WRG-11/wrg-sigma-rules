@@ -1,0 +1,34 @@
+title: Fake PDF Viewer Campaign Domains
+id: c8a4411d-7136-5603-9a65-d2ff823e8502
+status: experimental
+description: >-
+  Landing, command and upload domains of the fake PDF Viewer ClickFix campaign.
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+author: WinstonRedGuard
+date: '2026-12-23'
+modified: '2027-01-01'
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - 'wln.ink'
+    - 'pt.macbookboost.pro'
+    - 'pt.macosboost.pro'
+    - 'c.doghodl.com'
+  selection_sub:
+    QueryName|endswith:
+    - '.wln.ink'
+    - '.pt.macbookboost.pro'
+    - '.pt.macosboost.pro'
+    - '.c.doghodl.com'
+  condition: 1 of selection_*
+falsepositives:
+- 'Analysis tools resolving the indicators.'
+level: high
+tags:
+- attack.command-and-control
+- attack.t1071.001
+- wrg.observed

@@ -71,15 +71,6 @@ def count_tactic_categories(root: Path) -> int:
     )
 
 
-def count_test_modules(root: Path) -> int:
-    """Number of pytest test modules under tests/ (test_*.py files).
-
-    Added after README's "8 Python test modules" claim drifted to a stale
-    number (actual: 10) with nothing catching it -- sigma_rule_count was the
-    only self-stamped metric.
-    """
-    return len(list((root / "tests").glob("test_*.py")))
-
 
 def _rule_files(root: Path) -> set[Path]:
     files: set[Path] = set()
@@ -231,7 +222,6 @@ def count_eql_convertible(root: Path) -> int:
 METRICS = {
     "sigma_rule_count": count_rules,
     "tactic_category_count": count_tactic_categories,
-    "test_module_count": count_test_modules,
     "status_test_count": count_status_test,
     "status_experimental_count": count_status_experimental,
     "status_stable_count": count_status_stable,
@@ -282,7 +272,6 @@ _README_MARKERS = frozenset(
     {
         "sigma_rule_count",
         "tactic_category_count",
-        "test_module_count",
         "status_test_count",
         "status_experimental_count",
         "status_stable_count",

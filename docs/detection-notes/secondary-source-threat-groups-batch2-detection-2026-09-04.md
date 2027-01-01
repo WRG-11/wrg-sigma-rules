@@ -1,54 +1,46 @@
-<!--
-Companion detection note covering FOUR unrelated named-actor Sigma rules (batch 2 of 3 in this
-secondary-source cluster), grouped for authoring efficiency. Same caveat as batch 1: these are
-templated actor-attributed rules built on generic technique detections and secondary/aggregator
-sourcing, not vendor-confirmed CVE chains.
-- resources/examples/impact/observed_shared_t1490_shadow_copy_or_catalog_deletion.yml (shared rule; merged 2026-09-30 from single-actor files)
-- resources/examples/initial_access/observed_shared_t1078_network_or_rdp_logon.yml (shared rule; merged 2026-09-30 from single-actor files)
-- resources/examples/initial_access/observed_blackwater_t1133.yml
-- resources/examples/initial_access/observed_shared_t1190_web_server_spawns_shell.yml (shared rule; merged 2026-09-30 from single-actor files)
-Detection/defense only, no exploit/PoC involved.
--->
+# Four Generic Rules: Shadow Copy Deletion, Remote Logons, Public RDP and Web Shells
 
-# Four More Named-Actor Signatures: Stormous's Shadow-Copy Wipe, AuditTeam's Anomalous Logon, Blackwater's External RDP, KillSec's Webshell Spawn
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete](../../resources/examples/impact/template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete.yml) | `977c50e2-39a8-5ea9-bc63-693dd6bc7f9d` | medium | T1490 |
+| [template_t1078_valid_accounts_anomalous_remote_interactive_logon](../../resources/examples/initial_access/template_t1078_valid_accounts_anomalous_remote_interactive_logon.yml) | `fc76de4b-2390-51e2-9139-9de3120d8e1e` | low | T1078 |
+| [template_t1133_external_remote_services_anomalous_logontype_10](../../resources/examples/initial_access/template_t1133_external_remote_services_anomalous_logontype_10.yml) | `119fe7d2-73b3-5033-a2af-a62e482e5f9f` | medium | T1133 |
+| [template_t1190_exploit_public_facing_application_webshell_spawn](../../resources/examples/initial_access/template_t1190_exploit_public_facing_application_webshell_spawn.yml) | `9cb873bb-dc6c-5c79-9fdc-0bd6e2cd32be` | high | T1190 |
+<!-- /NOTE-RULES -->
 
-Four more Sigma rules attributed to named actors/groups, continuing this corpus's secondary-source cluster (see `secondary-source-threat-groups-batch1-detection-2026-09-04.md` for the shared framing: generic technique detection, actor attribution via breach-catalog association rather than a unique behavioral fingerprint).
+All four rules match behaviour that many attackers and some administrators share. None of them points to an actor.
 
-## What each rule actually detects
+## What each rule looks for
 
-**1. Stormous: the identical shadow-copy-deletion pattern as Dire Wolf (T1490).** Stormous's rule and Dire Wolf's had BYTE-IDENTICAL `detection:` blocks (`vssadmin`/`wmic`/`wbadmin` + `delete shadows`/`shadowcopy delete`/`delete catalog`); the only differences were metadata and `level: informational` instead of `medium`. On 2026-09-30 the two were merged into `observed_shared_t1490_shadow_copy_or_catalog_deletion.yml`, at the higher level (`medium`). The Stormous tag was removed from that rule on 2026-12-25: its cited source is an X.com search page and describes no technique. Sourcing is the weakest in this note: an X.com search query and a single ransomware.live catalog entry, no named technical write-up.
+**1. Shadow copies or backups deleted, or System Restore turned off (T1490, `medium`).** See [the first note of this series](secondary-source-threat-groups-batch1-detection-2026-09-04.md) for the commands.
 
-2. AuditTeam: anomalous interactive/RDP logon (T1078). Earlier versions excluded accounts by the `svc_` and `admin_` name prefixes. Both exclusions were removed on 2026-12-22 because a stolen account with such a name looks exactly like the excluded event. The AuditTeam tag was removed from the shared rule on 2026-12-25: none of its three cited sources describes how the group gets in or which accounts it uses. Statements elsewhere in this note about an AuditTeam signature have no source.
+**2. Network or RDP logon (T1078, `low`).** Event 4624 or 4625 with `LogonType` 3 or 10. Two things are left out: computer accounts with a source address, and the local anonymous logon. Everything else matches, so this is a list of logons to filter, not an alarm.
 
-**3. Blackwater — external-source RDP logon (T1133).** Sourced from a single incident report (a Shenzhen Gongjin Electronics breach write-up) plus secondary aggregators. The detection logic is a bare `EventID 4624 + LogonType 10` (successful interactive/RDP logon) excluding RFC1918 private-IP source ranges — this is the generic "external RDP logon" pattern, with no Blackwater-specific indicator at all.
+**3. RDP logon from a public address (T1133, `medium`).** Event 4624 with `LogonType` 10 whose `IpAddress` is outside 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 and 127.0.0.0/8. Events without an address (`-`) are left out.
 
-**4. KillSec — a shell process spawned from a webserver worker process (T1190).** The detection logic (`w3wp.exe`/`httpd.exe`/`nginx.exe` spawning `cmd.exe`/`powershell.exe`/`bash`/`sh`) is the textbook webshell-execution signature — and, as this note's companion batch-3 file documents, was BYTE-IDENTICAL to other actors' rules in this corpus; since 2026-09-30 all of them are one rule, `observed_shared_t1190_web_server_spawns_shell.yml`, that carries KillSec's tag among six. This is a generic web-shell IOC any of dozens of actors exploiting any web-facing vulnerability could produce, not evidence specific to KillSec.
+**4. Web server process that starts a shell (T1190, `high`).** The parent is `w3wp.exe`, `httpd.exe`, `nginx.exe`, `php-cgi.exe` or `tomcat7.exe` to `tomcat11.exe`; the child is `cmd.exe`, `powershell.exe`, `pwsh.exe`, `bash.exe` or `sh.exe`. A Tomcat started from a batch file runs as `java.exe` and is missed.
 
-## The detection signals
+## Ordinary use that matches
 
-- **#1 (process_creation):** identical to Dire Wolf's — `vssadmin.exe`/`wmic.exe`/`wbadmin.exe` with a command line containing `delete shadows`/`shadowcopy delete`/`delete catalog`.
-- #2 (windows/security): `EventID` 4624 or 4625 with `LogonType` 3 or 10, for every account except computer accounts with a source address and the local anonymous logon.
-- **#3 (windows/security):** `EventID` 4624 with `LogonType` 10, excluding source IPs starting with `10.`, `172.`, `192.168.`, or `-` (no logged IP).
-- **#4 (process_creation):** `ParentImage` ending in `w3wp.exe`/`httpd.exe`/`nginx.exe`, `Image` ending in `cmd.exe`/`powershell.exe`/`bash`/`sh`.
+- **1:** backup software and machine build scripts.
+- **2:** nearly every administrator and service account.
+- **3:** staff and vendors who connect over RDP without a VPN.
+- **4:** web applications that call a command-line tool, for example to make a PDF, and release scripts that run under the web server account.
 
-## Known limitations (per rule)
-
-**#1** is functionally the SAME rule as Dire Wolf's under a different actor label — see batch 1's note for the shared limitation (near-universal ransomware-impact pattern, expect legitimate backup/DR noise). The `level: informational` grading here (vs. `medium` for Dire Wolf) suggests even this corpus's own authoring treated the Stormous attribution as lower-confidence than Dire Wolf's.
-
-**#2**'s own inline comments already document its limitation better than an external note could: it is explicitly a "single-event precision narrow" standing in for a correlation rule that does not yet exist in this corpus's format. A single hit is weak evidence on its own — the actual AuditTeam signature (per the rule's own documentation) is the SAME account authenticating across MULTIPLE hosts in a short window, which this rule cannot see.
-
-**#3** cannot distinguish a legitimate remote-office/VPN-terminated external RDP session (common in distributed or remote-first organizations) from malicious external access — narrow this against your organization's actual known-external-access inventory (VPN gateway ranges, approved remote-admin jump hosts) before treating a hit as suspicious.
-
-**#4** cannot distinguish a legitimate WAF/APM/monitoring agent's diagnostic shell spawn, or scheduled web-application maintenance scripts, from actual webshell exploitation — and because the identical pattern is shared across at least three actor-labeled rules in this corpus, a hit's actor attribution should be treated as essentially unsupported without additional corroborating evidence (the specific vulnerability exploited, post-exploitation IOCs matching a documented KillSec toolset).
+In the clean Windows recordings this project uses, none of the four matched (6,410,875 events from seven machines, counted on 2027-01-01; see [rule-evidence.json](../rule-evidence.json)). Those machines are not busy servers, so expect matches for rule 2.
 
 ## What to do with a hit
 
-1. **#1**: correlate with other ransomware impact-stage indicators before escalating; do not treat Stormous attribution as more confident than Dire Wolf's identical pattern would be.
-2. **#2**: a single hit should prompt a search for the SAME account authenticating from multiple hosts in the surrounding time window — that correlation, not this rule alone, is what would actually confirm the documented AuditTeam pattern.
-3. **#3**: cross-check the source IP against your own known-external-access inventory before escalating.
-4. **#4**: investigate the actual vulnerability that let a process reach the webserver worker in the first place — the webshell-spawn signal is generic; the entry vector is where actor-specific evidence would actually live.
-5. Deploy all four detection rules against the log sources each requires; treat every hit here as an investigation starting point, not a confirmed actor attribution.
+1. **Shadow copies:** check for a backup job, then for mass file writes on the same host.
+2. **Logon:** do not act on one event. Look for the same account on several hosts. The [burst rule](t1078-logon-anomaly-cluster-detection-2026-09-04.md) counts logons per account.
+3. **Public RDP:** compare the address with your VPN gateways and vendor addresses. If RDP should not be reachable from the internet, close it whatever the alert shows.
+4. **Web shell:** look at the command the shell ran and at new files in the web folder, then find the request that started it.
+
+## Where the rules came from
+
+They were written after posts and reports about Stormous, AuditTeam, Blackwater and KillSec. Those sources do not describe the matched behaviour as specific to the group, so the rules carry no group tag.
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Generic-technique detections associated with named threat actors via secondary/aggregator sourcing. References: [ransomware.live: Stormous](https://www.ransomware.live/group/stormous), [ransomware.live: AuditTeam](https://www.ransomware.live/group/AuditTeam), [galaxywarden: Blackwater/Shenzhen Gongjin breach](https://www.galaxywarden.com/blog/breach/shenzhen-gongjin-electronics-blackwater-2026-04), [halcyon.ai: KillSec](https://www.halcyon.ai/threat-group/killsec).*
+*Detection content from WinstonRedGuard (WRG-11). References: [ransomware.live: Stormous](https://www.ransomware.live/group/stormous), [ransomware.live: AuditTeam](https://www.ransomware.live/group/AuditTeam), [galaxywarden: Blackwater/Shenzhen Gongjin breach](https://www.galaxywarden.com/blog/breach/shenzhen-gongjin-electronics-blackwater-2026-04), [halcyon.ai: KillSec](https://www.halcyon.ai/threat-group/killsec).*

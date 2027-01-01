@@ -1,12 +1,13 @@
-title: 'Template -- Input Capture: Keylogging (PowerShell keyboard hook)'
+title: PowerShell Keyboard Hook
 id: b1b24466-4d14-49a1-aea2-d6da2c5088bc
-status: test
+status: experimental
 description: Detect PowerShell invoking the Windows SetWindowsHookEx keyboard-hook API. This is a narrow process-creation pattern; use EDR API telemetry for broader keylogging coverage.
 references:
 - https://attack.mitre.org/techniques/T1056/001/
 - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-10'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

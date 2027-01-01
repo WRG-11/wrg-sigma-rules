@@ -5,7 +5,7 @@ description: Detects a successful update or deletion of a Conditional Access pol
 references:
 - https://learn.microsoft.com/en-us/entra/identity/conditional-access/troubleshoot-policy-changes-audit-log
 - https://attack.mitre.org/techniques/T1556/009/
-author: Detection Engineering
+author: WinstonRedGuard
 date: '2026-11-06'
 modified: '2026-12-25'
 logsource:

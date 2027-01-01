@@ -1,4 +1,4 @@
-title: Open WebUI Mermaid preview -- T1059.007 securityLevel:'loose' + innerHTML renders attacker SVG/JS
+title: Open WebUI Mermaid Preview - Loose Security Level Renders Attacker SVG or JS
 id: d1491b08-aa6f-40e3-a285-e4fe26e6b3fe
 status: experimental
 description: |
@@ -17,24 +17,24 @@ description: |
   malicious Markdown file full script execution under the victim's
   authenticated session.
 
-  Detection logic flags a Markdown file preview request whose content
+  Detection logic flags logged Markdown text that
   contains a Mermaid fenced code block with embedded HTML/script markup
-  -- ordinary Mermaid diagram syntax (nodes, edges, flowchart directives)
-  has no legitimate reason to contain `<script>` tags or event-handler
-  attributes.
+  or a `javascript:` link, which is what the advisory's proof of concept uses.
+  Ordinary Mermaid diagram syntax (nodes, edges, flowchart directives)
+  has no legitimate reason to contain any of them.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD), fixed in 0.9.6.
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-v8qj-hxv7-mgvv
 - https://attack.mitre.org/techniques/T1059/007/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: application
   product: open_webui
-  definition: 'Needs the Open WebUI audit log with AUDIT_LOG_LEVEL=REQUEST (default NONE). Paths in AUDIT_EXCLUDED_PATHS (by default /chats, /chat and /folders) are not written, and MAX_BODY_LOG_SIZE keeps the first 2048 bytes of a body (read in v0.10.0). The text is in the chat message.'
+  definition: 'Needs the Open WebUI audit log with AUDIT_LOG_LEVEL=REQUEST (default NONE). Paths in AUDIT_EXCLUDED_PATHS (by default /chats, /chat and /folders) are not written, and MAX_BODY_LOG_SIZE keeps the first 2048 bytes of a body (read in v0.10.0). The text is in the previewed Markdown file: the file browser uploads it to the terminal server, so it is in this log only when that upload goes through Open WebUI (read in v0.9.5).'
 detection:
   selection_mermaid_fenced_block:
     Message|contains: '```mermaid'
@@ -64,6 +64,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_v8qj_hxv7_mgvv
 - wrg.observed.vector.mermaid_loose_security_level
 - wrg.observed.vector.innerhtml_svg_injection
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.execution

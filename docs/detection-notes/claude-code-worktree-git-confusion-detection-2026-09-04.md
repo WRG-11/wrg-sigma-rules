@@ -1,12 +1,10 @@
-<!--
-Companion detection note for the Claude Code worktree ".git" directory-confusion sandbox-escape Sigma rule.
-Accuracy source: resources/examples/persistence/observed_claude_code_worktree_git_confusion_t1546_004.yml
-Advisory source: https://github.com/anthropics/claude-code/security/advisories/GHSA-7835-87q9-rgvv (fetched
-via `gh api repos/anthropics/claude-code/security-advisories/GHSA-7835-87q9-rgvv`).
-Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisory already published.
--->
-
 # Detecting the Claude Code Git-Worktree Sandbox Escape (CVE-2026-55607, CVSS 7.7)
+
+<!-- NOTE-RULES -->
+| Rule | Id | Level | Techniques |
+|---|---|---|---|
+| [observed_claude_code_worktree_git_confusion_t1546_004](../../resources/examples/persistence/observed_claude_code_worktree_git_confusion_t1546_004.yml) | `62afca4a-5e5d-4fad-ba08-8315687d65b0` | medium | T1546.004 |
+<!-- /NOTE-RULES -->
 
 A vendor-disclosed vulnerability in Claude Code itself (Anthropic's own advisory) — included in this corpus because the same detection discipline that applies to any AI-tooling vulnerability applies to the tooling this corpus's own maintainers use.
 
@@ -18,7 +16,7 @@ This is a **chained** attack, not a network-reachable exploit on its own: the ad
 
 ## The detection signal
 
-The corpus rule flags a `git worktree add` invocation whose target name is literally `.git` — ordinary worktree usage never names a worktree this way, since it collides with git's own internal directory name. This is a high-precision signal on the specific artifact, not a heuristic on worktree usage in general.
+The corpus rule flags a `git worktree add` invocation whose target is named `.git`, alone or at the end of a path such as `nested/.git` — ordinary worktree usage never names a worktree this way, since it collides with git's own internal directory name. Other worktree names do not match.
 
 ## Known limitation
 

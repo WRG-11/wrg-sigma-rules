@@ -5,7 +5,7 @@ description: Detects successful application consent or permission grants that ca
 references:
 - https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/app-perms-audit-logs
 - https://attack.mitre.org/techniques/T1098/003/
-author: Detection Engineering
+author: WinstonRedGuard
 date: '2026-11-06'
 modified: '2026-12-25'
 logsource:

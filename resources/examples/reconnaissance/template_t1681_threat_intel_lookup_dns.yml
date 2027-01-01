@@ -1,0 +1,50 @@
+title: Threat-Intelligence or Sandbox Site Looked Up Outside a Browser
+id: e794c455-fa53-5332-8cc3-8c8ad888b563
+status: experimental
+description: >-
+  Generic pattern for MITRE ATT&CK T1681. A program that is not a browser looks up a
+  threat-intelligence or malware-analysis site. A match does not show that an attacker made the
+  lookup: your own security tools match until you leave them out. A program that someone puts in the folder of a
+  browser installed for one user, under the browser's name, is missed. It cites no incident and names no actor. The id
+  of the observed_ rule that had the same detection is listed under related.
+references:
+- https://attack.mitre.org/techniques/T1681/
+author: WinstonRedGuard
+date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: e0d4ff12-67ef-57bf-9f8d-91a3e2474ce6
+  type: merged
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_threat_intel_lookup:
+    QueryName|contains:
+    - virustotal.com
+    - hybrid-analysis.com
+    - any.run
+    - joesandbox.com
+    - abuse.ch
+    - crt.sh
+  filter_browser:
+    Image:
+    - C:\Program Files\Google\Chrome\Application\chrome.exe
+    - C:\Program Files (x86)\Google\Chrome\Application\chrome.exe
+    - C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+    - C:\Program Files\Microsoft\Edge\Application\msedge.exe
+    - C:\Program Files\Mozilla Firefox\firefox.exe
+    - C:\Program Files (x86)\Mozilla Firefox\firefox.exe
+  # Chrome and Firefox also install into the user's folder when there are no administrator rights.
+  filter_browser_of_one_user:
+    Image|re|i: '^C:\\Users\\[^\\]+\\AppData\\Local\\(?:Google\\Chrome\\Application\\chrome|Mozilla Firefox\\firefox)\.exe$'
+  condition: selection_threat_intel_lookup and not 1 of filter_*
+falsepositives:
+- Other browsers, and browsers installed in another folder
+- The security team's own enrichment tooling, which performs exactly these lookups as its normal function
+- Sandbox and malware-analysis systems resolving indicators during detonation
+level: low
+tags:
+- attack.t1681
+- wrg.template
+- wrg.tactic.reconnaissance

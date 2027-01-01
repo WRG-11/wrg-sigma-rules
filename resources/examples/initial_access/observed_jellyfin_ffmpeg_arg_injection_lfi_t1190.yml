@@ -1,4 +1,4 @@
-title: Jellyfin FFmpeg Argument Injection Arbitrary File Read via drawtext/textfile -- CVE-2026-35033 (T1190)
+title: Jellyfin FFmpeg Argument Injection - File Read through drawtext textfile (CVE-2026-35033)
 id: a7799ce3-fbab-42e3-bd36-a48ebbf4a40f
 status: experimental
 description: 'Detects exploitation of CVE-2026-35033 -- an unauthenticated
@@ -39,9 +39,9 @@ references:
   - https://attack.mitre.org/techniques/T1190/
   - https://github.com/jellyfin/jellyfin/security/advisories/GHSA-jh22-fw8w-2v9x
   - https://www.sentinelone.com/vulnerability-database/cve-2026-35033/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from public CVE disclosure + source diff)
+author: WinstonRedGuard
 date: '2026-06-07'
-modified: '2026-12-29'
+modified: '2027-01-01'
 tags:
   - attack.initial-access
   - attack.t1190
@@ -49,7 +49,6 @@ tags:
   - wrg.observed.cve.cve_2026_35033_jellyfin_ffmpeg_arg_injection
   - wrg.observed.vector.ffmpeg_argument_injection_drawtext_textfile_lfi
   - wrg.observed.source.jellyfin_advisory_ghsa_jh22_fw8w_2v9x
-  - wrg.severity.high
 logsource:
   category: process_creation
 detection:

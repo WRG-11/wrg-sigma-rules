@@ -1,6 +1,6 @@
-title: Template -- WinRM remote command execution (wsmprovhost child process)
+title: Remote Command Execution through WinRM (wsmprovhost Child Process)
 id: 75282b72-5e6a-585a-ab27-857166f7a113
-status: experimental
+status: test
 description: >-
   Canonical sigma detection template for MITRE ATT&CK T1021.006
   (Remote Services: Windows Remote Management). Anything executed over WinRM on
@@ -13,8 +13,9 @@ description: >-
   bind to your environment before deployment.
 references:
 - https://attack.mitre.org/techniques/T1021/006/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-07-29'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

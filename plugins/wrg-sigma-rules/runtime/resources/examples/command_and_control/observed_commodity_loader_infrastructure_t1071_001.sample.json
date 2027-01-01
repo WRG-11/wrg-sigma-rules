@@ -1,0 +1,15 @@
+[
+  {"expect_match": true, "event": {"QueryName": "zephyrhall.cfd"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"QueryName": "www.example.org"}},
+  {"expect_match": true, "event": {"QueryName": "aa.amazingshield.xyz"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "stryper.info"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "crowdstri.com"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "reg.pcsdkflyer.ca"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "vendralo.info"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "finersto.com"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "drelto.info"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "mqsearch.com"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "extentrack.com"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "igk.filexspace.com"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "ikx.filexspace.com"}, "origin": "synthetic"}
+]

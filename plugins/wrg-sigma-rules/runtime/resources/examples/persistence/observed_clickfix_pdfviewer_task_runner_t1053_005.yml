@@ -1,11 +1,12 @@
-title: PDFViewer Maintenance Task Or Runner Script
+title: PDFViewer Maintenance Task or Runner Script
 id: 6e124732-2966-5b73-90c9-6aabde18ee62
 status: experimental
 description: 'A ClickFix chain installs a fake PDF Viewer extension, an hourly task PDFViewerMaintenance and a runner that drives the OpenCode agent.'
 references:
 - https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
@@ -22,4 +23,3 @@ tags:
 - attack.persistence
 - attack.t1053.005
 - wrg.observed
-- wrg.severity.high

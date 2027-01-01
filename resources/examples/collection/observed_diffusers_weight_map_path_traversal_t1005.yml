@@ -1,4 +1,4 @@
-title: Diffusers Sharded-Checkpoint weight_map Path Traversal Arbitrary File Read -- CVE-2026-65920 (T1005)
+title: Diffusers Sharded Checkpoint - File Read through weight_map Path Traversal (CVE-2026-65920)
 id: 7155191b-8b3a-468f-a938-132bddc1a6ea
 status: experimental
 description: 'Detects exploitation of CVE-2026-65920 -- an out-of-directory
@@ -32,9 +32,11 @@ description: 'Detects exploitation of CVE-2026-65920 -- an out-of-directory
   TELEMETRY REQUIREMENT -- read this before deploying. The manifestation is
   a file READ, and the dominant file-telemetry source (Sysmon EventID 11,
   FileCreate) records writes. This rule therefore uses `category:
-  file_access`, which maps to Windows EventID 4663 (object-access auditing,
-  OFF by default and requiring a SACL on the target path) or Linux auditd
-  file watches. On a host without that telemetry the rule cannot fire at
+  file_access`, which Sigma takes on Windows from the ETW provider
+  Microsoft-Windows-Kernel-File with the path in `FileName`. Windows EventID
+  4663 (object-access auditing, OFF by default and requiring a SACL on the
+  target path) or Linux auditd file watches also record reads, but their path
+  field has to be mapped to `FileName` first. On a host without that telemetry the rule cannot fire at
   all -- it will look clean because nothing is being collected, which is not
   the same as clean.
 
@@ -50,9 +52,9 @@ references:
   - https://github.com/huggingface/diffusers/pull/14182
   - https://github.com/huggingface/diffusers/issues/14175
   - https://www.vulncheck.com/advisories/diffusers-path-traversal-via-weight-map-arbitrary-file-read
-author: WinstonRedGuard -- sigma plugin observed rules (derived from public CVE disclosure + fix-commit diff)
+author: WinstonRedGuard
 date: '2026-08-06'
-modified: '2026-12-25'
+modified: '2027-01-01'
 tags:
   - attack.collection
   - attack.t1005
@@ -60,7 +62,6 @@ tags:
   - wrg.observed.cve.cve_2026_65920_diffusers_weight_map_traversal
   - wrg.observed.vector.sharded_checkpoint_index_path_escape
   - wrg.observed.source.diffusers_fix_commit_cee298c
-  - wrg.severity.medium
 logsource:
   category: file_access
 detection:

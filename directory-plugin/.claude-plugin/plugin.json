@@ -1,7 +1,7 @@
 {
   "name": "wrg-sigma-rules",
   "displayName": "WRG Sigma Rules",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Skills for writing and reviewing Sigma detection rules and for finding ATT&CK coverage gaps in a rule set. Includes five detection patterns, a review checklist and a table of public rules by product and CVE. Text only: it runs no server and no script.",
   "author": {
     "name": "WRG (WinstonRedGuard)"

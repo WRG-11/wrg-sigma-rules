@@ -1,4 +1,4 @@
-title: Crypto24 -- File Renamed With the .crypto24 Extension
+title: Crypto24 - File Renamed with the .crypto24 Extension
 id: e3952dc2-2093-45a4-a9e7-c3126e2351a2
 status: experimental
 description: >-
@@ -10,8 +10,9 @@ description: >-
   encryption is under way when it fires.
 references:
 - https://www.trendmicro.com/en_us/research/25/h/crypto24-ransomware-stealth-attacks.html
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-09-28'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: windows
@@ -27,5 +28,4 @@ tags:
 - attack.t1486
 - wrg.observed
 - wrg.observed.actor.crypto24
-- wrg.severity.high
 - wrg.tactic.impact

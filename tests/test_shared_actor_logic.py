@@ -6,19 +6,16 @@ logics under a different actor tag -- identical `detection:` and
 byte-identical; 4 differed only in writing the threshold as `gt: N` instead of
 `gte: N+1`, which selects the same integer counts. The biggest group was 14
 files for one "same file-sharing host 4+ times in 10 minutes" signature. They
-were merged into 11 `observed_shared_*` rules that carry every member's actor
-tag and list the merged ids under `related`.
+were merged into 11 `observed_shared_*` rules. Those rules were generic patterns,
+so on 2027-01-01 they became `template_*` rules without actor tags.
 
 A new actor seen matching an existing rule's logic is added to that rule
 (tag + references); a second file with the same logic fails here, including
 one that only rewrites the threshold.
 
-A rule written for several actors from the start replaced nothing: it is named
+A shared rule stays `observed_` only while each source describes what it looks
+for. One written for several actors from the start replaced nothing: it is named
 in `WRITTEN_AS_SHARED` and has no `related` entry.
-
-A merged rule can lose a tag when its sources turn out not to describe the
-technique for that actor. If one actor is left, the file keeps its name and its
-`related` ids and is named in `ONE_ACTOR_LEFT`.
 """
 from __future__ import annotations
 
@@ -41,14 +38,10 @@ EXAMPLES = ROOT / "resources" / "examples"
 ACTOR = "wrg.observed.actor."
 WRITTEN_AS_SHARED = frozenset(
     {
-        "observed_shared_t1219_quick_assist_started.yml",
+        "observed_shared_t1219_002_quick_assist_started.yml",
         "observed_shared_t1490_boot_failures_ignored.yml",
     }
 )
-# The source cited for the second actor did not describe the technique.
-ONE_ACTOR_LEFT = frozenset({"observed_shared_t1021_001_rdp_logon.yml"})
-# No cited source described the technique for any actor. The file keeps its name and id.
-NO_ACTOR_LEFT = frozenset({"observed_shared_t1027_encoded_powershell_or_long_base64_blob.yml"})
 
 
 def _gte_form(docs: list[dict]) -> list[dict]:
@@ -99,7 +92,7 @@ def test_gte_form_equates_gt_n_with_gte_n_plus_one() -> None:
 
 def test_shared_rules_exist() -> None:
     """Canary: the checks below must have something to check."""
-    assert len(_shared_rules()) >= 11
+    assert len(_shared_rules()) >= 2
 
 
 def test_shared_rules_name_every_actor_they_tag() -> None:
@@ -107,20 +100,13 @@ def test_shared_rules_name_every_actor_they_tag() -> None:
         docs = _docs(path)
         alert = docs[-1]
         actors = [t.removeprefix(ACTOR) for t in alert["tags"] if t.startswith(ACTOR)]
-        if path.name in NO_ACTOR_LEFT:
-            assert actors == [], path.name
-            assert "a hit does not identify the attacker" in alert["description"], path.name
-        elif path.name in ONE_ACTOR_LEFT:
-            assert len(actors) == 1, path.name
-        else:
-            assert len(actors) >= 2, path.name
+        assert len(actors) >= 2, path.name
         for actor in actors:
             assert actor in alert["description"], (path.name, actor)
 
 
 def test_every_rule_named_as_an_exception_exists() -> None:
-    named = WRITTEN_AS_SHARED | ONE_ACTOR_LEFT | NO_ACTOR_LEFT
-    assert sorted(named - {path.name for path in _shared_rules()}) == []
+    assert sorted(WRITTEN_AS_SHARED - {path.name for path in _shared_rules()}) == []
 
 
 def test_shared_rules_relate_to_the_ids_they_replaced() -> None:

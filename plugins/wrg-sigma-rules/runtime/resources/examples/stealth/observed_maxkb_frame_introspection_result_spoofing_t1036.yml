@@ -1,4 +1,4 @@
-title: MaxKB code sandbox -- T1036 frame-introspected UUID forges tool-execution result via fd 1
+title: MaxKB Code Sandbox - Tool Result Forged through Frame Introspection
 id: 9441f01c-1156-4adb-9ec3-32762c0bdb97
 status: experimental
 description: |
@@ -20,11 +20,10 @@ description: |
   The host service, which trusts the LAST line matching the UUID prefix,
   parses and acts on the attacker's forged result as if it were genuine.
 
-  Detection logic flags the structural pattern this bypass depends on:
-  a sandboxed process whose captured output shows a `sys.exit(0)` call
-  occurring immediately after a raw `os.write` to file descriptor 1 --
-  the specific write-then-exit sequence that lets a forged line become
-  the wrapper's apparent final output.
+  Detection logic flags submitted tool code, as MaxKB writes it to its debug
+  log, that reads the wrapper's constants through `_getframe` or
+  `f_code.co_consts` and also holds `os.write(1` or `sys.exit(0)`. It reads
+  the code, not the output, and does not check the order of the calls.
 
   Aggregated from 1 first-party vendor security advisory (1Panel-dev, via
   GHSA and NVD), fixed in 2.8.0.
@@ -32,9 +31,9 @@ references:
 - https://github.com/1Panel-dev/MaxKB/security/advisories/GHSA-f3c8-p474-xwfv
 - https://github.com/1Panel-dev/MaxKB/commit/38c4cfecd065293ede0437f6fa76cf0116591d25
 - https://attack.mitre.org/techniques/T1036/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: application
   product: python
@@ -73,6 +72,5 @@ tags:
 - wrg.observed.source.1panel_dev_ghsa_f3c8_p474_xwfv
 - wrg.observed.vector.frame_introspection_secret_recovery
 - wrg.observed.vector.result_channel_spoofing
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.stealth

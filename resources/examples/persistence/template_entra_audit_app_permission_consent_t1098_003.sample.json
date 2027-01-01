@@ -17,6 +17,7 @@
   },
   {
     "expect_match": false,
+    "origin": "synthetic",
     "event": {
       "ActivityDisplayName": "Unrelated audit activity",
       "LoggedByService": "Core Directory",

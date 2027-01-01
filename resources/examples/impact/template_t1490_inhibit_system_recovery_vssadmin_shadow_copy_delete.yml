@@ -1,14 +1,22 @@
-title: Template -- Inhibit System Recovery (vssadmin shadow copy delete)
+title: Shadow Copy or Backup Catalog Deletion, or System Restore Turned Off
 id: 977c50e2-39a8-5ea9-bc63-693dd6bc7f9d
-status: experimental
-description: Canonical sigma detection template for MITRE ATT&CK T1490 (Inhibit System Recovery (vssadmin shadow copy delete)).
-  Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
-  before deployment.
+status: test
+description: >-
+  Generic pattern for MITRE ATT&CK T1490. A command deletes shadow copies or the backup catalog,
+  or turns System Restore off in the registry. It cites no incident and names no actor. The id
+  of the observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1490/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-25'
+modified: '2027-01-01'
+related:
+- id: 3c7f562d-76c0-5c10-8ddc-d191c28080c7
+  type: merged
+- id: 438370f3-2bdb-594b-9bb4-acbe47a5600f
+  type: merged
+- id: 0ba93cfb-cb40-5203-bf04-44fff7049c7d
+  type: merged
 logsource:
   category: process_creation
   product: windows

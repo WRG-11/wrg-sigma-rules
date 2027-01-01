@@ -1,4 +1,4 @@
-title: Turla ShadowWraith - Lookup Of The Embedded C2 Host
+title: Turla ShadowWraith - Lookup of the Embedded C2 Host
 id: 1da712bd-1b4c-583b-abf5-bc87fed24a31
 status: experimental
 description: A DNS lookup of the command server found in an extracted ShadowWraith configuration. Microsoft
@@ -6,9 +6,9 @@ description: A DNS lookup of the command server found in an extracted ShadowWrai
   inside a WordPress plugin folder, so it is probably a compromised site.
 references:
 - https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: dns_query
   product: windows
@@ -24,4 +24,3 @@ tags:
 - attack.t1071.001
 - wrg.observed
 - wrg.observed.actor.turla
-- wrg.severity.high
