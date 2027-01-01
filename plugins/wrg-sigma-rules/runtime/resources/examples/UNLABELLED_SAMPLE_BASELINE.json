@@ -79,10 +79,6 @@
    "26c953bc2befe4aa",
    "5d8f555f915595e3"
   ],
-  "resources/examples/collection/template_t1213_002_sharepoint_or_confluence_request_burst.yml": [
-   "449661c7146d8d53",
-   "53bc760f9e6de8b2"
-  ],
   "resources/examples/collection/template_t1560_001_archive_collection_command_line.yml": [
    "5ca47cb169317027",
    "ed0d593960a2de57"
@@ -168,14 +164,6 @@
   "resources/examples/command_and_control/observed_unc1069_axios_waveshaper_t1071_001.yml": [
    "1a27c394a3b0d391",
    "5203b45f0a77fa00"
-  ],
-  "resources/examples/command_and_control/template_t1071_001_script_host_repeated_web_connections.yml": [
-   "1d105015256fe4d5",
-   "280f9417c41070a2",
-   "869feb12d1c902ed",
-   "c6187f107bfb508d",
-   "c72b77cd69caa536",
-   "e71ee5944c2b733c"
   ],
   "resources/examples/command_and_control/template_t1090_001_netsh_portproxy_configuration.yml": [
    "328eaabdcf34726b",
@@ -613,16 +601,6 @@
   ],
   "resources/examples/exfiltration/template_t1567_exfiltration_over_web_service_mega_anonfiles_host.yml": [
    "c9d1394d9a1bbc78"
-  ],
-  "resources/examples/exfiltration/template_t1567_file_sharing_host_burst.yml": [
-   "1f3e6472aba77a1d",
-   "57d53d306c60b438",
-   "5e543e0abe4ed62d",
-   "85bdae6fca4722cf",
-   "a7d4c3532330980f",
-   "cf7dd12d28738076",
-   "ea332b38c567e237",
-   "fbfc51f9c96b05c8"
   ],
   "resources/examples/impact/observed_ai_gateway_callback_and_pool_domains_t1496_001.yml": [
    "4baa7ef83cc2a0d7",

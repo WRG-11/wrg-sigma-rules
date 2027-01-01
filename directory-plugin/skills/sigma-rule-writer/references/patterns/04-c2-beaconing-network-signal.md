@@ -37,13 +37,14 @@ detection:
     - '\rundll32.exe'
   condition: selection
 ---
-# More than 30 connections to one host in 30 minutes
+# More than 30 connections from one computer to one host in 30 minutes
 title: Script Host Making Repeated Web Connections
 correlation:
   type: event_count
   rules:
   - script_host_web_base
   group-by:
+  - Computer
   - DestinationHostname
   timespan: 30m
   condition:

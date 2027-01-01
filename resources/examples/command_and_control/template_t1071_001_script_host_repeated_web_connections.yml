@@ -6,7 +6,7 @@ description: Base event match for the T1071.001 C2-over-HTTP burst correlation b
   a single script-interpreter web connection, on its own, is not the alert.
 author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2027-01-01'
+modified: '2027-01-02'
 related:
 - id: 6a430754-2696-575c-b2e8-e1e24cc62953
   type: merged
@@ -41,14 +41,14 @@ title: Script Host Making Repeated Web Connections
 id: 2ed4ce19-84bc-5e84-988d-e2d2111aff26
 status: test
 description: >-
-  Generic pattern for MITRE ATT&CK T1071.001. A shell or script host connects to one web destination
-  more than 30 times in 30 minutes. It cites no incident and names no actor. The id of the
-  observed_ rule that had the same detection is listed under related.
+  Generic pattern for MITRE ATT&CK T1071.001. Shells or script hosts on one computer connect to
+  one web destination more than 30 times in 30 minutes. It cites no incident and names no actor.
+  The id of the observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1071/001/
 author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2027-01-01'
+modified: '2027-01-02'
 related:
 - id: 27ea92c7-6af2-57c9-85df-4c6b307cf572
   type: merged
@@ -63,6 +63,7 @@ correlation:
   rules:
   - c2_http_application_layer_base
   group-by:
+  - Computer
   - DestinationHostname
   timespan: 30m
   condition:

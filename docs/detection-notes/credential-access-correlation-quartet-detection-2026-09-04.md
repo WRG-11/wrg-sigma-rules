@@ -39,7 +39,7 @@ Each rule counts an event that can be ordinary on its own and alerts when it rep
 
 - **LSASS:** security products and diagnostic tools. Exclude the ones you know by full path.
 - **Failed logons:** a user who changed a password while several devices still hold the old one, and many users behind one VPN or NAT address.
-- **Printer pages:** inventory tools, and several clients together, because the count is per page and not per client or printer.
+- **Printer pages:** inventory tools. The count is per client (`src_ip`) and page, not per printer.
 
 In the clean Windows recordings this project uses, the LSASS rule matched once and the failed-logon rule did not match (6,410,875 events from seven machines, counted on 2027-01-01). The recordings hold no proxy log, so the printer rule is not measured. See [rule-evidence.json](../rule-evidence.json).
 

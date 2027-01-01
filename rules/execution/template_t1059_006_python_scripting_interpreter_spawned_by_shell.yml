@@ -9,7 +9,7 @@ references:
 - https://attack.mitre.org/techniques/T1059/006/
 author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2027-01-01'
+modified: '2027-01-02'
 related:
 - id: e2d087ab-7f3f-5527-bcf0-3f4c5cb0a872
   type: merged
@@ -25,6 +25,7 @@ detection:
     ParentImage|endswith:
     - \cmd.exe
     - \powershell.exe
+    - \pwsh.exe
     - \wmic.exe
     - \rundll32.exe
     - \mshta.exe

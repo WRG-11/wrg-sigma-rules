@@ -34,13 +34,13 @@ All six are `medium`.
 | Phishing mail (T1566.002) | mail log: an account-warning subject, such as `verify your account`, `password expir`, `urgent action required` or `reset your password`, with a link that contains `/verify/`, `/reset/`, `/secure/`, `/confirm/`, `/update-info/` or `/auth/login?next=` | each mail, except from six known senders such as DocuSign and SendGrid |
 | Link click (T1204.001) | proxy log: the referrer is webmail or a messaging site, and the host name contains a word such as `verify`, `login` or `account` before a dot or hyphen | each request, except to seven collaboration sites such as SharePoint and Zoom |
 | Persona tools (T1585) | a script host or Python or Node.js process that names `thispersondoesnotexist`, `faker`, `persona_factory`, `fake-name-generator`, `stylegan` or `generated-photos` | each process |
-| Sign-ups (T1585.001) | proxy log: a sign-up path on X, Facebook, Instagram, LinkedIn or TikTok | 6 in 30 minutes for one site |
-| Profile edits (T1585.001) | proxy log with request bodies: a profile edit on LinkedIn, X, Facebook, GitHub or Medium that sets a title such as `CEO`, `journalist` or `analyst` | 6 in 30 minutes for one site |
+| Sign-ups (T1585.001) | proxy log: a sign-up path on X, Facebook, Instagram, LinkedIn or TikTok | 6 in 30 minutes from one client to one site |
+| Profile edits (T1585.001) | proxy log with request bodies: a profile edit on LinkedIn, X, Facebook, GitHub or Medium that sets a title such as `CEO`, `journalist` or `analyst` | 6 in 30 minutes from one client to one site |
 | New Windows accounts (T1136) | Windows Security event 4720 | more than 5 in an hour for one `SubjectUserName` |
 
 ## What they miss, and what matches by accident
 
-- **Sign-ups and profile edits** are counted per site (`cs-host`), not per user or computer. Six people in a large company who each open a sign-up page raise the alert. Both rules only see what happens behind your own proxy; a group that builds its personas elsewhere leaves nothing in your logs.
+- **Sign-ups and profile edits** are counted per client (`src_ip`) and site (`cs-host`). People behind one shared address count as one client. Both rules only see what happens behind your own proxy; a group that builds its personas elsewhere leaves nothing in your logs.
 - **New Windows accounts** are accounts on your machines, not social media accounts. Onboarding and automation pass the threshold. Exclude the accounts that do it by exact name.
 - **Persona tools** also match a developer who uses the `faker` library for test data.
 - **Phishing mail and link click** depend on their lists of known senders and sites. Add the services your organisation uses.

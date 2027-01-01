@@ -6,10 +6,10 @@ description: >-
   Base event of the correlation below. One event on its own is not the alert.
 author: WinstonRedGuard
 date: '2026-08-23'
-modified: '2027-01-01'
+modified: '2027-01-02'
 logsource:
   category: proxy
-  definition: "Needs a TLS-inspecting proxy that records cs-body. It only sees profile preparation done from hosts you monitor; an actor building a persona on their own infrastructure leaves nothing in your logs."
+  definition: "Needs a TLS-inspecting proxy that records src_ip and cs-body. It only sees profile preparation done from hosts you monitor; an actor building a persona on their own infrastructure leaves nothing in your logs."
 detection:
   selection_profile_host:
     cs-host:
@@ -50,18 +50,19 @@ title: Repeated Profile Edits with a Senior or Press Job Title
 id: 0406f2bb-4bd0-5d83-84a0-f5f3ef9c989e
 status: experimental
 description: >-
-  Generic pattern for MITRE ATT&CK T1585.001. One social media host gets six profile edits with
-  a senior or press job title in 30 minutes. It cites no incident and names no actor.
+  Generic pattern for MITRE ATT&CK T1585.001. One client sends six profile edits with a senior or
+  press job title to one social media host in 30 minutes. It cites no incident and names no actor.
 references:
 - https://attack.mitre.org/techniques/T1585/001/
 author: WinstonRedGuard
 date: '2026-08-23'
-modified: '2027-01-01'
+modified: '2027-01-02'
 correlation:
   type: event_count
   rules:
   - wrg_3c5e55c0da7459b5
   group-by:
+  - src_ip
   - cs-host
   timespan: 30m
   condition:

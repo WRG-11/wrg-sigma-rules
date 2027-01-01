@@ -6,7 +6,7 @@ description: >-
   Base event of the correlation below. One event on its own is not the alert.
 author: WinstonRedGuard
 date: '2026-09-30'
-modified: '2027-01-01'
+modified: '2027-01-02'
 related:
 - id: 02450934-9742-5d77-a854-5332f29a4deb
   type: merged
@@ -64,15 +64,15 @@ title: Repeated Connections to One File-Sharing Host
 id: df462490-a067-56de-8e9c-33e8e23001a4
 status: experimental
 description: >-
-  Generic pattern for MITRE ATT&CK T1567. Four connections to one file-sharing host in ten
-  minutes. A match shows a connection, not that a file was uploaded. It cites no
+  Generic pattern for MITRE ATT&CK T1567. One computer connects to one file-sharing host four
+  times in ten minutes. A match shows a connection, not that a file was uploaded. It cites no
   incident and names no actor.
 references:
 - https://attack.mitre.org/techniques/T1567/
 - https://attack.mitre.org/techniques/T1567/002/
 author: WinstonRedGuard
 date: '2026-09-30'
-modified: '2027-01-01'
+modified: '2027-01-02'
 related:
 - id: 5e861a00-a41d-57c7-a5f4-d7a44faf9f0e
   type: merged
@@ -107,6 +107,7 @@ correlation:
   rules:
   - wrg_dd85979f4400558d
   group-by:
+  - Computer
   - DestinationHostname
   timespan: 10m
   condition:

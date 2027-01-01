@@ -16,21 +16,21 @@ Each of these rules counts an event that is ordinary on its own and alerts when 
 | Rule | Event | Alert |
 |---|---|---|
 | Documents (T1005) | `7z.exe`, `rar.exe`, `winrar.exe` or `powershell.exe` with a user folder (`\Users\`, `\Documents\`, `\Desktop\`) or a `.pst`, `.docx`, `.xlsx` or `.pdf` name on the command line | more than 5 in 10 minutes for one `Image` |
-| Wiki (T1213.001, T1213.002) | a web request answered with 200 or 206 whose path contains `/_api/`, `/sites/`, `/wiki/` or `/confluence/` | more than 10 in 10 minutes for one `cs-uri-stem` |
-| Web traffic (T1071.001) | `powershell.exe`, `cmd.exe`, `wscript.exe`, `mshta.exe` or `rundll32.exe` connects to port 80, 443, 8080 or 8443 | more than 30 in 30 minutes for one `DestinationHostname` |
+| Wiki (T1213.001, T1213.002) | a web request answered with 200 or 206 whose path contains `/_api/`, `/sites/`, `/wiki/` or `/confluence/` | more than 10 in 10 minutes for one client (`c-ip`) and one `cs-uri-stem` |
+| Web traffic (T1071.001) | `powershell.exe`, `cmd.exe`, `wscript.exe`, `mshta.exe` or `rundll32.exe` connects to port 80, 443, 8080 or 8443 | more than 30 in 30 minutes for one `Computer` and one `DestinationHostname` |
 | RDP (T1133) | a successful logon 4624 of type 10 from an address outside 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 and 127.0.0.0/8 | more than 5 in 10 minutes for one `IpAddress` |
 
 ## What the counts do not tell you
 
 - **Documents:** the count is per program, not per host. Six hosts that each start PowerShell once on a user folder can raise the alert.
-- **Wiki:** the count is per page, not per visitor. Eleven people who open the same page raise it. A scraper that reads each page once does not.
-- **Web traffic:** the count is per destination, not per host.
+- **Wiki:** the count is per client and page. A scraper that reads each page once does not raise it. Behind a load balancer all visitors can share one `c-ip`.
+- **Web traffic:** the count is per computer and destination.
 - **RDP:** the rule counts successful logons only. Failed ones are counted by the failed-logon rule in [another note](credential-access-correlation-quartet-detection-2026-09-04.md).
 
 ## Ordinary use that matches
 
 - **Documents:** scheduled backup and archive jobs.
-- **Wiki:** a busy page during working hours.
+- **Wiki:** a page that reloads itself, such as a dashboard.
 - **Web traffic:** remote management tools, update checks and deployment scripts.
 - **RDP:** staff who connect from home without a VPN.
 
@@ -38,7 +38,7 @@ In the clean Windows recordings this project uses, the documents, web traffic an
 
 ## What to do with a hit
 
-1. Group the events behind the alert by host and user first. The rule does not do it.
+1. For the documents rule, group the events behind the alert by host and user first. The rule does not do it.
 2. Exclude the backup, management and remote-access systems you know by exact path, account or address.
 3. Set the thresholds from your own logs. The numbers above are starting values, not measured limits.
 

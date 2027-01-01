@@ -11,9 +11,9 @@ The rule alerts when your Windows hosts connect four times in ten minutes to one
 ## What it looks for
 
 - **Event:** a network connection (`network_connection`, Windows) whose `DestinationHostname` is `mega.nz`, `anonfiles.com`, `transfer.sh`, `send.bitwarden.com`, `file.io` or a subdomain of one of them.
-- **Alert:** at least four such connections to the same `DestinationHostname` within 10 minutes. The level is `low`.
+- **Alert:** at least four such connections from one `Computer` to the same `DestinationHostname` within 10 minutes. The level is `low`.
 
-The count is per destination name, not per host. Four hosts that each connect once to `mega.nz` also raise the alert.
+The count is per computer and destination name. Four computers that each connect once to `mega.nz` do not raise the alert.
 
 ## What it misses
 

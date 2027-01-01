@@ -1,124 +1,142 @@
 [
   {
     "expect_match": true,
+    "origin": "synthetic",
     "events": [
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "mega.nz"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "mega.nz"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "mega.nz"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "mega.nz"
       }
     ]
   },
   {
     "expect_match": false,
+    "origin": "synthetic",
     "events": [
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "mega.nz"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "mega.nz"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "mega.nz"
       }
     ]
   },
   {
     "expect_match": true,
+    "origin": "synthetic",
     "events": [
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "www.mega.nz"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "www.mega.nz"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "www.mega.nz"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "www.mega.nz"
       }
     ]
   },
   {
     "expect_match": false,
+    "origin": "synthetic",
     "events": [
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "www.mega.nz"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "www.mega.nz"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "www.mega.nz"
       }
     ]
   },
   {
     "expect_match": true,
+    "origin": "synthetic",
     "events": [
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "transfer.sh"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "transfer.sh"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "transfer.sh"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "transfer.sh"
       }
     ]
   },
   {
     "expect_match": false,
+    "origin": "synthetic",
     "events": [
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "transfer.sh"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "transfer.sh"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "transfer.sh"
       }
     ]
   },
   {
     "expect_match": true,
+    "origin": "synthetic",
     "events": [
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "file.io"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "file.io"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "file.io"
       },
       {
-        "DestinationHostname": "file.io"
-      }
-    ]
-  },
-  {
-    "expect_match": false,
-    "events": [
-      {
-        "DestinationHostname": "file.io"
-      },
-      {
-        "DestinationHostname": "file.io"
-      },
-      {
+        "Computer": "host-01.example",
         "DestinationHostname": "file.io"
       }
     ]
@@ -128,15 +146,37 @@
     "origin": "synthetic",
     "events": [
       {
+        "Computer": "host-01.example",
+        "DestinationHostname": "file.io"
+      },
+      {
+        "Computer": "host-01.example",
+        "DestinationHostname": "file.io"
+      },
+      {
+        "Computer": "host-01.example",
+        "DestinationHostname": "file.io"
+      }
+    ]
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "events": [
+      {
+        "Computer": "host-01.example",
         "DestinationHostname": "profile.io"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "profile.io"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "profile.io"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "profile.io"
       }
     ]
@@ -146,16 +186,64 @@
     "origin": "synthetic",
     "events": [
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "cdn.profile.io"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "cdn.profile.io"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "cdn.profile.io"
       },
       {
+        "Computer": "host-01.example",
         "DestinationHostname": "cdn.profile.io"
+      }
+    ]
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "events": [
+      {
+        "Computer": "host-01.example",
+        "DestinationHostname": "mega.nz"
+      },
+      {
+        "Computer": "host-01.example",
+        "DestinationHostname": "mega.nz"
+      },
+      {
+        "Computer": "host-01.example",
+        "DestinationHostname": "mega.nz"
+      },
+      {
+        "Computer": "host-01.example",
+        "DestinationHostname": "mega.nz"
+      }
+    ]
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "events": [
+      {
+        "Computer": "host-01.example",
+        "DestinationHostname": "mega.nz"
+      },
+      {
+        "Computer": "host-02.example",
+        "DestinationHostname": "mega.nz"
+      },
+      {
+        "Computer": "host-03.example",
+        "DestinationHostname": "mega.nz"
+      },
+      {
+        "Computer": "host-04.example",
+        "DestinationHostname": "mega.nz"
       }
     ]
   }

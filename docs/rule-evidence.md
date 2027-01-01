@@ -8,8 +8,8 @@ There is no score, because one number would hide which part is missing.
 |---|---|
 | Was it compared with the source it cites? | 263 of the 264 `observed_*` rules. 1 has a record that answers none of the three questions, 0 have no record. The other 125 are pattern rules, which claim no incident |
 | Did a human review that comparison? | 0 rules |
-| Where does the event it must match come from? | Recorded log: 34. Copied from a document: 6. Written by hand: 125. Origin not stated: 218. No such sample: 6 |
-| How many detections on clean Windows logs? | 422 from 17 rules. 136 rules had 0. 236 cannot be measured there, 0 not measured, 0 measured on an older version |
+| Where does the event it must match come from? | Recorded log: 34. Copied from a document: 6. Written by hand: 127. Origin not stated: 216. No such sample: 6 |
+| How many detections on clean Windows logs? | 418 from 16 rules. 134 rules had 0. 231 cannot be measured there, 0 not measured, 8 measured on an older version |
 | Does a stock installation write its log? | Yes: 88. Yes, but a field is missing: 29. Needs a setting or an agent: 238. No standard log: 34 |
 
 ## How to read the table
@@ -62,7 +62,7 @@ There is no score, because one number would hide which part is missing.
 | [Archive Tool or PowerShell Run on User Documents](../resources/examples/collection/template_t1005_data_from_local_system_archive_utility_staging.yml) | experimental, low | pattern rule | origin not stated | 15 | needs a setting or an agent |
 | [Mail Store Opened by a Process Other Than a Mail Client](../resources/examples/collection/template_t1114_001_local_email_collection_ost_pst_access.yml) | experimental, medium | pattern rule | origin not stated | 0 | needs a setting or an agent |
 | [SharePoint or Confluence Page Requested](../resources/examples/collection/template_t1213_002_sharepoint_or_confluence_page_access.yml) | experimental, medium | pattern rule | origin not stated | cannot be measured: no webserver log | yes |
-| [Burst of SharePoint or Confluence Requests to One Path](../resources/examples/collection/template_t1213_002_sharepoint_or_confluence_request_burst.yml) | experimental, medium | pattern rule | origin not stated | cannot be measured: no webserver log | yes |
+| [Burst of SharePoint or Confluence Requests to One Path](../resources/examples/collection/template_t1213_002_sharepoint_or_confluence_request_burst.yml) | experimental, medium | pattern rule | written by hand | measured on an older version | yes |
 | [Archive Collection through Command-Line Tooling](../resources/examples/collection/template_t1560_001_archive_collection_command_line.yml) | experimental, medium | pattern rule | origin not stated | 0 | needs a setting or an agent |
 
 ## command_and_control
@@ -95,7 +95,7 @@ There is no score, because one number would hide which part is missing.
 | [UNC1069 WAVESHAPER.V2 - Connection to the Reported C2 Address](../resources/examples/command_and_control/observed_unc1069_axios_waveshaper_c2_address_t1071_001.yml) | experimental, medium | yes / yes / yes | origin not stated | 0 | needs a setting or an agent |
 | [UNC1069 WAVESHAPER.V2 - axios npm Supply Chain C2 Egress to sfrclak.com](../resources/examples/command_and_control/observed_unc1069_axios_waveshaper_t1071_001.yml) | experimental, high | yes / yes / yes | origin not stated | 0 | needs a setting or an agent |
 | [Falcon C2 Stage Path](../resources/examples/command_and_control/observed_xiangge_c2_config_paths_t1071_001.yml) | experimental, medium | yes / open / yes | written by hand | cannot be measured: no proxy log | yes |
-| [Script Host Making Repeated Web Connections](../resources/examples/command_and_control/template_t1071_001_script_host_repeated_web_connections.yml) | test, medium | pattern rule | recorded | 0 | needs a setting or an agent |
+| [Script Host Making Repeated Web Connections](../resources/examples/command_and_control/template_t1071_001_script_host_repeated_web_connections.yml) | test, medium | pattern rule | recorded | measured on an older version | needs a setting or an agent |
 | [DNS Tunneling Exfiltration - Many Long Unique Names from One Process](../resources/examples/command_and_control/template_t1071_004_dns_tunneling_exfil_high_volume_unique_subdomain.yml) | experimental, medium | pattern rule | written by hand | 0 | needs a setting or an agent |
 | [Netsh Portproxy Configuration](../resources/examples/command_and_control/template_t1090_001_netsh_portproxy_configuration.yml) | experimental, high | pattern rule | origin not stated | 0 | needs a setting or an agent |
 | [PowerShell Retrieval from Public Web Services](../resources/examples/command_and_control/template_t1102_powershell_web_service_retrieval.yml) | experimental, medium | pattern rule | origin not stated | 0 | needs a setting or an agent |
@@ -136,7 +136,7 @@ There is no score, because one number would hide which part is missing.
 | [Private Key File Created](../resources/examples/credential_access/template_t1552_004_unsecured_credentials_private_keys_key_file_access.yml) | test, low | pattern rule | recorded | 16 | needs a setting or an agent |
 | [MCP Database Server SQL Abuse - SSRF to Internal or Cloud Metadata Target through DuckDB httpfs](../resources/examples/credential_access/template_t1552_005_mcp_db_sql_ssrf_internal_metadata_target.yml) | experimental, high | pattern rule | no sample | cannot be measured: no mcp\_db\_server application log | no standard log |
 | [Kyocera Printer Address Book Read over SOAP](../resources/examples/credential_access/template_t1552_kyocera_address_book_read.yml) | experimental, medium | pattern rule | written by hand | cannot be measured: no webserver log | yes |
-| [Repeated Requests to Printer Credential and Address-Book Pages](../resources/examples/credential_access/template_t1552_printer_credential_page_burst.yml) | experimental, medium | pattern rule | written by hand | cannot be measured: no proxy log | yes |
+| [Repeated Requests to Printer Credential and Address-Book Pages](../resources/examples/credential_access/template_t1552_printer_credential_page_burst.yml) | experimental, medium | pattern rule | written by hand | measured on an older version | yes |
 | [Requests to Printer Pages That Expose Credentials or Settings](../resources/examples/credential_access/template_t1552_unsecured_credentials_multi_vendor_printer_admin.yml) | experimental, medium | pattern rule | written by hand | cannot be measured: no proxy log | yes |
 | [Browser Credential File Named on a Command Line](../resources/examples/credential_access/template_t1555_003_browser_credential_file_on_command_line.yml) | experimental, medium | pattern rule | written by hand | 0 | needs a setting or an agent |
 | [RC4 Kerberos Service Ticket Request](../resources/examples/credential_access/template_t1558_003_rc4_service_ticket_request.yml) | test, medium | pattern rule | recorded | cannot be measured: field never filled: TicketEncryptionType | needs a setting or an agent |
@@ -224,7 +224,7 @@ There is no score, because one number would hide which part is missing.
 | [Windows-MCP - PowerShell Tool Reachable through Wildcard CORS](../resources/examples/execution/observed_windows_mcp_wildcard_cors_powershell_t1059_001.yml) | experimental, medium | yes / yes / no | origin not stated | 0 | needs a setting or an agent |
 | [WMIC Remote Process Creation](../resources/examples/execution/template_t1047_wmic_remote_process_create.yml) | test, high | pattern rule | recorded | 0 | needs a setting or an agent |
 | [PowerShell with an Encoded Command or Headless Console](../resources/examples/execution/template_t1059_001_powershell_encoded_command_execution.yml) | test, medium | pattern rule | recorded | 0 | needs a setting or an agent |
-| [Python Started from a Shell or with an Inline Base64 Payload](../resources/examples/execution/template_t1059_006_python_scripting_interpreter_spawned_by_shell.yml) | test, low | pattern rule | recorded | 4 | needs a setting or an agent |
+| [Python Started from a Shell or with an Inline Base64 Payload](../resources/examples/execution/template_t1059_006_python_scripting_interpreter_spawned_by_shell.yml) | test, low | pattern rule | recorded | measured on an older version | needs a setting or an agent |
 | [Windows Shell or Script Host with Download or Decode Commands](../resources/examples/execution/template_t1059_command_and_scripting_interpreter_generic_shell_spawn.yml) | experimental, medium | pattern rule | recorded | 0 | needs a setting or an agent |
 | [SCCM Client Spawning Script Interpreters](../resources/examples/execution/template_t1072_sccm_script_interpreter_spawn.yml) | experimental, medium | pattern rule | origin not stated | cannot be measured: never seen: ccmexec.exe | needs a setting or an agent |
 | [Link Opened from Webmail or a Messaging Site to a Login-Themed Host](../resources/examples/execution/template_t1204_001_user_execution_malicious_link_click_follow_through.yml) | experimental, medium | pattern rule | origin not stated | cannot be measured: no proxy log | a field is missing |
@@ -247,7 +247,7 @@ There is no score, because one number would hide which part is missing.
 | [Claude Code - SOCKS5 Hostname Null Byte Egress Bypass (Backslash Escape)](../resources/examples/exfiltration/observed_socks5_null_byte_egress_t1048_extension.yml) | experimental, high | yes / yes / no | origin not stated | cannot be measured: no zeek proxy log | no standard log |
 | [Connection to a Cloud Storage Host](../resources/examples/exfiltration/template_t1567_002_exfiltration_to_cloud_storage.yml) | experimental, low | pattern rule | origin not stated | cannot be measured: field never filled: DestinationHostname | needs a setting or an agent |
 | [Connection to a File-Sharing Host Such as Mega or Anonfiles](../resources/examples/exfiltration/template_t1567_exfiltration_over_web_service_mega_anonfiles_host.yml) | experimental, low | pattern rule | origin not stated | cannot be measured: field never filled: DestinationHostname | needs a setting or an agent |
-| [Repeated Connections to One File-Sharing Host](../resources/examples/exfiltration/template_t1567_file_sharing_host_burst.yml) | experimental, low | pattern rule | origin not stated | cannot be measured: field never filled: DestinationHostname | needs a setting or an agent |
+| [Repeated Connections to One File-Sharing Host](../resources/examples/exfiltration/template_t1567_file_sharing_host_burst.yml) | experimental, low | pattern rule | written by hand | measured on an older version | needs a setting or an agent |
 
 ## impact
 
@@ -407,7 +407,7 @@ There is no score, because one number would hide which part is missing.
 | [Ollama for Windows - Unsigned Update Written to Startup through Path Traversal](../resources/examples/persistence/observed_ollama_windows_update_rce_startup_t1547_001.yml) | experimental, high | yes / yes / yes | origin not stated | cannot be measured: never seen: ollama | needs a setting or an agent |
 | [Fake Solidity Extension - Run Key for a Script Under Users Public](../resources/examples/persistence/observed_openvsx_solidity_extensions_t1547_001.yml) | experimental, high | yes / yes / yes | written by hand | 0 | needs a setting or an agent |
 | [Payouts King - SYSTEM Scheduled Task Under the Mozilla Folder Name Used by the Encryptor](../resources/examples/persistence/observed_payoutsking_t1053_005_mozilla_named_system_task.yml) | experimental, medium | yes / yes / yes | origin not stated | 0 | needs a setting or an agent |
-| [Photo ZIP Campaign - Node.js Implant Persistence through an HKCU Run Key](../resources/examples/persistence/observed_photo_zip_nodejs_run_key_persistence_t1547_001.yml) | experimental, medium | yes / yes / yes | origin not stated | 0 | needs a setting or an agent |
+| [Photo ZIP Campaign - Node.js Implant Persistence through an HKCU Run Key](../resources/examples/persistence/observed_photo_zip_nodejs_run_key_persistence_t1547_001.yml) | experimental, medium | yes / yes / yes | origin not stated | measured on an older version | needs a setting or an agent |
 | [TA456 LEMPO - Run Key Starts Schedule.vbs from the Perflog Folder](../resources/examples/persistence/observed_ta456_lempo_run_key_t1547_001.yml) | experimental, high | yes / yes / yes | written by hand | 0 | needs a setting or an agent |
 | [Vortex - Authenticator Registered Under the Device Name Pixel 10a](../resources/examples/persistence/observed_vortex_t1098_005.yml) | experimental, medium | yes / yes / yes | origin not stated | cannot be measured: no azure auditlogs log | yes |
 | [WorldProxyPool Components Scheduled as SYSTEM](../resources/examples/persistence/observed_worldproxypool_scheduled_tasks_t1053_005.yml) | experimental, high | yes / yes / yes | origin not stated | 0 | needs a setting or an agent |
@@ -463,8 +463,8 @@ There is no score, because one number would hide which part is missing.
 | [Request to a Look-Alike News, Brand or Government Domain](../resources/examples/resource_development/template_t1583_001_acquire_infrastructure_domains_lookalike_domain.yml) | experimental, low | pattern rule | origin not stated | cannot be measured: no proxy log | yes |
 | [Social Media Sign-up Request](../resources/examples/resource_development/template_t1585_001_establish_accounts_social_media_signup_hosts.yml) | experimental, medium | pattern rule | origin not stated | cannot be measured: no proxy log | yes |
 | [Online Profile Edited with a Senior or Press Job Title](../resources/examples/resource_development/template_t1585_001_persona_profile_setup.yml) | experimental, medium | pattern rule | written by hand | cannot be measured: no proxy log | a field is missing |
-| [Repeated Profile Edits with a Senior or Press Job Title](../resources/examples/resource_development/template_t1585_001_social_media_profile_edit_burst.yml) | experimental, medium | pattern rule | written by hand | cannot be measured: no proxy log | a field is missing |
-| [Burst of Social Media Sign-up Requests](../resources/examples/resource_development/template_t1585_001_social_media_signup_burst.yml) | experimental, medium | pattern rule | written by hand | cannot be measured: no proxy log | yes |
+| [Repeated Profile Edits with a Senior or Press Job Title](../resources/examples/resource_development/template_t1585_001_social_media_profile_edit_burst.yml) | experimental, medium | pattern rule | written by hand | measured on an older version | a field is missing |
+| [Burst of Social Media Sign-up Requests](../resources/examples/resource_development/template_t1585_001_social_media_signup_burst.yml) | experimental, medium | pattern rule | written by hand | measured on an older version | yes |
 | [Persona or Fake-Profile Generator Run from a Script Host](../resources/examples/resource_development/template_t1585_persona_generation_tooling_on_host.yml) | experimental, medium | pattern rule | origin not stated | 0 | needs a setting or an agent |
 
 ## stealth

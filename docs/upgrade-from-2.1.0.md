@@ -6,7 +6,7 @@ by comparing the two sets of rule files; do not edit it. [CHANGELOG.md](../CHANG
 1. **Look rules up by `id`, not by title or path.** Most titles changed, and some files have a new name.
 2. **Replace the rules that are gone.** The first table names the rule that took over, or the reason.
 3. **Convert every rule again.** The converter needs pySigma 2.5, which writes many queries differently,
-   and 179 rules have a new detection, correlation or log source.
+   and 181 rules have a new detection, correlation or log source.
 4. **Check your alert threshold.** 143 rules have a lower `level` and 2 a higher one. If you only
    alert on `high` and `critical`, some rules no longer reach you.
 5. **Change filters on tags.** `wrg.severity.*` is gone; use `level`. Generic rules no longer carry
@@ -346,7 +346,7 @@ Three more names were on `main` between the releases and are in no release:
 
 ## Rules with another detection
 
-179 rules that stayed and have a changed detection, correlation or log source.
+181 rules that stayed and have a changed detection, correlation or log source.
 
 **code_review**
 
@@ -385,6 +385,7 @@ Three more names were on `main` between the releases and are in no release:
 - `observed_mini_shai_hulud_npm_supply_chain_c2_t1071_001`
 - `observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572`
 - `observed_unc1069_axios_waveshaper_t1071_001`
+- `template_t1071_001_script_host_repeated_web_connections`
 - `template_t1071_004_dns_tunneling_exfil_high_volume_unique_subdomain`
 - `template_t1090_001_netsh_portproxy_configuration`
 - `template_t1219_002_remote_access_software_execution`
@@ -539,6 +540,7 @@ Three more names were on `main` between the releases and are in no release:
 
 - `observed_claude_code_worktree_git_confusion_t1546_004`
 - `observed_miasma_ai_ide_config_poisoning_t1546`
+- `observed_photo_zip_nodejs_run_key_persistence_t1547_001`
 - `template_t1136_windows_account_creation_burst`
 - `template_t1543_003_service_created_user_writable_binary`
 
