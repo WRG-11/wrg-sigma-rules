@@ -167,21 +167,25 @@ def row_for(name: str, document: dict[str, Any], rows: list[dict[str, Any]]) -> 
     return matches[0]
 
 
+def place(path: Path, rows: list[dict[str, Any]]) -> tuple[int, bool]:
+    """Return the row of one rule file, and whether the rule needs more than its fields."""
+    documents = [d for d in yaml.safe_load_all(path.read_text(encoding="utf-8")) if d and "detection" in d]
+    if not documents:
+        raise UnlistedError(f"{path.name}: no detection to read")
+    placed = [row_for(path.stem, document, rows) for document in documents]
+    index = max(placed, key=lambda i: (GROUPS.index(rows[i]["group"]), i))
+    return index, not all(can_match(d, rows[i]) for d, i in zip(documents, placed, strict=True))
+
+
 def count(examples: Path, rows: list[dict[str, Any]]) -> tuple[list[int], list[int]]:
     """Return rules per row, and the rules per row that need more than its fields."""
     total, short = [0] * len(rows), [0] * len(rows)
     seen: set[str] = set()
     for path in sorted(p for p in examples.rglob("*") if p.suffix in {".yml", ".yaml"}):
-        documents = [
-            d for d in yaml.safe_load_all(path.read_text(encoding="utf-8")) if d and "detection" in d
-        ]
-        if not documents:
-            raise UnlistedError(f"{path.name}: no detection to read")
+        index, lacking = place(path, rows)
         seen.add(path.stem)
-        placed = [row_for(path.stem, document, rows) for document in documents]
-        index = max(placed, key=lambda i: (GROUPS.index(rows[i]["group"]), i))
         total[index] += 1
-        short[index] += not all(can_match(d, rows[i]) for d, i in zip(documents, placed, strict=True))
+        short[index] += lacking
     gone = {name for row in rows for name in row.get("rules", ())} - seen
     if gone:
         raise UnlistedError(f"named in the defaults file but not in the corpus: {sorted(gone)}")

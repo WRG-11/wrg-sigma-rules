@@ -37,6 +37,19 @@ The sections below have the details. Counts compare the rule files with the 2.1.
 - **Status.** 28 rules are `test`, each with a recorded event. The others are `experimental`.
 - **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
 
+### Added: one page that says how far each rule was checked
+
+`docs/rule-evidence.md` has one line per rule, and `docs/rule-evidence.json` has the same for programs.
+Each line says whether the rule was compared with its source, where its matching sample comes from, how
+many detections it gave on clean Windows logs, and whether a stock installation writes its log.
+
+- There is no score. "0", "not measured" and "cannot be measured" are three different answers.
+- A count belongs to one version of a rule. When the detection changes, the page says "measured on an
+  older version" until someone counts again.
+- On 2027-01-01, 153 of the 389 rules could be measured on the clean logs: 17 gave 422 detections and
+  136 gave none. The other 236 could not, mostly because the recordings hold no such log.
+- `scripts/rule_evidence.py` writes both files, and a test fails when they are out of date.
+
 ### Fixed: Flowise and Open WebUI rules run against the real logs
 
 Flowise 3.0.13 and Open WebUI v0.9.5 ran on one computer without internet access. The requests the rules
