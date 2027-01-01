@@ -16,11 +16,12 @@ description: |
   the victim is viewing -- a stored, victim-executed SSRF/data-exfiltration
   primitive delivered through ordinary chat content.
 
-  Detection logic flags a stored chat message containing a `vega`/
-  `vega-lite` fenced code block whose spec references a `data`/`url`
-  directive targeting a private, loopback, or link-local address --
-  ordinary chart specs reference public data sources or inline data, not
-  internal network targets.
+  Detection logic flags a chat message containing a `vega`/
+  `vega-lite` fenced code block that holds a private, loopback, or
+  link-local address or `localhost`, or whose Vega-Lite image mark loads an
+  absolute URL, the second of the advisory's two proofs of concept. The first
+  loads `data.url` from a public host. Ordinary charts do the same, so the
+  rule does not match it.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD, citing the exact fix commit and PR), fixed in 0.11.0.
@@ -43,7 +44,11 @@ detection:
     - '```vega-lite'
   selection_internal_data_url:
     Message|re: '(^|[^0-9.])((10|127)\.[0-9]{1,3}|169\.254|192\.168|172\.(1[6-9]|2[0-9]|3[01]))\.[0-9]{1,3}\.[0-9]{1,3}([^0-9]|$)'
-  condition: selection_vega_fenced_block and selection_internal_data_url
+  selection_localhost_url:
+    Message|re: 'https?://localhost([:/"\\]|$)'
+  selection_image_mark_url:
+    Message|re: '"image\\*"[^{}]*"url\\*"\s*:\s*\\*"https?://|"url\\*"\s*:\s*\\*"https?://[^{}]*"image\\*"'
+  condition: selection_vega_fenced_block and (selection_internal_data_url or selection_localhost_url or selection_image_mark_url)
 falsepositives:
 - A deployment already upgraded to 0.11.0+, where the Vega view uses a
   restricted resource loader -- a matching stored message on a fixed
@@ -52,6 +57,7 @@ falsepositives:
 - A legitimate chart spec that references a public IP address literal
   containing similar digit sequences for unrelated reasons -- narrow in
   practice given the specific private/loopback/link-local ranges matched
+- A chart that draws logos or icons with an image mark from a public site
 - Review for environment-specific tuning before
   deployment; this rule requires application-level logging of stored
   chat message content, which most infrastructure log sources do not

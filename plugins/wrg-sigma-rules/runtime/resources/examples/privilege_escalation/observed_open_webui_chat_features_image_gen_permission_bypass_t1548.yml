@@ -4,7 +4,7 @@ status: experimental
 description: |
   Vendor-disclosed detection for CVE-2026-70484 (GHSA-g423-grf7-98rv,
   CVSS 4.3 MEDIUM), affecting Open WebUI's legacy chat-completions
-  path.
+  path from 0.7.0 until 0.11.0.
 
   The two direct image routes (`/images/generations`, `/images/edit`)
   and the native function-calling path all re-check the caller's
@@ -21,12 +21,13 @@ description: |
 
   Detection logic flags a chat-completions request body carrying
   `features.image_generation: true` together with legacy function-
-  calling mode -- the exact unchecked-flag combination this advisory
-  describes.
+  calling mode -- the combination the advisory says 0.10.0 and later need.
+  In 0.9.x and earlier legacy was the default and the request does not have
+  to name it, so the rule misses the attack there.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
-  GHSA and NVD, citing the exact commit and PR), fixed in commit
-  `897d69a` (PR #26703).
+  GHSA and NVD, citing the exact commit and PR), fixed in 0.11.0
+  (commit `897d69a`, PR #26703).
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-g423-grf7-98rv
 - https://github.com/open-webui/open-webui/commit/897d69a
@@ -46,7 +47,7 @@ detection:
     Message|re: '\\?"function_calling\\?"\s*:\s*\\?"legacy\\?"'
   condition: all of selection_*
 falsepositives:
-- A deployment already upgraded past commit 897d69a, where the legacy
+- A deployment already upgraded to 0.11.0+, where the legacy
   chat-features block re-checks the permission before invoking the
   image handler -- a matching request from a revoked-permission user on
   a fixed deployment would be rejected

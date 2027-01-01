@@ -44,7 +44,7 @@ detection:
   selection_worktree_add:
     CommandLine|contains: worktree add
   selection_dot_git_target:
-    CommandLine|re: '(^|\s)\.git($|\s)'
+    CommandLine|re: 'worktree add\s(.*[\s/"''])?\.git/?["'']?(\s|$)'
   condition: selection_git_binary and selection_worktree_add and selection_dot_git_target
 falsepositives:
 - A Claude Code deployment already upgraded to 2.1.163+, where the naming

@@ -2,8 +2,8 @@ title: agno ClickHouse Vector Store - SQL Injection in delete_by_metadata
 id: 9295f215-9f6d-47ad-a853-2f00af651f92
 status: experimental
 description: |
-  Vendor-disclosed detection for CVE-2026-10105 (CVSS 8.7 HIGH), a
-  self-reported issue for agno (2.6.5), an AI-agent framework, in its
+  Vendor-disclosed detection for CVE-2026-10105 (CVSS 8.7 HIGH), an
+  issue an outside reporter filed against agno (up to 2.6.5), an AI-agent framework, in its
   ClickHouse vector-database backend.
 
   `clickhousedb.py`'s `delete_by_metadata()` built its `WHERE` clause with
@@ -25,9 +25,8 @@ description: |
   vulnerable code path builds, so its presence with an injection idiom is
   a tight signal, not a generic "SQL keyword in a query" heuristic.
 
-  Aggregated from 1 first-party vendor disclosure (agno-agi, via the
-  linked issue and merged fix PR, corroborated by VulnCheck's independent
-  write-up), fixed via ClickHouse named-parameter binding (indexed
+  Aggregated from 1 public issue in the project's tracker and the fix PR the
+  project merged, with VulnCheck's write-up, fixed via ClickHouse named-parameter binding (indexed
   `meta_key_N`/`meta_val_N` parameters handled by the driver's own
   escaping layer, matching the secure pattern already used elsewhere in
   the same file).

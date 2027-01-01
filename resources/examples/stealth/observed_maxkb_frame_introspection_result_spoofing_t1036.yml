@@ -20,11 +20,10 @@ description: |
   The host service, which trusts the LAST line matching the UUID prefix,
   parses and acts on the attacker's forged result as if it were genuine.
 
-  Detection logic flags the structural pattern this bypass depends on:
-  a sandboxed process whose captured output shows a `sys.exit(0)` call
-  occurring immediately after a raw `os.write` to file descriptor 1 --
-  the specific write-then-exit sequence that lets a forged line become
-  the wrapper's apparent final output.
+  Detection logic flags submitted tool code, as MaxKB writes it to its debug
+  log, that reads the wrapper's constants through `_getframe` or
+  `f_code.co_consts` and also holds `os.write(1` or `sys.exit(0)`. It reads
+  the code, not the output, and does not check the order of the calls.
 
   Aggregated from 1 first-party vendor security advisory (1Panel-dev, via
   GHSA and NVD), fixed in 2.8.0.

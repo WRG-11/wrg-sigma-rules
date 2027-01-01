@@ -37,6 +37,33 @@ The sections below have the details. Counts compare the rule files with the 2.1.
 - **Status.** 28 rules are `test`, each with a recorded event. The others are `experimental`.
 - **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
 
+### Fixed: 21 advisory rules that did not match their source
+
+64 rules built on a security advisory were compared with it. 21 had an error.
+
+**11 rules have a changed detection.** Convert these queries again:
+
+| Rule | What the source shows | What the rule does now |
+|---|---|---|
+| `observed_banks_prompt_jinja2_ssti_t1059` | The payload is only the template text | Also matches text with `{{` or `{%`, without `Prompt(` |
+| `observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548` | The delimiter has to survive one decode | Also matches `%253F` and `%2526` |
+| `observed_nvidia_triton_mlflow_model_name_traversal_t1005` | The fix refuses `/` and the exact name `..` | No longer matches names such as `model..1` |
+| `observed_apostrophecms_apos_create_password_injection_t1059_004` | `$()` also runs a command; CLI 3.6.1 has the fix | Also matches `$(`; no longer says there is no fix |
+| `observed_autogpt_redis_pickle_cache_poisoning_rce_t1059` | The official container runs Python 3.13 | Matches any `python3.x` and `python -m backend.` |
+| `observed_gpt_sovits_webui_shell_injection_t1059` | The shell expands `$()` inside quotes | Also matches `$(` and a backtick in a quoted argument |
+| `observed_open_webui_katex_stack_overflow_xss_t1059_007` | 100000 `{` come before the markup | Also matches a run of 100 `{` after `$` |
+| `observed_open_webui_automation_recurrence_dos_t1499` | Hourly rules cost 0.34 s and are not a real risk | Matches minutely rules only |
+| `observed_open_webui_channel_message_cross_channel_overwrite_t1565_001` | The request names the message as `id` | Also matches `id` |
+| `observed_open_webui_vega_resource_loader_ssrf_t1190` | An image mark can load a URL too | Also matches such a mark and `localhost` |
+| `observed_claude_code_worktree_git_confusion_t1546_004` | The worktree is named `.git` | Also matches a path that ends in `/.git` |
+
+**10 rules have a changed text only.** pgAdmin 9.16 is the fixed version, not an affected one. The
+Open WebUI image permission flaw has a version range, 0.7.0 until 0.11.0. The others said that the
+rule or its source does something it does not do.
+
+`docs/source-reviews/2027-01-01-advisory-rules.yml` has one record for each of the 64 rules. The
+source of one of them, a post on X, was not read.
+
 ### Changed: source reviews say who did them
 
 - Every record in `docs/source-reviews/` now has a `review_kind`. `comparison` means the rule was

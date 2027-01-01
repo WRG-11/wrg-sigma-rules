@@ -1,4 +1,6 @@
 [
   {"expect_match": true, "event": {"Message": "automation created rrule=FREQ=MINUTELY;INTERVAL=1"}},
-  {"expect_match": false, "event": {"Message": "automation created rrule=FREQ=DAILY;INTERVAL=1"}}
+  {"expect_match": false, "event": {"Message": "automation created rrule=FREQ=DAILY;INTERVAL=1"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"Message": "automation created rrule=FREQ=HOURLY;INTERVAL=1"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Message": "{\"verb\": \"POST\", \"request_uri\": \"/api/v1/automations/create\", \"request_object\": \"{\\\"data\\\": {\\\"rrule\\\": \\\"RRULE:FREQ=MINUTELY\\\"}}\"}"}}
 ]

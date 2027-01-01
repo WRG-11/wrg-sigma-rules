@@ -22,8 +22,8 @@ description: |
   one authenticated plant reaches unauthenticated RCE on every
   subsequent prediction request.
 
-  Detection logic flags a chatflow prediction request whose CSVAgent
-  `csvFile` data-URI segment contains a Python string-literal
+  Detection logic flags a logged request, such as the one that saves the
+  chatflow, whose CSVAgent `csvFile` data-URI segment contains a Python string-literal
   terminator (`";`) followed by an `import js` statement -- the exact
   string-escape-then-bridge-import shape this advisory's verified
   end-to-end proof of concept (against a stock `flowise@3.1.2`)
@@ -63,9 +63,8 @@ falsepositives:
   shape this signature requires, well outside any valid base64
   payload
 - Review for environment-specific tuning before
-  deployment; this rule requires application-level logging of chatflow
-  prediction request bodies, which most infrastructure log sources do
-  not capture by default
+  deployment; the crafted `csvFile` value is stored with the chatflow, so
+  the later prediction requests that run it do not carry it and do not match
 level: high
 tags:
 - attack.t1059

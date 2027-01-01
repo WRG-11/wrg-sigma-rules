@@ -11,7 +11,7 @@ description: |
   `chat_id` skipped the entire ownership/membership verification block
   in `main.py` -- the code path was written to treat channel chats as
   not requiring the check, with no channel membership/write check
-  substituted in its place. The caller-supplied `message_id` (or, for
+  substituted in its place. The message id the caller supplies as `id` (or, for
   multimodel requests, each value of the `message_ids` map) then flows
   unchecked into `_make_channel_emitter()` in `socket/main.py`, which
   performs a direct primary-key `Messages.update_message_by_id()` write
@@ -25,7 +25,7 @@ description: |
 
   Detection logic flags a chat-completions request whose `chat_id`
   carries the `channel:` prefix together with a caller-supplied
-  `message_id` (or `message_ids` map) -- the exact unauthenticated
+  `id` (or `message_ids` map) -- the exact unauthenticated
   write path this advisory describes, on the endpoint whose sibling
   REST channel routes correctly return 403 for the same caller.
 
@@ -49,7 +49,7 @@ detection:
   selection_channel_prefixed_chat_id:
     Message|re: '\\?"chat_id\\?"\s*:\s*\\?"channel:'
   selection_caller_supplied_message_id:
-    Message|re: '\\?"message_ids?\\?"\s*:'
+    Message|re: '\\?"(id|message_ids?)\\?"\s*:'
   condition: all of selection_*
 falsepositives:
 - A deployment already upgraded to v0.10.0+, where every entry of

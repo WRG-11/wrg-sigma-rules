@@ -15,11 +15,13 @@ description: |
   information disclosure.
 
   Detection logic flags an `mlflow deployments` create, update or delete for
-  the `triton` target whose `--name` holds `/` or `..`, the two the upstream
-  fix (NVIDIA/triton-inference-server commit 04af2a624) rejects.
+  the `triton` target whose `--name` holds `/` or is exactly `..`, the two the
+  upstream fix (triton-inference-server/server commit 04af2a624) rejects. A name that
+  only contains two dots, such as `model..1`, is accepted by the fix too.
 
   Aggregated from 1 first-party vendor security advisory (NVIDIA, via
-  NVIDIA's own product-security bulletin and NVD).
+  NVIDIA's own product-security bulletin and NVD), which lists versions 0.0
+  to 26.02 as affected and 26.03 as the update.
 references:
 - https://github.com/NVIDIA/product-security/tree/main/2026/5860
 - https://nvd.nist.gov/vuln/detail/CVE-2026-47487
@@ -43,7 +45,9 @@ detection:
     - ' update '
     - ' delete '
   selection_path_in_model_name:
-    CommandLine|re: '--name[= ]+["'']?[^ "'']*(/|\.\.)'
+    CommandLine|re:
+    - '--name[= ]+["'']?[^ "'']*/'
+    - '--name[= ]+["'']?\.\.(["''\s]|$)'
   condition: all of selection_*
 falsepositives:
 - A release that contains the fix, where the command fails and nothing is written

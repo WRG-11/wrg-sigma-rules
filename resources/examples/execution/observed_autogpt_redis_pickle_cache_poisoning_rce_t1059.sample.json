@@ -1,4 +1,7 @@
 [
   {"expect_match": true, "event": {"ParentCommandLine": "python3 -m autogpt.backend", "ParentImage": "/usr/bin/python3", "Image": "/bin/sh"}},
-  {"expect_match": false, "event": {"ParentCommandLine": "python3 -m autogpt.backend", "ParentImage": "/usr/bin/python3", "Image": "/usr/bin/python3"}}
+  {"expect_match": false, "event": {"ParentCommandLine": "python3 -m autogpt.backend", "ParentImage": "/usr/bin/python3", "Image": "/usr/bin/python3"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"ParentCommandLine": "/app/autogpt_platform/backend/.venv/bin/python /app/autogpt_platform/backend/.venv/bin/rest", "ParentImage": "/usr/bin/python3.13", "Image": "/usr/bin/dash"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"ParentCommandLine": "python -u -m backend.copilot.executor", "ParentImage": "/usr/bin/python3.13", "Image": "/bin/sh"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"ParentCommandLine": "python -m http.server", "ParentImage": "/usr/bin/python3.13", "Image": "/bin/sh"}}
 ]

@@ -19,9 +19,9 @@ description: |
 
   Detection logic flags a chat-completions request whose `image_url.url`
   field is a bare identifier (matching a file-id shape rather than an
-  `http(s)://` or `data:image/` URI) that does not belong to the
-  requesting user -- the exact ambiguity the vulnerable code exploited
-  by treating "not a URL" as "must be my own file id".
+  `http(s)://` or `data:image/` URI) -- the value the vulnerable code took
+  as a file id without asking whose file it is. The log does not show the
+  owner, so a user's own file id matches too.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD), fixed in 0.9.6.
