@@ -21,6 +21,6 @@ tags:
 - attack.impact
 - attack.t1657
 - wrg.template
-- wrg.tactic.stealth
+- wrg.tactic.impact
 falsepositives:
 - Legitimate privacy-preserving usage (research, journalism, dissident)

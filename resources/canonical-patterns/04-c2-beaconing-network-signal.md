@@ -102,7 +102,7 @@ Leave out the full path of the program together with the host name it calls.
 
 ## Reference rules from corpus
 
-- `command_and_control/template_t1071_application_layer_protocol_c2_over_http_https.yml`
+- `command_and_control/template_t1071_001_script_host_repeated_web_connections.yml`
 - `command_and_control/template_t1071_004_dns_tunneling_exfil_high_volume_unique_subdomain.yml`
 
 ## Specialisations

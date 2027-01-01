@@ -99,7 +99,7 @@ The agent, its tool or the code it runs gets past a sandbox, an allowlist or a r
 | [GitHub Copilot fetchPage - Workspace Boundary Bypass through a file:// Address](../resources/examples/collection/observed_github_copilot_fetchpage_file_uri_exfil_t1005.yml) | windows / file\_access | origin not recorded |
 | [MaxKB Code Sandbox - sendto() with MSG\_FASTOPEN Bypasses the connect() Hook](../resources/examples/defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1685.yml) | linux / network\_connection | origin not recorded |
 | [MaxKB Code Sandbox - Tool Result Forged through Frame Introspection](../resources/examples/stealth/observed_maxkb_frame_introspection_result_spoofing_t1036.yml) | python / application | written by hand |
-| [MCP Database Server SQL Abuse - Read-Only Bypass by File Write through DuckDB COPY TO](../resources/examples/impact/template_t1565_mcp_db_sql_readonly_write_bypass.yml) | mcp\_db\_server / application | no sample |
+| [MCP Database Server SQL Abuse - Read-Only Bypass by File Write through DuckDB COPY TO](../resources/examples/impact/template_t1565_001_mcp_db_sql_readonly_write_bypass.yml) | mcp\_db\_server / application | no sample |
 
 ## Server that asks nobody who they are
 

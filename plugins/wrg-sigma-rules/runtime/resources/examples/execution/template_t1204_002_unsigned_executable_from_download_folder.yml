@@ -56,4 +56,4 @@ level: low
 tags:
 - attack.t1204.002
 - wrg.template
-- wrg.tactic.initial_access
+- wrg.tactic.execution

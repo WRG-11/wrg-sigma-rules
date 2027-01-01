@@ -50,7 +50,7 @@ tags:
   - attack.defense-impairment
   - attack.t1685
   - wrg.template
-  - wrg.tactic.stealth
+  - wrg.tactic.defense_impairment
 logsource:
   product: any
   category: host

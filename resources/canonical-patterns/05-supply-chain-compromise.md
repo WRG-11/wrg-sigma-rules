@@ -82,7 +82,7 @@ detection:
 
 ## Reference rules from corpus
 
-- `initial_access/template_t1195_002_compromise_software_supply_chain_ci_package_manager_lolbin_spawn.yml`
+- `initial_access/template_t1195_001_package_script_lolbin_spawn.yml`
 - `execution/observed_node_process_pipes_download_to_shell_t1059_004.yml`
 - `initial_access/observed_nx_console_t1195_002.yml`
 

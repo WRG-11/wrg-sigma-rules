@@ -101,7 +101,7 @@ correlation:
 ## Reference rules from corpus
 
 - `credential_access/template_t1003_001_lsass_memory_single_open_narrow_access.yml`
-- `credential_access/template_t1003_os_credential_dumping_lsass_access_mimikatz.yml`
+- `credential_access/template_t1003_001_lsass_memory_repeated_opens.yml`
 - `credential_access/template_t1110_brute_force_high_volume_failed_logons.yml`
 - `credential_access/template_t1110_003_password_spraying_distinct_account_count.yml`
 
@@ -114,7 +114,7 @@ correlation:
   `credential_access/template_t1621_mfa_request_generation_prompt_burst.yml`.
 - Browser passwords (T1555.003): look for the browser's credential file on a
   command line. See
-  `credential_access/template_t1555_credentials_from_password_stores_browser_cred_files.yml`.
+  `credential_access/template_t1555_003_browser_credential_file_on_command_line.yml`.
 
 ## Severity guidance
 

@@ -85,15 +85,15 @@
    "749c807bf013a33f",
    "7ae36161e816bd4a"
   ],
-  "resources/examples/collection/template_t1213_data_from_information_repositories_sharepoint_access.yml": [
+  "resources/examples/collection/template_t1213_002_sharepoint_or_confluence_page_access.yml": [
    "26c953bc2befe4aa",
    "5d8f555f915595e3"
   ],
-  "resources/examples/collection/template_t1213_sharepoint_or_confluence_request_burst.yml": [
+  "resources/examples/collection/template_t1213_002_sharepoint_or_confluence_request_burst.yml": [
    "449661c7146d8d53",
    "53bc760f9e6de8b2"
   ],
-  "resources/examples/collection/template_t1560_archive_collection_command_line.yml": [
+  "resources/examples/collection/template_t1560_001_archive_collection_command_line.yml": [
    "5ca47cb169317027",
    "ed0d593960a2de57"
   ],
@@ -176,7 +176,7 @@
    "1a27c394a3b0d391",
    "5203b45f0a77fa00"
   ],
-  "resources/examples/command_and_control/template_t1071_application_layer_protocol_c2_over_http_https.yml": [
+  "resources/examples/command_and_control/template_t1071_001_script_host_repeated_web_connections.yml": [
    "1d105015256fe4d5",
    "280f9417c41070a2",
    "869feb12d1c902ed",
@@ -184,7 +184,7 @@
    "c72b77cd69caa536",
    "e71ee5944c2b733c"
   ],
-  "resources/examples/command_and_control/template_t1090_netsh_portproxy_configuration.yml": [
+  "resources/examples/command_and_control/template_t1090_001_netsh_portproxy_configuration.yml": [
    "328eaabdcf34726b",
    "49686ac3ea8917d9",
    "93b82437036eb8d4",
@@ -195,7 +195,7 @@
    "11ca8695eeca2868",
    "17961d65631ff082"
   ],
-  "resources/examples/command_and_control/template_t1219_remote_access_software_execution.yml": [
+  "resources/examples/command_and_control/template_t1219_002_remote_access_software_execution.yml": [
    "31352c7558e9d793",
    "371b86d32658fd16",
    "b65ae0a0d43f9052"
@@ -255,6 +255,11 @@
   "resources/examples/credential_access/observed_uat11985_aitm_password_check_request_t1557.yml": [
    "d1695294d4107b2f"
   ],
+  "resources/examples/credential_access/template_t1003_001_lsass_memory_repeated_opens.yml": [
+   "aafe20c5168a14cd",
+   "dbde43094138f90a",
+   "fa121cba0b8869e4"
+  ],
   "resources/examples/credential_access/template_t1003_001_lsass_memory_single_open_narrow_access.yml": [
    "1a8cc771fec7abfc",
    "620ed5f507901f25",
@@ -262,11 +267,6 @@
    "bf41ce4d9235bffc",
    "d67113dcf44520d7",
    "f031a9c818d67eaa"
-  ],
-  "resources/examples/credential_access/template_t1003_os_credential_dumping_lsass_access_mimikatz.yml": [
-   "aafe20c5168a14cd",
-   "dbde43094138f90a",
-   "fa121cba0b8869e4"
   ],
   "resources/examples/credential_access/template_t1056_001_keylogging_process_indicator.yml": [
    "c6f68ddf0f598c43",
@@ -330,6 +330,11 @@
    "bf17fd5f8ddb7e6e",
    "e0b8b40d1ac91903",
    "fa33b0751bc0cb99"
+  ],
+  "resources/examples/defense_impairment/template_t1685_005_security_event_log_cleared.yml": [
+   "86e8ad2ac3bb6f18",
+   "9dcb1b693787e5c6",
+   "c854c57fc4762a40"
   ],
   "resources/examples/defense_impairment/template_t1685_defender_protection_disabled_event.yml": [
    "043396a59389f4e2",
@@ -562,6 +567,28 @@
    "585580ab00117a17",
    "85fd6bfb389779ed"
   ],
+  "resources/examples/execution/template_t1204_002_unsigned_executable_from_download_folder.yml": [
+   "1522cbca7374087e",
+   "16c51277caabf64c",
+   "18fdc2f31ce28ca7",
+   "1c5bfd4bb59b3b33",
+   "3262a7e4edc2c29e",
+   "41fdbd4ab51b9492",
+   "508b6ed223c65e44",
+   "556ec2937586db6e",
+   "6021731a8d6a817a",
+   "803d8015fd30e266",
+   "923f0c7c6f91faef",
+   "a76f3ff48924057c",
+   "a7819b7c2bab1f3c",
+   "ac19e70de8ea3a37",
+   "d318bb09a8c2968b",
+   "e2e2ceb847453b6a",
+   "f627abce7cc72021",
+   "f92529efa6f14057",
+   "f97a9857dce03459",
+   "fd3bfd29de0b88f4"
+  ],
   "resources/examples/execution/template_t1569_002_service_execution_commands.yml": [
    "04fff7d4694a9519",
    "3e50b956d1012516",
@@ -604,7 +631,7 @@
    "8bca20e1661f00e2",
    "dba6e2b1128d5e6a"
   ],
-  "resources/examples/exfiltration/template_t1567_001_exfiltration_to_cloud_storage.yml": [
+  "resources/examples/exfiltration/template_t1567_002_exfiltration_to_cloud_storage.yml": [
    "a2b33e39483a30cd"
   ],
   "resources/examples/exfiltration/template_t1567_exfiltration_over_web_service_mega_anonfiles_host.yml": [
@@ -817,7 +844,7 @@
    "85268cb85f6cdd5e",
    "f0bf952e529385bd"
   ],
-  "resources/examples/impact/template_t1498_network_denial_of_service_ddos_mitigation_event.yml": [
+  "resources/examples/impact/template_t1499_002_l7_ddos_mitigation_event.yml": [
    "69d332a3ee4b109b",
    "9420ea56bcb73af0"
   ],
@@ -959,11 +986,6 @@
    "0c0f8bc34669d246",
    "c4bad745e2f7d784"
   ],
-  "resources/examples/initial_access/template_t1078_002_domain_account_exploitation_nopac_cve_2021_42278_42287.yml": [
-   "6643f41d8c32701c",
-   "775320931358cf89",
-   "c5be25db2c4a28da"
-  ],
   "resources/examples/initial_access/template_t1078_004_aws_root_console_login_without_mfa.yml": [
    "2e7b8ae5564bfa48",
    "472bf39b2bf6568f",
@@ -1016,28 +1038,6 @@
    "c4410a330b031f1f",
    "c702b1161e634f30",
    "cbe50799cd0c1419"
-  ],
-  "resources/examples/initial_access/template_t1195_supply_chain_compromise_untrusted_installer_execution.yml": [
-   "1522cbca7374087e",
-   "16c51277caabf64c",
-   "18fdc2f31ce28ca7",
-   "1c5bfd4bb59b3b33",
-   "3262a7e4edc2c29e",
-   "41fdbd4ab51b9492",
-   "508b6ed223c65e44",
-   "556ec2937586db6e",
-   "6021731a8d6a817a",
-   "803d8015fd30e266",
-   "923f0c7c6f91faef",
-   "a76f3ff48924057c",
-   "a7819b7c2bab1f3c",
-   "ac19e70de8ea3a37",
-   "d318bb09a8c2968b",
-   "e2e2ceb847453b6a",
-   "f627abce7cc72021",
-   "f92529efa6f14057",
-   "f97a9857dce03459",
-   "fd3bfd29de0b88f4"
   ],
   "resources/examples/initial_access/template_t1199_trusted_relationship_third_party_contractor_pivot.yml": [
    "4acf44b1ea13ea8d",
@@ -1141,10 +1141,6 @@
    "8cde51af406cf268",
    "d1a41ed754b9a2ca"
   ],
-  "resources/examples/persistence/template_entra_audit_federation_trust_change_t1484_002.yml": [
-   "4355f0c62b0b248c",
-   "90b4efa2faeb5127"
-  ],
   "resources/examples/persistence/template_entra_audit_mfa_method_change_t1556_006.yml": [
    "12647e0b48aaa443",
    "84691dfcb3337ece"
@@ -1174,7 +1170,7 @@
    "80f0db36ffd28378",
    "f86a8176ee59e524"
   ],
-  "resources/examples/persistence/template_t1546_event_triggered_execution_ifeo_debugger_key_persistence.yml": [
+  "resources/examples/persistence/template_t1546_012_ifeo_debugger_key_persistence.yml": [
    "7ab28faa678ba2fa",
    "a12a7e07b9fa42f1"
   ],
@@ -1205,11 +1201,20 @@
    "603d96b0a07f7232",
    "ba9d320cdc875041"
   ],
+  "resources/examples/privilege_escalation/template_entra_audit_federation_trust_change_t1484_002.yml": [
+   "4355f0c62b0b248c",
+   "90b4efa2faeb5127"
+  ],
   "resources/examples/privilege_escalation/template_entra_audit_privileged_role_assignment_t1098_003.yml": [
    "295637d563a2d7a9",
    "36033c73c9294259"
   ],
-  "resources/examples/privilege_escalation/template_t1098_local_administrators_group_add.yml": [
+  "resources/examples/privilege_escalation/template_t1068_nopac_computer_rename_cve_2021_42278_42287.yml": [
+   "6643f41d8c32701c",
+   "775320931358cf89",
+   "c5be25db2c4a28da"
+  ],
+  "resources/examples/privilege_escalation/template_t1098_007_local_administrators_group_add.yml": [
    "3390001c7c8004ae",
    "57a520852b036c7a"
   ],
@@ -1224,6 +1229,12 @@
    "ca41373716fff37e",
    "f2daa80638f4246d",
    "f478c3776efc33f8"
+  ],
+  "resources/examples/reconnaissance/template_t1681_threat_intel_lookup_dns.yml": [
+   "222f7cfb29c567bb",
+   "6dfb64affc5d03e8",
+   "abf13a79e55b1be6",
+   "b21cdac894a0331e"
   ],
   "resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1583_001.yml": [
    "29395d0deebe38bc",
@@ -1241,11 +1252,10 @@
    "8bdda5fab553fa12",
    "dd989d826441a5ca"
   ],
-  "resources/examples/resource_development/template_t1588_obtain_capabilities_threat_intel_lookup_dns.yml": [
-   "222f7cfb29c567bb",
-   "6dfb64affc5d03e8",
-   "abf13a79e55b1be6",
-   "b21cdac894a0331e"
+  "resources/examples/resource_development/template_t1585_persona_generation_tooling_on_host.yml": [
+   "50ec485010e0afe3",
+   "683e944ea0240c4c",
+   "84c6c78dbeaad5c0"
   ],
   "resources/examples/stealth/observed_ai_gateway_tmp_python3_supervisord_t1036.yml": [
    "be3251e3b78e48e1",
@@ -1295,7 +1305,7 @@
    "7dca6eb04596be69",
    "ec3361b1fe1b0392"
   ],
-  "resources/examples/stealth/template_t1027_obfuscated_files_or_information_encoded_payload.yml": [
+  "resources/examples/stealth/template_t1027_010_encoded_command_payload.yml": [
    "0dae51b3d209e1e7",
    "103708b9387fb40f",
    "167d8cdd48e3974b",
@@ -1326,16 +1336,11 @@
    "a05eff75a3ab540d",
    "bda80594a1c09394"
   ],
-  "resources/examples/stealth/template_t1070_security_event_log_cleared.yml": [
-   "86e8ad2ac3bb6f18",
-   "9dcb1b693787e5c6",
-   "c854c57fc4762a40"
-  ],
   "resources/examples/stealth/template_t1218_011_rundll32_user_writable_dll.yml": [
    "a69b28573679deb0",
    "afefd3d106bb1e36"
   ],
-  "resources/examples/stealth/template_t1574_hijack_execution_flow_dll_search_order_hijack_side_loading.yml": [
+  "resources/examples/stealth/template_t1574_001_unsigned_dll_from_user_writable_path.yml": [
    "1522cbca7374087e",
    "3262a7e4edc2c29e",
    "508b6ed223c65e44",
@@ -1350,11 +1355,6 @@
    "41a51a27a1367b46",
    "520a356c60369fd9",
    "59d08f3aff5e47f5"
-  ],
-  "resources/examples/stealth/template_t1684_001_impersonation_persona_generation_tooling_on_host.yml": [
-   "50ec485010e0afe3",
-   "683e944ea0240c4c",
-   "84c6c78dbeaad5c0"
   ]
  }
 }

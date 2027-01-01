@@ -51,4 +51,4 @@ level: medium
 tags:
 - attack.t1585.001
 - wrg.template
-- wrg.tactic.stealth
+- wrg.tactic.resource_development

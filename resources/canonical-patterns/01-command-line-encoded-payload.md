@@ -76,7 +76,7 @@ detection:
 
 ## Reference rules from corpus
 
-- `stealth/template_t1027_obfuscated_files_or_information_encoded_payload.yml`
+- `stealth/template_t1027_010_encoded_command_payload.yml`
 - `execution/template_t1059_001_powershell_encoded_command_execution.yml`
 - `execution/template_t1059_006_python_scripting_interpreter_spawned_by_shell.yml`
 

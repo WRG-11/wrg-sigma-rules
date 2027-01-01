@@ -46,4 +46,4 @@ level: medium
 tags:
 - attack.t1681
 - wrg.template
-- wrg.tactic.resource_development
+- wrg.tactic.reconnaissance

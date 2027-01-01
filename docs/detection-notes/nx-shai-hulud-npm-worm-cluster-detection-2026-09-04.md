@@ -5,7 +5,7 @@ Companion detection note for these Sigma rules:
 - resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_002.yml
 - resources/examples/initial_access/observed_megalodon_github_actions_base64_payload_t1195_002.yml
 - resources/examples/execution/observed_shai_hulud_npm_worm_t1059.yml
-- resources/examples/initial_access/template_t1195_supply_chain_compromise_untrusted_installer_execution.yml
+- resources/examples/execution/template_t1204_002_unsigned_executable_from_download_folder.yml
 Sources: Microsoft Security Blog (2026-05-20), StepSecurity (nx-console, 2026-05-18, and Megalodon), Docker AI Coding
 Agent Horror Stories blog, Datadog Security Labs, Unit 42.
 Detection/defense only, no exploit/PoC reproduced beyond what the source disclosures already published.
@@ -19,7 +19,7 @@ Detection/defense only, no exploit/PoC reproduced beyond what the source disclos
 > `wrg.observed.cluster.nx_campaign_4_vector` and `..._complete` are gone from the rules. StepSecurity does connect two
 > of them: it calls the nx-console attack the second one against the Nx ecosystem in under a year.
 >
-> `template_t1195_supply_chain_compromise_untrusted_installer_execution` is a generic pattern and names no actor.
+> `template_t1204_002_unsigned_executable_from_download_folder` is a generic pattern and names no actor.
 
 ## Part A: four separate attacks
 
@@ -68,7 +68,7 @@ Datadog published from the code of Shai-Hulud 2.0: on Windows the worm passes `c
 that deletes everything under the user profile and then runs `cipher /W:%USERPROFILE%`. The
 generic logic is still in the T1059 template.
 
-The T1195 rule, `template_t1195_supply_chain_compromise_untrusted_installer_execution.yml`, is
+The T1195 rule, `template_t1204_002_unsigned_executable_from_download_folder.yml`, is
 shared by four actors and is still generic. Its description says that a hit does not say
 which actor, if any, is responsible.
 

@@ -3,10 +3,10 @@ Companion detection note covering EIGHT sibling Sigma rules for a single actor c
 Tortoiseshell / Imperial Kitten / TA456), each covering one stage of the same
 recruitment-deception attack chain:
 - resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1583_001.yml
-- resources/examples/stealth/template_t1684_001_impersonation_persona_generation_tooling_on_host.yml
+- resources/examples/resource_development/template_t1585_persona_generation_tooling_on_host.yml
 - resources/examples/initial_access/template_t1566_002_spearphishing_link_proxy_side_suspicious_link.yml
 - resources/examples/execution/template_t1204_001_user_execution_malicious_link_click_follow_through.yml
-- resources/examples/stealth/template_t1684_001_social_media_profile_edit_burst.yml (base + correlation pair)
+- resources/examples/resource_development/template_t1585_001_social_media_profile_edit_burst.yml (base + correlation pair)
 - resources/examples/persistence/template_t1136_windows_account_creation_burst.yml (base + correlation pair)
 - resources/examples/resource_development/template_t1585_001_social_media_signup_burst.yml (base + correlation pair)
 - resources/examples/persistence/observed_ta456_lempo_run_key_t1547_001.yml
@@ -30,8 +30,8 @@ generic and say so in their description. Only the domain rule (T1583.001) and th
 > - `template_t1566_002_spearphishing_link_proxy_side_suspicious_link`
 > - `template_t1585_001_social_media_signup_burst`
 > - `template_t1136_windows_account_creation_burst`
-> - `template_t1684_001_impersonation_persona_generation_tooling_on_host`
-> - `template_t1684_001_social_media_profile_edit_burst`
+> - `template_t1585_persona_generation_tooling_on_host`
+> - `template_t1585_001_social_media_profile_edit_burst`
 
 Eight Sigma rules covering stages and signals of a single social-engineering-led espionage campaign run by Tortoiseshell (also tracked as Imperial Kitten, TA456), an Iran-nexus threat actor. Unlike this corpus's vulnerability-driven rules, six of these rules match generic behavior around fake personas and phishing; a hit on them does not say who is responsible. Two match what the reports name: a published domain and the LEMPO Run key. Both Meta's 2021 takedown disclosure and Proofpoint's TA456 report describe the same core pattern: a long-running, patient social-engineering operation against defense-adjacent targets, using fabricated identities across several social platforms.
 

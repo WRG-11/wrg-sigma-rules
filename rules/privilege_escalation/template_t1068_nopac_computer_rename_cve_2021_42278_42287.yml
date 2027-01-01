@@ -38,4 +38,4 @@ tags:
 - cve.2021-42278
 - cve.2021-42287
 - wrg.template
-- wrg.tactic.initial_access
+- wrg.tactic.privilege_escalation

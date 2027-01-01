@@ -3,7 +3,7 @@ Companion detection note covering three observed-rule entries: what each one can
 cannot tell you.
 - resources/examples/stealth/observed_unknown_supply_chain_2026_05_t1036_005.yml
 - resources/examples/lateral_movement/observed_play_t1021_002.yml
-- resources/examples/resource_development/template_t1588_obtain_capabilities_threat_intel_lookup_dns.yml
+- resources/examples/reconnaissance/template_t1681_threat_intel_lookup_dns.yml
 No exploit or PoC involved; defensive documentation only.
 -->
 
@@ -14,7 +14,7 @@ No exploit or PoC involved; defensive documentation only.
 > one of them, it tells why the rule was written, not what a hit proves. The `status` in the rule file
 > is the current one.
 >
-> - `template_t1588_obtain_capabilities_threat_intel_lookup_dns`
+> - `template_t1681_threat_intel_lookup_dns`
 
 Until 2026-12-26 all three rules matched generic behavior that their reports do not describe.
 The first two now match something their report names. The third names no actor any more. The
