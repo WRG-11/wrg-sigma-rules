@@ -1,4 +1,4 @@
-title: Flowise SQLite Record Manager -- T1059 additionalConfig spread overwrites the database path, planted content becomes a config-file RCE
+title: Flowise SQLite Record Manager - RCE through a Database Path Set in additionalConfig
 id: 338cc747-61fd-4426-8db6-6e1939e6e47d
 status: experimental
 description: |
@@ -36,7 +36,7 @@ description: |
 references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-x3hf-7cj6-3r4m
 - https://attack.mitre.org/techniques/T1059/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
 logsource:

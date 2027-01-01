@@ -1,4 +1,4 @@
-title: Mini Shai-Hulud -- T1071 connection to the address t.m-kosche.com resolved to
+title: Mini Shai-Hulud - Connection to the Address t.m-kosche.com Resolved To
 id: a46284f5-7e84-5400-9a1b-d4b920c3ce40
 status: experimental
 description: 'Detects a network connection to 185.95.159.32. This address is not an IOC in the cited source: it
@@ -9,8 +9,9 @@ references:
 - https://attack.mitre.org/techniques/T1195/002/
 - https://attack.mitre.org/techniques/T1041/
 - https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard
 date: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   category: network_connection
   product: windows

@@ -1,10 +1,10 @@
-title: Burst of Failed Logons from One Source (base)
+title: Burst of Failed Logons from One Source (Base)
 name: t1110_brute_force_failed_logon_base
 id: ee155817-8757-517f-bae1-1fddbbf58e1e
 status: experimental
 description: Base event match for the T1110 brute-force burst correlation below --
   a single failed logon, on its own, is not the alert.
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:
@@ -38,7 +38,7 @@ description: >-
   the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1110/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:

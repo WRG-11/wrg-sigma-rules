@@ -1,4 +1,4 @@
-title: Payouts King -- SYSTEM Scheduled Task Under the Mozilla Folder Name Used by the Encryptor
+title: Payouts King - SYSTEM Scheduled Task Under the Mozilla Folder Name Used by the Encryptor
 id: 60f336bd-b031-528e-a0bd-f55d07e3d58c
 status: experimental
 description: Detects schtasks.exe creating, running or deleting the two tasks the Payouts King encryptor
@@ -7,9 +7,9 @@ description: Detects schtasks.exe creating, running or deleting the two tasks th
   right after. The elevated instance performs the encryption, so the task fires shortly before impact.
 references:
 - https://www.zscaler.com/blogs/security-research/payouts-king-takes-aim-ransomware-throne
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-11-06'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

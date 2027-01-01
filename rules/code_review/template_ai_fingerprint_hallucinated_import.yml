@@ -1,4 +1,4 @@
-title: Import of a documented AI-hallucinated (slopsquatting) package name
+title: Import of a Documented AI-Hallucinated (Slopsquatting) Package Name
 id: ba9168d9-c764-56fa-9414-ecf3523d3d50
 status: experimental
 description: 'Detects an `import`/`from...import` statement naming a specific, independently-documented package name that
@@ -10,9 +10,9 @@ description: 'Detects an `import`/`from...import` statement naming a specific, i
   by construction.'
 references:
 - https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
-author: WinstonRedGuard -- sigma plugin ai-fingerprint templates
+author: WinstonRedGuard
 date: '2026-08-04'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: code_review
   product: wrg_ai_fingerprint

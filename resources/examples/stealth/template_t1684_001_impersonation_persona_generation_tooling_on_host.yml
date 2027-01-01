@@ -1,4 +1,4 @@
-title: Persona or fake-profile generator run from a script host
+title: Persona or Fake-Profile Generator Run from a Script Host
 id: 601b9767-137e-52c0-9886-88600e27383c
 status: experimental
 description: >-
@@ -7,7 +7,7 @@ description: >-
   that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1684/001/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:

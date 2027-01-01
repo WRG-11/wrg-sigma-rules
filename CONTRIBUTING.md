@@ -89,6 +89,15 @@ Every rule:
       `synthetic`; a rule with only those stays `experimental`
 - [ ] ATT&CK technique in `tags:` (e.g. `attack.t1071`); the coverage
       resource ignores rules without one
+- [ ] The title says what the rule finds, as `Subject - What Happens` or only the second half: at most
+      110 characters, capitals as in a headline, no technique number (that is a tag) and no `Template`.
+      The base event of a correlation ends with `(Base)`. Write program names the way the program does.
+      This follows the
+      [SigmaHQ title conventions](https://github.com/SigmaHQ/sigma-specification/blob/main/sigmahq/sigmahq-title-convention.md)
+      (`tests/test_rule_titles_and_author.py`)
+- [ ] `author` is one name. Use the name you want to be credited with and add it to `AUTHORS` in that
+      test. What the rule is built from goes into the description and `references`, not into `author`
+- [ ] A changed title, detection, level or log source gets today's date in `modified`
 - [ ] Passes `validate_rule` (pySigma round-trip + linter)
 - [ ] Every selected field exists in the declared log source. A `proxy`,
       `webserver` or `file_access` rule that needs more names the field in

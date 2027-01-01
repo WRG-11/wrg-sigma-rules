@@ -10,7 +10,7 @@ description: >-
 references:
 - https://www.provendata.com/blog/brain-cipher-ransomware
 - https://shinkensec.com/2025/05/24/brain-cipher-ransomware/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-25'
 logsource:
   category: registry_set

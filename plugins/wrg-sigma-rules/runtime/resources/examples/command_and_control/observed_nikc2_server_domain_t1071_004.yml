@@ -4,7 +4,7 @@ status: experimental
 description: 'The domain that resolved to the NIK C2 server.'
 references:
 - https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: dns_query

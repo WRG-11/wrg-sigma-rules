@@ -1,4 +1,4 @@
-title: Keyv/cacheable npm supply chain worm -- Ethereum-smart-contract C2 (2026-08-04)
+title: Keyv and cacheable npm Worm - C2 through an Ethereum Smart Contract
 id: 64f7123f-193b-552e-8f42-f8738634b717
 status: experimental
 description: 'Real, actively-spreading npm supply chain worm (T1195.002), disclosed 2026-08-04, cross-verified across multiple
@@ -37,9 +37,9 @@ references:
 - https://unit42.paloaltonetworks.com/chaindrop-npm-worm-analysis/
 - https://attack.mitre.org/techniques/T1195/002/
 - https://attack.mitre.org/techniques/T1071/001/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard
 date: '2026-08-05'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: dns_query
   product: windows

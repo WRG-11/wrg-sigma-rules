@@ -1,4 +1,4 @@
-title: PowerShell with an encoded command or headless console
+title: PowerShell with an Encoded Command or Headless Console
 id: 43e1c806-e80d-5489-bc06-3620cb6bf257
 status: test
 description: >-
@@ -10,7 +10,7 @@ references:
 - https://attack.mitre.org/techniques/T1059/001/
 - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pwsh
 - https://github.com/PowerShell/PowerShell/blob/master/src/Microsoft.PowerShell.ConsoleHost/host/msh/CommandLineParameterParser.cs
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:

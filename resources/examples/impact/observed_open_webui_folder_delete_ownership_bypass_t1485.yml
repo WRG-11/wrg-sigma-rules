@@ -1,4 +1,4 @@
-title: Open WebUI folders -- T1485 shared-write collaborator deletes owner's chat subtree
+title: Open WebUI Folders - Collaborator with Write Access Deletes Chats of the Owner
 id: 6222440e-564d-40a6-9898-abfac69943db
 status: experimental
 description: |
@@ -29,9 +29,9 @@ references:
 - https://github.com/open-webui/open-webui/commit/915ef7d0798d3175819cedbb2f62d7bf0db78c98
 - https://github.com/open-webui/open-webui/pull/27003
 - https://attack.mitre.org/techniques/T1485/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: webserver
 detection:

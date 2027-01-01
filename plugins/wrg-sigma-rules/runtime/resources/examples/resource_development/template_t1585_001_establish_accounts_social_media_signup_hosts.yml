@@ -1,4 +1,4 @@
-title: Template -- Establish Accounts Social Media (signup hosts)
+title: Social Media Sign-up Request
 id: 76b96327-86d9-5fe7-aa58-d3ead464e944
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1585.001 (Establish Accounts Social Media (signup hosts)).
@@ -6,9 +6,9 @@ description: Canonical sigma detection template for MITRE ATT&CK T1585.001 (Esta
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1585/001/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-28'
+modified: '2027-01-01'
 logsource:
   category: proxy
   definition: "Needs a proxy log that records c-useragent; without it the tool filter never applies and approved tools match."

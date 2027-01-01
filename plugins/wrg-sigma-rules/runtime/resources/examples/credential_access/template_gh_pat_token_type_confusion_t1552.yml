@@ -1,4 +1,4 @@
-title: GitHub Token Type Confusion -- Exfiltration of Non-PAT Token Variants (T1552)
+title: GitHub Token Type Confusion - Exfiltration of Token Variants Other Than PAT
 id: 4ab3c842-ea7e-42d5-81b8-35435413f4d3
 status: experimental
 description: 'Detects exfiltration or exposure of GitHub OAuth (gho_),
@@ -42,9 +42,9 @@ references:
   - https://attack.mitre.org/techniques/T1195/002/
   - https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/about-authentication-with-a-github-app
   - https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github
-author: WRG-11
+author: WinstonRedGuard
 date: '2026-05-25'
-modified: '2026-12-29'
+modified: '2027-01-01'
 tags:
   - attack.credential-access
   - attack.initial-access

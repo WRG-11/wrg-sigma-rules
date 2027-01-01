@@ -1,10 +1,10 @@
-title: Script Host Making Repeated Web Connections (base)
+title: Script Host Making Repeated Web Connections (Base)
 name: c2_http_application_layer_base
 id: 638088a7-254d-5bfe-86d0-87d91c20c319
 status: test
 description: Base event match for the T1071 C2-over-HTTP burst correlation below --
   a single script-interpreter web connection, on its own, is not the alert.
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:
@@ -46,7 +46,7 @@ description: >-
   observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1071/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:

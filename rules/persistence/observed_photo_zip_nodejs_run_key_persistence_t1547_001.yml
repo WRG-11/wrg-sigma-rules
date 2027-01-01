@@ -1,4 +1,4 @@
-title: Photo ZIP campaign Node.js implant persistence via HKCU Run key -- T1547.001
+title: Photo ZIP Campaign - Node.js Implant Persistence through an HKCU Run Key
 id: 67677963-fa59-43c3-ac46-a70db515e83a
 status: experimental
 description: |
@@ -21,7 +21,7 @@ references:
   - https://www.microsoft.com/en-us/security/blog/2026/06/25/photo-zip-campaign-targeting-hospitality-industry-delivers-node-js-implant-persistent-access/
   - https://attack.mitre.org/techniques/T1547/001/
   - https://attack.mitre.org/techniques/T1059/007/
-author: WRG-11
+author: WinstonRedGuard
 date: 2026-06-28
 modified: '2027-01-01'
 logsource:

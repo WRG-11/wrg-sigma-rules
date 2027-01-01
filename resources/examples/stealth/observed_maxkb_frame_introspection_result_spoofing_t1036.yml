@@ -1,4 +1,4 @@
-title: MaxKB code sandbox -- T1036 frame-introspected UUID forges tool-execution result via fd 1
+title: MaxKB Code Sandbox - Tool Result Forged through Frame Introspection
 id: 9441f01c-1156-4adb-9ec3-32762c0bdb97
 status: experimental
 description: |
@@ -32,9 +32,9 @@ references:
 - https://github.com/1Panel-dev/MaxKB/security/advisories/GHSA-f3c8-p474-xwfv
 - https://github.com/1Panel-dev/MaxKB/commit/38c4cfecd065293ede0437f6fa76cf0116591d25
 - https://attack.mitre.org/techniques/T1036/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: application
   product: python

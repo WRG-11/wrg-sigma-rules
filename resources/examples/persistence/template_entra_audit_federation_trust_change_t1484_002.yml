@@ -5,7 +5,7 @@ description: Detects a successful change to domain federation settings or domain
 references:
 - https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-monitor-federation-changes
 - https://attack.mitre.org/techniques/T1484/002/
-author: Detection Engineering
+author: WinstonRedGuard
 date: '2026-11-06'
 logsource:
   product: azure

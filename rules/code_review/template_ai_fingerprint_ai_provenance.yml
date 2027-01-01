@@ -1,4 +1,4 @@
-title: Literal AI-tool self-declaration in source code
+title: Literal AI-Tool Self-Declaration in Source Code
 id: 0249ba8a-1724-5477-9ad5-376ee017adad
 status: experimental
 description: 'Detects literal AI-tool self-declaration text embedded in a file''s comments or docstrings -- commit-trailer-style
@@ -7,9 +7,9 @@ description: 'Detects literal AI-tool self-declaration text embedded in a file''
   is high without requiring co-occurrence: a literal self-declaration is near-zero-FP by construction.'
 references:
 - https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
-author: WinstonRedGuard -- sigma plugin ai-fingerprint templates
+author: WinstonRedGuard
 date: '2026-08-04'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: code_review
   product: wrg_ai_fingerprint

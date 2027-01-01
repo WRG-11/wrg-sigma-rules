@@ -1,4 +1,4 @@
-title: Flowise organization billing -- T1548 attacker-supplied subscriptionId reaches another tenant's Stripe subscription
+title: Flowise Organization Billing - subscriptionId Reaches the Stripe Subscription of Another Tenant
 id: 0469d862-8142-4da8-b9f1-02a6bdf99e0f
 status: experimental
 description: |
@@ -29,9 +29,9 @@ description: |
 references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-gmmw-qg98-6j6p
 - https://attack.mitre.org/techniques/T1548/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: webserver
 detection:

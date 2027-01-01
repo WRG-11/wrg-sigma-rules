@@ -1,4 +1,4 @@
-title: Template -- MCP OAuth Authorize Request With An Unlisted Redirect Address
+title: MCP OAuth Authorize Request with an Unlisted Redirect Address
 id: e7af9d2f-d8ab-5260-a707-2d3256c9672a
 status: experimental
 description: |
@@ -50,9 +50,9 @@ references:
 - https://cursor.com/docs/context/mcp
 - https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server
 - https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugin-authentication-oauth
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-12-24'
-modified: '2026-12-26'
+modified: '2027-01-01'
 logsource:
   category: webserver
   definition: 'Apply this rule only to the logs of hosts that serve MCP. Other OAuth servers, such as GitLab or AD FS, use the same path for every login.'

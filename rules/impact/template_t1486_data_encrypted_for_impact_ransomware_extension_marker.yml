@@ -1,10 +1,10 @@
-title: Burst of File Writes with Ransomware Extensions (base)
+title: Burst of File Writes with Ransomware Extensions (Base)
 name: t1486_ransomware_extension_marker_base
 id: b8dc85b5-b548-543e-b98f-f6fbcf8d6978
 status: experimental
 description: Base event match for the T1486 ransomware-extension burst correlation
   below -- a single known-ransomware-extension write, on its own, is not the alert.
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:
@@ -56,7 +56,7 @@ description: >-
   observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1486/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:

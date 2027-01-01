@@ -1,4 +1,4 @@
-title: Template -- Local Administrators Group Membership Added
+title: Local Administrators Group Membership Added
 id: 06019512-74a7-4881-b524-0a0b51cc7a21
 status: experimental
 description: >-
@@ -6,9 +6,9 @@ description: >-
   common account-manipulation action used to grant elevated access.
 references:
   - https://attack.mitre.org/techniques/T1098/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-17'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

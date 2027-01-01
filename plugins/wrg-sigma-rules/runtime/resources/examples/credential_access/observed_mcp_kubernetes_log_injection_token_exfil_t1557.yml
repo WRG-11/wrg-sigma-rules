@@ -1,4 +1,4 @@
-title: mcp-server-kubernetes -- T1557 log-planted instruction redirects kubectl_generic to exfiltrate the bearer token
+title: mcp-server-kubernetes - Instruction Planted in a Log Sends Out the Bearer Token
 id: 056f1727-e3a8-4de1-8980-9cc0ca53ed0a
 status: experimental
 description: |
@@ -39,9 +39,9 @@ description: |
 references:
 - https://github.com/Flux159/mcp-server-kubernetes/security/advisories/GHSA-6mx4-4h42-r8vh
 - https://attack.mitre.org/techniques/T1557/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: linux

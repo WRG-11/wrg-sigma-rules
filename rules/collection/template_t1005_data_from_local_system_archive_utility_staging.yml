@@ -1,4 +1,4 @@
-title: Template -- Data from Local System (archive utility staging)
+title: Archive Tool or PowerShell Run on User Documents
 id: 1d76a4c4-c33e-5a85-b0ce-11ee62b8035d
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1005 (Data from Local System (archive utility staging)).
@@ -6,9 +6,9 @@ description: Canonical sigma detection template for MITRE ATT&CK T1005 (Data fro
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1005/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

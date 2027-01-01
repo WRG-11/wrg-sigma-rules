@@ -5,7 +5,7 @@ status: experimental
 description: 'Domains of the AI-powered espionage campaign against government Linux servers.'
 references:
 - https://unit42.paloaltonetworks.com/ai-campaign-targets-linux-infrastructure/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: dns_query

@@ -1,4 +1,4 @@
-title: UNC1069 WAVESHAPER.V2 -- T1195.002 axios npm supply chain C2 egress to sfrclak.com IOC
+title: UNC1069 WAVESHAPER.V2 - axios npm Supply Chain C2 Egress to sfrclak.com
 id: 1f6988d3-331b-5d42-a024-38291b29847b
 status: experimental
 description: 'Campaign-bound sigma detection for the axios npm supply chain attack (Google Threat Intelligence Group, 2026-03-31
@@ -28,9 +28,9 @@ references:
 - https://www.tenable.com/blog/faq-about-the-axios-npm-supply-chain-attack-by-north-korea-nexus-threat-actor-unc1069
 - https://attack.mitre.org/techniques/T1195/002/
 - https://attack.mitre.org/techniques/T1071/001/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard
 date: '2026-08-05'
-modified: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   category: dns_query
   product: windows

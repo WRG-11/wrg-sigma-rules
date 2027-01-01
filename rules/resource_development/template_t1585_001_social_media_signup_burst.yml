@@ -1,10 +1,10 @@
-title: Burst of social media sign-up requests (base)
+title: Burst of Social Media Sign-up Requests (Base)
 name: wrg_d4723922d1075327
 id: d4723922-d107-5327-af14-fac7c50ba104
 status: experimental
 description: >-
   Base event of the correlation below. One event on its own is not the alert.
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-08-23'
 modified: '2027-01-01'
 logsource:
@@ -44,7 +44,7 @@ level: informational
 tags:
 - attack.t1585.001
 ---
-title: Burst of social media sign-up requests
+title: Burst of Social Media Sign-up Requests
 id: 21d315aa-6cff-5644-b4e7-f48c7b03ff46
 status: experimental
 description: >-
@@ -52,7 +52,7 @@ description: >-
   30 minutes. It cites no incident and names no actor.
 references:
 - https://attack.mitre.org/techniques/T1585/001/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-08-23'
 modified: '2027-01-01'
 correlation:

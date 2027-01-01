@@ -1,4 +1,4 @@
-title: Template -- Windows Process Discovery Commands
+title: Windows Process Discovery Commands
 id: a5bafc03-12e0-4aa4-8500-8e3a09e794bb
 status: experimental
 description: >-
@@ -7,8 +7,9 @@ description: >-
   privileged applications, and targets for follow-on actions.
 references:
   - https://attack.mitre.org/techniques/T1057/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-17'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

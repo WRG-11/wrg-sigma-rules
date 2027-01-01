@@ -1,4 +1,4 @@
-title: Boot Failures Set to Be Ignored With Bcdedit
+title: Boot Failures Set to Be Ignored with Bcdedit
 id: de2a3947-3d12-5baa-9f6d-2a26cd9712cc
 status: experimental
 description: >-
@@ -9,7 +9,7 @@ description: >-
 references:
 - https://www.halcyon.ai/blog/arcus-media-ransomware-displays-novel-process-targeting-selective-encryption-and-recovery-disruption
 - https://www.ransomlook.io/group/bavacai/analysis/windows
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-25'
 modified: '2027-01-01'
 logsource:

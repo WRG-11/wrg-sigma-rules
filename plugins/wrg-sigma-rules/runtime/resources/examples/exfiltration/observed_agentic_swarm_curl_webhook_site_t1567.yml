@@ -1,12 +1,13 @@
 # Not verified against the log source documentation: CommandLine, Image
-title: curl Posts To webhook.site
+title: curl Posts to webhook.site
 id: f504fce0-cab4-5430-9457-7573b320685f
 status: experimental
 description: 'In the documented ARTEX intrusions victim machines sent command output with curl to rotating webhook.site addresses.'
 references:
 - https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: process_creation
 detection:

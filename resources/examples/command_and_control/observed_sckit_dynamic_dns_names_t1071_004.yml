@@ -4,7 +4,7 @@ status: experimental
 description: 'Dynamic DNS names of the SCKit campaign infrastructure.'
 references:
 - https://www.microsoft.com/en-us/security/blog/2026/11/13/sckit-abuses-screenconnect-deploy-remote-access-target-technician-sessions/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: dns_query

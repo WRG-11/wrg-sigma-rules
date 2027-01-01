@@ -1,4 +1,4 @@
-title: Flyto2 Core image.download -- T1105 attacker-hosted bytes land outside the sandbox because the path check's base is caller-controlled
+title: Flyto2 Core image.download - Downloaded File Written Outside the Sandbox
 id: 138c0966-8764-4279-8dc6-52ec65c33d19
 status: experimental
 description: |
@@ -42,9 +42,9 @@ description: |
 references:
 - https://github.com/advisories/GHSA-2956-977x-2w3r
 - https://attack.mitre.org/techniques/T1105/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: webserver
   definition: 'Needs request logging that records in `cs-body` the body of POST /v1/execute and /v1/workflow/run; Flyto2 does not write module parameters itself (read in v2.26.6).'

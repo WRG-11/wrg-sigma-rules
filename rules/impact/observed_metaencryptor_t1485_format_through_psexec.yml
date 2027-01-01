@@ -1,4 +1,4 @@
-title: MetaEncryptor - Volume Formatted Through PsExec
+title: MetaEncryptor - Volume Formatted through PsExec
 id: f0e75a78-7cde-5865-b864-2c4da790391e
 status: experimental
 description: >-
@@ -7,8 +7,9 @@ description: >-
   way. The report does not give the command line.
 references:
 - https://research.hisolutions.com/2024/06/how-to-detect-the-modular-rat-csharp-streamer/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

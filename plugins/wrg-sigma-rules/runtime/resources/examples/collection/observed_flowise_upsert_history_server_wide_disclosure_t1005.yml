@@ -1,4 +1,4 @@
-title: Flowise upsert-history -- T1005 a single unscoped GET returns every tenant's vector-store configuration in one response
+title: Flowise Upsert History - One GET Returns the Vector Store Configuration of Every Tenant
 id: 5543b378-7692-4cb0-a12d-31035d38db55
 status: experimental
 description: |
@@ -30,9 +30,9 @@ description: |
 references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-fr6g-7cq8-fg82
 - https://attack.mitre.org/techniques/T1005/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: webserver
 detection:

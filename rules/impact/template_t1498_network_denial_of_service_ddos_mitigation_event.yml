@@ -1,11 +1,11 @@
-title: Template -- Network Denial of Service (Cloudflare L7 DDoS block)
+title: Cloudflare Blocked an L7 DDoS Attack
 id: 8394c08c-046d-4a5d-a642-d10a9bc5adbd
 status: experimental
 description: Detect a Cloudflare Firewall Events record where the L7 DDoS control blocked a request. This is a product-specific canonical telemetry pattern, not an attribution claim.
 references:
 - https://attack.mitre.org/techniques/T1498/
 - https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/firewall_events/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-10'
 modified: '2027-01-01'
 logsource:

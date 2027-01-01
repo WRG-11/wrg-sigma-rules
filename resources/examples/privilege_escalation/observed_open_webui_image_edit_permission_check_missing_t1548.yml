@@ -1,4 +1,4 @@
-title: Open WebUI image edit -- T1548 verified-account-only gate skips the global switch and per-user permission
+title: Open WebUI Image Edit - Global Switch and User Permission Not Checked
 id: 0d9f8d5f-9303-4056-9bc9-0c7bda81fc3b
 status: experimental
 description: |
@@ -31,9 +31,9 @@ references:
 - https://github.com/open-webui/open-webui/commit/e038bab66dec8d17212eec35b5cb6d6b785a4200
 - https://github.com/open-webui/open-webui/pull/26009
 - https://attack.mitre.org/techniques/T1548/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: webserver
 detection:

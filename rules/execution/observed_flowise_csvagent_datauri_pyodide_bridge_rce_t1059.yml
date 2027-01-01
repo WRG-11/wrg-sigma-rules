@@ -1,4 +1,4 @@
-title: Flowise CSVAgent -- T1059 an attacker-controlled data URI segment escapes a Python string literal and reaches Pyodide's js bridge
+title: Flowise CSVAgent - Data URI Segment Escapes a Python String and Reaches the Pyodide js Bridge
 id: cd144b51-3611-40fa-9274-c425155bf1a1
 status: experimental
 description: |
@@ -37,7 +37,7 @@ description: |
 references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-4j8x-x6v7-w9rq
 - https://attack.mitre.org/techniques/T1059/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
 logsource:

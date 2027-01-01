@@ -1,4 +1,4 @@
-title: Flowise executeJavaScriptCode -- T1611 caller-supplied nodeVMOptions spread overrides the sandbox's require allowlist
+title: Flowise executeJavaScriptCode - Caller nodeVMOptions Override the Sandbox Allowlist
 id: 14a11700-3cd6-4086-be70-c972d9920df2
 status: experimental
 description: |
@@ -39,7 +39,7 @@ description: |
 references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-3769-jgqc-cxm7
 - https://attack.mitre.org/techniques/T1611/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
 logsource:

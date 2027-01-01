@@ -7,7 +7,7 @@ description: >-
   specific, because legitimate software has no reason to do it.
 references:
 - https://malspark.com/blog/aoqin-ransomware-dataguard
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-25'
 logsource:
   category: process_creation

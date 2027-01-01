@@ -6,7 +6,7 @@ description: 'Files opened or downloaded from SharePoint or OneDrive by a client
   bulk access.'
 references:
 - https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   product: m365

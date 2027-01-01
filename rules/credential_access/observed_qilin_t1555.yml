@@ -1,4 +1,4 @@
-title: Qilin -- T1555 Browser Password Harvest Written To SYSVOL
+title: Qilin - Browser Password Harvest Written to SYSVOL
 id: f85540e1-5e73-545a-91b3-5745cfc2e00a
 status: experimental
 description: >-
@@ -11,9 +11,9 @@ description: >-
 references:
 - https://attack.mitre.org/techniques/T1555/
 - https://www.sophos.com/en-us/blog/qilin-ransomware-caught-stealing-credentials-stored-in-google-chrome
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard
 date: '2026-06-05'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: windows

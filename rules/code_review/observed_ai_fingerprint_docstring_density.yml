@@ -1,12 +1,13 @@
-title: LLM-typical tutorial density in production code
+title: LLM-Typical Tutorial Density in Production Code
 id: c8a1802e-65ee-5331-bd9e-3b4946c97cdc
 status: experimental
 description: 'Detects abnormally high docstring + inline-comment density for a production-grade source file. LLM output tends
   to explain every line in tutorial-grade prose where human-authored code defers to identifiers.'
 references:
 - https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
-author: WinstonRedGuard -- sigma plugin ai-fingerprint observed rules
+author: WinstonRedGuard
 date: '2026-05-13'
+modified: '2027-01-01'
 logsource:
   category: code_review
   product: wrg_ai_fingerprint

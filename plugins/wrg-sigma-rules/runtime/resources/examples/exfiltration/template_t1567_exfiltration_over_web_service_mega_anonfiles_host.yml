@@ -1,4 +1,4 @@
-title: Template -- Exfiltration Over Web Service (mega/anonfiles host)
+title: Connection to a File-Sharing Host Such as Mega or Anonfiles
 id: 8e21adce-4a25-5905-923b-8e86c89665e0
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1567 (Exfiltration Over Web Service (mega/anonfiles host)).
@@ -6,9 +6,9 @@ description: Canonical sigma detection template for MITRE ATT&CK T1567 (Exfiltra
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1567/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-28'
+modified: '2027-01-01'
 logsource:
   category: network_connection
   product: windows

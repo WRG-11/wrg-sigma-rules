@@ -1,4 +1,4 @@
-title: Template -- Hijack Execution Flow (DLL search-order hijack / side-loading)
+title: Unsigned DLL Loaded from a User-Writable Path
 id: ce82f814-68e6-5d95-ab82-d716bf98759d
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1574 (Hijack Execution Flow (DLL search-order hijack / side-loading)).
@@ -6,9 +6,9 @@ description: Canonical sigma detection template for MITRE ATT&CK T1574 (Hijack E
   before deployment. Files in installer unpack folders under Temp are skipped unless a Windows program loads them, so an attacker who starts their own program from a folder with such a name is missed.
 references:
 - https://attack.mitre.org/techniques/T1574/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: image_load
   product: windows

@@ -1,4 +1,4 @@
-title: Template -- User-writable process injects into LSASS
+title: User-Writable Process Injects Into LSASS
 id: 023679e7-a537-5b2c-a52b-a30f15b5990b
 status: experimental
 description: >-
@@ -11,8 +11,9 @@ description: >-
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1055/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-16'
+modified: '2027-01-01'
 logsource:
   category: create_remote_thread
   product: windows

@@ -1,4 +1,4 @@
-title: agno ClickHouse vector store -- T1059 unsafe f-string metadata SQL injection in delete_by_metadata
+title: agno ClickHouse Vector Store - SQL Injection in delete_by_metadata
 id: 9295f215-9f6d-47ad-a853-2f00af651f92
 status: experimental
 description: |
@@ -36,9 +36,9 @@ references:
 - https://github.com/agno-agi/agno/pull/7883
 - https://www.vulncheck.com/advisories/agno-sql-injection-via-clickhouse-delete-by-metadata
 - https://attack.mitre.org/techniques/T1059/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: application
   product: clickhouse

@@ -1,4 +1,4 @@
-title: pgAdmin 4 AI Assistant -- T1059 multi-statement READ ONLY transaction bypass
+title: pgAdmin 4 AI Assistant - Multi-Statement Bypass of the READ ONLY Transaction
 id: a40210f2-82a8-40c8-b207-11a574907f7f
 status: experimental
 description: |
@@ -36,9 +36,9 @@ references:
 - https://github.com/pgadmin-org/pgadmin4/issues/10022
 - https://github.com/pgadmin-org/pgadmin4/commit/bf4792444446f0e7ab721d23cbd6bfe6afaa7a8b
 - https://attack.mitre.org/techniques/T1059/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: application
   product: postgresql

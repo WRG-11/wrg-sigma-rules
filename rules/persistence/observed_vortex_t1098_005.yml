@@ -7,7 +7,7 @@ description: An account's authenticator app details change to a device named 'Pi
   name on several accounts is far stronger than one match.
 references:
 - https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   product: azure

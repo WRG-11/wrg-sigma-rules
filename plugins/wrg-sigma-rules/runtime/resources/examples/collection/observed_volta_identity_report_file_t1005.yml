@@ -4,7 +4,7 @@ status: experimental
 description: 'The VOLTA stealer assembles its collection in Identity_Report.txt before sending it to a language model service.'
 references:
 - https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: file_event

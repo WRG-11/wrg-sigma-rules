@@ -1,4 +1,4 @@
-title: Template -- Data from Information Repositories (SharePoint access)
+title: SharePoint or Confluence Page Requested
 id: 1e5038d3-ea08-5839-a55f-af55e5d1987b
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1213 (Data from Information Repositories (SharePoint access)).
@@ -6,9 +6,9 @@ description: Canonical sigma detection template for MITRE ATT&CK T1213 (Data fro
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1213/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   category: webserver
 detection:

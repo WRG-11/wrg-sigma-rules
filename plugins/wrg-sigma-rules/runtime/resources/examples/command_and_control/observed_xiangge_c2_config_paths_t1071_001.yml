@@ -4,7 +4,7 @@ status: experimental
 description: 'Falcon C2 serves its stages from /config/<id>/hta, /html or /wscript style paths.'
 references:
 - https://unit42.paloaltonetworks.com/falcon-c2-browser-compromise/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: proxy

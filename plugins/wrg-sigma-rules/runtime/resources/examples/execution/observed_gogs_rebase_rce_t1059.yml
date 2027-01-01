@@ -1,4 +1,4 @@
-title: Gogs Rebase RCE (argument injection via --exec) -- T1059
+title: Gogs Rebase - RCE through --exec Argument Injection
 id: c1c6a4a7-9795-5282-80c7-11da044740ae
 status: experimental
 description: Detects the Gogs authenticated argument-injection RCE (CVE-2026-52806, CWE-88, fixed in 0.14.3)
@@ -13,7 +13,7 @@ references:
 - https://attack.mitre.org/techniques/T1190/
 - https://www.rapid7.com/blog/post/ve-authenticated-rce-via-argument-injection-gogs-unfixed/
 - https://thehackernews.com/2026/05/critical-gogs-rce-vulnerability-lets.html
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-06-01'
 modified: '2027-01-01'
 logsource:

@@ -5,7 +5,7 @@ description: Detects a successful direct, eligible or scoped role membership add
 references:
 - https://learn.microsoft.com/en-us/entra/architecture/security-operations-applications
 - https://attack.mitre.org/techniques/T1098/003/
-author: Detection Engineering
+author: WinstonRedGuard
 date: '2026-11-06'
 modified: '2026-12-25'
 logsource:

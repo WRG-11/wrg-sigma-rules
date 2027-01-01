@@ -1,4 +1,4 @@
-title: PROMPTFLUX -- LLM self-regeneration artefacts of a VBScript dropper -- T1027
+title: PROMPTFLUX - LLM Self-Regeneration Artifacts of a VBScript Dropper
 id: e64e2a1d-3732-4ef9-8719-38ec1a44ffe6
 status: experimental
 description: |
@@ -22,8 +22,9 @@ references:
   - https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
   - https://attack.mitre.org/techniques/T1027/
   - https://attack.mitre.org/techniques/T1547/001/
-author: WRG-11
+author: WinstonRedGuard
 date: '2026-09-23'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: windows

@@ -1,4 +1,4 @@
-title: Template -- Windows account created
+title: Windows Account Created
 id: b2b582c5-7e67-575d-bf42-1bdda36a48e8
 status: experimental
 description: >-
@@ -10,8 +10,9 @@ description: >-
   to your environment before deployment.
 references:
 - https://attack.mitre.org/techniques/T1136/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-16'
+modified: '2027-01-01'
 logsource:
   service: security
   product: windows

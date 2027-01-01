@@ -1,4 +1,4 @@
-title: Ollama GGUF quantization -- T1005 heap out-of-bounds read exfiltrated via model push
+title: Ollama GGUF Quantization - Heap Out-of-Bounds Read Exfiltrated by Model Push
 id: 7cd302ec-aba7-4a3e-8566-0686fada9dfc
 status: experimental
 description: |
@@ -40,9 +40,9 @@ references:
 - https://github.com/ollama/ollama/pull/14406
 - https://github.com/ollama/ollama/releases/tag/v0.17.1
 - https://attack.mitre.org/techniques/T1005/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: webserver
 detection:

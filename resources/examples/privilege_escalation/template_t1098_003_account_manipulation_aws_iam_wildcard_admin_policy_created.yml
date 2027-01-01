@@ -1,4 +1,4 @@
-title: Template -- Account Manipulation (AWS IAM wildcard-admin policy created)
+title: AWS IAM Policy Created with Wildcard Admin Rights
 id: 667a05d2-d9c0-41b0-838e-73a32638a776
 status: experimental
 description: |
@@ -26,7 +26,7 @@ description: |
 references:
   - https://attack.mitre.org/techniques/T1098/003/
   - https://github.com/Azure/Azure-Sentinel/blob/master/Solutions/Amazon%20Web%20Services/Analytic%20Rules/AWS_FullAdminPolicyAttachedToRolesUsersGroups.yaml
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-07-17'
 modified: '2027-01-01'
 logsource:

@@ -1,4 +1,4 @@
-title: IIS Worker Leads To A certutil Download
+title: IIS Worker Leads to a certutil Download
 id: 771030a2-70ce-53a6-aa9c-8071fc886734
 status: experimental
 description: 'After exploiting NemesIIS (CVE-2026-142748) attackers ran certutil from the IIS worker process to fetch or decode the next stage.'
@@ -6,8 +6,9 @@ references:
 - https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/
 - https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
 - https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

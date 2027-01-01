@@ -1,4 +1,4 @@
-title: Claude Code worktree ".git" naming -- T1546.004 sandbox-escaping shell config overwrite
+title: Claude Code Worktree Named .git - Shell Configuration Overwritten Outside the Sandbox
 id: 62afca4a-5e5d-4fad-ba08-8315687d65b0
 status: experimental
 description: |
@@ -31,9 +31,9 @@ description: |
 references:
 - https://github.com/anthropics/claude-code/security/advisories/GHSA-7835-87q9-rgvv
 - https://attack.mitre.org/techniques/T1546/004/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: macos

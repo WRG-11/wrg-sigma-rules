@@ -4,7 +4,7 @@ status: experimental
 description: 'A second-stage installer drops Adblock.dll into Temp; the DLL forges Chrome''s preference HMAC to plant an extension.'
 references:
 - https://unit42.paloaltonetworks.com/ppi-network-malware-campaign-analysis/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: file_event

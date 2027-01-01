@@ -1,13 +1,13 @@
-title: Template -- System Information Discovery (recon commands)
+title: System Information Discovery Commands
 id: 29633113-b612-50b4-9de8-770aaad349bd
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1082 (System Information Discovery (recon commands)). Synthetic
   exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment before deployment.
 references:
 - https://attack.mitre.org/techniques/T1082/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-27'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

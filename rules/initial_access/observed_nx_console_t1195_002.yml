@@ -1,4 +1,4 @@
-title: nx-console VS Code Extension Compromise -- T1195.002 multi-stage credential stealer (StepSecurity 2026-05-18)
+title: nx-console VS Code Extension Compromise - Multi-Stage Credential Stealer
 id: e8b66877-6d6f-4fee-92a6-96248e91e242
 status: experimental
 description: 'Campaign-bound sigma detection for the nx-console VS Code extension
@@ -36,9 +36,9 @@ references:
 - https://attack.mitre.org/techniques/T1552/
 - https://attack.mitre.org/techniques/T1071/
 - https://www.stepsecurity.io/blog/nx-console-vs-code-extension-compromised
-author: WinstonRedGuard -- sigma plugin observed rules (derived from StepSecurity disclosure)
+author: WinstonRedGuard
 date: '2026-05-24'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

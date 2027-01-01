@@ -4,7 +4,7 @@ status: experimental
 description: 'The IT help desk look-alike domain of the identity extortion operation.'
 references:
 - https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: dns_query

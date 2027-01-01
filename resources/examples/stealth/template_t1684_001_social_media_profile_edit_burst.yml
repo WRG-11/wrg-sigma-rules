@@ -1,10 +1,10 @@
-title: Repeated profile edits with a senior or press job title (base)
+title: Repeated Profile Edits with a Senior or Press Job Title (Base)
 name: wrg_3c5e55c0da7459b5
 id: 3c5e55c0-da74-59b5-96ab-fc6ca37e996b
 status: experimental
 description: >-
   Base event of the correlation below. One event on its own is not the alert.
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-08-23'
 modified: '2027-01-01'
 logsource:
@@ -46,7 +46,7 @@ level: informational
 tags:
 - attack.t1684.001
 ---
-title: Repeated profile edits with a senior or press job title
+title: Repeated Profile Edits with a Senior or Press Job Title
 id: 0406f2bb-4bd0-5d83-84a0-f5f3ef9c989e
 status: experimental
 description: >-
@@ -54,7 +54,7 @@ description: >-
   a senior or press job title in 30 minutes. It cites no incident and names no actor.
 references:
 - https://attack.mitre.org/techniques/T1684/001/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-08-23'
 modified: '2027-01-01'
 correlation:

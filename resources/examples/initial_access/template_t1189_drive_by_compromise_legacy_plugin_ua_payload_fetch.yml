@@ -1,4 +1,4 @@
-title: Payload download by a browser with an outdated plugin
+title: Payload Download by a Browser with an Outdated Plugin
 id: d293170d-5043-5fbe-a080-4351ae3131e0
 status: experimental
 description: >-
@@ -7,7 +7,7 @@ description: >-
   the observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1189/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:

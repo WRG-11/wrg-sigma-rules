@@ -1,10 +1,10 @@
-title: Repeated archive or PowerShell commands on user documents (base)
+title: Repeated Archive or PowerShell Commands on User Documents (Base)
 name: t1005_user_documents_command_base
 id: eec23eae-8ab5-51ca-ab6d-d2719e710732
 status: experimental
 description: >-
   Base event of the correlation below. One event on its own is not the alert.
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-08-19'
 modified: '2027-01-01'
 logsource:
@@ -30,7 +30,7 @@ level: informational
 tags:
 - attack.t1005
 ---
-title: Repeated archive or PowerShell commands on user documents
+title: Repeated Archive or PowerShell Commands on User Documents
 id: d956c59b-b168-5b1e-98bc-cd695e4c2383
 status: experimental
 description: >-
@@ -39,7 +39,7 @@ description: >-
   count. It cites no incident and names no actor.
 references:
 - https://attack.mitre.org/techniques/T1005/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-08-19'
 modified: '2027-01-01'
 correlation:

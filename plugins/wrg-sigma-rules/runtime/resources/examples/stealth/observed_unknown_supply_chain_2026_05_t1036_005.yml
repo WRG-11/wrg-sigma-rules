@@ -1,4 +1,4 @@
-title: JDownloader site compromise -- Linux installer writes system-looking files (T1036.005)
+title: JDownloader Site Compromise - Linux Installer Writes System-Looking Files
 id: ee545b17-b3cb-5a2b-855a-4e42ffbc15a7
 status: experimental
 description: "Files that the changed JDownloader Linux installer of May 2026 wrote, as BleepingComputer found: a program named systemd-exec in /usr/bin, a hidden .pkg payload under the root user's home and a login script named systemd.sh. Before 2026-12-26 this rule matched Windows system program names in unusual folders, which the report does not describe; that logic is still in the T1036.005 template. The Windows installer is not covered here. The rule has not been tried on a recorded infection."
@@ -6,9 +6,9 @@ references:
 - https://attack.mitre.org/techniques/T1036/005/
 - https://attack.mitre.org/techniques/T1195/
 - https://www.bleepingcomputer.com/news/security/jdownloader-site-hacked-to-replace-installers-with-python-rat-malware/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard
 date: '2026-09-05'
-modified: '2026-12-26'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: linux

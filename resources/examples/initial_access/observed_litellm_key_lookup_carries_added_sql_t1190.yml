@@ -1,5 +1,5 @@
 # Not verified against the log source documentation: Message
-title: LiteLLM Key Lookup With Added SQL In The PostgreSQL Log
+title: LiteLLM Key Lookup with Added SQL in the PostgreSQL Log
 id: e83b0d6f-2a95-4b71-8c4e-1f6d7a90c5b4
 status: experimental
 description: |
@@ -12,8 +12,9 @@ references:
 - https://github.com/BerriAI/litellm/security/advisories/GHSA-r75f-5x8p-qvmc
 - https://www.sysdig.com/blog/cve-2026-42208-targeted-sql-injection-against-litellms-authentication-path-discovered-36-hours-following-vulnerability-disclosure
 - https://www.postgresql.org/docs/current/runtime-config-logging.html
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: 'application'
   product: 'postgresql'

@@ -1,4 +1,4 @@
-title: MedusaLocker -- File Renamed With an Extension From Advisory AA22-181A
+title: MedusaLocker - File Renamed with an Extension from Advisory AA22-181A
 id: 640762e9-492e-526c-b2db-13433fefe5a7
 status: experimental
 description: Detects a file written with one of the MedusaLocker encrypted-file extensions listed in joint
@@ -7,8 +7,9 @@ description: Detects a file written with one of the MedusaLocker encrypted-file 
   such as .lock, .cn and .rs, are left out because unrelated software writes them.
 references:
 - https://ic3.gov/CSA/2022/220630.pdf
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-11-06'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: windows

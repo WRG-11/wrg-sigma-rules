@@ -1,4 +1,4 @@
-title: Template -- Windows Service Execution Commands
+title: Windows Service Execution Commands
 id: 6b7e7d8d-d383-42a3-914d-20aad3cf8790
 status: experimental
 description: >-
@@ -8,9 +8,9 @@ description: >-
   four services in the filter is hijacked, its scheduled start is missed.
 references:
   - https://attack.mitre.org/techniques/T1569/002/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-17'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

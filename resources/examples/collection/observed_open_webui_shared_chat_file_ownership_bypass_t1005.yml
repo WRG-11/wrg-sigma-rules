@@ -1,4 +1,4 @@
-title: Open WebUI shared chat -- T1005 self-shared file_id grants access to a file the caller never owned
+title: Open WebUI Shared Chat - Self-Shared file_id Opens a File of Another User
 id: 35f92a2b-b0c9-4961-ae72-b375563c0a44
 status: experimental
 description: |
@@ -32,9 +32,9 @@ description: |
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-vrhc-3fr6-pc3c
 - https://attack.mitre.org/techniques/T1005/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: application
   product: open_webui

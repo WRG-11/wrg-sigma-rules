@@ -1,4 +1,4 @@
-title: Script or shell started by an Office or mail program
+title: Script or Shell Started by an Office or Mail Program
 id: 602cd161-37b8-53c9-81a2-57f5cdf60413
 status: experimental
 description: >-
@@ -7,7 +7,7 @@ description: >-
   the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1566/001/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:

@@ -1,4 +1,4 @@
-title: Flowise files API -- T1485 a feature-flag gate with no permission check lets any API key list and delete other workspaces' files
+title: Flowise Files API - Files of Other Workspaces Listed or Deleted without a Permission Check
 id: 9aebf1ca-b66c-4646-abf8-a3e2bbb23d11
 status: experimental
 description: |
@@ -34,9 +34,9 @@ description: |
 references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-wp74-f5hh-5f3r
 - https://attack.mitre.org/techniques/T1485/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: webserver
 detection:

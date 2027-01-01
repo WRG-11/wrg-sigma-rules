@@ -1,5 +1,5 @@
 # Not verified against the log source documentation: Details, TargetObject
-title: Fake Solidity Extension - Run Key For A Script Under Users Public
+title: Fake Solidity Extension - Run Key for a Script Under Users Public
 id: b1317d1f-9c94-5767-86b1-d62951943e35
 status: experimental
 description: A Run key that starts a script kept in the Users Public solidity folder. Unit 42 reports
@@ -7,8 +7,9 @@ description: A Run key that starts a script kept in the Users Public solidity fo
   and register it to run through cscript.exe at every logon.
 references:
 - https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: registry_set
   product: windows

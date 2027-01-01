@@ -25,6 +25,8 @@ The sections below have the details. Counts compare the rule files with the 2.1.
 - **Renamed rules.** 14 files from 2.1.0 have a new name and the same id. 13 are in the tables under
   "33 generic rules are templates now" and "what `observed_*` means"; the other is the Windows account
   rule, now `template_t1136_windows_account_creation_burst`. Update any path you point to.
+- **Titles and author.** Most titles changed and `author` is the same in every rule. Look rules up
+  by `id`.
 - **Levels.** 118 rules have a lower `level` and two a higher one. If you only alert on `high` and
   `critical`, some rules no longer reach you.
 - **Detection.** Most rules that stayed have a changed detection, correlation or log source. Convert
@@ -34,6 +36,16 @@ The sections below have the details. Counts compare the rule files with the 2.1.
 - **Severity tag.** `wrg.severity.*` is gone. Filter on `level` instead.
 - **Status.** 14 rules are `test`, each with a recorded event. The others are `experimental`.
 - **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
+
+### Changed: one form for titles and one author name
+
+- **Titles.** 360 of 426 titles changed. They no longer hold the ATT&CK technique number, which is in
+  `tags`, or the word `Template`, and none is longer than 110 characters. Long ones were shortened; the
+  description has the details. If your alerts or dashboards look for a title, switch to the rule `id`,
+  which did not change.
+- **Author.** `author` is `WinstonRedGuard` in every rule. It had 17 spellings, some of which said what
+  a rule was built from. The description, `references` and tags say that.
+- `tests/test_rule_titles_and_author.py` checks both, and `CONTRIBUTING.md` has the form.
 
 ### Changed: two discovery templates cover more tools
 

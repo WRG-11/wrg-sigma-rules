@@ -1,4 +1,4 @@
-title: Open WebUI signin -- request (base)
+title: Open WebUI Sign-in - Request (Base)
 name: open_webui_signin_request_base
 id: 5b0e7a92-3c4d-5f18-a6b2-9d1c8e4f7a20
 status: experimental
@@ -8,7 +8,7 @@ references:
 - https://github.com/open-webui/open-webui/commit/993e74912199c66c522f08ec81abe31d76985e39
 - https://github.com/open-webui/open-webui/pull/26385
 - https://attack.mitre.org/techniques/T1087/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
 logsource:
@@ -23,7 +23,7 @@ level: informational
 tags:
 - attack.t1087
 ---
-title: Open WebUI signin -- T1087 bcrypt-only-on-match timing reveals registered email addresses
+title: Open WebUI Sign-in - Response Timing Reveals Registered E-mail Addresses
 id: 39cb81ff-e77b-461e-a182-7b09f4bb18f0
 status: experimental
 description: |
@@ -55,7 +55,7 @@ references:
 - https://github.com/open-webui/open-webui/commit/993e74912199c66c522f08ec81abe31d76985e39
 - https://github.com/open-webui/open-webui/pull/26385
 - https://attack.mitre.org/techniques/T1087/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
 correlation:

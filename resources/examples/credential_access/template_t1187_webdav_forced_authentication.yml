@@ -1,4 +1,4 @@
-title: Template -- WebDAV Forced Authentication Command
+title: WebDAV Forced Authentication Command
 id: f99febcc-746e-40b4-961f-108370eafd76
 status: experimental
 description: >-
@@ -6,8 +6,9 @@ description: >-
   into authenticating to an attacker-controlled remote service.
 references:
   - https://attack.mitre.org/techniques/T1187/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-17'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

@@ -1,4 +1,4 @@
-title: Template -- PowerShell .NET Reflection Assembly Load
+title: PowerShell .NET Reflection Assembly Load
 id: 39e96b25-7d32-4ac6-ae07-1f007a1bf8c2
 status: experimental
 description: >-
@@ -6,9 +6,9 @@ description: >-
   can load managed code into memory without a conventional executable file.
 references:
   - https://attack.mitre.org/techniques/T1620/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-17'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

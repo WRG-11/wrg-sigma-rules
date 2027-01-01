@@ -1,4 +1,4 @@
-title: Open WebUI cache file serving -- T1005 startswith containment check without trailing separator
+title: Open WebUI Cache File Serving - Path Prefix Check without a Trailing Separator
 id: f690c421-8839-4a1f-a2d2-f38eb543a14d
 status: experimental
 description: |
@@ -28,9 +28,9 @@ description: |
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-j2c8-v969-8r5c
 - https://attack.mitre.org/techniques/T1005/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   category: webserver
   definition: "Needs the request path as the server received it; clients and proxies that normalise `..` hide the payload."

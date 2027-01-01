@@ -1,4 +1,4 @@
-title: Account-warning e-mail with a verification link
+title: Account-Warning E-mail with a Verification Link
 id: 47c1be88-2c30-54b6-93ed-61dd7049a167
 status: experimental
 description: >-
@@ -7,7 +7,7 @@ description: >-
   observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1566/002/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:

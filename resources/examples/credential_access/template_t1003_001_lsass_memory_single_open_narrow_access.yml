@@ -1,4 +1,4 @@
-title: Template -- LSASS Memory (single open with a narrow access mask)
+title: LSASS Memory Opened with a Narrow Access Mask
 id: 082694ed-73a8-5a38-ad65-2a84f91aaa1e
 status: experimental
 description: >-
@@ -9,8 +9,9 @@ description: >-
   actor binding; review and bind to your environment before deployment.
 references:
 - https://attack.mitre.org/techniques/T1003/001/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-12-26'
+modified: '2027-01-01'
 logsource:
   category: process_access
   product: windows

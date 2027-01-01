@@ -1,4 +1,4 @@
-title: Template -- AWS Root Console Login Without MFA
+title: AWS Root Console Login without MFA
 id: 7ea92052-1ca0-4b89-b1e5-3a94b125a748
 status: experimental
 description: >-
@@ -6,8 +6,9 @@ description: >-
   high impact and can indicate unauthorized use of valid cloud credentials.
 references:
   - https://attack.mitre.org/techniques/T1078/004/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-17'
+modified: '2027-01-01'
 logsource:
   category: cloud_audit
   product: aws

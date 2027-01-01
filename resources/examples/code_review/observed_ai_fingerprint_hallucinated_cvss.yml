@@ -1,4 +1,4 @@
-title: AI-generated code with hallucinated CVSS reference
+title: AI-Generated Code with Hallucinated CVSS Reference
 id: f6df2c93-3e57-5bf7-b3c4-0aa7322c7423
 status: experimental
 description: 'Detects source-code comments or docstrings that cite a CVSS score / CVE identifier in a free-text context typical
@@ -6,8 +6,9 @@ description: 'Detects source-code comments or docstrings that cite a CVSS score 
   of LLM-generated security tooling.'
 references:
 - https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
-author: WinstonRedGuard -- sigma plugin ai-fingerprint observed rules
+author: WinstonRedGuard
 date: '2026-05-13'
+modified: '2027-01-01'
 logsource:
   category: code_review
   product: wrg_ai_fingerprint

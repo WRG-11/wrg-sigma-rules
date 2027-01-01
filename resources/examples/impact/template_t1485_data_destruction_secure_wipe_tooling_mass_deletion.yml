@@ -1,4 +1,4 @@
-title: Template -- Data Destruction (secure-wipe tooling / mass deletion)
+title: Secure Wipe Tool or Mass Deletion Command
 id: 17edffc9-99d1-59e6-b924-0d99e432a294
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1485 (Data Destruction (secure-wipe tooling / mass deletion)).
@@ -6,9 +6,9 @@ description: Canonical sigma detection template for MITRE ATT&CK T1485 (Data Des
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1485/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

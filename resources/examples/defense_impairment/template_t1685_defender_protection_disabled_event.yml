@@ -7,7 +7,7 @@ description: >-
 references:
 - https://attack.mitre.org/techniques/T1685/
 - https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-12-24'
 logsource:
   product: windows

@@ -1,4 +1,4 @@
-title: Claude Code /copy -- T1552 predictable-path symlink pre-creation local disclosure/overwrite
+title: Claude Code /copy - Symlink Created in Advance at a Predictable Path
 id: 2b70ee69-fdaf-439d-8c68-5996a364bd71
 status: experimental
 description: |
@@ -32,9 +32,9 @@ description: |
 references:
 - https://github.com/anthropics/claude-code/security/advisories/GHSA-4vp2-6q8c-pvq2
 - https://attack.mitre.org/techniques/T1552/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: linux

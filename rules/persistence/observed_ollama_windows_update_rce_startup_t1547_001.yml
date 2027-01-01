@@ -1,4 +1,4 @@
-title: Ollama for Windows -- T1547.001 unsigned update + header-driven path traversal writes to Startup
+title: Ollama for Windows - Unsigned Update Written to Startup through Path Traversal
 id: cd663e01-802b-4922-a82f-b68655e21939
 status: experimental
 description: |
@@ -40,9 +40,9 @@ description: |
 references:
 - https://cert.pl/en/posts/2026/04/CVE-2026-42248/
 - https://attack.mitre.org/techniques/T1547/001/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: windows

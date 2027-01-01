@@ -1,4 +1,4 @@
-title: Template -- Certificate Private Key Export
+title: Certificate Private Key Export
 id: 94af0a6b-b58a-459b-8f01-c90972adb66e
 status: experimental
 description: >-
@@ -6,9 +6,9 @@ description: >-
   private keys, which can enable theft or forgery of authentication material.
 references:
   - https://attack.mitre.org/techniques/T1649/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-17'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

@@ -1,4 +1,4 @@
-title: Chaos -- Encryptor Started With /lkey and /encrypt_step Arguments
+title: Chaos - Encryptor Started with /lkey and /encrypt_step Arguments
 id: e27b5409-d69c-50d4-bf00-ecdf7dd5ac6d
 status: experimental
 description: 'Detects the command-line shape Cisco Talos documents for the Chaos RaaS encryptor: Enc.exe
@@ -7,8 +7,9 @@ description: 'Detects the command-line shape Cisco Talos documents for the Chaos
   files are renamed to .chaos.'
 references:
 - https://blog.talosintelligence.com/new-chaos-ransomware/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-11-06'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

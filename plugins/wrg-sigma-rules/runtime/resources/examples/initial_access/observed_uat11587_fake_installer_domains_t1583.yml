@@ -4,7 +4,7 @@ status: experimental
 description: 'Sender and fake installer domains of UAT-11587.'
 references:
 - https://blog.talosintelligence.com/china-nexus-uat-11587-targets-government-and-policy-organizations-across-asia-with-antino-backdoor/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: dns_query

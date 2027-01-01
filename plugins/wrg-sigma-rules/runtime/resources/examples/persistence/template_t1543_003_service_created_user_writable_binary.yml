@@ -1,4 +1,4 @@
-title: Template -- Windows service created with a user-writable binary path
+title: Windows Service Created with a User-Writable Binary Path
 id: 99a6eeb8-809a-505d-a8ec-501ba4acd70d
 status: experimental
 description: >-
@@ -10,9 +10,9 @@ description: >-
   scan driver under the same path and name is missed.
 references:
 - https://attack.mitre.org/techniques/T1543/003/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-16'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   service: system
   product: windows

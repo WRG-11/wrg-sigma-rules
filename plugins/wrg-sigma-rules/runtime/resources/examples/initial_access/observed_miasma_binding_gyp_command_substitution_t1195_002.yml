@@ -1,4 +1,4 @@
-title: Miasma npm worm -- T1195.002 gyp-rebuild step (base)
+title: Miasma npm Worm - gyp Rebuild Step (Base)
 name: miasma_binding_gyp_rebuild_base
 id: fbea7c04-a141-42e0-a05f-767eb67ac4da
 status: test
@@ -10,7 +10,7 @@ references:
 - https://snyk.io/blog/node-gyp-supply-chain-compromise-self-propagating-npm-worm-binding-gyp/
 - https://attack.mitre.org/techniques/T1195/002/
 - https://attack.mitre.org/techniques/T1059/007/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
 logsource:
@@ -29,7 +29,7 @@ level: informational
 tags:
 - attack.t1195.002
 ---
-title: Miasma npm worm -- T1195.002 Bun-runtime fetch/exec (base)
+title: Miasma npm Worm - Fetch or Execution by the Bun Runtime (Base)
 name: miasma_binding_gyp_bun_fetch_base
 id: f7396a22-03d4-4e54-8869-62276964430d
 status: test
@@ -42,7 +42,7 @@ references:
 - https://snyk.io/blog/node-gyp-supply-chain-compromise-self-propagating-npm-worm-binding-gyp/
 - https://attack.mitre.org/techniques/T1195/002/
 - https://attack.mitre.org/techniques/T1059/007/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
 logsource:
@@ -67,7 +67,7 @@ level: informational
 tags:
 - attack.t1059.007
 ---
-title: Miasma npm worm -- T1195.002 binding.gyp gyp command-substitution code execution
+title: Miasma npm Worm - Code Execution through Command Substitution in binding.gyp
 id: 0c9ed708-b102-4d0f-b1b2-053a69c315ca
 status: experimental
 description: |
@@ -118,7 +118,7 @@ references:
 - https://snyk.io/blog/node-gyp-supply-chain-compromise-self-propagating-npm-worm-binding-gyp/
 - https://attack.mitre.org/techniques/T1195/002/
 - https://attack.mitre.org/techniques/T1059/007/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
 correlation:

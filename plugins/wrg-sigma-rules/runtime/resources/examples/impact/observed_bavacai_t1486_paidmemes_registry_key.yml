@@ -7,7 +7,7 @@ description: >-
   is evidence.
 references:
 - https://www.ransomlook.io/group/bavacai/analysis/windows
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-25'
 logsource:
   category: registry_set

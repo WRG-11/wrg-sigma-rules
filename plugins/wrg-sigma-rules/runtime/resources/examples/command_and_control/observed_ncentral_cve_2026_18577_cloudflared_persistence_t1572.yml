@@ -1,4 +1,4 @@
-title: N-able N-central CVE-2026-18577 exploitation -- svchost masquerade + Cloudflared persistence (2026-08-02)
+title: N-able N-central Exploitation - svchost Masquerade and Cloudflared Persistence (CVE-2026-18577)
 id: 472b795a-cb43-57ef-b4c4-7cdb93d8b90b
 status: experimental
 description: 'Real, actively-exploited-in-the-wild RMM authentication-bypass vulnerability (CVE-2026-18577, an incomplete
@@ -25,9 +25,9 @@ references:
 - https://www.rapid7.com/blog/post/etr-cve-2026-18577-n-able-n-central-authentication-bypass-exploited-in-the-wild/
 - https://attack.mitre.org/techniques/T1572/
 - https://attack.mitre.org/techniques/T1190/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard
 date: '2026-08-05'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

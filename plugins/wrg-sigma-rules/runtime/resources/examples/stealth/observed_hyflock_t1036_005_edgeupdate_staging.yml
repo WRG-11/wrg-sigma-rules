@@ -7,7 +7,7 @@ description: >-
   register a scheduled task. The real Edge updater is installed under Program Files.
 references:
 - https://checkpoint.cyberint.com/hubfs/HYFLOCK%20-%20From%20Underground%20Recruitment%20to%20Public%20Extortion.pdf
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-25'
 logsource:
   category: file_event

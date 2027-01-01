@@ -1,4 +1,4 @@
-title: HYFLOCK - File Written With the .locked_ Identifier Extension
+title: HYFLOCK - File Written with the .locked_ Identifier Extension
 id: 810e1ace-4702-5b9a-9752-46c52e219529
 status: experimental
 description: >-
@@ -7,8 +7,9 @@ description: >-
   with each run. Files are already being encrypted when this fires.
 references:
 - https://checkpoint.cyberint.com/hubfs/HYFLOCK%20-%20From%20Underground%20Recruitment%20to%20Public%20Extortion.pdf
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: windows

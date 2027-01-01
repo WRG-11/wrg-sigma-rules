@@ -1,4 +1,4 @@
-title: Template -- Archive collection through command-line tooling
+title: Archive Collection through Command-Line Tooling
 id: 9dc32a89-4de2-562f-b473-cc6fb1d0500d
 status: experimental
 description: >-
@@ -9,8 +9,9 @@ description: >-
   -- no actor binding; review and bind to your environment before deployment.
 references:
 - https://attack.mitre.org/techniques/T1560/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-16'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

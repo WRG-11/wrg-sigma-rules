@@ -1,4 +1,4 @@
-title: SGLang expert-backup ZeroMQ PULL socket -- T1190 no-auth deserialization on a routable interface
+title: SGLang Expert Backup ZeroMQ PULL Socket - Unauthenticated Deserialization
 id: a907a710-ce67-41e7-82f7-529ccf4a66d8
 status: experimental
 description: |
@@ -43,7 +43,7 @@ references:
 - https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/elastic_ep/expert_backup_manager.py
 - https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/environ.py
 - https://attack.mitre.org/techniques/T1190/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
 logsource:

@@ -1,12 +1,13 @@
-title: Template -- Exfiltration to Cloud Storage
+title: Connection to a Cloud Storage Host
 id: 603cca63-f53e-5ae6-8687-3515df78816c
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1567.001 (Exfiltration to Cloud Storage). Synthetic exemplar
   from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment before deployment.
 references:
 - https://attack.mitre.org/techniques/T1567/001/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
+modified: '2027-01-01'
 logsource:
   category: network_connection
   product: windows

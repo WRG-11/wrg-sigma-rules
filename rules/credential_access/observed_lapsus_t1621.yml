@@ -1,4 +1,4 @@
-title: Burst of failed MFA requests for one account -- T1621 (base)
+title: Burst of Failed MFA Requests for One Account (Base)
 name: lapsus_t1621_mfa_request_failed_base
 id: 4b1f2d9c-8e35-5c70-a6d1-0f7b3a925e44
 status: experimental
@@ -13,7 +13,7 @@ references:
 - https://securityboulevard.com/2022/03/all-about-lapsus-what-we-know-about-the-extortionist-group/
 - https://twitter.com/AlvieriD
 - https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/azure/signin_logs/azure_mfa_interrupted.yml
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 modified: '2027-01-01'
 logsource:
@@ -28,7 +28,7 @@ level: informational
 tags:
 - attack.t1621
 ---
-title: Burst of failed MFA requests for one account -- T1621
+title: Burst of Failed MFA Requests for One Account
 id: e7c05a1b-2f94-5d36-8b7a-63d8f1c4a059
 related:
 - id: 7d1af02a-a69f-5a2f-9677-fdcc72718e61
@@ -45,7 +45,7 @@ references:
 - https://securityboulevard.com/2022/03/all-about-lapsus-what-we-know-about-the-extortionist-group/
 - https://twitter.com/AlvieriD
 - https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/azure/signin_logs/azure_mfa_interrupted.yml
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 modified: '2027-01-01'
 correlation:

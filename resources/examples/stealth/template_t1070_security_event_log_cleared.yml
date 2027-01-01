@@ -7,7 +7,7 @@ description: >-
 references:
 - https://attack.mitre.org/techniques/T1070/
 - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-12-24'
 logsource:
   product: windows

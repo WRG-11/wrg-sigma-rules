@@ -1,4 +1,4 @@
-title: Dataset-card pretext jailbreak frame in an LLM gateway prompt -- T1027
+title: Dataset Card Pretext Jailbreak in an LLM Gateway Prompt
 id: 924c6c57-46f7-45d1-8647-758c395f1079
 status: experimental
 description: |
@@ -22,9 +22,9 @@ references:
   - https://x.com/elder_plinius/status/2056853157162999903
   - https://huggingface.co/docs/hub/datasets-cards
   - https://attack.mitre.org/techniques/T1027/
-author: WRG-11
+author: WinstonRedGuard
 date: '2026-06-27'
-modified: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   category: application
   product: llm_gateway

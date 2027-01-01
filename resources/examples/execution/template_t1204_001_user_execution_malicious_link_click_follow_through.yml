@@ -1,4 +1,4 @@
-title: Link opened from webmail or a messaging site to a login-themed host
+title: Link Opened from Webmail or a Messaging Site to a Login-Themed Host
 id: 116db48d-ac21-5299-9738-6847a0b1ded1
 status: experimental
 description: >-
@@ -7,7 +7,7 @@ description: >-
   actor. The id of the observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1204/001/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:

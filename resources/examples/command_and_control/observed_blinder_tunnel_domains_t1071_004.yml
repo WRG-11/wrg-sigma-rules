@@ -4,7 +4,7 @@ status: experimental
 description: 'C2 and look-alike domains of the Blinder Tunnel campaign.'
 references:
 - https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: dns_query

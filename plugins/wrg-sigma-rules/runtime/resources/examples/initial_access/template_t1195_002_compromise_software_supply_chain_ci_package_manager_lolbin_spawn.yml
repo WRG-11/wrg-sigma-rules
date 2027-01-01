@@ -1,4 +1,4 @@
-title: Template -- Compromise Software Supply Chain (CI/package-manager LOLBin spawn)
+title: Node.js, Bun or a Package Script Shell Starts a LOLBin
 id: 95bd227d-bc9c-5327-a115-41dedd14f12f
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1195.002 (Compromise Software Supply Chain (CI/package-manager
@@ -6,9 +6,9 @@ description: Canonical sigma detection template for MITRE ATT&CK T1195.002 (Comp
   your environment before deployment.
 references:
 - https://attack.mitre.org/techniques/T1195/002/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

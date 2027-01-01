@@ -1,11 +1,12 @@
-title: TerminalFix Tunnel And Payload Domains
+title: TerminalFix Tunnel and Payload Domains
 id: befb864d-02da-5ed3-8d5e-e637a0db711d
 status: experimental
 description: 'The reverse tunnel server and the image hosts of the TerminalFix campaign.'
 references:
 - https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: dns_query
   product: windows

@@ -1,4 +1,4 @@
-title: Flowise Python code validator -- T1027 mathematical bold Unicode homoglyphs slip past an ASCII-only word-boundary blacklist
+title: Flowise Python Code Validator - Unicode Homoglyphs Bypass the Blacklist
 id: 5bff24e3-2065-4a42-b103-16b36d667037
 status: experimental
 description: |
@@ -35,7 +35,7 @@ description: |
 references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-52fh-8v99-63c2
 - https://attack.mitre.org/techniques/T1027/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
 logsource:

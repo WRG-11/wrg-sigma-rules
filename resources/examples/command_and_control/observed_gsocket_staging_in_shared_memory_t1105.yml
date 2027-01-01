@@ -1,12 +1,13 @@
 # Not verified against the log source documentation: Image
-title: GSocket Binary Staged In /dev/shm Or Disguised
+title: GSocket Binary Staged in /dev/shm or Disguised
 id: f581c619-548d-53d1-a44c-49f183093e58
 status: experimental
 description: 'Intrusions on Linux web servers staged gs-netcat under /dev/shm/.gs-0 and ran it as systemd-remount-d.'
 references:
 - https://www.microsoft.com/en-us/security/blog/2026/11/11/global-socket-how-threat-actors-weaponizing-gsocket-stealthy-c2/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: linux

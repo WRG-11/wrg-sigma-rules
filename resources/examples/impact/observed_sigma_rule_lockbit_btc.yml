@@ -1,4 +1,4 @@
-title: Crypto wallet interacts with OFAC-sanctioned address bc1qjnt7vjqyzpyjs6ne5xfu44p4uy4xyl0vudr4dp
+title: Crypto Wallet Interacts with OFAC-Sanctioned Address bc1qjnt7vjqyzpyjs6ne5xfu44p4uy4xyl0vudr4dp
 id: 9db813f7-014a-4701-a844-9c985ac7da9a
 status: experimental
 description: 'Wallet interacted with OFAC-sanctioned address
@@ -11,6 +11,7 @@ description: 'Wallet interacted with OFAC-sanctioned address
 
   '
 date: '2026-05-21'
+modified: '2027-01-01'
 logsource:
   product: blockchain
   category: transaction
@@ -33,4 +34,4 @@ tags:
 - wrg.tactic.impact
 references:
 - https://home.treasury.gov/news/press-releases/jy2114
-author: WinstonRedGuard -- sigma plugin crypto-trace observed rules
+author: WinstonRedGuard

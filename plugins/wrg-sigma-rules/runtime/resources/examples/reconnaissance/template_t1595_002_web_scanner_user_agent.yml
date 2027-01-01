@@ -1,4 +1,4 @@
-title: Template -- Web scanner user-agent in HTTP access logs
+title: Web Scanner User-Agent in HTTP Access Logs
 id: 63b6ba50-eb67-5076-bade-690ce0ff0993
 status: experimental
 description: >-
@@ -12,8 +12,9 @@ description: >-
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1595/002/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-16'
+modified: '2027-01-01'
 logsource:
   category: webserver
 detection:

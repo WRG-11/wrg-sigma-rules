@@ -1,13 +1,13 @@
 # Not verified against the log source documentation: CommandLine, ParentImage
-title: Node.js Starts A Download Piped Into A Shell
+title: Node.js Starts a Download Piped Into a Shell
 id: 158beed3-a321-5693-96ca-19b9327fc26f
 status: experimental
 description: 'Microsoft''s guidance for CVE-2026-143945 (JSON.parse memory corruption) lists a Node.js process running curl or wget piped into sh or bash.'
 references:
 - https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: linux

@@ -1,4 +1,4 @@
-title: Template -- Windows Remote System Discovery Commands
+title: Windows Remote System Discovery Commands
 id: eb286730-9a36-4968-9c5b-bca9e5020a7d
 status: experimental
 description: >-
@@ -6,8 +6,9 @@ description: >-
   or domain computers before lateral movement.
 references:
   - https://attack.mitre.org/techniques/T1018/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-17'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

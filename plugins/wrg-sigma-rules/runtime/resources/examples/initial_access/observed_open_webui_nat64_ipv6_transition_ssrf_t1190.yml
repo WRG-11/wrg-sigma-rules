@@ -1,4 +1,4 @@
-title: Open WebUI URL ingest -- T1190 NAT64-wrapped IPv4 bypasses is_global SSRF filter
+title: Open WebUI URL Ingest - NAT64-Wrapped IPv4 Address Bypasses the SSRF Filter
 id: 1b7edf98-641b-4186-8d3d-10469ec86f74
 status: experimental
 description: |
@@ -35,9 +35,9 @@ references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-8x5v-cpv7-8jjp
 - https://github.com/open-webui/open-webui/commit/1717b493d83c86afa82aa8bc50139250852dd2f3
 - https://attack.mitre.org/techniques/T1190/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: webserver
   definition: "Needs a request log of the Open WebUI server that records cs-body; the standard Sigma webserver fields do not include it."

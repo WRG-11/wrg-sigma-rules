@@ -1,4 +1,4 @@
-title: Secret Scanner Crash as Deliberate Defense Impairment Vector -- T1027
+title: Secret Scanner Crash as Deliberate Defense Impairment
 id: 1f73044a-d9da-4855-a56c-60448a8fb61f
 status: experimental
 description: 'Detects malicious PR pattern designed to crash or
@@ -47,9 +47,9 @@ description: 'Detects malicious PR pattern designed to crash or
 references:
   - https://attack.mitre.org/techniques/T1027/
   - https://attack.mitre.org/techniques/T1685/
-author: WRG-11
+author: WinstonRedGuard
 date: '2026-05-25'
-modified: '2026-12-29'
+modified: '2027-01-01'
 tags:
   - attack.stealth
   - attack.defense-impairment

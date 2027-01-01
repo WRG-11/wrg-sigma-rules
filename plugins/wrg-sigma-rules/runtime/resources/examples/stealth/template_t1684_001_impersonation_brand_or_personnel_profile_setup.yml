@@ -1,4 +1,4 @@
-title: Template -- Impersonation Brand or Personnel (profile setup)
+title: Online Profile Edited with a Senior or Press Job Title
 id: 18e9d6ba-8342-523b-bd92-b1aa17250a1e
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1684.001 (Impersonation Brand or Personnel (profile setup)).
@@ -6,9 +6,9 @@ description: Canonical sigma detection template for MITRE ATT&CK T1684.001 (Impe
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1684/001/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-28'
+modified: '2027-01-01'
 logsource:
   category: proxy
   definition: "Needs a TLS-inspecting proxy that records cs-body. It only sees profile preparation done from hosts you monitor; an actor building a persona on their own infrastructure leaves nothing in your logs."

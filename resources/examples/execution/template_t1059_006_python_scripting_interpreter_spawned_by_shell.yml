@@ -1,4 +1,4 @@
-title: Python started from a shell or with an inline base64 payload
+title: Python Started from a Shell or with an Inline Base64 Payload
 id: 22af9155-9f19-5832-b16a-d080f494ea99
 status: test
 description: >-
@@ -7,7 +7,7 @@ description: >-
   observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1059/006/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:

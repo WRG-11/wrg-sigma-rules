@@ -6,7 +6,7 @@ description: >-
   this group. They appear while files are being encrypted, so this is a late signal.
 references:
 - https://unit42.paloaltonetworks.com/booba-project-extortion/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-25'
 logsource:
   category: file_event

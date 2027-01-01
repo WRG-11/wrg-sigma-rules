@@ -1,4 +1,4 @@
-title: RDP logon from a public address
+title: RDP Logon from a Public Address
 id: 119fe7d2-73b3-5033-a2af-a62e482e5f9f
 status: experimental
 description: >-
@@ -7,7 +7,7 @@ description: >-
   same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1133/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:

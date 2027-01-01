@@ -1,10 +1,10 @@
-title: Burst of SharePoint or Confluence requests to one path (base)
+title: Burst of SharePoint or Confluence Requests to One Path (Base)
 name: t1213_repository_request_base
 id: 6c2104c1-a153-53f9-adf7-649e0c180d3a
 status: experimental
 description: >-
   Base event of the correlation below. One event on its own is not the alert.
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-08-19'
 modified: '2027-01-01'
 logsource:
@@ -24,7 +24,7 @@ level: informational
 tags:
 - attack.t1213
 ---
-title: Burst of SharePoint or Confluence requests to one path
+title: Burst of SharePoint or Confluence Requests to One Path
 id: 50949fc1-d03a-53e8-9a10-5a92039c911c
 status: experimental
 description: >-
@@ -32,7 +32,7 @@ description: >-
   than ten times in ten minutes. It cites no incident and names no actor.
 references:
 - https://attack.mitre.org/techniques/T1213/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-08-19'
 modified: '2027-01-01'
 correlation:

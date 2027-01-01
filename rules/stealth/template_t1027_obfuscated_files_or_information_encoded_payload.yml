@@ -10,7 +10,7 @@ references:
 - https://attack.mitre.org/techniques/T1027/
 - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pwsh
 - https://github.com/PowerShell/PowerShell/blob/master/src/Microsoft.PowerShell.ConsoleHost/host/msh/CommandLineParameterParser.cs
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:

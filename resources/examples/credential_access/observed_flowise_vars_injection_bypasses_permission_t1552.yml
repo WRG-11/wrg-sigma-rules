@@ -1,4 +1,4 @@
-title: Flowise custom-function sandbox -- T1552 $vars is pre-populated with every workspace secret regardless of the caller's variables:view permission
+title: Flowise Custom Function Sandbox - $vars Exposes Workspace Secrets without variables:view
 id: 6f8e56bf-e3a7-431c-9c46-23edbdc47f8e
 status: experimental
 description: |
@@ -34,7 +34,7 @@ description: |
 references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-8r8h-6vcc-xhrv
 - https://attack.mitre.org/techniques/T1552/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
 logsource:

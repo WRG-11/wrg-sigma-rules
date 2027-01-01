@@ -1,4 +1,4 @@
-title: Template -- RC4 Kerberos service ticket request
+title: RC4 Kerberos Service Ticket Request
 id: 11c9d828-e70d-5a8d-848f-f7848fca4c76
 status: experimental
 description: >-
@@ -10,8 +10,9 @@ description: >-
   actor binding; review and bind to your environment before deployment.
 references:
 - https://attack.mitre.org/techniques/T1558/003/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-16'
+modified: '2027-01-01'
 logsource:
   service: security
   product: windows

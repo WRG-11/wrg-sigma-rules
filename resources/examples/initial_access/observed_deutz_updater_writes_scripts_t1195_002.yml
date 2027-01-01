@@ -1,11 +1,12 @@
-title: DeutzUpdateTool Writes A Script
+title: DeutzUpdateTool Writes a Script
 id: 3be4816f-54cf-5d43-ab2c-b83e39fcdee2
 status: experimental
 description: 'The official DEUTZ SerDia updater was used to write .vbs scripts, a launcher and DLLs on diagnostic workstations.'
 references:
 - https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: windows

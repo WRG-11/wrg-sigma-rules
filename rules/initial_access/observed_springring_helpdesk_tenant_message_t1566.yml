@@ -1,11 +1,12 @@
-title: Message From A Spring Ring Help Desk Tenant
+title: Message from a Spring Ring Help Desk Tenant
 id: d958d32a-d7a7-51f3-98e7-810491b5001a
 status: experimental
 description: 'An external Teams account of one of the onmicrosoft.com tenants that posed as the IT help desk in the Spring Ring voice phishing campaign.'
 references:
 - https://unit42.paloaltonetworks.com/spring-ring-voice-phishing-campaigns/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   product: m365
   service: audit

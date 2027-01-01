@@ -1,4 +1,4 @@
-title: Template -- Domain Trust Discovery Tools and Commands
+title: Domain Trust Discovery Tools and Commands
 id: 549104be-f84f-4758-8de8-6043c27fdebd
 status: experimental
 description: >-
@@ -10,7 +10,7 @@ description: >-
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1482/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-16'
 modified: '2027-01-01'
 logsource:

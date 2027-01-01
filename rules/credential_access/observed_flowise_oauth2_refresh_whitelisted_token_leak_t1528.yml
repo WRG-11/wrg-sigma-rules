@@ -1,4 +1,4 @@
-title: Flowise OAuth2 credential refresh -- T1528 an unauthenticated, whitelisted endpoint returns the live access_token in its response body
+title: Flowise OAuth2 Credential Refresh - Unauthenticated Endpoint Returns the access_token
 id: f7ffd0c7-6505-43ca-9cc6-c5e5100400f9
 status: experimental
 description: |
@@ -30,9 +30,9 @@ description: |
 references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-qgvm-j2hm-6m38
 - https://attack.mitre.org/techniques/T1528/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: webserver
 detection:

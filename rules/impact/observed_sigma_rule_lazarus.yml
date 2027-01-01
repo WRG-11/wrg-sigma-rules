@@ -1,9 +1,10 @@
-title: Crypto wallet interacts with OFAC-sanctioned address 0x098b716b8aaf21512996dc57eb0615e2383e2f96
+title: Crypto Wallet Interacts with OFAC-Sanctioned Address 0x098b716b8aaf21512996dc57eb0615e2383e2f96
 id: e5c2c078-b3f8-5502-b165-a40fdb4dfe0f
 status: experimental
 description: 'Wallet interacted with OFAC-sanctioned address 0x098b716b8aaf21512996dc57eb0615e2383e2f96 (designation: Blender.io
   (Lazarus Group laundering), program DPRK, dated 2022-05-06).'
 date: '2026-05-21'
+modified: '2027-01-01'
 logsource:
   product: blockchain
   category: transaction
@@ -26,4 +27,4 @@ tags:
 - wrg.tactic.impact
 references:
 - https://home.treasury.gov/news/press-releases/jy0768
-author: WinstonRedGuard -- sigma plugin crypto-trace observed rules
+author: WinstonRedGuard

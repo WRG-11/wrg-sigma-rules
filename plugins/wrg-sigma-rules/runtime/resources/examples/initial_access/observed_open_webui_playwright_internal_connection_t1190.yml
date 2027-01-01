@@ -1,4 +1,4 @@
-title: Open WebUI Playwright web loader -- T1190 the loader's browser connects to an internal address
+title: Open WebUI Playwright Web Loader - Browser Connects to an Internal Address
 id: 9d4f2c71-3b86-4e0a-8f5d-6a1b7c9e2d48
 status: experimental
 related:
@@ -25,9 +25,9 @@ references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-w2rx-84hp-gg95
 - https://github.com/open-webui/open-webui/commit/bef63a2ae915571d50d2722a635e8bfa753d7877
 - https://github.com/open-webui/open-webui/pull/27526
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: network_connection
   product: linux

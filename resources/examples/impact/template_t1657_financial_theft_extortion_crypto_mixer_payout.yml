@@ -1,4 +1,4 @@
-title: Connection to a cryptocurrency mixer, exchange or wallet site
+title: Connection to a Cryptocurrency Mixer, Exchange or Wallet Site
 id: ed72a309-7043-5291-96af-9c4dd5c61345
 status: experimental
 description: >-
@@ -7,7 +7,7 @@ description: >-
   that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1657/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:

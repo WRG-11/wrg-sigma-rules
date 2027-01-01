@@ -1,12 +1,13 @@
-title: Osiris -- T1567.002 Rclone Connecting To Wasabi
+title: Osiris - Rclone Connecting to Wasabi
 id: 3b0456b6-b334-5227-8ff4-476b246f52ca
 status: experimental
 description: Detects rclone.exe connecting to Wasabi cloud storage. Symantec reports that the Osiris intrusion exfiltrated
   data with Rclone to a Wasabi bucket. A renamed rclone.exe is missed.
 references:
 - https://www.security.com/threat-intelligence/new-ransomware-osiris
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-26'
+modified: '2027-01-01'
 logsource:
   category: network_connection
   product: windows

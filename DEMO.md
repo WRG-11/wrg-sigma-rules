@@ -16,7 +16,7 @@ pipeline). All outputs are real tool invocations, not hand-edited.
 ## Input -- sigma YAML rule (corpus member)
 
 ```yaml
-title: Mini Shai-Hulud -- T1071 npm supply chain C2 egress to m-kosche.com IOC
+title: Mini Shai-Hulud - npm Supply Chain C2 Egress to m-kosche.com
 id: 6d9183d6-562c-5445-987a-1df5f450f9af
 status: experimental
 description: 'Campaign-bound sigma detection for Mini Shai-Hulud npm supply chain
@@ -43,9 +43,9 @@ references:
 - https://attack.mitre.org/techniques/T1195/002/
 - https://attack.mitre.org/techniques/T1041/
 - https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard
 date: '2026-05-22'
-modified: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   category: dns_query
   product: windows
@@ -133,7 +133,7 @@ Sigma YAML -> Splunk SPL query, via pySigma 2.X +
   "target": "splunk",
   "warnings": [],
   "metadata": {
-    "title": "Mini Shai-Hulud -- T1071 npm supply chain C2 egress to m-kosche.com IOC",
+    "title": "Mini Shai-Hulud - npm Supply Chain C2 Egress to m-kosche.com",
     "id": "6d9183d6-562c-5445-987a-1df5f450f9af",
     "level": "high",
     "logsource": "SigmaLogSource(category='dns_query', product='windows', service=None, definition=None, source=None, custom_attributes=None)"
@@ -164,7 +164,7 @@ Sigma YAML -> Elasticsearch Lucene query, via pySigma 2.X +
   "target": "elasticsearch",
   "warnings": [],
   "metadata": {
-    "title": "Mini Shai-Hulud -- T1071 npm supply chain C2 egress to m-kosche.com IOC",
+    "title": "Mini Shai-Hulud - npm Supply Chain C2 Egress to m-kosche.com",
     "id": "6d9183d6-562c-5445-987a-1df5f450f9af",
     "level": "high",
     "logsource": "SigmaLogSource(category='dns_query', product='windows', service=None, definition=None, source=None, custom_attributes=None)"

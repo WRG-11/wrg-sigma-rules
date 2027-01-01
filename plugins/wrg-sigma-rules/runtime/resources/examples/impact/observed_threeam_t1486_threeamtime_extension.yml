@@ -1,4 +1,4 @@
-title: ThreeAM -- File Renamed With the .threeamtime Extension
+title: ThreeAM - File Renamed with the .threeamtime Extension
 id: 26d57dc0-2ec1-58a4-b093-b03946a0447d
 status: experimental
 description: Detects a file written with the .threeamtime suffix. Symantec's Threat Hunter Team reports
@@ -7,8 +7,9 @@ description: Detects a file written with the .threeamtime suffix. Symantec's Thr
   it fires.
 references:
 - https://www.security.com/threat-intelligence/3am-ransomware-lockbit
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-11-06'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: windows

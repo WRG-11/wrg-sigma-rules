@@ -1,13 +1,13 @@
-title: Template -- Ransomware execution chain -- shadow copy deletion (base)
+title: Ransomware Execution Chain - Shadow Copy Deletion (Base)
 name: t1490_shadow_copy_deletion_base
 id: 331ca6e3-720a-5896-bf12-0f3d70e68bd9
 status: experimental
 description: Base event match for the ransomware-chain correlation below -- shadow
   copy deletion alone is noisy (backup software and imaging tools do it legitimately)
   and is not the alert on its own.
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-07-29'
-modified: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows
@@ -27,15 +27,15 @@ level: informational
 tags:
 - attack.t1490
 ---
-title: Template -- Ransomware execution chain -- mass file rename (base)
+title: Ransomware Execution Chain - Mass File Rename (Base)
 name: t1486_mass_file_rename_base
 id: 96994bf5-0e59-5023-8b73-f47ed9fcabc3
 status: experimental
 description: Base event match for the ransomware-chain correlation below -- a file
   rename to an unusual extension alone is not the alert.
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-07-29'
-modified: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: windows
@@ -55,7 +55,7 @@ level: informational
 tags:
 - attack.t1486
 ---
-title: Template -- Ransomware execution chain (recovery inhibition then encryption)
+title: Ransomware Execution Chain - Recovery Inhibition Then Encryption
 id: b17853bc-e614-5256-82ca-ad070d8ba48c
 status: experimental
 description: Canonical sigma detection template correlating MITRE ATT&CK T1490 (Inhibit
@@ -70,9 +70,9 @@ description: Canonical sigma detection template correlating MITRE ATT&CK T1490 (
 references:
 - https://attack.mitre.org/techniques/T1486/
 - https://attack.mitre.org/techniques/T1490/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-07-29'
-modified: '2026-12-23'
+modified: '2027-01-01'
 correlation:
   type: temporal
   rules:

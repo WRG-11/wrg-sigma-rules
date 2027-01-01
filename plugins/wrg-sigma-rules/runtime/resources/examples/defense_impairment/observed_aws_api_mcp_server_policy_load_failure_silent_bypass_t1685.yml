@@ -1,4 +1,4 @@
-title: AWS API MCP Server -- T1685 a failed load at startup silently disables the per-request security-policy gate for the process lifetime
+title: AWS API MCP Server - Failed Load at Startup Turns Off the Security Policy Check
 id: a213c435-4657-4089-b293-041b2c3d4e5f
 status: experimental
 description: |
@@ -28,7 +28,7 @@ references:
 - https://github.com/awslabs/mcp/pull/4315
 - https://github.com/awslabs/mcp/pull/5436
 - https://attack.mitre.org/techniques/T1685/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
 logsource:

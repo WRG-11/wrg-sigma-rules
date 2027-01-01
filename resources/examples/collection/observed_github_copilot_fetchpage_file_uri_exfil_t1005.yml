@@ -1,4 +1,4 @@
-title: GitHub Copilot fetchPage -- T1005 file:// URI workspace-boundary bypass + JSON-schema exfiltration
+title: GitHub Copilot fetchPage - Workspace Boundary Bypass through a file:// Address
 id: 6a740ee0-39d8-4364-9e41-c5599f297310
 status: experimental
 description: |
@@ -38,9 +38,9 @@ references:
 - https://blindcyber.com/2025/10/28/copilot-fun/
 - https://github.com/microsoft/vscode-copilot-chat/
 - https://attack.mitre.org/techniques/T1005/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: file_access
   product: windows

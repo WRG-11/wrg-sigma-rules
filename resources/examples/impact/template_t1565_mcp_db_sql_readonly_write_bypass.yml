@@ -1,4 +1,4 @@
-title: MCP DB-Server SQL Abuse -- Read-Only Bypass / File Write via DuckDB COPY TO (T1565)
+title: MCP Database Server SQL Abuse - Read-Only Bypass by File Write through DuckDB COPY TO
 id: 39bc3045-6b5c-4ecd-acaf-7099499a1523
 status: experimental
 description: 'Detects write operations through an MCP database server that
@@ -33,9 +33,9 @@ references:
   - https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
   - https://attack.mitre.org/techniques/T1565/
   - https://attack.mitre.org/techniques/T1105/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-06-08'
-modified: '2026-12-29'
+modified: '2027-01-01'
 tags:
   - attack.impact
   - attack.t1565

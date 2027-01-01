@@ -1,4 +1,4 @@
-title: Template -- User Execution (downloaded-file follow-through)
+title: Downloaded File Run by the User
 id: 682df058-4191-5746-b355-b0e8bfccde5a
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1204 (User Execution (downloaded-file follow-through)).
@@ -6,9 +6,9 @@ description: Canonical sigma detection template for MITRE ATT&CK T1204 (User Exe
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1204/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

@@ -1,4 +1,4 @@
-title: NLTK NKJPCorpusReader -- T1005 builtin open() bypasses the pathsec sandbox even under ENFORCE mode
+title: NLTK NKJPCorpusReader - Built-in open() Bypasses the pathsec Sandbox
 id: 5a8a9213-bce6-4feb-931b-54881140cf17
 status: experimental
 description: |
@@ -33,9 +33,9 @@ description: |
 references:
 - https://github.com/nltk/nltk/security/advisories/GHSA-6hm5-jgcp-p838
 - https://attack.mitre.org/techniques/T1005/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: application
   definition: Needs the calling application to log the NLTK reader class and the file id it was given; NLTK logs neither.

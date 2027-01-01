@@ -1,4 +1,4 @@
-title: SGLang weight transfer -- T1041 no-API-key deployment lets a remote caller read or replace model weights
+title: SGLang Weight Transfer - Model Weights Read or Replaced without an API Key
 id: 3fc3f65d-89ff-4f6f-bce8-b299c716d3a7
 status: experimental
 description: |
@@ -32,7 +32,7 @@ references:
 - https://github.com/sgl-project/sglang/security/advisories/GHSA-cpqq-22v3-2wfm
 - https://thoughts.apoorvdayal.com/posts/sglang-disclosures/
 - https://attack.mitre.org/techniques/T1041/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
 logsource:

@@ -4,7 +4,7 @@ status: experimental
 description: 'Landing and payload domains of the fake PDF Viewer ClickFix campaign.'
 references:
 - https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: dns_query

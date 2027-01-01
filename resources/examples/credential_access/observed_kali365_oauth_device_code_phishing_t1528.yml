@@ -1,4 +1,4 @@
-title: Kali365 PhaaS -- OAuth Device Code Phishing T1528 (FBI 1-052126-PSA)
+title: Kali365 PhaaS - OAuth Device Code Phishing
 id: a7b2c8d4-1e9f-4a3b-bc5e-d6f1a9b3c8e7
 status: experimental
 description: 'Campaign-bound sigma detection for the Kali365 Phishing-as-a-Service kit
@@ -30,9 +30,9 @@ references:
 - https://attack.mitre.org/techniques/T1566/
 - https://attack.mitre.org/techniques/T1078/
 - https://www.ic3.gov/PSA/2026/PSA260521
-author: WinstonRedGuard -- sigma plugin observed rules (derived from FBI IC3 PSA)
+author: WinstonRedGuard
 date: '2026-05-23'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   product: azure
   service: signinlogs

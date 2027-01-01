@@ -5,7 +5,7 @@ status: experimental
 description: 'The TerminalFix campaign drops the signed LockScreenContentServer.exe into ProgramData with its own dui70.dll, which the program loads instead of the Windows one.'
 references:
 - https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: image_load

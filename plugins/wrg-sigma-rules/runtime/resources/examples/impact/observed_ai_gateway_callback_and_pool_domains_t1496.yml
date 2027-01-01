@@ -1,13 +1,13 @@
 # Not verified against the log source documentation: QueryName
-title: AI Gateway Intrusion Callback And Mining Pool Names
+title: AI Gateway Intrusion Callback and Mining Pool Names
 id: 5b5d6d81-31de-5f70-b08b-3f133c58b76d
 status: experimental
 description: 'The exfiltration host and the mining pool that Microsoft names in the AI gateway intrusions.'
 references:
 - https://www.microsoft.com/en-us/security/blog/2026/08/26/when-ai-infrastructure-becomes-target-securing-gateways-control-points/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: dns_query
   product: linux

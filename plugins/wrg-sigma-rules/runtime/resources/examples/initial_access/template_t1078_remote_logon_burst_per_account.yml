@@ -1,10 +1,10 @@
-title: Burst of Network or RDP Logons for One Account (base)
+title: Burst of Network or RDP Logons for One Account (Base)
 name: wrg_cbfc4deaf9fa5a47
 id: cbfc4dea-f9fa-5a47-b349-3ea823d02b44
 status: test
 description: >-
   Base event of the correlation below. One event on its own is not the alert.
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-30'
 modified: '2027-01-01'
 related:
@@ -49,7 +49,7 @@ description: >-
   incident and names no actor.
 references:
 - https://attack.mitre.org/techniques/T1078/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-30'
 modified: '2027-01-01'
 related:

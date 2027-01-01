@@ -1,4 +1,4 @@
-title: LLM-typical AI-prose / linguistic tells
+title: LLM-Typical AI-Prose / Linguistic Tells
 id: c84b8abd-c7e6-50bf-b227-20b88ae60224
 status: experimental
 description: 'Detects linguistic AI-prose tells in code comments, docstrings, and string literals: em-dash density excess
@@ -9,9 +9,9 @@ description: 'Detects linguistic AI-prose tells in code comments, docstrings, an
   structural detector signals.'
 references:
 - https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
-author: WinstonRedGuard -- sigma plugin ai-fingerprint templates
+author: WinstonRedGuard
 date: '2026-06-22'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: code_review
   product: wrg_ai_fingerprint

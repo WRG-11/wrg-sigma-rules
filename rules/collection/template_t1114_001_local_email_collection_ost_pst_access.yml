@@ -1,4 +1,4 @@
-title: Template -- Local email collection (mail store opened by a non-mail process)
+title: Mail Store Opened by a Process Other Than a Mail Client
 id: 0bbf2225-8b36-5a9e-bf56-ff8ed41f02ee
 status: experimental
 description: >-
@@ -13,8 +13,9 @@ description: >-
   your environment before deployment.
 references:
 - https://attack.mitre.org/techniques/T1114/001/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-07-29'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: windows

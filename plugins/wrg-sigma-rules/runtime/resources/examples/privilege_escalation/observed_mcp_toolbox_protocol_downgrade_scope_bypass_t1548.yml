@@ -1,4 +1,4 @@
-title: MCP Toolbox for Databases -- T1548 protocol-version downgrade scope-enforcement bypass
+title: MCP Toolbox for Databases - Scope Check Bypass through a Protocol Downgrade
 id: 46156388-5f93-4540-b526-0f2cfb0bd0d1
 status: experimental
 description: |
@@ -42,9 +42,9 @@ references:
 - https://github.com/googleapis/mcp-toolbox/pull/3049
 - https://github.com/googleapis/mcp-toolbox/pull/3335
 - https://attack.mitre.org/techniques/T1548/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: webserver
   definition: 'MCP sends JSON-RPC in the body of an HTTP POST, so this needs a webserver log that records cs-body and cs(MCP-Protocol-Version); the standard Sigma webserver fields do not include them. Do not use this rule if the header is not logged: a call on the current version would match too.'

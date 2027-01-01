@@ -1,4 +1,4 @@
-title: Flowise MCP launcher -- T1685 npm_config_yes environment variable reproduces the --yes flag the patched blocklist only checks by name
+title: Flowise MCP Launcher - npm_config_yes Variable Bypasses the --yes Blocklist
 id: 92cdfe55-3f01-433f-880a-fdd413b3dd7d
 status: experimental
 description: |
@@ -37,7 +37,7 @@ description: |
 references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-xc48-889x-5qmw
 - https://attack.mitre.org/techniques/T1685/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
 modified: '2027-01-01'
 logsource:

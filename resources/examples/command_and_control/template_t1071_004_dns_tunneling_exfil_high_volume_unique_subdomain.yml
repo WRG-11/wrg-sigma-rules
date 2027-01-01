@@ -1,10 +1,11 @@
-title: DNS query with a very long first label (base)
+title: DNS Query with a Very Long First Label (Base)
 name: dns_long_first_label_base
 id: 821b67cf-04ad-593d-9568-1bda8b72ceae
 status: experimental
 description: Base event match for the DNS tunneling correlation below; not an alert on its own.
-author: WRG-11
+author: WinstonRedGuard
 date: '2026-05-25'
+modified: '2027-01-01'
 logsource:
   category: dns_query
   product: windows
@@ -16,7 +17,7 @@ level: informational
 tags:
 - attack.t1071.004
 ---
-title: DNS Tunneling Exfiltration -- Many Long Unique Names from One Process (T1071.004)
+title: DNS Tunneling Exfiltration - Many Long Unique Names from One Process
 id: 76b0264d-225d-4f9a-b82a-ff10c32f2352
 status: experimental
 description: 'Detects potential DNS tunneling: one process resolving a
@@ -35,9 +36,9 @@ references:
   - https://attack.mitre.org/techniques/T1071/004/
   - https://attack.mitre.org/techniques/T1048/003/
   - https://attack.mitre.org/techniques/T1041/
-author: WRG-11
+author: WinstonRedGuard
 date: '2026-05-25'
-modified: '2026-12-29'
+modified: '2027-01-01'
 tags:
   - attack.exfiltration
   - attack.command-and-control

@@ -5,7 +5,7 @@ status: experimental
 description: 'The Blinder Tunnel campaign side-loads its tunnelling library Blackwood.dll into the signed vshost32.exe.'
 references:
 - https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: image_load

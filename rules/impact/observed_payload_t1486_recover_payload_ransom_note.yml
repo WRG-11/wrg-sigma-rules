@@ -1,4 +1,4 @@
-title: Payload -- RECOVER_payload.txt Ransom Note Written
+title: Payload - RECOVER_payload.txt Ransom Note Written
 id: 05b2d091-01b4-4d38-9fd8-70d49898bf4a
 status: experimental
 description: Detects creation of a file named RECOVER_payload.txt, the ransom note the Payload ransomware
@@ -6,8 +6,9 @@ description: Detects creation of a file named RECOVER_payload.txt, the ransom no
   as the note of the Windows build, next to the .payload extension for encrypted files.
 references:
 - https://www.derp.ca/research/payload-ransomware-babuk-derivative/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-09'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: windows

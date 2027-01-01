@@ -41,7 +41,7 @@ def test_advisory_rules_do_not_claim_breach_data() -> None:
     rules = _advisory_rules()
     assert len(rules) > 100, "the tag no longer selects the advisory rules"
     wrong = [n for n, docs in rules.items()
-             if any("breach" in str(d.get("author", "")) for d in docs)]
+             if any(re.search(r"breach (corpus|data)", f"{d.get('author')} {d.get('description')}") for d in docs)]
     assert wrong == []
 
 

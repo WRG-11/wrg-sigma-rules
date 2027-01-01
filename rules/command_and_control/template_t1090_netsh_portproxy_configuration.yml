@@ -1,4 +1,4 @@
-title: Template -- Netsh Portproxy Configuration
+title: Netsh Portproxy Configuration
 id: 1d3f6f3d-1200-4fd8-956d-10523586ac7e
 status: experimental
 description: >-
@@ -6,9 +6,9 @@ description: >-
   compromised Windows host and support proxy-based command and control.
 references:
   - https://attack.mitre.org/techniques/T1090/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-17'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

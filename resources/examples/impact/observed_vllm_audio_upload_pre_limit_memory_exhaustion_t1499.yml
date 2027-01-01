@@ -1,4 +1,4 @@
-title: vLLM audio transcription upload -- T1499 file fully buffered in memory before size-limit check
+title: vLLM Audio Transcription Upload - File Held in Memory Before the Size Check
 id: b0de60f7-5dec-495b-913c-1675234a258d
 status: experimental
 description: |
@@ -32,9 +32,9 @@ references:
 - https://github.com/vllm-project/vllm/commit/b997071ec493765abbed990c65843ed05e4708a8
 - https://github.com/vllm-project/vllm/pull/45510
 - https://attack.mitre.org/techniques/T1499/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-26'
+modified: '2027-01-01'
 logsource:
   category: webserver
   definition: 'cs-bytes is the size of the request. The default nginx and Apache formats write only the size of the response, so log the request length ($request_length in nginx).'

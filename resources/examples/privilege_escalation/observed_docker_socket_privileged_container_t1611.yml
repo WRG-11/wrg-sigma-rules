@@ -1,4 +1,4 @@
-title: Privileged Container Created Through a Mounted Docker Socket -- T1611
+title: Privileged Container Created through a Mounted Docker Socket
 id: 9ed4dbf0-4fef-5897-92f3-6d6df223318a
 status: experimental
 description: |
@@ -8,8 +8,9 @@ description: |
   Not measured on clean logs, and no recorded event of this action was available.
 references:
 - https://sysdig.com/blog/agentic-threat-actor-hits-the-orchestration-plane-ai-agent-driven-container-escape
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-26'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: linux

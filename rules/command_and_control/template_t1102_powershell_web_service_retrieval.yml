@@ -1,4 +1,4 @@
-title: Template -- PowerShell Retrieval From Public Web Services
+title: PowerShell Retrieval from Public Web Services
 id: d20c14c7-f1cf-4416-bc27-542f4234341b
 status: experimental
 description: >-
@@ -6,8 +6,9 @@ description: >-
   abused to host or relay command-and-control content.
 references:
   - https://attack.mitre.org/techniques/T1102/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-17'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

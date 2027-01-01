@@ -4,7 +4,7 @@ status: experimental
 description: 'Look-alike domains of the AI-assisted executive impersonation and invoice fraud campaign.'
 references:
 - https://www.microsoft.com/en-us/security/blog/2026/09/10/protecting-organizations-ai-assisted-executive-impersonation-invoice-fraud/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: dns_query

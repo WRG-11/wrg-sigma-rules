@@ -1,5 +1,5 @@
 # Not verified against the log source documentation: cs-uri-stem, cs-user-agent
-title: Marimo Terminal Socket Opened By A Client That Is Not A Browser
+title: Marimo Terminal Socket Opened by a Client That Is Not a Browser
 id: 5a7de0c4-1d3c-4c86-8a0e-92f4b6f2c7d3
 status: experimental
 description: |
@@ -10,8 +10,9 @@ description: |
 references:
 - https://github.com/marimo-team/marimo/security/advisories/GHSA-2679-6mx9-h9xc
 - https://www.sysdig.com/blog/marimo-oss-python-notebook-rce-from-disclosure-to-exploitation-in-under-10-hours
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: 'webserver'
   definition: 'Reverse proxy access log that records WebSocket requests and the user agent.'

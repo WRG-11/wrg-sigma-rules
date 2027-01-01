@@ -1,4 +1,4 @@
-title: PsExec Service Runs Or Starts A Process
+title: PsExec Service Runs or Starts a Process
 id: 0b043573-42a0-53cc-8839-5ec0cb6f1618
 status: test
 description: PSEXESVC.exe, the service side of Sysinternals PsExec, runs or starts another
@@ -8,9 +8,9 @@ references:
 - https://www.trendmicro.com/en_us/research/25/h/crypto24-ransomware-stealth-attacks.html
 - https://www.picussecurity.com/resource/blog/crypto24-ransomware-uncovered-stealth-persistence-and-enterprise-scale-impact
 - https://industrialcyber.co/threats-attacks/crypto24-ransomware-blends-legitimate-tools-with-custom-malware-to-strike-manufacturing-other-sectors/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-24'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

@@ -1,4 +1,4 @@
-title: Open WebUI -- T1548 caller-supplied url_idx routes to an admin-disabled Ollama backend
+title: Open WebUI - url_idx Reaches an Ollama Backend the Admin Disabled
 id: 726b87d3-4dd0-4f34-82df-5c17c05d32e1
 status: experimental
 description: |
@@ -31,9 +31,9 @@ description: |
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-9rpj-v7hf-vv2w
 - https://attack.mitre.org/techniques/T1548/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: webserver
 detection:

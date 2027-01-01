@@ -1,4 +1,4 @@
-title: Arcus Media -- Run Key Value Named cr
+title: Arcus Media - Run Key Value Named cr
 id: cf0936fe-5f68-5242-9f70-14ab37945cd3
 status: experimental
 description: Detects the Run key value Arcus Media ransomware writes for persistence. Halcyon's RISE Team
@@ -7,8 +7,9 @@ description: Detects the Run key value Arcus Media ransomware writes for persist
   the stored data is unreadable and the rule matches the value name only.
 references:
 - https://www.halcyon.ai/blog/arcus-media-ransomware-displays-novel-process-targeting-selective-encryption-and-recovery-disruption
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-11-06'
+modified: '2027-01-01'
 logsource:
   category: registry_set
   product: windows

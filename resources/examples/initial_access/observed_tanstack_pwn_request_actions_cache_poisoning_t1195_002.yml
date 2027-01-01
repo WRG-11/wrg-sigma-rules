@@ -1,4 +1,4 @@
-title: TanStack npm supply chain worm -- 'Pwn Request' pull_request_target + Actions cache poisoning (2026-05-11)
+title: TanStack npm Worm - pull_request_target Abuse and Actions Cache Poisoning
 id: b280d272-0d65-5b46-9a40-66a3382e006e
 status: experimental
 description: 'Real npm supply chain compromise, first published by TanStack''s own official postmortem and independently technically
@@ -26,9 +26,9 @@ references:
 - https://orca.security/resources/blog/tanstack-npm-supply-chain-worm/
 - https://attack.mitre.org/techniques/T1195/002/
 - https://attack.mitre.org/techniques/T1552/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)
+author: WinstonRedGuard
 date: '2026-08-05'
-modified: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   product: github
   service: audit

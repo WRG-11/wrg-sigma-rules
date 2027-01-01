@@ -1,11 +1,12 @@
-title: PowerShell Script Named k And 32 Hex Digits In Temp
+title: PowerShell Script Named k and 32 Hex Digits in Temp
 id: 68979e18-cd24-5857-b402-2beef11ed717
 status: experimental
 description: 'The SCKit loader writes %TEMP%\k<32 hex>.ps1 and runs it hidden.'
 references:
 - https://www.microsoft.com/en-us/security/blog/2026/11/13/sckit-abuses-screenconnect-deploy-remote-access-target-technician-sessions/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: file_event
   product: windows

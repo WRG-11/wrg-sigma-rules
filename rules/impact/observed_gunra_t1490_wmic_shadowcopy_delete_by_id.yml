@@ -1,4 +1,4 @@
-title: Gunra -- WMIC Deletes a Volume Shadow Copy Selected by ID
+title: Gunra - WMIC Deletes a Volume Shadow Copy Selected by ID
 id: 02b4c5b4-1468-502c-827b-af82f583fce0
 status: experimental
 description: 'Detects WMIC deleting a shadow copy through a where clause, the form the joint #StopRansomware
@@ -9,9 +9,9 @@ description: 'Detects WMIC deleting a shadow copy through a where clause, the fo
 references:
 - https://www.ic3.gov/CSA/2026/260810.pdf
 - https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-222a
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-11-06'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

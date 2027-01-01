@@ -1,4 +1,4 @@
-title: s1ngularity Nx CLI token exfiltration -- Nx install step (base)
+title: s1ngularity Nx CLI Token Exfiltration - Nx Install Step (Base)
 name: s1ngularity_nx_install_base
 id: fe118be0-6775-4394-b039-562938fb0925
 status: test
@@ -11,7 +11,7 @@ references:
 - https://attack.mitre.org/techniques/T1041/
 - https://attack.mitre.org/techniques/T1059/004/
 - https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
-author: WinstonRedGuard -- sigma plugin observed rules (derived from Docker disclosure)
+author: WinstonRedGuard
 date: '2026-05-24'
 modified: '2027-01-01'
 logsource:
@@ -37,7 +37,7 @@ level: informational
 tags:
 - attack.t1195.002
 ---
-title: s1ngularity Nx CLI token exfiltration -- post-install credential scan or bulk egress (base)
+title: s1ngularity Nx CLI Token Exfiltration - Credential Scan or Bulk Egress After Install (Base)
 name: s1ngularity_nx_post_install_suspicious_base
 id: 7ae7d624-ead6-463d-917c-767d4f08b626
 status: test
@@ -50,7 +50,7 @@ references:
 - https://attack.mitre.org/techniques/T1041/
 - https://attack.mitre.org/techniques/T1059/004/
 - https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
-author: WinstonRedGuard -- sigma plugin observed rules (derived from Docker disclosure)
+author: WinstonRedGuard
 date: '2026-05-24'
 modified: '2027-01-01'
 logsource:
@@ -88,7 +88,7 @@ tags:
 - attack.t1552.001
 - attack.t1041
 ---
-title: s1ngularity Nx CLI token exfiltration -- T1195.002 npm supply chain campaign (Docker 2026-05 horror-stories Issue 1)
+title: s1ngularity Nx CLI Token Exfiltration - npm Supply Chain Campaign
 id: b3a30935-4a3c-4844-ba8e-a39b1d750b9b
 status: experimental
 description: |
@@ -139,7 +139,7 @@ references:
 - https://attack.mitre.org/techniques/T1041/
 - https://attack.mitre.org/techniques/T1059/004/
 - https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
-author: WinstonRedGuard -- sigma plugin observed rules (derived from Docker disclosure)
+author: WinstonRedGuard
 date: '2026-05-24'
 modified: '2027-01-01'
 correlation:

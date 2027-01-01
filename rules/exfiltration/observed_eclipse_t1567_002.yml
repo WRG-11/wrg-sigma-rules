@@ -6,7 +6,7 @@ description: aws.exe resolving a wasabisys.com name. The source reports data cop
 references:
 - https://ransom-isac.org/blog/eclipse-ransomware-an-affiliates-directory/
 - https://www.atos.ai/en/news-insights/blog/TRC-eclipse-ransomware-tradecraft-exposed-through-leaked-c2-server
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: dns_query

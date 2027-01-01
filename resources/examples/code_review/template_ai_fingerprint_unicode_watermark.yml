@@ -1,4 +1,4 @@
-title: Unicode watermarking / homoglyph signature in source code
+title: Unicode Watermarking / Homoglyph Signature in Source Code
 id: 9e486fcf-547e-5ff7-815d-8c5b78d9eabc
 status: experimental
 description: 'Detects zero-width characters (U+200B/200C/200D, or a mid-file U+FEFF), a curated set of Cyrillic/Greek characters
@@ -7,9 +7,9 @@ description: 'Detects zero-width characters (U+200B/200C/200D, or a mid-file U+F
   high-precision signals typical of text copy-pasted from a chat UI or a deliberate steganographic watermark.'
 references:
 - https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
-author: WinstonRedGuard -- sigma plugin ai-fingerprint templates
+author: WinstonRedGuard
 date: '2026-08-04'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: code_review
   product: wrg_ai_fingerprint

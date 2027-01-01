@@ -1,4 +1,4 @@
-title: Template -- Remote Access Software Execution
+title: Remote Access Software Execution
 id: 6b098a4c-57bd-43bf-a6a2-5fdede6b50c6
 status: experimental
 description: >-
@@ -8,9 +8,9 @@ references:
   - https://attack.mitre.org/techniques/T1219/
   - https://github.com/magicsword-io/LOLRMM/blob/main/yaml/screenconnect.yaml
   - https://github.com/SigmaHQ/sigma/pull/4467
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-17'
-modified: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

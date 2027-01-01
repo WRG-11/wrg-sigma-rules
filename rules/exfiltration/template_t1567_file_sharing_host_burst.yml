@@ -1,10 +1,10 @@
-title: Repeated Connections to One File-Sharing Host (base)
+title: Repeated Connections to One File-Sharing Host (Base)
 name: wrg_dd85979f4400558d
 id: dd85979f-4400-558d-ba48-c3655c20beb0
 status: experimental
 description: >-
   Base event of the correlation below. One event on its own is not the alert.
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-30'
 modified: '2027-01-01'
 related:
@@ -69,7 +69,7 @@ description: >-
 references:
 - https://attack.mitre.org/techniques/T1567/
 - https://attack.mitre.org/techniques/T1567/002/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-30'
 modified: '2027-01-01'
 related:

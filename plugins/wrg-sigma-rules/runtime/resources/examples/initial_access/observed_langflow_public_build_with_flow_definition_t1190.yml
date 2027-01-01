@@ -1,5 +1,5 @@
 # Not verified against the log source documentation: cs-body, cs-cookie, cs-method, cs-uri-stem, cs-user-agent
-title: Langflow Public Flow Built From A Definition Sent By A Script
+title: Langflow Public Flow Built from a Definition Sent by a Script
 id: 7f94d2a1-83b6-4c0d-9e1f-5b2a6c8d0e37
 status: experimental
 description: |
@@ -11,8 +11,9 @@ description: |
 references:
 - https://github.com/langflow-ai/langflow/security/advisories/GHSA-vwmf-pq79-vjvx
 - https://www.sysdig.com/blog/cve-2026-33017-how-attackers-compromised-langflow-ai-pipelines-in-20-hours
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: 'webserver'
   definition: 'The definition branch needs cs-body and the user agent, the scanner branch needs cs-cookie. Default access logs record neither the body nor the cookie.'

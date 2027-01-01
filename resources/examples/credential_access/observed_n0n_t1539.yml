@@ -1,4 +1,4 @@
-title: n0n - Chrome Driven Over Remote Debugging With a Chosen Profile Directory
+title: n0n - Chrome Driven over Remote Debugging with a Chosen Profile Directory
 id: c472e8a9-425e-5d8c-9627-d9357b51c494
 status: experimental
 description: Chrome started with a remote debugging port or pipe and an explicit user data directory.
@@ -6,8 +6,9 @@ description: Chrome started with a remote debugging port or pipe and an explicit
   rule matters most on administrator hosts.
 references:
 - https://socradar.io/research/n0n-ransomware-ai-assisted-extortion/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

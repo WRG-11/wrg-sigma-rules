@@ -4,7 +4,7 @@ status: experimental
 description: 'DuckDNS names Unit 42 found on the exfiltration server of the Latin American campaigns.'
 references:
 - https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: dns_query

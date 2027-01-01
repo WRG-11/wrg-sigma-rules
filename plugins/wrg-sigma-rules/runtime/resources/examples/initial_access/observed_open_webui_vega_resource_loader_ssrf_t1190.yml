@@ -1,4 +1,4 @@
-title: Open WebUI Vega chart rendering -- T1190 unrestricted resource loader issues attacker-chosen GETs
+title: Open WebUI Vega Chart Rendering - Attacker-Chosen GET through the Resource Loader
 id: 01fff18a-ba69-43c0-98f9-4a0ecda8ec3c
 status: experimental
 description: |
@@ -29,9 +29,9 @@ references:
 - https://github.com/open-webui/open-webui/commit/5278eb906ebecefc6538a19bc86df09d997e43e6
 - https://github.com/open-webui/open-webui/pull/26806
 - https://attack.mitre.org/techniques/T1190/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: application
   product: open_webui

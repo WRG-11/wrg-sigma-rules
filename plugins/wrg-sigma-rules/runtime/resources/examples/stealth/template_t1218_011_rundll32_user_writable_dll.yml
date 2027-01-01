@@ -1,4 +1,4 @@
-title: Template -- Rundll32 loading a DLL from a user-writable path
+title: Rundll32 Loading a DLL from a User-Writable Path
 id: bfa09052-9fcb-58a6-9801-328bbb75c092
 status: experimental
 description: >-
@@ -11,8 +11,9 @@ description: >-
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1218/011/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-16'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

@@ -1,4 +1,4 @@
-title: Template -- Command and Scripting Interpreter (generic shell spawn)
+title: Windows Shell or Script Host with Download or Decode Commands
 id: f838962e-3d75-5544-a99a-5b84ac31d935
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1059 (Command and Scripting Interpreter (generic shell spawn)).
@@ -6,8 +6,9 @@ description: Canonical sigma detection template for MITRE ATT&CK T1059 (Command 
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1059/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

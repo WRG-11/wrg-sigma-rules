@@ -1,4 +1,4 @@
-title: Template -- Event Triggered Execution (IFEO Debugger-key persistence)
+title: Debugger Value Set Under Image File Execution Options
 id: accde563-b835-503e-8f7f-834ec78e19b5
 status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1546 (Event Triggered Execution (IFEO Debugger-key persistence)).
@@ -6,8 +6,9 @@ description: Canonical sigma detection template for MITRE ATT&CK T1546 (Event Tr
   before deployment.
 references:
 - https://attack.mitre.org/techniques/T1546/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
+modified: '2027-01-01'
 logsource:
   category: registry_set
   product: windows

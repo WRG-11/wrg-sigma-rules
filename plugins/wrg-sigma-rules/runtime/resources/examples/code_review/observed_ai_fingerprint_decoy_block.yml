@@ -1,4 +1,4 @@
-title: LLM-typical decoy / padding code structure
+title: LLM-Typical Decoy / Padding Code Structure
 id: 67764bde-a15e-58a9-b8b0-c7a2cdf84762
 status: experimental
 description: 'Detects code blocks that serve no functional purpose -- unused helper functions, sentinel constants, demonstration
@@ -6,8 +6,9 @@ description: 'Detects code blocks that serve no functional purpose -- unused hel
   or prompt-artifact signals.'
 references:
 - https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
-author: WinstonRedGuard -- sigma plugin ai-fingerprint observed rules
+author: WinstonRedGuard
 date: '2026-05-13'
+modified: '2027-01-01'
 logsource:
   category: code_review
   product: wrg_ai_fingerprint

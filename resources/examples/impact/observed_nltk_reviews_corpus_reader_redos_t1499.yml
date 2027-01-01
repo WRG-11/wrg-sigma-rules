@@ -1,4 +1,4 @@
-title: NLTK ReviewsCorpusReader -- T1499 unbounded FEATURES regex label run causes quadratic backtracking on a bracket-less line
+title: NLTK ReviewsCorpusReader - Regex Backtracking on a Line without Brackets
 id: 89d03f76-ed74-4aa6-9731-f69bbd1aa685
 status: experimental
 description: |
@@ -32,9 +32,9 @@ description: |
 references:
 - https://github.com/nltk/nltk/security/advisories/GHSA-fg7f-2386-8897
 - https://attack.mitre.org/techniques/T1499/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: application
   definition: Needs the calling application to log the NLTK reader class together with its own timeout errors.

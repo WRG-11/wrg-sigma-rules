@@ -10,7 +10,7 @@ description: >-
 references:
 - https://www.ic3.gov/CSA/2026/260526.pdf
 - https://www.cynet.com/blog/from-teams-vishing-to-sharepoint-data-theft-investigating-potential-microsoft-365-copilot-abuse/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-25'
 modified: '2027-01-01'
 logsource:

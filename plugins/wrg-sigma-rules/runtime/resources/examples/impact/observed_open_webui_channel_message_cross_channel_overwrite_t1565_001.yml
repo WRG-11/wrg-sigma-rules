@@ -1,4 +1,4 @@
-title: Open WebUI chat completions -- T1565.001 channel-prefixed chat_id overwrites a message in a channel the caller cannot access
+title: Open WebUI Chat Completions - Message Overwritten in a Channel the Caller Cannot Access
 id: 3b4c5d6e-7f80-4912-ab2c-3d4e5f607182
 status: experimental
 description: |
@@ -36,9 +36,9 @@ description: |
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-x2ff-v5v8-m75m
 - https://attack.mitre.org/techniques/T1565/001/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: application
   product: open_webui

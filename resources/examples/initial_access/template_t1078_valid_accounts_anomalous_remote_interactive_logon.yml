@@ -1,4 +1,4 @@
-title: Network or RDP Logon With Most Computer Accounts Left Out
+title: Network or RDP Logon with Most Computer Accounts Left Out
 id: fc76de4b-2390-51e2-9139-9de3120d8e1e
 status: test
 description: >-
@@ -8,7 +8,7 @@ description: >-
   listed under related.
 references:
 - https://attack.mitre.org/techniques/T1078/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:

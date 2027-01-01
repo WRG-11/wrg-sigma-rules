@@ -1,4 +1,4 @@
-title: Termite -- Encryptor Target Switches --onefile and --shares
+title: Termite - Encryptor Target Switches --onefile and --shares
 id: 25556ae8-d9d8-459c-8897-4b713f3d5d6f
 status: experimental
 description: Detects a command line carrying one of the encryptor switches Splunk Threat Research documents
@@ -6,8 +6,9 @@ description: Detects a command line carrying one of the encryptor switches Splun
   one named network share. Operators pass them to scope encryption to a chosen target.
 references:
 - https://www.splunk.com/en_us/blog/security/termite-ransomware-analysis
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-09'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

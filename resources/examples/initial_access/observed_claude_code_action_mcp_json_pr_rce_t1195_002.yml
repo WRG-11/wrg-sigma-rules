@@ -1,4 +1,4 @@
-title: Claude Code Action -- T1195.002 malicious .mcp.json from PR head branch RCE
+title: Claude Code Action - RCE through .mcp.json from a Pull Request Head Branch
 id: 0d248950-6a2f-4991-9e36-c0209dd23ae2
 status: experimental
 description: |
@@ -42,9 +42,9 @@ references:
 - https://github.com/anthropics/claude-code-action/pull/1066
 - https://github.com/anthropics/claude-code-action/releases/tag/v1.0.74
 - https://attack.mitre.org/techniques/T1195/002/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   category: application
   product: github

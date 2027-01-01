@@ -1,4 +1,4 @@
-title: Open WebUI file upload -- T1005 metadata.knowledge_id auto-links skip the write-access check
+title: Open WebUI File Upload - knowledge_id Link Skips the Write Access Check
 id: 60395970-37a2-48d2-95c4-c5b9f1af9d23
 status: experimental
 description: |
@@ -30,9 +30,9 @@ references:
 - https://github.com/open-webui/open-webui/commit/b7626f05fb92b24ab923ad81a037071ebd5623d1
 - https://github.com/open-webui/open-webui/pull/26001
 - https://attack.mitre.org/techniques/T1005/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-25'
+modified: '2027-01-01'
 logsource:
   category: webserver
   definition: 'Needs a web server or reverse proxy log that records cs-body; the standard Sigma webserver fields do not include it.'

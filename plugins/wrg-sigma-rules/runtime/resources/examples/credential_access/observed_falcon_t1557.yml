@@ -6,7 +6,7 @@ description: A name under passkeyhelpdesk.com, which Google reports as a victim-
   phones, which this log does not see.
 references:
 - https://cloud.google.com/blog/topics/threat-intelligence/unc6671-targets-financial-services-and-enterprise-cloud-environments
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-12-23'
 logsource:
   category: dns_query

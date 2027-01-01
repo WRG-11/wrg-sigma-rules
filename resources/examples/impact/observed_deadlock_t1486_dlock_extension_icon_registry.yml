@@ -1,4 +1,4 @@
-title: DeadLock -- DefaultIcon Registered for the .dlock Extension
+title: DeadLock - DefaultIcon Registered for the .dlock Extension
 id: 1dd9e98e-2326-50b4-b83e-37515b038b98
 status: experimental
 description: Detects the file-type icon association DeadLock writes for its encrypted files. Microsoft
@@ -7,8 +7,9 @@ description: Detects the file-type icon association DeadLock writes for its encr
   The key is written during the encryption stage.
 references:
 - https://www.microsoft.com/en-us/security/blog/2026/08/10/deadlock-ransomware-breaking-down-a-rust-based-encryptor-with-decentralized-recovery-infrastructure/
-author: WinstonRedGuard -- sigma plugin observed rules
+author: WinstonRedGuard
 date: '2026-11-06'
+modified: '2027-01-01'
 logsource:
   category: registry_set
   product: windows

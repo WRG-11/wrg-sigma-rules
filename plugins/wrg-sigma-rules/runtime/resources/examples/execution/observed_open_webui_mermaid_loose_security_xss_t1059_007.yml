@@ -1,4 +1,4 @@
-title: Open WebUI Mermaid preview -- T1059.007 securityLevel:'loose' + innerHTML renders attacker SVG/JS
+title: Open WebUI Mermaid Preview - Loose Security Level Renders Attacker SVG or JS
 id: d1491b08-aa6f-40e3-a285-e4fe26e6b3fe
 status: experimental
 description: |
@@ -28,9 +28,9 @@ description: |
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-v8qj-hxv7-mgvv
 - https://attack.mitre.org/techniques/T1059/007/
-author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+author: WinstonRedGuard
 date: '2026-08-11'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: application
   product: open_webui

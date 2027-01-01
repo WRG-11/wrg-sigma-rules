@@ -195,7 +195,7 @@ fails when a count changes.
 
 ## Quality and testing
 
-- <!-- METRIC:test_module_count -->60<!-- /METRIC:test_module_count --> Python test
+- <!-- METRIC:test_module_count -->61<!-- /METRIC:test_module_count --> Python test
   modules cover rule validation and tool-integration smoke tests.
 - pySigma 2.x compatibility is verified against the Splunk, Elasticsearch and
   OpenSearch backend packages.

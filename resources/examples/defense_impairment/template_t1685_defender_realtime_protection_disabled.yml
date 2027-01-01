@@ -1,4 +1,4 @@
-title: Template -- Windows Defender real-time protection disabled through PowerShell
+title: Windows Defender Real-Time Protection Disabled through PowerShell
 id: dc1cb0e4-be1d-57ac-a98b-eb4282e49387
 status: experimental
 description: >-
@@ -12,8 +12,9 @@ description: >-
 references:
 - https://attack.mitre.org/techniques/T1685/
 - https://learn.microsoft.com/en-us/powershell/module/defender/set-mppreference
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-09-16'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: windows

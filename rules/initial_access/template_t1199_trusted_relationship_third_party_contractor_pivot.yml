@@ -1,4 +1,4 @@
-title: Kerberos network or RDP logon
+title: Kerberos Network or RDP Logon
 id: 4cc5062a-9b25-528b-a811-1cdbd0ac9e14
 status: test
 description: >-
@@ -8,7 +8,7 @@ description: >-
   the observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1199/
-author: WinstonRedGuard -- sigma plugin canonical templates
+author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
 related:
