@@ -13,1167 +13,232 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Summary: what changes for you since 2.1.0
-
-The sections below have the details. Counts compare the rule files with the 2.1.0 release.
-
-- **Size.** 294 rule files became 389: 140 are new and 45 are gone.
-- **Removed rules.** 34 of the 45 were merged or replaced. The rule that took over lists the old id
-  under `related`. The other 11 have no successor: nine could not give a true alert, and two
-  searched domain names for made-up words. `docs/retired-rule-ids.json` has the ids that no rule
-  lists any more, with the reasons.
-- **Renamed rules.** 14 files from 2.1.0 have a new name and the same id. 13 are in the tables under
-  "33 generic rules are templates now" and "what `observed_*` means"; the other is the Windows account
-  rule, now `template_t1136_windows_account_creation_burst`. Update any path you point to.
-- **Titles and author.** Most titles changed and `author` is the same in every rule. Look rules up
-  by `id`.
-- **Levels.** 131 rules have a lower `level` and two a higher one. If you only alert on `high` and
-  `critical`, some rules no longer reach you.
-- **Detection.** Most rules that stayed have a changed detection, correlation or log source. Convert
-  your queries again and compare them before you deploy.
-- **Actor tags.** Generic rules no longer carry `wrg.observed.actor.*` tags. A filter on them finds
-  fewer rules.
-- **Severity tag.** `wrg.severity.*` is gone. Filter on `level` instead.
-- **Status.** 31 rules are `test`, each with a recorded event. The others are `experimental`.
-- **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
-
-### Fixed: the Miasma npm worm rule now reads Linux logs too
-
-`observed_miasma_binding_gyp_command_substitution_t1195_002` read Windows events only, but the process list that
-StepSecurity recorded comes from a Linux runner. The file now has a second correlation for Linux: a node-gyp build
-followed within five minutes by the worm's command from `binding.gyp`, or by curl or wget saving a Bun release under
-`/tmp/b-`. The recorded command lines are matching samples. An ordinary build and the official Bun installer do not
-match. The Windows part is the same.
-
-- `scripts/sample_match_gate.py` checks every correlation in a file, not only the last one.
-- `docs/log-sources.md` counts such a file once, under its last correlation.
-
-### Added: a new sample must say where it comes from
-
-CI rejects a new or changed entry in a `.sample.json` file that has no `origin`. The older ones without it are listed in
-`resources/examples/UNLABELLED_SAMPLE_BASELINE.json`. That list can only get shorter: a sample that gets an origin has to
-leave it, and `--prune-sample-origin-baseline` takes it out.
-
-### Changed: where the `observed_` samples come from
-
-We went through 220 `observed_` rules whose samples did not all say where they come from. A sample got an
-`origin` only when something shows it:
-
-- **`synthetic`, 161 samples.** A detection note says the samples were written from the report, or the event
-  holds a value no real system logs: a reserved name such as `example.org`, a documentation address, a cut-off
-  hash or user id, or a made-up user name.
-- **`documented`, 7 samples for five rules.** The source prints the command or request in full and says it ran
-  or was received. Three of these samples are new. A command with a placeholder does not count. Where the source does not print the program path, we added it
-  and `origin_ref` says so.
-- **No origin, 447 samples.** Nothing shows whether they were recorded or written by hand.
-
-No existing event changed and no rule changed.
-
-### Changed: the AI application server rule covers the attacks Wiz recorded
-
-`observed_ai_app_server_shell_recon_or_download_t1059_004` missed the attacks in a Wiz report of
-27 August 2026. Convert its query again.
-
-- **Four new signs.** Python code that downloads with `urlretrieve`, a command that names an `oast.*`
-  callback domain, base64 text decoded into a shell, and a program started from a `.claude` folder.
-- **Three more servers.** Flowise, Node-RED and Open WebUI, for these four signs only. `id`, `whoami`,
-  `curl`, `wget` and `/etc/passwd` are still looked for in Langflow, LiteLLM and n8n only.
-- **New title.** "AI Application Server Runs Reconnaissance, a Download or a Hidden Command". The file
-  name and the id are the same.
-
-The samples are written by hand. The number of false alerts on a real server is not measured.
-
-### Fixed: 12 rules that a file name could silence
-
-These rules skip a known program, but they looked only at its file name or at a folder that anyone can
-write to. An attacker who gave a program that name was missed. The rules now check the full path. Convert
-these queries again. If you install one of these programs elsewhere, add your path to the filter.
-
-| Rule | What is skipped now |
-|---|---|
-| `template_t1114_001_local_email_collection_ost_pst_access` | Outlook under `Program Files\Microsoft Office`, and Windows Search in the system folders |
-| `template_t1552_004_unsecured_credentials_private_keys_key_file_access` | `msiexec.exe` in the system folders |
-| `template_t1555_credentials_from_password_stores_browser_cred_files` | Chrome, Edge and Firefox under `Program Files` |
-| `template_t1588_obtain_capabilities_threat_intel_lookup_dns` | The same, and the folders Chrome and Firefox use when installed for one user |
-| `observed_brain_cipher_t1685_001_event_log_channel_disabled` | `wevtutil.exe` in the system folders |
-| `template_t1059_001_powershell_encoded_command_execution`, `template_t1027_obfuscated_files_or_information_encoded_payload` | `CcmExec.exe` in `C:\Windows\CCM` and `C:\Program Files\SMS_CCM` |
-| `template_t1486_data_encrypted_for_impact_ransomware_extension_marker`, `template_t1486_t1490_ransomware_chain_temporal` | Files in a Tcl `encoding` folder with no other extension before `.enc` |
-| `template_t1491_defacement_web_root_content_modification` | IIS and the Linux web servers by path. On Windows, Apache and nginx still only by name |
-| `observed_terminalfix_dui70_sideload_t1574`, `observed_uat11587_slc_dll_sideload_t1574` | The library in the two system folders, not in all of `C:\Windows` |
-
-### Added: one page that says how far each rule was checked
-
-`docs/rule-evidence.md` has one line per rule, and `docs/rule-evidence.json` has the same for programs.
-Each line says whether the rule was compared with its source, where its matching sample comes from, how
-many detections it gave on clean Windows logs, and whether a stock installation writes its log.
-
-- There is no score. "0", "not measured" and "cannot be measured" are three different answers.
-- A count belongs to one version of a rule. When the detection changes, the page says "measured on an
-  older version" until someone counts again.
-- On 2027-01-01, 153 of the 389 rules could be measured on the clean logs: 17 gave 422 detections and
-  136 gave none. The other 236 could not, mostly because the recordings hold no such log.
-- `scripts/rule_evidence.py` writes both files, and a test fails when they are out of date.
-
-### Fixed: Flowise and Open WebUI rules run against the real logs
-
-Flowise 3.0.13 and Open WebUI v0.9.5 ran on one computer without internet access. The requests the rules
-look for were sent with harmless text in place of an attack, and the lines the applications wrote were
-matched with the rules. Two rules have a changed detection. Convert these queries again:
-
-| Rule | What the real log shows | What the rule does now |
-|---|---|---|
-| `observed_open_webui_vega_resource_loader_ssrf_t1190` | `request_uri` holds the address of the server itself | No longer matches every chart when that address is internal or `localhost` |
-| `observed_flowise_python_validator_unicode_homoglyph_bypass_t1027` | A saved flow can carry the letter as a `\u` escape | Also matches the escape |
-
-`observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548` needs one more setting. With the
-defaults, Open WebUI v0.9.5 writes no line for a WebSocket.
-
-`docs/application-log-fields.md` has a new Flowise section. In the Open WebUI part,
-`AUDIT_EXCLUDED_PATHS` is now `/none`: the old value `/folders` left out folder deletes.
-
-### Fixed: 21 advisory rules that did not match their source
-
-64 rules built on a security advisory were compared with it. 21 had an error.
-
-**11 rules have a changed detection.** Convert these queries again:
-
-| Rule | What the source shows | What the rule does now |
-|---|---|---|
-| `observed_banks_prompt_jinja2_ssti_t1059` | The payload is only the template text | Also matches text with `{{` or `{%`, without `Prompt(` |
-| `observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548` | The delimiter has to survive one decode | Also matches `%253F` and `%2526` |
-| `observed_nvidia_triton_mlflow_model_name_traversal_t1005` | The fix refuses `/` and the exact name `..` | No longer matches names such as `model..1` |
-| `observed_apostrophecms_apos_create_password_injection_t1059_004` | `$()` also runs a command; CLI 3.6.1 has the fix | Also matches `$(`; no longer says there is no fix |
-| `observed_autogpt_redis_pickle_cache_poisoning_rce_t1059` | The official container runs Python 3.13 | Matches any `python3.x` and `python -m backend.` |
-| `observed_gpt_sovits_webui_shell_injection_t1059` | The shell expands `$()` inside quotes | Also matches `$(` and a backtick in a quoted argument |
-| `observed_open_webui_katex_stack_overflow_xss_t1059_007` | 100000 `{` come before the markup | Also matches a run of 100 `{` after `$` |
-| `observed_open_webui_automation_recurrence_dos_t1499` | Hourly rules cost 0.34 s and are not a real risk | Matches minutely rules only |
-| `observed_open_webui_channel_message_cross_channel_overwrite_t1565_001` | The request names the message as `id` | Also matches `id` |
-| `observed_open_webui_vega_resource_loader_ssrf_t1190` | An image mark can load a URL too | Also matches such a mark and `localhost` |
-| `observed_claude_code_worktree_git_confusion_t1546_004` | The worktree is named `.git` | Also matches a path that ends in `/.git` |
-
-**10 rules have a changed text only.** pgAdmin 9.16 is the fixed version, not an affected one. The
-Open WebUI image permission flaw has a version range, 0.7.0 until 0.11.0. The others said that the
-rule or its source does something it does not do.
-
-`docs/source-reviews/2027-01-01-advisory-rules.yml` has one record for each of the 64 rules. The
-source of one of them, a post on X, was not read.
-
-### Fixed: 62 web server and proxy rules compared with their sources
-
-Each rule was compared with the text it cites. The request from the source, and an ordinary request
-to the same path, went through a local nginx 1.31.6 without network access; the log line was then
-matched with the rule. All samples are synthetic. No vulnerable product was run.
-
-- **Missed the request in the source.** The three Flyto2 rules for a web server log now read calls
-  through `/mcp`, and two of them list every module the advisories name. The AgenticMail rule
-  has all 12 master key tools. The GitLab MCP rule has four more tools. The Open WebUI `url_idx` rule
-  reads the `/ollama/v1/` routes. The Falcon C2 rule reads `/html`. The Marimo rule and the MCP
-  Toolbox rule accept a header that was not sent in a JSON log, where nginx writes an empty text.
-- **Address that does not exist.** The SGLang weight update rule no longer names
-  `/update_weights_from_huggingface`; the source of the server has no such path.
-- **vLLM prompt embeddings.** A text prompt, even an empty one, hid the request. It no longer does.
-- **Matched ordinary use.** The Flowise upsert history rule no longer matches the history of one
-  flow, and the Open WebUI sync rule no longer matches the compare step. The Flowise Custom MCP rule
-  is `medium` now, because the web interface sends the same header.
-- **Claude Code null byte.** The two rules no longer read DNS queries. The name is cut before the
-  query is sent, so a DNS log cannot hold the null byte.
-- **Text only.** Fixed versions or facts in the RAGFlow, vLLM audio, Langflow, and three Open WebUI
-  rules.
-
-The records are in `docs/source-reviews/2027-01-01-web-rules.yml`. Three sources did not open and were
-not read; the records of the three rules that cite them say so.
-
-The 17 template rules for web server and proxy logs went through the same nginx, without a source to
-compare. One changed: the SQL injection rule for sign-in pages now reads `+` as a space and an encoded
-form body.
-
-### Fixed: rules that did not match the incident report they cite
-
-All 138 rules that are built on an incident report were compared with the page they cite. Each has a
-`comparison` record: 135 in `docs/source-reviews/2027-01-01-incident-report-rules.yml` and three in the
-older file. 26 rules changed. No human has reviewed the records.
-
-**Could not match, or matched the wrong thing**
-
-- **LockBit wallet.** The rule looked for an address that OFAC does not list and that is not a valid
-  Bitcoin address. It now has the ten addresses OFAC lists for two LockBit affiliates.
-- **Four AI-fingerprint rules** (`ansi_color_class`, `decoy_block`, `docstring_density`,
-  `hallucinated_cvss`). They looked for the text of our own sample. The scanner writes something else,
-  so they never matched its output. They now use the detector name; `decoy_block` also leaves out
-  findings about unused imports.
-- **ClawHavoc.** The source describes skills for the OpenClaw agent and a macOS stealer. The rule looked
-  for Claude Code on Windows. It now looks on macOS for a ClawHub install followed by a download that is
-  piped to a shell, or by the address of the command server.
-- **s1ngularity (Nx).** The second step was any command with a credential file or an HTTP POST. It is now an
-  AI agent started with its safety prompts off, which is what the source describes.
-- **nx-console.** The rule matched every `cosign` signing command and any install of the extension. It now
-  looks for the malicious version, the commit it fetches and the backdoor file.
-
-**Matched ordinary work**
-
-- **SharePoint CVE-2026-58644.** `csc.exe` is gone: ASP.NET compiles pages with it on healthy servers. The
-  description no longer calls the signal corroborated, because no cited source prints a process record.
-- **NemesIIS certutil.** A `cmd.exe` parent now needs an application pool account or the web root. Before, any
-  certutil download from a command prompt matched.
-- **N-central.** `cloudflared` now has to be set up or run as a service. The description says that Huntress did
-  not see these signs and that both reports repeat the vendor.
-
-**Missed published indicators**
-
-- Names added to six domain rules: AI espionage on Linux (2), Blinder Tunnel (2), fake PDF Viewer (2), Latin
-  America DuckDNS (1), commodity loader (11), counterfeit installers (16).
-- GSocket: the path `/usr/bin/systemd-remount-d`.
-
-**Wrong text, same detection**
-
-- **Lazarus wallet.** OFAC lists the address for the Lazarus Group since 2022-04-14, not for Blender.io.
-- **axios.** Neither cited source describes two weeks of deepfake calls. The text and its tag are gone.
-- **"Nx campaign cluster".** No source links Mini Shai-Hulud, ClawHavoc, nx-console and s1ngularity as one
-  campaign. The tags `wrg.observed.cluster.nx_campaign_4_vector` and `..._complete` are gone from the four
-  rules; a filter on them finds nothing now. The Miasma text no longer mentions the cluster.
-- Storm-2949 (the level in the text), Copilot fetchPage (a version number and a path that the source does not
-  have), and two GSocket and mail server rules that said "the same intrusions" without naming them.
-
-T1564 left the coverage matrix: only ClawHavoc had the tag, and its source does not describe the technique.
-
-### Changed: source reviews say who did them
-
-- Every record in `docs/source-reviews/` now has a `review_kind`. `comparison` means the rule was
-  compared with the text of its source; `human` means a human read the source. The ledger format is
-  now `schema_version: 2`, and a record without a kind is rejected.
-- `scripts/observed_evidence_inventory.py` counts compared and not compared rules separately. Only a
-  complete `human` record lowers `awaiting_human_source_review`.
-- The three records from 1.11.0 are marked `comparison`, because nothing in the repository shows that
-  a human read those sources. The count of rules waiting for a human review is now all 264.
-
-### Changed: a shorter README
-
-- The README starts with how to find and use a rule, and has a table of what was tested and what was
-  not. The log table moved to `docs/log-sources.md`.
-- It no longer tells you to run Hayabusa on `rules/`. Hayabusa 4.6.1 does not read `logsource`, so it
-  runs a rule on events the rule was not written for. On seven clean Windows machines, 7,680 of 8,102
-  detections came from that. The other 422 are the number our own evaluator finds.
-- Tests now compare the sample counts and the sigma-cli example with the repository.
-
-### Changed: one form for titles and one author name
-
-- **Titles.** 360 titles changed. They no longer hold the ATT&CK technique number, which is in
-  `tags`, or the word `Template`, and none is longer than 110 characters. Long ones were shortened; the
-  description has the details. If your alerts or dashboards look for a title, switch to the rule `id`,
-  which did not change.
-- **Author.** `author` is `WinstonRedGuard` in every rule. It had 17 spellings, some of which said what
-  a rule was built from. The description, `references` and tags say that.
-- `tests/test_rule_titles_and_author.py` checks both, and `CONTRIBUTING.md` has the form.
-
-### Added: log settings and a field mapping for AI application rules
-
-- `docs/application-log-fields.md` says how to log what these rules read in Open WebUI, nginx and
-  Apache, and what that log then holds about your users.
-- `convert_rule` takes `{"pipeline": "open-webui"}`. The rules read `Message`, which the Open WebUI
-  audit log does not have; the pipeline maps it to the address and the body. Without it, queries for
-  that log find nothing. sigma-cli can use the same file, `resources/pipelines/open-webui-audit-log.yml`.
-- With headers, host and request size in the log, 43 of the 64 web server rules can match instead of
-  37. The other 21 need the request body.
-
-### Fixed: three Open WebUI rules compared with its source
-
-- `observed_open_webui_shared_chat_file_ownership_bypass_t1005` looked for two words in one record,
-  and Open WebUI does not write them together. It is a correlation now: a user shares a chat, then
-  requests a stored file within an hour. Opening your own file after sharing matches too. The id is
-  the same. Only the `splunk` and `eql` targets can convert it.
-- `observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548` needs no extra logging: the
-  standard output of Open WebUI already has the line. The detection is the same.
-- `observed_open_webui_signin_timing_account_enumeration_t1087` now says that the audit log leaves out
-  the sign-in address from v0.12.0 on.
-
-### Changed: rules recounted on recorded logs
-
-All rules ran on seven clean Windows machines (6.4 million events), 124 attack recordings of OTRF
-Security-Datasets and 883 attack steps of CAM-LDS. These are test machines, so the counts are not the
-alert rate of a company network.
-
-- **Less noise.** The T1082 template no longer matches the two commands that Evernote runs to read the
-  system drive. The Rundll32 template (T1218.011) no longer matches the "Open with" window of Windows.
-  Both still match the same attack recordings.
-- **Lower levels.** Nine templates moved from `medium` to `low`, because one ordinary action is enough
-  to match: archive tool on user paths (T1005), SMB admin shares (T1021.002), process discovery
-  (T1057), system discovery (T1082), new account (T1136), web page written (T1491), key file created
-  (T1552.004), service started (T1569.002) and unsigned DLL from Temp (T1574). The service from a
-  user-writable path (T1543.003) moved from `high` to `medium`; an antivirus installer does the same.
-- **Recorded samples.** 14 more templates have a sample copied from a recording and are `test` now:
-  T1003.001, T1021.002, T1021.006, T1047, T1053.005, T1136, T1190 (path traversal and XSS), T1204,
-  T1548.002, T1552.004, T1558.003, T1569.002 and T1595.002. T1057, T1059 and T1082 also have one, but
-  from event 4688 with two fields renamed, so they stay `experimental`.
-- Three rules for npm and skill attacks had `status: test` on their base events without a recording.
-  They say `experimental` now, like the rule that alerts.
-
-### Fixed: five AI-fingerprint templates now match what the scanner writes
-
-`ai_prose`, `ai_provenance`, `hallucinated_import`, `prompt_artifacts` and `unicode_watermark` looked for one
-fixed text. We compared them with real scanner output, 2,698 findings in 778 Python files: `prompt_artifacts`
-and `unicode_watermark` matched none of their 76 and 51 findings, `ai_prose` 5 of 240 and `ai_provenance` 15
-of 52. The rules now use the detector name and match all of them.
-
-- **Expect more matches.** To get only some findings, add a condition on `evidence`.
-- `unicode_watermark` moved from `medium` to `low`, because one curly quote is enough to match.
-- The samples are scanner output for test files we wrote, so they stay `synthetic`.
-
-### Changed: the nine AI-fingerprint rules claim only what has a source
-
-We compared each description and false-positive list with the scanner's code and with the cited page.
-
-- Claims without a source or a measurement are gone, such as a false-flag rate of about 30% and "near-zero
-  false positives".
-- Every description now says what the detector looks for, that the rule matches every finding, and that one
-  finding does not prove that a model wrote the code.
-- Four templates cited a Google report that does not mention their pattern. They now cite a source that does.
-- `hallucinated_cvss` has a new title, because the scanner does not check whether the score is real.
-- `hallucinated_cvss` and `decoy_block` moved from `medium` to `low`. Any CVE ID in a comment matches the first,
-  and one unused parameter matches the second.
-- ATT&CK tags that did not fit are gone, and each remaining tag was checked on the MITRE page. Six rules now
-  have T1588.007, `decoy_block` T1027.016, `hallucinated_import` T1195.001 and `unicode_watermark` only T1036.
-
-### Changed: 106 template samples say where they come from
-
-80 template sample files had 288 entries without an `origin`. 106 entries have one now:
-
-- 102 are `synthetic`. The notes of the people who added them say so, or the entry itself shows it, for
-  example with an address reserved for documentation.
-- 4 are `capture`. Three are harmless events that were found again, field by field, in the clean Windows
-  logs. One is an Entra audit event from splunk/attack_data, and its rule,
-  `template_entra_audit_service_principal_credential_t1098_001`, is `test` now.
-- 182 have no proof either way and stay without a label.
-
-Labelling changed no event. The entries of the five AI-fingerprint templates above were replaced after that.
-
-### Added: recorded samples for two more templates
-
-Seven rules matched a recorded attack but had no sample from one. Two have it now and are `test`:
-
-- `template_t1218_011_rundll32_user_writable_dll`: rundll32 opens a control panel file from
-  `C:\ProgramData`.
-- `template_t1620_dotnet_reflection_assembly_load`: PowerShell loads an assembly from memory. The
-  payload is cut out of the command line, and the sample says so.
-
-The other five matched for a different reason than the rule describes, so they got no sample. The
-SharePoint rule (CVE-2026-58644) matched an attack on Exchange.
-
-### Changed: two discovery templates cover more tools
-
-- `template_t1046_nmap_network_service_discovery` now finds NetExec, masscan, Advanced IP Scanner and
-  Advanced Port Scanner too. Expect more matches if your IT team scans the network.
-- `template_t1482_domain_trust_discovery` now finds SharpHound, `Invoke-BloodHound`,
-  `--CollectionMethods`, `nltest /trusted_domains`, and AdFind or dsquery queries for trust objects.
-- No new match in 2,187,202 events from clean Windows logs. The added programs never ran there, so
-  their false alarms are not measured.
-- Both have new titles and a synthetic sample for each tool. File names and ids are the same.
-
-### Fixed: printer addresses without a source
-
-Two rules looked for seven addresses on printers. Only `/cgi-bin/dynamic` had a source. It is
-narrowed to the settings pages of Lexmark and Dell printers, and the Kyocera address is now the one
-that CVE-2022-1026 uses. The other addresses are gone, some of which ordinary applications could use.
-
-- `template_t1552_unsecured_credentials_multi_vendor_printer_admin`
-- `template_t1552_printer_credential_page_burst`
-
-### Fixed: SGLang rules compared with the new advisories
-
-SGLang has published advisories for four of the six flaws since the rules were written.
-
-- The rules name the fixed versions: 0.5.21 (CVE-2026-15969), 0.5.23 (CVE-2026-15976) and 1.0.0
-  (CVE-2026-15977 and CVE-2026-15978). No fix was found for CVE-2026-15971 and CVE-2026-14890.
-- `observed_sglang_nccl_weight_broadcast_exfil_t1041` covers all five endpoints of its advisory. The
-  three new ones are also used by trainers in ordinary work.
-- `observed_sglang_server_info_credential_leak_t1552` also matches `/get_server_info`.
-- `observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059` also matches
-  `/update_weights_from_tensor`, which the same bypass reaches (CVE-2026-86793). Trainers use it too.
-- `observed_sglang_expert_backup_zeromq_pull_rce_t1190` looks at ports 10000 to 10100. SGLang's
-  default is 10000, which the old range did not hold.
-
-### Fixed: nine rules that did not fit the record they read
-
-Each was compared with the source or the advisory of its product. Seven missed the real record, and
-two alerted on ordinary ones. All nine now have samples for both sides.
-
-- `observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059` and
-  `observed_flowise_typeorm_datasource_entities_rce_t1059`: quotes that JSON inside JSON escapes.
-- `observed_flowise_nodevm_options_spread_sandbox_escape_t1611`: the request in the advisory, which
-  never writes `require.builtin` as one word.
-- `observed_flowise_mcp_npm_config_yes_env_bypass_t1685`: the input name Flowise uses,
-  `mcpServerConfig`.
-- `observed_flowise_python_validator_unicode_homoglyph_bypass_t1027`: the non-ASCII character has to
-  be inside the `__name__`. Flowise starts every log line with an emoji, so the old test always held.
-- `observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001`: the field has to be
-  inside `overrideConfig`. Ordinary chats send `chatId` too.
-- `observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685`: the message that
-  CVE-2026-16584 leaves, `Failed to load read operations index`. The old one is a second failure.
-- `template_t1098_003_account_manipulation_aws_iam_wildcard_admin_policy_created`: reads
-  `requestParameters.policyDocument`, with or without spaces and with `["*"]`.
-- `template_t1552_001_unsecured_credentials_in_files_kyocera_kmaddrbook`: the address that
-  CVE-2022-1026 uses. The old addresses had no source, and the browser filter hid scanners.
-
-### Fixed: the setting that puts request bodies in the Flowise log
-
-Seven Flowise rules asked for `LOG_LEVEL=debug`. In 3.0.13 that setting does not add the request
-body they read; `DEBUG=true` does.
-
-### Added: samples for 23 experimental rules
-
-23 rules that had no sample event now have matching and non-matching ones, written by hand. Where
-the product's source or its advisory gives the log line or the request, the sample names it in
-`origin_ref`. The list of experimental rules without a sample goes from 50 to 7 in this release.
-
-### Added: an index of attacks on AI applications
-
-`docs/ai-attack-index.md` sorts the rules about chat applications, model servers, agents and MCP
-servers by attack. It links the matching exercises and code rules, and says what has no rule and
-what the sample of each rule rests on. `scripts/ai_attack_table.py` writes it from
-`scripts/ai_attacks.yml` and stops when a rule about AI has no place there.
-
-### Fixed: shortened PowerShell switches, PHP and Tomcat, and one wrong technique
-
-These rules match more than before. Check your own exclusions after you update.
-
-- The T1059.001 and T1027 templates looked for `-e`, `-enc` and `-EncodedCommand` only. PowerShell takes every
-  shortened form of the switch, and `-ec`, after a dash or a slash. All of them match now; a long dash or two
-  dashes, which PowerShell takes too, are still missed. The T1059.001 template also covers `pwsh.exe`.
-- The template for a web server that starts a shell covers `php-cgi.exe` and the Tomcat service
-  (`tomcat7.exe` to `tomcat11.exe`). A Tomcat started from a batch file runs as `java.exe` and is still missed.
-- The template that counts new Windows accounts carried T1585, which is about accounts an attacker opens
-  outside your network. It is T1136 now and was renamed to `template_t1136_windows_account_creation_burst`. Its
-  id and detection are the same.
-- Rules in 27 files carried the date of an incident as their own date. They now have the day the rule was written.
-- A test fails when a rule has a date older than the first rule here, or a `wrg.severity.*` tag.
-
-### Removed: the severity tag
-
-The tag `wrg.severity.*` said how bad the reported incident or flaw was. `level` says what a match proves, so
-the two could differ on purpose, and in 103 of these 265 rules they did. We never explained the tag here, and
-no script used it, so a reader saw two ratings and no reason. Now only `level` is left.
-
-- If you filter on `wrg.severity.*`, filter on `level` instead. The value may differ from the old tag.
-- `draft_rule` no longer writes the tag. It still accepts `severity`, but the value changes nothing, and the
-  `id` of a draft no longer depends on it. Use `level`.
-- No detection changed.
-
-### Changed: 33 generic rules are templates now
-
-The `observed_` prefix says that a cited source describes what the rule looks for. 33 rules had that
-prefix, and 29 of them the tag of a threat actor, while their own description called the logic a
-generic pattern. This step changed no detection, level or id of a rule that stays.
-
-- 23 of them had the same detection as a template, so the two are one rule now. The template stays,
-  takes over the clearer title and lists the old ids under `related`. If you deployed one of these
-  rules, replace it with the template.
-- Ten had no such template and were renamed. Their ids stay.
-- The tags and reports of threat actors are gone from these rules. If you filter on
-  `wrg.observed.actor.*`, they no longer appear.
-- The Quick Assist rule and the rule for ignored boot failures keep the prefix, because both of their
-  sources name what they look for. Their descriptions say so now.
-- A test fails when an `observed_*` rule calls itself generic or cites nothing besides an ATT&CK
-  technique page.
-
-Merged into a template:
-
-| Old rule | Template |
-|---|---|
-| `command_and_control/observed_shared_t1071_script_host_web_connection_burst` | `template_t1071_application_layer_protocol_c2_over_http_https` |
-| `credential_access/observed_dragonforce_t1003` | `template_t1003_os_credential_dumping_lsass_access_mimikatz` |
-| `credential_access/observed_shared_t1110_failed_logon_burst_per_source` | `template_t1110_brute_force_high_volume_failed_logons` |
-| `execution/observed_alphv_t1059_001` | `template_t1059_001_powershell_encoded_command_execution` |
-| `execution/observed_iran_nexus_tortoiseshell_t1204_001` | `template_t1204_001_user_execution_malicious_link_click_follow_through` |
-| `execution/observed_unknown_supply_chain_2026_05_t1059_006` | `template_t1059_006_python_scripting_interpreter_spawned_by_shell` |
-| `impact/observed_coinbase_cartel_t1657` | `template_t1657_financial_theft_extortion_crypto_mixer_payout` |
-| `impact/observed_nullsec_nigeria_t1491_defacement` | `template_t1491_defacement_web_root_content_modification` |
-| `impact/observed_shared_t1486_ransom_extension_write_burst` | `template_t1486_data_encrypted_for_impact_ransomware_extension_marker` |
-| `impact/observed_shared_t1490_shadow_copy_or_catalog_deletion` | `template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete` |
-| `initial_access/observed_blackwater_t1133` | `template_t1133_external_remote_services_anomalous_logontype_10` |
-| `initial_access/observed_inc_ransom_t1566_001` | `template_t1566_001_spearphishing_attachment_office_app_child_process` |
-| `initial_access/observed_interlock_t1189` | `template_t1189_drive_by_compromise_legacy_plugin_ua_payload_fetch` |
-| `initial_access/observed_iran_nexus_tortoiseshell_t1566_002` | `template_t1566_002_spearphishing_link_proxy_side_suspicious_link` |
-| `initial_access/observed_lapsus_t1199` | `template_t1199_trusted_relationship_third_party_contractor_pivot` |
-| `initial_access/observed_shared_t1078_network_or_rdp_logon` | `template_t1078_valid_accounts_anomalous_remote_interactive_logon` |
-| `initial_access/observed_shared_t1190_web_server_spawns_shell` | `template_t1190_exploit_public_facing_application_webshell_spawn` |
-| `initial_access/observed_shared_t1195_unsigned_binary_from_download_folders` | `template_t1195_supply_chain_compromise_untrusted_installer_execution` |
-| `lateral_movement/observed_shared_t1021_001_rdp_logon` | `template_t1021_001_remote_services_rdp_eventid_4624_logontype_10` |
-| `resource_development/observed_apt45_t1588` | `template_t1588_obtain_capabilities_threat_intel_lookup_dns` |
-| `resource_development/observed_iran_nexus_tortoiseshell_t1585` | `template_t1136_windows_account_creation_burst` |
-| `stealth/observed_iran_nexus_tortoiseshell_t1684_001` | `template_t1684_001_impersonation_persona_generation_tooling_on_host` |
-| `stealth/observed_shared_t1027_encoded_powershell_or_long_base64_blob` | `template_t1027_obfuscated_files_or_information_encoded_payload` |
-
-Renamed:
-
-| Old name | New name |
-|---|---|
-| `collection/observed_medusa_t1005` | `template_t1005_archive_or_powershell_on_user_documents_burst` |
-| `collection/observed_shinyhunters_t1213` | `template_t1213_sharepoint_or_confluence_request_burst` |
-| `credential_access/observed_shared_t1552_printer_credential_page_burst` | `template_t1552_printer_credential_page_burst` |
-| `defense_impairment/observed_aurora_t1685` | `template_t1685_defender_protection_disabled_event` |
-| `exfiltration/observed_shared_t1567_file_sharing_host_burst` | `template_t1567_file_sharing_host_burst` |
-| `initial_access/observed_safepay_t1133` | `template_t1133_rdp_logon_burst_from_public_address` |
-| `initial_access/observed_shared_t1078_remote_logon_burst_per_account` | `template_t1078_remote_logon_burst_per_account` |
-| `resource_development/observed_iran_nexus_tortoiseshell_t1585_001` | `template_t1585_001_social_media_signup_burst` |
-| `stealth/observed_aurora_t1070` | `template_t1070_security_event_log_cleared` |
-| `stealth/observed_iran_nexus_tortoiseshell_profile_setup_t1684_001` | `template_t1684_001_social_media_profile_edit_burst` |
-
-### Changed: `status: test` needs a recorded event
-
-- 31 rules have that status, down from 38. Each has a sample with a field-by-field copy of an event
-  from a public recording: OTRF Security-Datasets, CAM-LDS, the regression data of SigmaHQ, the
-  Nextron EVTX baseline or Splunk attack_data. The other rules are `experimental`. For most of them no recording was found
-  that shows what they look for. `ORIGIN_UNKNOWN_BASELINE.json` is empty.
-- The LSASS rule is one of those. It stays silent on five recorded credential dumps, because it asks
-  for more than five opens. Its description says so.
-
-### Added: a text-only plugin for the Claude plugin directory
-
-The directory accepts local MCP servers and scripts only from verified organizations, so it has
-refused every version of this repository since the end of October. `directory-plugin/` holds what
-it does accept: the three skills, rewritten to work without the server, the five detection
-patterns, a review checklist and the product table.
-
-- It has no parser. Its skills tell the user that a rule was read, not validated.
-- It has its own version, 3.0.0, because an installed copy loses the three server tools when it
-  updates. The plugin at the root of this repository does not change.
-- `scripts/directory_plugin.py` writes its copied files, and `--check` compares them.
-
-### Removed: nine rules that could not give a true alert
-
-We read the source of each product to find the log line its rule looks for. No product was run.
-The ids and reasons are in `docs/retired-rule-ids.json`. T1563 has no rule now.
-
-- vLLM sparse tensor (CVE-2026-56340): vLLM does not log the tensor's indices.
-- vLLM hardcoded `trust_remote_code` (CVE-2026-4944): an ordinary load of the model writes the
-  same line.
-- Open WebUI knowledge file id (CVE-2026-70487): the product does not log the result of the read check.
-- Open WebUI model metadata (CVE-2026-54012): the product does not log the result of the ownership check.
-- Open WebUI Socket.IO session (CVE-2026-59216): the log does not say which user a session belongs
-  to, and the rule matched ordinary requests.
-- Open WebUI terminal role (CVE-2026-70490): no line holds both the terminal connection and the
-  account's role.
-- LibreChat MCP OAuth (CVE-2026-54030): a Sigma rule cannot compare the logged address with the
-  address of the server, so ordinary sign-ins matched.
-- AgenticMail bridge wake (CVE-2026-57495): the names it looked for exist only in the code.
-- foreman-mcp-server session id (CVE-2026-12112): the id is written at DEBUG level, and the rule
-  asked for INFO.
-
-### Changed: the level says what a match proves
-
-- 90 rules have a new `level`. Many had copied the severity of the vulnerability or the incident. A
-  rule whose match can also come from ordinary work is now `medium` or `low`; `high` and `critical`
-  stay where the matched text itself points to the attack. Most of these decisions come from
-  reading the rule, not from measured false-positive rates.
-- `draft_rule` takes `level` on its own and defaults to `medium`.
-
-### Fixed: nine rules that searched for text the product does not write
-
-- RAGFlow node name, three Flyto2 rules and FastGPT read the request body from a web server log.
-  Their definitions say so. The RAGFlow rule and two Flyto2 rules (internal address, file write)
-  also match a body in which nginx wrote each quote as `\x22`.
-- The Bedrock AgentCore rule reads the line `Installing packages:` that the SDK writes.
-- The Open WebUI image URL, channel message and chat features rules also match the body as the
-  product's audit log stores it, with escaped quotes.
-- Rules for Open WebUI, Flowise, pgAdmin, MaxKB and Langroid name the setting that controls the log.
-  For the three MCP database templates we found no such setting, and they say so.
-
-### Added: rules for AI applications that are being exploited
-
-- Six rules for flaws in Kestra, Langflow, LiteLLM and marimo that are on CISA's list of
-  exploited vulnerabilities. Five read a web server or PostgreSQL log and name the CVE:
-  CVE-2025-3248, CVE-2026-0770, CVE-2026-9198, CVE-2026-33017, CVE-2026-39987, CVE-2026-42208 and
-  CVE-2026-49869. The sixth looks for a Langflow, LiteLLM or n8n server that runs `id`, `whoami`,
-  `curl` or `wget`, or reads `/etc/passwd`. It shows what follows a break-in and names no CVE.
-- The samples were written by hand from the advisories, the code and the published attack reports.
-  No rule was tried against a live attack, and the false-positive rate on real logs is not measured.
-- Three of the web rules look for a client that is not a browser, so an attacker who sends a browser
-  name gets past them. Each rule says so.
-
-### Added: a page from product name to rule
-
-- `docs/rules-by-product.md` lists the rules about a named product with their CVE numbers.
-  `scripts/product_table.py` writes it from the index, and a test fails when it is out of date or
-  when a rule with a CVE has no product.
-- The README opens with the rules and with a way to run them in Hayabusa; the MCP server follows.
-
-### Added: the rules in a directory called `rules/`
-
-- `rules/` holds a generated copy of the rule files in `resources/examples/`, in the
-  same tactic directories and without the samples. It leaves out a template that repeats the
-  detection of an `observed_*` rule, because the two would report one event twice. At least one rule
-  collector skips any path that has `examples` in it. No file under `resources/examples/` moved or changed.
-- `scripts/sync_codex_runtime.py` writes both generated copies and `--check` compares both. It
-  stops without writing when a rule was put into `rules/` by hand.
-
-### Fixed: host lists that matched other sites
-
-- Six rules looked for a host name anywhere in the field, so `x.com` also matched `netflix.com`
-  and `file.io` also matched `profile.io`. They now match the listed host and its subdomains:
-  the T1567 file-sharing burst rule and template, and the T1585.001 and T1684.001 rules and
-  templates. A log that writes the port into the host field (`x.com:443`) no longer matches.
-- The T1078 logon rule was titled "Outside Service and Admin Accounts" but never left those
-  accounts out. The title now says what the rule does. Its detection and id are unchanged.
-
-### Fixed: a vLLM rule that searched for text vLLM does not write
-
-- The vLLM `structured_outputs.regex` rule (CVE-2026-55574) searched for that dotted name, which
-  is not in a request body or a vLLM log line. It now reads the regex value from the JSON body
-  and from the "Received request" line that vLLM writes with `--enable-log-requests`. It also
-  matches open ranges such as `(a+){2,}`. A nested quantifier elsewhere in the request no longer
-  counts.
-- The LAPSUS$ T1621 and T1199 rules no longer cite CISA AA24-038A. That advisory is about Volt
-  Typhoon. The T1621 description now names MITRE ATT&CK G1004 as its source.
-
-### Added: where a sample event comes from
-
-- Entries in a `.sample.json` file can say `origin`: `capture` for a recorded log,
-  `documented` for the log example in the rule's source, `synthetic` for one written by hand.
-  The first two also need `origin_ref`.
-- CI asks every new `status: test` rule for a matching sample with one of the first two. The
-  38 rules that already had that status are listed in `ORIGIN_UNKNOWN_BASELINE.json`, because
-  nobody recorded where their samples came from. The list may only get shorter. No rule
-  changed its status or detection.
-
-### Changed: two Windows rules that missed a command their technique covers
-
-- The shared T1490 rule also matches `reg add` commands that set `DisableSR` or `DisableConfig`
-  to 1 under a `SystemRestore` key. The T1490 template already did, so the two now hold the same
-  detection. The title names the new behavior; the file name and id stay. In seven clean Windows
-  log sets `reg.exe` ran 85 times and the new part matched none of them.
-- The T1082 template also matches `wmic.exe` run directly with a computer, operating system,
-  disk or antivirus query; before, it only looked at cmd and PowerShell. `wmic.exe` ran once in
-  those log sets, and that run matched: Evernote asking for the system drive. The rule lists it
-  as a false positive. One run is too few to say how often this happens.
-
-### Added: reviewed rules and actor attributions
-
-Corpus 294 → 389 rules since 2.1.0, the batches below included.
-
-- 28 rules from incident reports and seven Entra audit templates, each with a
-  matching and a non-matching sample event. None has been run against production
-  telemetry.
-- 15 rules for nine extortion groups that had no rule here: AoQin, BAVACAI, Booba
-  Project, Brain Cipher, HYFLOCK, m3rx, MetaEncryptor, Silent Ransom Group and
-  2027 Dataleaks. The last one shares a Quick Assist rule with Silent Ransom
-  Group. The behavior in each rule is written in the cited report.
-- 32 actor tags on 12 existing rules, each with a source that ties that actor to
-  the technique.
-- Three more command-and-control domains in the keyv npm worm DNS rule.
-- Three rules for tools from the Osiris intrusion that Symantec described: a Mimikatz
-  build named `kaz.exe` (T1003.001), the Poortry driver `multia.sys` (T1685) and
-  Rclone connecting to Wasabi (T1567.002). The first two know one name and one hash,
-  so they miss the same tool rebuilt under another name.
-- A rule for the service name the Eclipse locker uses to spread (T1569.002). Spreading
-  is switched off in the published build; the rule and its note say so.
-- `template_t1003_001_lsass_memory_single_open_narrow_access`: one open of `lsass.exe`
-  with one of three access masks. The T1003 burst template needs more than five opens.
-- `template_entra_audit_service_principal_credential_t1098_001` also matches a certificate or
-  secret change on an application. A recorded event showed that the rule missed it.
-- Four rules from public reports: container listing (T1613) and a privileged container
-  (T1611) through the Docker socket, a Raspberry Pi SSH worm (T1021.004) and a new
-  SharePoint or OneDrive site administrator (T1098.003). None was measured on clean logs.
-- `docs/atlas-mapping.md` lists 16 rules that match a MITRE ATLAS 2026.12 technique, with
-  the reason for each.
-- A note lists the 14 rules that matched recorded events from splunk/attack_data.
-- README says how many different detections the rules hold, and a test measures it. The
-  test treats `gt: 5` and `gte: 6` as one threshold.
-- A rule for the Run key of LEMPO, a TA456 tool that Proofpoint described (T1547.001).
-
-### Added: OAuth codes sent to an address you did not list
-
-- `template_t1528_mcp_oauth_authorize_unlisted_redirect` matches an authorization request
-  whose redirect address is neither this computer nor a listed client, on hosts that serve
-  MCP. List your own clients before you use it. On 71 requests chosen to be hard it matches
-  31 of 41 hostile ones and, of 30 harmless ones, 8 with the clients listed and 15 without.
-
-### Added: which log each rule needs
-
-- README has a table that counts the rules by log source and says whether a stock
-  installation writes that log and what turns it on. `scripts/logsource_table.py` writes
-  it from the rule files and stops on a source, event ID or field it does not know. The
-  defaults come from vendor documentation, not from a test on a machine.
-- Six proxy and web server rules now say in `logsource.definition` that they read a field
-  the default log format leaves out (T1189, T1204.001 and T1499, two rules each).
-
-### Added: a record of removed rule ids
-
-`docs/retired-rule-ids.json` lists the four ids from 2.1.0 that no rule named any more,
-with the reason and, for two of them, the rule that replaced them. A test compares the
-corpus with the last release, so the next removal has to leave a record too.
-
-### Changed: rules named after an actor that matched generic behavior
-
-23 `observed_*` rules used the logic of a `template_*` rule, some with a threshold added,
-and did not say that a hit points to no actor. Each cited report was checked for something
-only that actor leaves behind.
-
-- Five rules now match what a report names, and are `experimental` again: the Shai-Hulud 2.0
-  wipe command (T1059), the CRPx0 `sys32data` folder (T1204.002), three files from the
-  changed JDownloader Linux installer (T1036.005), the custom Play build of `psexesvc`
-  (T1021.002) and 187 domains Facebook listed for Tortoiseshell (T1583.001). They match far
-  less than before; the generic logic is still in the templates.
-- 17 rules keep their logic. Their title now names the behavior and their description says
-  that a hit does not say who is responsible.
-- The T1588 rule and the shared T1027 rule lost their APT45 tag and source. The report
-  describes prompts sent to an AI model, not these techniques.
-- The shared T1027 rule and the T1059.001 rule lost their ALPHV tag: none of the three
-  sources describes encoded commands or PowerShell. The T1027 rule names no actor now; both
-  keep their file name and id. The T1059.001 rule cites CISA AA23-352A for Play instead.
-- The Tortoiseshell note no longer says that the reports describe AI-generated personas.
-
-### Removed: actor tags that their sources do not support
-
-The sources cited for these tags do not describe the technique for that actor, so
-the tags and their references are gone. No rule was removed and no detection logic
-changed. For CRPxO, Securotrop, ShadowByt3 and Anubis, one cited page each refused
-automated reading; those tags are removed on the sources that could be read.
-
-- T1567, repeated connections to one file-sharing host: Barracuda, Blackwater,
-  CRPxO, Emperador, Genesis, KryBit, MS13-089, Panzer, Securotrop and WorldLeaks.
-  The sources report stolen data or a leak-site listing, not an upload to a web
-  service.
-- T1486, burst of file writes with ransomware extensions: Panzer and Securotrop.
-  The sources repeat a leak-site listing and do not mention encrypted files.
-- T1490, shadow copy or backup catalog deletion: Stormous. The rule cited a
-  search page, which describes no technique.
-- T1078, network or RDP logon: AuditTeam. The sources list victims and do not say
-  how the group gets in.
-- T1567, the same rule: Global Secret Group and Kairos. The sources describe theft and
-  extortion, not how the data left.
-- T1486, the same rule: Global Secret Group. The source says encryption is not verified.
-- T1190, web server process spawning a shell: Nova and Rhysida. The sources name stolen
-  accounts, phishing and remote services as the way in, not an exploited application.
-- T1110, failed logon burst: LAPSUS$. The sources describe bought and stolen credentials,
-  not password guessing.
-- T1566.001, shell started by an Office program: INC Ransom. The sources mention phishing
-  but no attachment.
-- T1021.001, RDP logon: Anubis. The sources describe the encryptor and wiper and
-  do not mention RDP.
-- T1071, script host with repeated web connections: ShadowByt3. The sources
-  describe no web-protocol command and control.
-- T1491, page file written under a web root: Nullsec Nigeria. The post relays a
-  claimed website hack and data leak and does not mention defacement. The rule has
-  a general title now.
-- T1189, payload download by a browser with an outdated plugin: Interlock. The
-  article describes fake verification pages, which this rule does not detect. The
-  rule has a general title now.
-
-### Fixed: wrong ATT&CK pages on eight rules
-
-- The Qilin T1555 rule cited S1133, which is Apostle, unrelated malware. It now
-  cites a Sophos incident report that describes Qilin harvesting passwords saved
-  in Chrome. The BleepingComputer link is gone because that article does not describe
-  it, and so is the victim's incident page, which was not read for this.
-  The detection follows the report too: `IPScanner.ps1` or `LD` written under SYSVOL.
-  Files written under a browser profile are still covered by the T1555 template.
-- Seven Tortoiseshell rules cited group G0107, which is Whitefly, another group.
-  The link is gone; the Meta and Proofpoint reports stay.
-
-### Fixed: detection notes that said more than their sources
-
-- The Interlock note said its sources describe outdated Java, Flash and Silverlight
-  browsers. The article does not. The unread second source is no longer cited there.
-- The note on the Qilin T1555 rule credited the technique to Microsoft and to the
-  Synnovis reporting without a source for it. It now follows the Sophos report.
-
-### Security
-
-- The image publishing workflow put the release tag straight into a shell command, so
-  a crafted tag name could run commands there. Only someone allowed to publish a
-  release can choose that tag. It now goes through an environment variable, and a test
-  rejects the same pattern in every workflow.
-
-### Changed: three technique templates match more forms of the same action
-
-- `template_t1090_netsh_portproxy_configuration` also matches the short form
-  `netsh int portproxy add`.
-- `template_t1485_data_destruction_secure_wipe_tooling_mass_deletion` also matches
-  `cipher /w:`, which overwrites deleted data in free disk space.
-- `template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete` also matches
-  `reg add` turning System Restore off by policy, in any letter case and with the
-  value before or after its name.
-- Each has matching and non-matching sample events; two of them had none.
-
-### Changed: five rules for three techniques match one more form each
-
-The template of each technique gets a new condition, and so does one `observed_*`
-rule for T1059.001 and T1059.006. In the `observed_*` rules it is a generic pattern, not something the
-cited report describes; their descriptions say so.
-
-- T1036.005 also matches `svchost.exe`, `lsass.exe`, `csrss.exe`, `winlogon.exe`,
-  `services.exe` and `spoolsv.exe` by file name outside the Windows system folders.
-  Before, only the original file name inside the binary was checked.
-- T1059.001 also matches `conhost.exe --headless` with PowerShell on its command
-  line.
-- T1059.006 also matches `python -c` with both `base64` and `exec(` on the command
-  line, whatever the parent process is.
-- Narrower: the T1036.005 template now ignores `C:\Windows\WinSxS\`, so a fake system
-  process started from that folder is no longer reported.
-- Measured on clean logs of two machines, a Windows 11 client and a Windows Server
-  2022 domain controller (2,187,202 events): the new conditions matched nothing.
-  The T1059.006 rules still match three benign Python starts there, as before.
-- Measured on the 192 attack recordings in the SigmaHQ repository: each new
-  condition matched one recording that the rule missed before. One recording per
-  condition shows that it can fire, not how much it catches.
-- The three templates had no sample events. They have matching and non-matching
-  ones now and leave the exception baseline.
-
-### Changed: what `observed_*` means
-
-- `observed_*` now means "derived from a specific, cited source": an incident or
-  campaign report, or a published vulnerability advisory. The earlier definition
-  named incidents only, but 126 of the 253 rules with this prefix rest on an
-  advisory or another vulnerability disclosure. None of them was renamed.
-- The author line of 115 of these rules said "derived from breach corpus". It now
-  says "derived from a published vulnerability advisory".
-- 13 rules did not say what they are based on. Their descriptions now do. For 12
-  of them the source reports no attacks. The Gogs flaw was used in a cryptojacking
-  campaign after its disclosure; that rule now says so and names the CVE and the
-  fixed version.
-- The coverage resource prints "Rules from a cited source" instead of "Incident
-  rules".
-- The four `observed_ai_fingerprint_*` rules no longer carry a scan summary with
-  placeholder paths. Their shared detection note now says which pattern the
-  cited report describes for each of them.
-- Five code review rules look for a general pattern that their reference does not
-  describe, so they are templates now. Rule ids are unchanged. Paths are under
-  `resources/examples/code_review/`:
-
-  | Old name | New name |
-  |---|---|
-  | `observed_ai_fingerprint_ai_prose.yml` | `template_ai_fingerprint_ai_prose.yml` |
-  | `observed_ai_fingerprint_ai_provenance.yml` | `template_ai_fingerprint_ai_provenance.yml` |
-  | `observed_ai_fingerprint_hallucinated_import.yml` | `template_ai_fingerprint_hallucinated_import.yml` |
-  | `observed_ai_fingerprint_prompt_artifacts.yml` | `template_ai_fingerprint_prompt_artifacts.yml` |
-  | `observed_ai_fingerprint_unicode_watermark.yml` | `template_ai_fingerprint_unicode_watermark.yml` |
-
-### Fixed: rules that missed logged requests or described more than they check
-
-- nginx logs a quote as `\x22` and a header that was not sent as `-`. Thirteen
-  webserver rules did not allow for one or both and gave wrong results on such
-  logs. They now accept both spellings.
-- Four rules now follow the published advisory. The Network-AI rule looks for a
-  missing `Authorization` header instead of a `secret` field that clients never
-  send. The MCP Pinot rule also covers the read tools and servers behind a
-  proxy. The Microsoft APM rule no longer needs a deploy directory in the `ln`
-  command. The Flowise IPv4-mapped rule ignores mapped public addresses and
-  recognizes the hexadecimal and uncompressed forms.
-- The MCP Toolbox rule needs `admin` in the tool name, not anywhere in the body.
-- Four templates no longer match these benign events found in clean Windows logs:
-  NSIS installer plug-ins, files written by `msiexec`, and long tokens on the
-  command line of programs that do not run scripts.
-- Eight rules no longer match these benign events found in clean Windows logs:
-  NSIS, Inno Setup and 7-Zip installer files, Chrome's setup program, Defender's scan
-  driver, public root certificate bundles, four scheduled service starts and
-  long tokens on browser command lines. Each description names what the filter
-  misses.
-- The two T1199 rules and three T1078 logon rules ignore logons of computer
-  accounts. The T1078 rules also ignore the anonymous logon Windows records on
-  its own host at start-up. The T1199 rules lost a filter on workstation names
-  starting with `INT-`: Kerberos logons rarely carry that name.
-- The two T1585 account-burst rules count created accounts only. Creating one
-  account also logs an enable and a change event, so six events could mean two
-  accounts; setting up a Windows machine was enough to raise the alert.
-- 36 rules, most of them for Flowise, Open WebUI and SGLang, described checks
-  they do not make, such as comparing the caller with the owner of a record.
-  Their descriptions now say what is matched and what the log cannot show.
-
-### Changed: the README says who the corpus is for
-
-- The first screen names the reader, says that no rule is marked stable yet, and shows
-  one rule with its Splunk and Elasticsearch queries. A test converts that rule and
-  compares.
-- A help line says where questions and vulnerability reports go, and the sibling
-  project list is complete.
-
-### Changed: severity levels
-
-- Nine pairs of rules had one detection and two levels. In eight of them the `observed_*` rule moved
-  to the `medium` of its template: T1027, T1059.001, T1071, T1110, T1486, T1566.001, T1588 and T1657.
-  T1071 was `critical`, the others `high`, so alerts limited to those levels no longer include them.
-  The T1190 webshell template moved from `medium` to the `high` of its observed rule.
-  A test now compares the levels of rules with the same detection.
-- The encoded-payload pattern now recommends `medium` and says when `high` fits. It recommended
-  `high`, while the four rules it lists are `medium`.
-- `level` now says what a match proves, not how severe the flaw is. 40
-  rules that also match ordinary or administrative activity moved to `low` or
-  `medium`, five Entra ID audit rules among them. 26 were `high` or `critical`,
-  so alerts limited to those levels no longer include them.
-- The OpenClaw redirect rule (T1567) moved from `high` to `medium`. It does not compare
-  hosts, so it also matches a redirect to the same host; its description and note said
-  it matched only another host.
-- The Kong rule (T1190) names an ordinary User-Agent with `system:` as a false positive.
-  Its level is unchanged.
-
-### Fixed: the sample checker no longer guesses at modifiers it does not support
-
-- `sample_match_gate.py` dropped a modifier it did not know when `contains`,
-  `startswith` or `endswith` stood next to it, for example `windash` or
-  `base64offset`. It now reports an error and exits non-zero, also when another
-  selection already decides the result.
-- `re|m`, `re|s` and `exists` are evaluated.
-- A selection that is not a mapping, or an unknown selection name in a condition, is
-  always an error.
-- A number and its text form now count as equal, and `gt`, `gte`, `lt` and `lte` read
-  a number written as text. Before, the first never matched and the second crashed.
-- No rule in the corpus uses an unsupported modifier.
-
-### Changed: sample checker
-
-- `scripts/sample_match_gate.py` treats an absent field as matching only an
-  explicit null. A numeric modifier used to raise an error, and a text or regex
-  modifier searched the word `None`.
-
-### Added: rules from recent incident reports
-
-- 60 experimental rules, each checked against the vendor report or advisory it
-  cites. Many cover attacks on AI gateways and model servers, or fake installer
-  and ClickFix campaigns. Every rule ships with a matching and a non-matching
-  sample event. None has been run against production telemetry, and rules that
-  list domains or addresses lose value as those are retired.
-
-### Removed: links to single leak-site records
-
-- 31 references in nine rules and one in a detection note pointed at a
-  leak-site record whose address contains the victim's name. They are gone; the
-  note now links to the group page. A test keeps such links out.
-
-### Changed: pySigma 2
-
-- The converter now needs pySigma 2.5 and the matching backends (Splunk 3.3,
-  Elasticsearch 2.3, OpenSearch 2.2) and pipelines (3.1). The 1.x line is no
-  longer supported.
-- Security: pySigma up to 1.5.1 is affected by GHSA-h72c-mm3x-7r8c, and versions
-  before 2.1.1 by GHSA-2j5x-hjg8-c64g. In both, a hostile processing pipeline
-  file can run commands. The converter here only uses the pipelines that ship
-  with the pinned packages and does not load pipeline files, but the old
-  requirement installed an affected version.
-- Queries differ from the 1.x output for many rules. Among the differences:
-  ES|QL string matching is case-insensitive, regular expressions in the
-  Lucene, EQL and ES|QL targets match substrings, and Splunk now converts
-  `temporal_ordered` correlations with an ordering `where` clause.
-- `eql` no longer converts `value_count` or unordered `temporal`
-  correlations; the converter reports a capability gap and names the targets
-  that can.
-- The `windows-audit` pipeline now rejects a `User` value that holds a domain
-  and a user name (one rule: scheduled task creation from a scripting host).
-  Event 4688 keeps the two in separate fields, and the 1.x query filtered on a
-  `User` field that the event does not have, so that exclusion never applied.
-- One regular expression (Flowise Unicode homoglyph rule) is written without
-  `\x` escapes so that the Lucene-family targets can translate it. It now
-  ignores control characters and DEL.
-
-Corpus 294 → 354 rules: 60 rules from recent incident reports were added; the
-other rules added since the last release are offset by the ones this review
-merged or removed.
-
-A review of every rule on 2026-12-22 found rules that could not match real
-telemetry, rules that matched far more than they claimed, and statements their
-sources do not make. Detection logic changes for those rules; merged and
-replaced rules list their old ids under `related`. Check your converted queries
-before upgrading.
-
-### Detection fixes
-
-- The OpenClaw redirect rule read `cs(Location)`, a request header. `Location`
-  is a response header, so the rule now reads `sc(Location)`.
-- The T1219 remote access template named `ScreenConnect.Client.exe`, a process
-  name found in neither LOLRMM nor SigmaHQ. It now matches
-  `ScreenConnect.ClientService.exe` and `ScreenConnect.WindowsClient.exe`, and
-  also `MeshAgent.exe`.
-- The Windows rules were run over the clean Windows 11 and Windows Server 2022
-  logs of evtx-baseline v0.8.5. Fixed after that run:
-  - The Qilin T1555 rule matched browsers writing to their own profile (3,966
-    events). It now leaves out Chrome, Edge and Firefox in their install folders.
-  - The three ransomware extension rules counted Tcl character tables (`.enc`)
-    as encrypted files; one Python installation passed the burst threshold.
-  - The LSASS access rules reached their threshold on `MRT.exe` and
-    `WmiPrvSE.exe`. Both are left out by full path.
-  - The service template (T1543.003) read a user folder in an argument as the
-    location of the service binary.
-  - The discovery template (T1083) read `rmdir /s` as `dir /s`.
-  - The shared T1195 rule is `medium` instead of `critical`, and the JDownloader
-    T1059.006 rule `medium` instead of `high`: ordinary installers and VS Code
-    match both.
-- The T1078 logon rules excluded RDP sessions by accounts starting with
-  `admin_`, which is what a stolen administrator account looks like. The
-  exclusion is removed; expect hits from planned maintenance.
-- The T1021.001 RDP template carried the same `admin_` exclusion. Removed.
-- The T1078 logon rules also excluded accounts starting with `svc_`. A name
-  prefix is not proof of a service account, so that exclusion is removed too;
-  expect hits from scheduled service logons.
-- Rules selected fields their log source never emits. Moved to the log source
-  that has them: `process_creation` (T1005 and T1027 `file_event` rules, the
-  `email` and `webserver` rules that read `Image`), `process_access` (LSASS
-  access), `dns_query` (resolver rules that read `QueryName`), `image_load`
-  (unsigned module loads).
-- Seven MCP rules looked for the JSON-RPC call in the URL. MCP sends it in the
-  body of a POST, so they now read `cs-body` and say so in
-  `logsource.definition`. The Code Runner rule also requires both `run-code` and
-  `tools/call`; either one was enough before.
-- The GitHub audit log has no `workflow_run` action and no `workflow_ref` field,
-  so the Megalodon and TanStack rules could not match. Both now use
-  `workflows.created_workflow_run`. The TanStack rule cannot tell a fork pull
-  request apart there and is `low`.
-- Internal addresses: `172.` as a prefix covered public space, and a bare `10.`
-  matched inside other numbers. Both are CIDR ranges or anchored expressions.
-- Service installation (7045) reads `ImagePath`; Windows logon-failure
-  correlations group by `IpAddress`.
-- Single-event placeholders became correlations: DNS tunneling matched every
-  event with `EventID: 1`, and credential replay matched every successful
-  sign-in. The Open WebUI DNS-rebind rule now requires a public answer followed
-  by an internal one.
-- The Copilot `fetchPage` rule looked for `file://` in file telemetry, which
-  records paths, not URIs. It is now `medium`.
-- Two masquerading rules matched every start of `explorer.exe` from
-  `C:\Windows`.
-- The GitHub token template also matches the stateless `ghs_` installation token
-  format.
-- The admin-share template named `copy.exe`, which does not exist; it now
-  matches the `cmd.exe` built-in.
-- `*` and `?` are wildcards in Sigma. `"Action":"*"` matched every IAM
-  statement and `/*` matched any path; both are escaped now.
-- The admin-share rules excluded machine accounts through `AccountName`, a
-  field event 5140 does not have. They read `SubjectUserName`.
-- The noPac template watched account creation and user-account changes. The
-  attack renames a computer account, which is event 4781.
-- MFA prompt bombing is T1621 and appears in sign-in logs. The two rules that
-  counted permission changes on objects named "MFA" now count failed MFA
-  requests per account in Entra ID sign-in logs.
-- Windows logon rules declared `category: authentication`, which no Sigma
-  pipeline maps. They declare the `security` service.
-- The revoked-token and sign-in enumeration rules for Open WebUI asked one log
-  line for two events, or for a marker nothing writes. Both are correlations.
-- The pgAdmin rule matched any transaction. It now requires a write after the
-  transaction-ending keyword in the same statement text.
-- The `.mcp.json` rule missed the file at the repository root.
-- Three stable-diffusion.cpp rules looked for a model load in file-creation
-  events and matched any program with `sd` in its path. One process-creation
-  rule replaces them.
-- The T1491 web-root rules listed Linux web roots under `product: windows`.
-- Lookalike-domain rules required query parameters no proxy writes, and their
-  outlet allow-list missed subdomains.
-- Proxy, web server and mail rules no longer declare `product: windows`.
-- Rules looked in the URL query for values the request carries in its body or
-  path, so the attack could not match: WhatsApp bridge, Milvus, NAT64, cache
-  traversal, terminal proxy encoding, F5-TTS, Gradio FileExplorer and file
-  fetch, vLLM audio, Open WebUI tool source, two profile-edit rules.
-- The terminal preview rule looked for a component variable name (`serveUrl`)
-  as a URL. It matches the preview route.
-- The postMessage rule expected a foreign `Referer`; the injected prompt is sent
-  by the application's own page. It correlates a cross-site navigation with the
-  prompt that follows.
-- The Triton MLflow plugin is a command-line client, so its rule reads process
-  creation, not proxy traffic.
-- Two Playwright SSRF rules are one `network_connection` rule on the loader's
-  browser.
-- 31 rules about requests a server receives moved from `proxy` (a client's
-  outbound log) to `webserver`, with the webserver field names.
-- Process rules named `npm.cmd`, `.bat` or `.msi` as process images; a batch
-  file runs inside `cmd.exe` and npm inside `node.exe`.
-- The exclusion for the SCCM installer matched any command line with
-  `-NoProfile -EncodedCommand`. It now also requires the `CcmExec.exe` parent.
-- Linux shell lists include `dash`, the target of `/bin/sh`; Windows web-shell
-  lists name `bash.exe` and `sh.exe`.
-- `-s` and `-O` matched as substrings of longer options.
-- The Windows-MCP rule expected a `windows-mcp.exe` parent; the server runs in
-  the Python interpreter.
-- The PraisonAI rule looked for `;` in the `git` command line, which the shell
-  never passes to `git`. It correlates the fetch with the next tool the same
-  shell runs.
-- The MaxKB rule looked for `MSG_FASTOPEN` in command lines; tool code runs from
-  a file. It flags the sandbox account reaching a blocked address.
-- Proxy and web server field names follow the Sigma spelling; rules that need a
-  field outside the standard set name it in `logsource.definition`.
-- Tactic and CVE tags use the Sigma spelling, two correlations gained a `level`,
-  and the canonical-pattern pages use fields that exist in their log sources.
-
-### Statement fixes
-
-- Every application-log rule now says in `logsource.definition` what the log
-  has to record, and names the markers upstream code does not write.
-- The three T1190 templates no longer call a lab probe a validation of the rule.
-- Removed from two templates what no cited source says: a DNS-exfiltration
-  variant of Megalodon, and a broker-and-replay chain attributed to TeamPCP.
-- The Hudson Rock figure is 331 of 978 GitHub usernames matching
-  infostealer-infected computers, not a share of affected organisations.
-- Corrected the severity score of the Flowise CSVAgent advisory and noted the two
-  scores published for the GitLab MCP server advisory.
-- Replaced advisory and issue links that now return 404 with NVD records.
-- Logon rules that match every remote logon are `low`; the four-in-15-minutes
-  burst is `medium`, not `critical`.
+Corpus 294 → 389 rules since 2.1.0: 140 are new and 45 are gone.
+[Upgrade from 2.1.0](docs/upgrade-from-2.1.0.md) lists every rule that is gone or new, or that has another
+name, level or detection.
+
+### What changes for you
+
+- **Convert your queries again.** 179 of the 249 rules that stayed have another detection, correlation or
+  log source. The converter needs pySigma 2.5 or later, and its queries differ from the 1.x output.
+- **Replace the rules that are gone.** 34 of the 45 were merged into another rule or replaced by one. The
+  other 11 have no successor.
+- **Check your alert threshold.** 131 rules have a lower `level` and two a higher one. 96 of them were
+  `high` or `critical` and are not any more.
+- **Look rules up by `id`.** 246 titles changed, 14 files have a new name, and `author` is the same in
+  every rule.
+- **Change filters on tags.** `wrg.severity.*` is gone, and generic rules no longer name an actor.
 
 ### Removed
 
-- The two newly-registered-domain rules searched domain names for made-up words.
-  Domain age needs an enrichment feed this corpus does not define.
-
-### Tooling
-
-- The sample gate reads values as Sigma does (case-insensitive, wildcards), and
-  a sample it cannot evaluate fails the rule instead of passing it.
+- **Nine rules that could not give a true alert.** We read the source of each product to find the log line
+  the rule looks for. No product was run.
+  - vLLM sparse tensor (CVE-2026-56340): vLLM does not log the tensor's indices.
+  - vLLM hardcoded `trust_remote_code` (CVE-2026-4944): an ordinary load writes the same line.
+  - Open WebUI knowledge file id (CVE-2026-70487) and model metadata (CVE-2026-54012): the product does
+    not log the result of the access check.
+  - Open WebUI Socket.IO session (CVE-2026-59216) and terminal role (CVE-2026-70490): no line names the
+    user of a session, or the role of the account.
+  - LibreChat MCP OAuth (CVE-2026-54030): a Sigma rule cannot compare two addresses in one event.
+  - AgenticMail bridge wake (CVE-2026-57495): the names it looked for exist only in the code.
+  - foreman-mcp-server session id (CVE-2026-12112): the id is written at DEBUG level only.
+- **Two rules for newly registered domains.** They searched names for made-up words. The age of a domain
+  needs a feed that this repository does not have.
+- **The tag `wrg.severity.*`.** It said how bad the incident was, and `level` says what a match proves. Two
+  ratings without an explanation helped nobody. `draft_rule` still accepts `severity` but ignores it.
+- **Actor tags that the cited source does not support**, for example on the rules for file-sharing uploads
+  (T1567), ransomware extensions (T1486) and RDP logons (T1021.001). The tags for the "Nx campaign cluster"
+  are gone too: no source links its four incidents as one campaign.
+- **Links to single leak-site records.** Their address contains the name of the victim.
+- **Techniques without a rule now:** T1140, T1563, T1564 and T1622.
 
 ### Changed
 
-- Two T1027 rules with identical logic are one shared rule. The connections to
-  the campaign addresses in the Mini Shai-Hulud and axios DNS rules are now
-  their own `network_connection` rules.
-- Replaced generic false-positive warnings in 64 rules with specific benign
-  scenarios and documented authorized administrator RDP maintenance logons
-  (`LogonType 10`) in one additional rule.
-- The README opens with the three tools, the size of the corpus and the Claude
-  Code install commands, and goes from 264 lines to 204. The steps for Codex,
-  Cursor and other MCP clients moved to `docs/install.md` unchanged.
-- "What it does" is split into "Skills" and "Conversion"; the text is the
-  same. The audit commands are no longer repeated in the README, because
-  `docs/evidence-review-audits.md` already lists them. "Scope" no longer
-  repeats what "Rule status" says about `stable`.
-- The MCP container image builds on `python:3.13-slim` instead of
-  `python:3.12-slim`, still pinned to a sha256 digest. The pin test in
-  `tests/test_image_contents.py` now accepts any `python:3.X-slim` digest
-  pin, so a reviewed Dependabot bump of the minor version no longer fails it.
+**Names, levels and status**
 
-### Fixed
+- **`observed_*` means that a cited source describes what the rule looks for:** an incident report or a
+  published advisory. Rules with this prefix that held only a generic pattern were merged into a template
+  or renamed to `template_*`. A hit on a generic rule does not say who is responsible, and the rules no
+  longer suggest it.
+- **Five rules look for what their report names,** and match far less than before: the Shai-Hulud 2.0 wipe
+  command (T1059), the CRPx0 `sys32data` folder (T1204.002), three files from the changed JDownloader
+  Linux installer (T1036.005), the Play build of `psexesvc` (T1021.002) and 187 domains that Facebook
+  listed for Tortoiseshell (T1583.001).
+- **`level` says what a match proves,** not how severe the flaw is. A rule whose match can also come from
+  ordinary work is `medium` or `low`. Most of these decisions come from reading the rule, not from measured
+  false alarms. Rules with the same detection have the same level.
+- **`status: test` needs a recorded event.** 31 rules have this status, down from 46. Each has a sample
+  copied from a public recording: OTRF Security-Datasets, CAM-LDS, the regression data of SigmaHQ, the
+  Nextron EVTX baseline or Splunk attack_data. The others are `experimental`. No rule is `stable`.
+- **Titles** no longer hold the technique number or the word `Template`.
 
-- One rule description
-  (`observed_photo_zip_nodejs_run_key_persistence_t1547_001`) and its detection
-  note still named a maintainers' tool as the way the advisory was found. Both
-  now say only what a reader can check: the rule was authored from the
-  published Microsoft advisory.
+**Rules compared with their sources**
+
+- 263 of the 264 `observed_*` rules were compared with the text they cite. The source of the other one, a
+  post on X, was not read. `docs/source-reviews/` has the records, each marked `comparison`. No human has
+  reviewed them.
+- Descriptions no longer claim checks that the rule does not make, or facts that the source does not have.
+- Every rule for an application log says in `logsource.definition` what the log has to record.
+
+**Tools**
+
+- **pySigma 2.** The converter needs pySigma 2.5 with the matching backends (Splunk 3.3, Elasticsearch 2.3,
+  OpenSearch 2.2) and pipelines 3.1.
+  - ES|QL matches text without regard to case. Regular expressions match substrings in Lucene, EQL and ES|QL.
+  - Splunk converts `temporal_ordered` correlations. `eql` no longer converts `value_count` or unordered
+    `temporal` ones, and the converter names the targets that can.
+  - The `windows-audit` pipeline rejects a `User` value with a domain in it. Event 4688 has two fields.
+- **`draft_rule`** takes `level` on its own and defaults to `medium`. The `id` of a draft no longer depends
+  on `severity`.
+- **The sample checker** (`scripts/sample_match_gate.py`) reports an error on a modifier or condition it
+  cannot evaluate, instead of guessing. It applies the time window of a correlation to events with a
+  timestamp and checks every correlation in a file.
+- **The container image** builds on Python 3.13 and installs exact, hashed versions.
+- **The README** starts with how to find and use a rule. Steps for other clients are in `docs/install.md`.
+  It no longer tells you to run Hayabusa on `rules/`: Hayabusa 4.6.1 does not read `logsource`, so it
+  runs a rule on events the rule was not written for.
 
 ### Added
 
-- Six Entra audit detection templates (`template_entra_audit_*`) for
-  application consent, service principal credentials, privileged role
-  assignments, MFA method changes, Conditional Access policy changes and
-  federation trust changes. Each has positive and negative event samples.
-- `tests/test_sigma_validate_rule_corpus.py` fails when a rule's file name
-  starts with neither `observed_` nor `template_`. The existing prefix checks
-  only looked at rules that had one of the two.
-- `tests/test_readme_links.py` fails when a relative link in the README or in
-  a page directly under `docs/` points at a missing file or at a heading that
-  is not there.
+**140 rules**
 
-### Added: supply-chain checks and guard tests
+- 121 rules come from an incident report or an advisory, and 19 are templates. Every one has a matching and
+  a non-matching sample event. None was run against production telemetry.
+- **AI applications that are being exploited:** Kestra, Langflow, LiteLLM and marimo (CVE-2025-3248,
+  CVE-2026-0770, CVE-2026-9198, CVE-2026-33017, CVE-2026-39987, CVE-2026-42208 and CVE-2026-49869). Three of
+  these rules look for a client that is not a browser, so an attacker who sends a browser name gets past them.
+- **Commands that a broken-into AI server starts:** Langflow, LiteLLM, n8n, Flowise, Node-RED and Open WebUI.
+  The rule covers the attacks in a Wiz report of 27 August 2026. Its false alarms on a real server are not
+  measured.
+- **Extortion groups,** among them AoQin, BAVACAI, Brain Cipher, HYFLOCK, MetaEncryptor and Silent Ransom
+  Group; fake installer and ClickFix campaigns; the tools of the Osiris intrusion.
+- **Containers, Linux and cloud:** the Docker socket (T1611, T1613), a Raspberry Pi SSH worm (T1021.004), a
+  new SharePoint or OneDrive site administrator (T1098.003).
+- **13 templates for Entra ID audit logs:** consent, credentials, roles, MFA methods, Conditional Access,
+  federation and guests.
+- **OAuth codes sent to an address you did not list** (T1528), for hosts that serve MCP. List your own
+  clients before you use it.
+- Rules that list domains or addresses lose value when those are retired.
 
-- The container image installs exact, hashed versions from
-  `requirements-lock.txt` (`pip install --require-hashes`).
-- CI audits those versions with `pip-audit`.
-- Tests now fail if the lock drifts from `requirements.txt`, if `.mcp.json`
-  gains a machine path or a literal `env` value, or if two actor-labelled rules
-  share the same logic.
-- The coverage floor is 92% (was 85%).
-- CONTRIBUTING says that victim organisations are not named.
-- `scripts/sample_match_gate.py` applies the time window to `event_count` and
-  `value_count` samples whose events have timestamps. Events spread beyond
-  `timespan` used to count as one burst.
-- The macOS test legs run weekly and on manual dispatch, no longer on every push
-  and pull request. GitHub often had no free macOS runner, and the legs were
-  cancelled before running a test.
+**Pages and files**
 
-### Removed: the Sponsor button
+- `rules/` holds a copy of the rule files without the samples. It leaves out a template that repeats an
+  `observed_*` rule, so that one event is not reported twice.
+- [Rule evidence](docs/rule-evidence.md) has one line per rule: was it compared with its source, where does
+  its sample come from, and how many detections did it give on clean Windows logs. 153 rules could be
+  measured there: 17 gave 422 detections and 136 gave none. The other 236 could not be measured.
+- [Rules by product](docs/rules-by-product.md), [attacks on AI applications](docs/ai-attack-index.md),
+  [log sources](docs/log-sources.md) and a [MITRE ATLAS mapping](docs/atlas-mapping.md).
+- [Log settings for AI application rules](docs/application-log-fields.md): what to turn on in Open WebUI,
+  Flowise, nginx and Apache, and what the log then holds about your users. With headers, host and request
+  size in the log, 43 of the 64 web server rules can match instead of 37. The other 21 need the request body.
+- `convert_rule` takes `{"pipeline": "open-webui"}`. Without it, queries for the Open WebUI audit log find
+  nothing. sigma-cli can use the same file, `resources/pipelines/open-webui-audit-log.yml`.
+- `directory-plugin/` is a text-only plugin for the Claude plugin directory. It has no parser, and its
+  skills say that a rule was read, not validated.
+- `docs/retired-rule-ids.json` lists the ids that no rule names any more, with the reason.
 
-- `.github/FUNDING.yml` is gone. Its only link went to a newsletter page that is closed.
+**Samples**
+
+- 383 of the 389 rules have sample events; in 2.1.0 it was 232 of 294.
+- An entry can say where it comes from: `capture` (a recorded log), `documented` (copied from the source) or
+  `synthetic` (written by hand). CI asks every new entry for it. 823 older entries do not say it.
+
+### Fixed
+
+**Open WebUI**
+
+- Shared chat file access (T1005) is a correlation now, because the product does not write both words in
+  one record. Only the `splunk` and `eql` targets convert it.
+- Revoked token (T1550), sign-in timing (T1087) and DNS rebinding (T1190) are correlations as well.
+- The Vega chart rule (T1190) also matches an image mark, and no longer matches every chart when the server
+  itself has an internal address.
+- The terminal identity rule (T1548) also matches `%253F` and `%2526`. Open WebUI v0.9.5 writes its line only
+  with an extra setting, which the rule names.
+- Recurrence (T1499) matches minutely rules only. The KaTeX rule (T1059.007) matches a run of 100 `{`. The
+  channel message rule (T1565.001) matches `id`. The `url_idx` rule (T1548) reads the `/ollama/v1/` routes.
+  The sync rule (T1485) no longer matches the compare step.
+- Two Playwright rules are one rule on the connections of the browser. The postMessage and terminal
+  preview rules look for what the product really sends.
+
+**Flowise**
+
+- `DEBUG=true` puts the request body in the log of 3.0.13. `LOG_LEVEL=debug`, which seven rules asked for,
+  does not.
+- Two database rules (T1059) read quotes that are escaped twice. The NodeVM rule (T1611) and the
+  `mcpServerConfig` rule (T1685) match the request in the advisory.
+- The homoglyph rule (T1027) needs the letter inside `__name__` and also reads it as a `\u` escape.
+- The override rule (T1565.001) needs the field inside `overrideConfig`; ordinary chats have `chatId` too.
+- The upsert history rule no longer matches the history of one flow.
+- The IPv4-mapped rule (T1190) ignores public addresses and knows the hexadecimal form.
+
+**SGLang, vLLM and other AI software**
+
+- SGLang: the rules name the fixed versions (0.5.21, 0.5.23 and 1.0.0) and cover more endpoints of the
+  advisories. Trainers use some of these in ordinary work. The ZeroMQ rule looks at ports 10000 to 10100.
+- vLLM: the regex rule (CVE-2026-55574) reads the body and the request log line, because vLLM writes the old
+  name nowhere. A text prompt no longer hides a request with prompt embeddings.
+- MCP: seven rules read the JSON-RPC call in the request body, not in the URL. The Pinot, MCP Toolbox,
+  AgenticMail, GitLab and Flyto2 rules cover the tools and paths of their advisories. Three Flyto2 rules
+  also read calls through `/mcp`.
+- The rules for banks, ApostropheCMS, AutoGPT, GPT-SoVITS, Triton, Bedrock AgentCore, Network-AI, the AWS API
+  MCP server and the Microsoft APM match what the advisory or the product shows.
+- Three rules for stable-diffusion.cpp matched any program with `sd` in its path. One rule replaces them.
+- Claude Code: the worktree rule also matches a path that ends in `/.git`. The two null-byte rules no longer
+  read DNS queries, which cannot hold one.
+- **The nine AI-fingerprint rules** looked for fixed texts that the scanner does not write, or writes rarely.
+  They use the detector name now and match every finding of it. Expect more matches; to narrow them, add a
+  condition on `evidence`. One finding does not prove that a model wrote the code.
+
+**Supply chain and incidents**
+
+- Miasma (T1195.002) reads Linux logs too, as in the recorded attack.
+- LockBit wallet: the old address was not valid. The rule has the ten addresses OFAC lists.
+- ClawHavoc looks for a ClawHub install on macOS, as in the source, not for Claude Code on Windows.
+- s1ngularity (Nx), nx-console, Megalodon and TanStack look for what their source describes. The TanStack
+  rule is `low`, because the audit log does not show a fork.
+- SharePoint CVE-2026-58644 no longer matches `csc.exe`, which ASP.NET starts on healthy servers.
+- N-central: `cloudflared` has to be set up or run as a service.
+- Qilin (T1555) follows a Sophos report: `IPScanner.ps1` or `LD` written under SYSVOL.
+
+**Windows and generic templates**
+
+- **Nine rules that a file name could silence** check the full path of the program or file they skip.
+  An attacker could take its name. If you install Outlook, a browser or the SCCM client elsewhere, add your path.
+- **Logon rules** no longer leave out accounts that start with `admin_` or `svc_`; a stolen account can have
+  such a name. Expect matches from planned maintenance. They ignore computer accounts and the anonymous
+  logon at start-up.
+- **Fields and log sources.** Rules that read a field their log does not have moved to the one that has it.
+  32 rules about requests a server receives moved from `proxy` to `webserver`.
+- **Single events that proved nothing** became correlations: DNS tunneling, replayed credentials and MFA
+  prompts (T1621). The account burst rules count created accounts only; the template for new Windows accounts
+  is T1136, not T1585.
+- **Wildcards and addresses.** `*` and `?` are escaped where they mean the character. `10.` and `172.` no
+  longer match public or longer numbers. `x.com` no longer matches `netflix.com`.
+- **PowerShell** rules (T1059.001, T1027) match every shortened form of `-EncodedCommand` after a dash or a
+  slash, `pwsh.exe`, and `conhost.exe --headless`. A long dash or two dashes are still missed.
+- **Web shells** (T1190) cover `php-cgi.exe` and the Tomcat service. The sign-in SQL injection rule reads `+`
+  and an encoded form body.
+- **Network scans and trusts** (T1046, T1482) cover more tools, NetExec and SharpHound among them. Expect
+  more matches if your IT team scans the network.
+- **Other new forms:** System Restore off by registry (T1490), `cipher /w:` (T1485), `netsh int` (T1090),
+  `python -c` with base64 (T1059.006), `wmic.exe` (T1082), six system process names (T1036.005), and
+  ScreenConnect and MeshAgent (T1219).
+- **Less noise on clean Windows logs:** browsers in their own profile, Tcl character tables, `MRT.exe` and
+  `WmiPrvSE.exe` at LSASS, installers, Evernote and the "Open with" window.
+- **Printers** (T1552): only addresses with a source are left, for Lexmark, Dell and Kyocera.
+- **AWS policy** (T1098.003) reads `requestParameters.policyDocument` and matches `["*"]`.
+- The noPac rule watches the rename of a computer account (event 4781).
+- Web server rules accept a quote that nginx writes as `\x22` and a header that was not sent.
+
+### Security
+
+- pySigma up to 1.5.1 is affected by GHSA-h72c-mm3x-7r8c, and versions before 2.1.1 by GHSA-2j5x-hjg8-c64g: a
+  hostile pipeline file can run commands. The converter here loads no pipeline files from you, but the old
+  requirement installed an affected version.
+- The image publishing workflow put the release tag straight into a shell command. Only someone allowed to
+  publish a release can choose that tag. It goes through an environment variable now.
+- CI checks the locked versions for known flaws with `pip-audit`.
 
 ## [2.1.0] - 2026-09-30
 

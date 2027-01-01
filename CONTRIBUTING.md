@@ -119,6 +119,7 @@ Every rule:
       A new rule shows "not measured" and a changed detection "measured on an older version"; that
       is correct, so leave `scripts/clean_windows_counts.json` alone. Only when a rule file is
       removed, delete its id there
+- [ ] `python scripts/upgrade_page.py` run so `docs/upgrade-from-2.1.0.md` lists the change
 - [ ] `python scripts/sync_codex_runtime.py` run so the Codex package and `rules/`
       carry the same corpus (CI fails when they differ)
 - [ ] `python -m pytest -q` green
