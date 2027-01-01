@@ -15,7 +15,7 @@ Each rule counts an event that can be ordinary on its own and alerts when it rep
 **1. One process opens LSASS again and again (T1003.001).** LSASS is the Windows process that holds logon secrets.
 
 - **Event:** Sysmon event 10 with a `TargetImage` ending in `\lsass.exe` and `GrantedAccess` `0x1010`, `0x1410` or `0x1438`. `C:\Windows\System32\MRT.exe` and `C:\Windows\System32\wbem\WmiPrvSE.exe` are left out.
-- **Alert:** more than 5 in 5 minutes for one `SourceImage`.
+- **Alert:** more than 5 in 5 minutes for one `Computer` and one `SourceImage`.
 - **Needs:** a Sysmon configuration that records access to LSASS. The default one does not.
 
 **2. Many failed logons from one address (T1110).**

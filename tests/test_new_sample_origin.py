@@ -14,7 +14,7 @@ import sample_match_gate as gate  # noqa: E402
 
 LIST = ROOT / "resources" / "examples" / "UNLABELLED_SAMPLE_BASELINE.json"
 # Lower this when samples get an origin. Never raise it: label the new sample instead.
-LISTED = 807
+LISTED = 801
 RULE = "resources/examples/impact/rule.yml"
 HIT = {"expect_match": True, "event": {"Image": "a.exe"}}
 MISS = {"expect_match": False, "event": {"Image": "b.exe"}}

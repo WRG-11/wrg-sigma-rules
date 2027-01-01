@@ -228,11 +228,6 @@
   "resources/examples/credential_access/observed_uat11985_aitm_password_check_request_t1557.yml": [
    "d1695294d4107b2f"
   ],
-  "resources/examples/credential_access/template_t1003_001_lsass_memory_repeated_opens.yml": [
-   "aafe20c5168a14cd",
-   "dbde43094138f90a",
-   "fa121cba0b8869e4"
-  ],
   "resources/examples/credential_access/template_t1003_001_lsass_memory_single_open_narrow_access.yml": [
    "1a8cc771fec7abfc",
    "620ed5f507901f25",
@@ -764,11 +759,6 @@
    "3791ce37f0f7ba1e",
    "7c7354f771b3ff97",
    "c8ce2c96f7bdcefd"
-  ],
-  "resources/examples/impact/template_t1486_data_encrypted_for_impact_ransomware_extension_marker.yml": [
-   "19f6e4ee1d8e82e1",
-   "371a80dbf0394651",
-   "97c413a5bad020ea"
   ],
   "resources/examples/impact/template_t1489_security_service_stop.yml": [
    "0ce8348c5245beb1",

@@ -6,7 +6,7 @@ description: >-
   Base event of the correlation below. One event on its own is not the alert.
 author: WinstonRedGuard
 date: '2026-08-19'
-modified: '2027-01-01'
+modified: '2027-01-02'
 logsource:
   category: process_creation
   product: windows
@@ -34,19 +34,20 @@ title: Repeated Archive or PowerShell Commands on User Documents
 id: d956c59b-b168-5b1e-98bc-cd695e4c2383
 status: experimental
 description: >-
-  Generic pattern for MITRE ATT&CK T1005. One program runs more than five times in ten minutes
-  with a user folder or document type on its command line. Only archive tools and PowerShell
-  count. It cites no incident and names no actor.
+  Generic pattern for MITRE ATT&CK T1005. One program runs more than five times in ten minutes on
+  one computer with a user folder or document type on its command line. Only archive tools and
+  PowerShell count. It cites no incident and names no actor.
 references:
 - https://attack.mitre.org/techniques/T1005/
 author: WinstonRedGuard
 date: '2026-08-19'
-modified: '2027-01-01'
+modified: '2027-01-02'
 correlation:
   type: event_count
   rules:
   - t1005_user_documents_command_base
   group-by:
+  - Computer
   - Image
   timespan: 10m
   condition:

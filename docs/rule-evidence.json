@@ -621,8 +621,7 @@
     "recorded_events": 0
    },
    "clean_windows": {
-    "result": "measured",
-    "detections": 0,
+    "result": "measured_on_older_version",
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -1955,12 +1954,11 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
-    "result": "measured",
-    "detections": 1,
+    "result": "measured_on_older_version",
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -5412,12 +5410,11 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
-    "result": "measured",
-    "detections": 1,
+    "result": "measured_on_older_version",
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"

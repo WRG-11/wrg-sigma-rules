@@ -6,7 +6,7 @@ description: Base event match for the T1003.001 LSASS-access burst correlation b
   a single suspicious LSASS handle open, on its own, is not the alert.
 author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2027-01-01'
+modified: '2027-01-02'
 related:
 - id: f32606e6-ae37-5445-a0e3-f1f632b7a2c4
   type: merged
@@ -35,15 +35,15 @@ title: LSASS Memory Opened Repeatedly by One Process
 id: 009c0389-99c6-5961-a32e-1a7448f41128
 status: experimental
 description: >-
-  Generic pattern for MITRE ATT&CK T1003.001. One process opens lsass.exe with memory-read access
-  more than five times in five minutes. A tool that opens it once is missed, which is what five
-  recorded credential dumps did. It cites no incident and names no actor. The id of the
-  observed_ rule that had the same detection is listed under related.
+  Generic pattern for MITRE ATT&CK T1003.001. One program on one computer opens lsass.exe with
+  memory-read access more than five times in five minutes. A tool that opens it once is missed,
+  which is what five recorded credential dumps did. It cites no incident and names no actor. The
+  id of the observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1003/001/
 author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2027-01-01'
+modified: '2027-01-02'
 related:
 - id: c7efeb37-611a-537b-8f59-6475d2f8e472
   type: merged
@@ -52,6 +52,7 @@ correlation:
   rules:
   - t1003_lsass_access_base
   group-by:
+  - Computer
   - SourceImage
   timespan: 5m
   condition:

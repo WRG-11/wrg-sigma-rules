@@ -6,7 +6,7 @@ description: Base event match for the T1486 ransomware-extension burst correlati
   below -- a single known-ransomware-extension write, on its own, is not the alert.
 author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2027-01-01'
+modified: '2027-01-02'
 related:
 - id: ada5b41c-fc7e-5e17-96e1-c26a44342add
   type: merged
@@ -51,14 +51,14 @@ title: Burst of File Writes with Ransomware Extensions
 id: 50910b77-4319-5543-ba9e-71c82dd60560
 status: experimental
 description: >-
-  Generic pattern for MITRE ATT&CK T1486. One process writes more than 20 files with a known
-  ransomware extension in five minutes. It cites no incident and names no actor. The id of the
-  observed_ rule that had the same detection is listed under related.
+  Generic pattern for MITRE ATT&CK T1486. One program on one computer writes more than 20 files
+  with a known ransomware extension in five minutes. It cites no incident and names no actor. The
+  id of the observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1486/
 author: WinstonRedGuard
 date: '2026-05-21'
-modified: '2027-01-01'
+modified: '2027-01-02'
 related:
 - id: 16a5ebac-7159-5d15-bfe6-a4eb736ac53b
   type: merged
@@ -81,6 +81,7 @@ correlation:
   rules:
   - t1486_ransomware_extension_marker_base
   group-by:
+  - Computer
   - Image
   timespan: 5m
   condition:

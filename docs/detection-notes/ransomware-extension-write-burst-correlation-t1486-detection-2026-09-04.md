@@ -12,12 +12,12 @@ The rule alerts when one program writes more than 20 files in five minutes with 
 
 - **Event:** a file write (`file_event`, Windows) whose `TargetFilename` ends in `.encrypted`, `.locked`, `.enc`, `.crypto`, `.lockbit`, `.alphv`, `.akira` or `.clop`.
 - **Left out:** the `.enc` files that the Tcl language keeps in its `encoding` folder.
-- **Alert:** more than 20 such writes by the same `Image` within 5 minutes. The level is `medium`.
+- **Alert:** more than 20 such writes by the same `Image` on one `Computer` within 5 minutes. The level is `medium`.
 
 ## What it misses
 
 - Any other extension. Many families use a random one for each victim.
-- Encryption slower than the threshold, or spread over several programs, because the count is per `Image`.
+- Encryption slower than the threshold, or spread over several programs or computers, because the count is per `Computer` and `Image`.
 
 ## Ordinary use that matches
 
