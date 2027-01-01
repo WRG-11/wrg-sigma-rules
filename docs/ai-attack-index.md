@@ -30,8 +30,8 @@ A test in this repository checks that a rule matches its sample event. That show
 | recorded log | 0 |
 | log example in the source | 0 |
 | origin not recorded | 95 |
-| written by hand | 10 |
-| no sample | 22 |
+| written by hand | 24 |
+| no sample | 8 |
 
 A rule can be about a flaw that nobody has been seen using. Its description says which one it is, and its `falsepositives:` block says what else can match.
 
@@ -46,7 +46,7 @@ Text from a user, a web page or a log steers the model.
 | Rule | Log source | Basis of the sample |
 |---|---|---|
 | [Dataset-card pretext jailbreak frame in an LLM gateway prompt -- T1027](../resources/examples/stealth/observed_pliny_dataset_card_pretext_jailbreak_t1027.yml) | llm\_gateway / application / prompt\_log | origin not recorded |
-| [Kong Konnect MCP server -- T1190 analytics-metadata indirect prompt injection + path manipulation](../resources/examples/initial_access/observed_kong_konnect_mcp_indirect_prompt_injection_t1190.yml) | webserver | no sample |
+| [Kong Konnect MCP server -- T1190 analytics-metadata indirect prompt injection + path manipulation](../resources/examples/initial_access/observed_kong_konnect_mcp_indirect_prompt_injection_t1190.yml) | webserver | written by hand |
 | [Langroid SQLChatAgent -- T1059 LLM-generated SQL COPY-FROM-PROGRAM RCE via prompt injection](../resources/examples/execution/observed_langroid_sqlchatagent_llm_rce_t1059.yml) | database / application | origin not recorded |
 | [mcp-server-kubernetes -- T1557 log-planted instruction redirects kubectl\_generic to exfiltrate the bearer token](../resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557.yml) | linux / process\_creation | origin not recorded |
 | [Open WebUI chat listener -- T1059 non-same-origin postMessage triggers submitPrompt() in victim session](../resources/examples/execution/observed_open_webui_cross_origin_postmessage_prompt_injection_t1059.yml) | webserver | origin not recorded |
@@ -85,17 +85,17 @@ The agent, its tool or the code it runs gets past a sandbox, an allowlist or a r
 
 | Rule | Log source | Basis of the sample |
 |---|---|---|
-| [AWS API MCP Server -- T1685 a startup policy-load failure silently disables the per-request security-policy gate for the process lifetime](../resources/examples/defense_impairment/observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685.yml) | application | no sample |
-| [AWS Bedrock AgentCore install\_packages -- T1059 unescaped extras group smuggles shell metacharacters into a pip install command](../resources/examples/execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059.yml) | application | no sample |
+| [AWS API MCP Server -- T1685 a startup policy-load failure silently disables the per-request security-policy gate for the process lifetime](../resources/examples/defense_impairment/observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685.yml) | application | written by hand |
+| [AWS Bedrock AgentCore install\_packages -- T1059 unescaped extras group smuggles shell metacharacters into a pip install command](../resources/examples/execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059.yml) | application | written by hand |
 | [Claude Code /copy -- T1552 predictable-path symlink pre-creation local disclosure/overwrite](../resources/examples/credential_access/observed_claude_code_copy_tmp_symlink_t1552.yml) | linux / process\_creation | origin not recorded |
-| [FastGPT code sandbox -- T1059.007 block-comment regex bypass on dynamic import() reaches child\_process](../resources/examples/execution/observed_fastgpt_sandbox_regex_bypass_import_t1059_007.yml) | webserver | no sample |
-| [Flowise custom-function sandbox -- T1552 $vars is pre-populated with every workspace secret regardless of the caller's variables:view permission](../resources/examples/credential_access/observed_flowise_vars_injection_bypasses_permission_t1552.yml) | application | no sample |
+| [FastGPT code sandbox -- T1059.007 block-comment regex bypass on dynamic import() reaches child\_process](../resources/examples/execution/observed_fastgpt_sandbox_regex_bypass_import_t1059_007.yml) | webserver | written by hand |
+| [Flowise custom-function sandbox -- T1552 $vars is pre-populated with every workspace secret regardless of the caller's variables:view permission](../resources/examples/credential_access/observed_flowise_vars_injection_bypasses_permission_t1552.yml) | application | written by hand |
 | [Flowise executeJavaScriptCode -- T1611 caller-supplied nodeVMOptions spread overrides the sandbox's require allowlist](../resources/examples/privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1611.yml) | application | no sample |
 | [Flowise MCP launcher -- T1685 npm\_config\_yes environment variable reproduces the --yes flag the patched blocklist only checks by name](../resources/examples/defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1685.yml) | application | no sample |
-| [Flowise Python code validator -- T1027 mathematical bold Unicode homoglyphs slip past an ASCII-only word-boundary blacklist](../resources/examples/stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027.yml) | application | no sample |
+| [Flowise Python code validator -- T1027 mathematical bold Unicode homoglyphs slip past an ASCII-only word-boundary blacklist](../resources/examples/stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027.yml) | application | written by hand |
 | [Flyto2 Core workflow engine -- T1552 ${env.VAR} interpolation reads any host secret the env.get denylist was meant to block](../resources/examples/credential_access/observed_flyto2_env_interpolation_denylist_bypass_t1552.yml) | webserver | written by hand |
 | [GitHub Copilot fetchPage -- T1005 file:// URI workspace-boundary bypass + JSON-schema exfiltration](../resources/examples/collection/observed_github_copilot_fetchpage_file_uri_exfil_t1005.yml) | windows / file\_access | origin not recorded |
-| [MaxKB code sandbox -- T1036 frame-introspected UUID forges tool-execution result via fd 1](../resources/examples/stealth/observed_maxkb_frame_introspection_result_spoofing_t1036.yml) | python / application | no sample |
+| [MaxKB code sandbox -- T1036 frame-introspected UUID forges tool-execution result via fd 1](../resources/examples/stealth/observed_maxkb_frame_introspection_result_spoofing_t1036.yml) | python / application | written by hand |
 | [MaxKB code sandbox -- T1685 sendto()+MSG\_FASTOPEN bypasses LD\_PRELOAD connect() hook](../resources/examples/defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1685.yml) | linux / network\_connection | origin not recorded |
 | [MCP DB-Server SQL Abuse -- Read-Only Bypass / File Write via DuckDB COPY TO (T1565)](../resources/examples/impact/template_t1565_mcp_db_sql_readonly_write_bypass.yml) | mcp\_db\_server / application | no sample |
 | [SOCKS5 hostname null-byte egress (backslash-escape extension) -- T1041 Claude Code v2.0.24-v2.1.89 bypass (extension of observed\_socks5\_null\_byte\_egress\_t1041)](../resources/examples/exfiltration/observed_socks5_null_byte_egress_t1041_extension.yml) | zeek / proxy | origin not recorded |
@@ -125,11 +125,11 @@ The caller is known, and nobody asks whether the record or action is theirs.
 
 | Rule | Log source | Basis of the sample |
 |---|---|---|
-| [Flowise chatflow delete -- T1485 either delete permission deletes either flow type, RBAC domains are not bound to resource type](../resources/examples/impact/observed_flowise_chatflow_delete_resource_type_confusion_t1485.yml) | webserver | no sample |
-| [Flowise files API -- T1485 a feature-flag gate with no permission check lets any API key list and delete other workspaces' files](../resources/examples/impact/observed_flowise_files_endpoint_missing_permission_check_t1485.yml) | webserver | no sample |
-| [Flowise OAuth2 credential routes -- T1552 three handlers look up credentials by id alone, two are whitelisted from auth entirely](../resources/examples/credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1552.yml) | webserver | no sample |
-| [Flowise organization billing -- T1548 attacker-supplied subscriptionId reaches another tenant's Stripe subscription](../resources/examples/privilege_escalation/observed_flowise_stripe_subscription_idor_t1548.yml) | webserver | no sample |
-| [Flowise prediction API -- T1565.001 overrideConfig spreads unchecked into flow execution context, enabling session hijack and chat-history injection](../resources/examples/impact/observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001.yml) | application | no sample |
+| [Flowise chatflow delete -- T1485 either delete permission deletes either flow type, RBAC domains are not bound to resource type](../resources/examples/impact/observed_flowise_chatflow_delete_resource_type_confusion_t1485.yml) | webserver | written by hand |
+| [Flowise files API -- T1485 a feature-flag gate with no permission check lets any API key list and delete other workspaces' files](../resources/examples/impact/observed_flowise_files_endpoint_missing_permission_check_t1485.yml) | webserver | written by hand |
+| [Flowise OAuth2 credential routes -- T1552 three handlers look up credentials by id alone, two are whitelisted from auth entirely](../resources/examples/credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1552.yml) | webserver | written by hand |
+| [Flowise organization billing -- T1548 attacker-supplied subscriptionId reaches another tenant's Stripe subscription](../resources/examples/privilege_escalation/observed_flowise_stripe_subscription_idor_t1548.yml) | webserver | written by hand |
+| [Flowise prediction API -- T1565.001 overrideConfig spreads unchecked into flow execution context, enabling session hijack and chat-history injection](../resources/examples/impact/observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001.yml) | application | written by hand |
 | [Flowise upsert-history -- T1005 a single unscoped GET returns every tenant's vector-store configuration in one response](../resources/examples/collection/observed_flowise_upsert_history_server_wide_disclosure_t1005.yml) | webserver | origin not recorded |
 | [MCP Toolbox for Databases -- T1548 protocol-version downgrade scope-enforcement bypass](../resources/examples/privilege_escalation/observed_mcp_toolbox_protocol_downgrade_scope_bypass_t1548.yml) | webserver | origin not recorded |
 | [Open WebUI -- T1548 caller-supplied url\_idx routes to an admin-disabled Ollama backend](../resources/examples/privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1548.yml) | webserver | origin not recorded |
@@ -165,7 +165,7 @@ An answer, redirect or transfer carries API keys, tokens or weights to somebody 
 
 | Rule | Log source | Basis of the sample |
 |---|---|---|
-| [Flowise OAuth2 credential refresh -- T1528 an unauthenticated, whitelisted endpoint returns the live access\_token in its response body](../resources/examples/credential_access/observed_flowise_oauth2_refresh_whitelisted_token_leak_t1528.yml) | webserver | no sample |
+| [Flowise OAuth2 credential refresh -- T1528 an unauthenticated, whitelisted endpoint returns the live access\_token in its response body](../resources/examples/credential_access/observed_flowise_oauth2_refresh_whitelisted_token_leak_t1528.yml) | webserver | written by hand |
 | [Open WebUI tools API -- T1552 response-model field readmission leaks tool source + embedded credentials](../resources/examples/credential_access/observed_open_webui_tool_source_field_readmission_t1552.yml) | webserver | origin not recorded |
 | [OpenClaw MCP -- T1567 operator custom headers forwarded across a cross-origin redirect](../resources/examples/exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml) | proxy | origin not recorded |
 | [SGLang /server\_info -- T1552 admin-api-key-only config returns API keys and SSL keyfile paths](../resources/examples/credential_access/observed_sglang_server_info_credential_leak_t1552.yml) | webserver | origin not recorded |
@@ -245,7 +245,7 @@ The server fetches an address that the caller chose, such as a cloud metadata se
 | [Open WebUI Playwright web loader -- T1190 the loader's browser connects to an internal address](../resources/examples/initial_access/observed_open_webui_playwright_internal_connection_t1190.yml) | linux / network\_connection | origin not recorded |
 | [Open WebUI URL ingest -- T1190 NAT64-wrapped IPv4 bypasses is\_global SSRF filter](../resources/examples/initial_access/observed_open_webui_nat64_ipv6_transition_ssrf_t1190.yml) | webserver | origin not recorded |
 | [Open WebUI URL ingest -- T1190 TOCTOU DNS-rebind reaches metadata/loopback after validation](../resources/examples/initial_access/observed_open_webui_dns_rebind_toctou_ssrf_t1190.yml) | dns\_query | origin not recorded |
-| [Open WebUI Vega chart rendering -- T1190 unrestricted resource loader issues attacker-chosen GETs](../resources/examples/initial_access/observed_open_webui_vega_resource_loader_ssrf_t1190.yml) | open\_webui / application | no sample |
+| [Open WebUI Vega chart rendering -- T1190 unrestricted resource loader issues attacker-chosen GETs](../resources/examples/initial_access/observed_open_webui_vega_resource_loader_ssrf_t1190.yml) | open\_webui / application | written by hand |
 | [SGLang Bootstrap Route Request At A Web Server](../resources/examples/initial_access/observed_sglang_bootstrap_route_probe_t1190.yml) | webserver | origin not recorded |
 
 ## Script in the chat interface

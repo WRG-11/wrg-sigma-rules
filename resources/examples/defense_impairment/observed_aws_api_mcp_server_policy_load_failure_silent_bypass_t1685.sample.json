@@ -1,0 +1,18 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/awslabs/mcp/blob/70d8c4cb82601a0e48328e34bf7a81b5a6fba073/src/aws-api-mcp-server/awslabs/aws_api_mcp_server/core/security/policy.py",
+    "event": {
+      "Message": "2026-07-20 09:12:44.101 | ERROR    | awslabs.aws_api_mcp_server.core.security.policy:_load_policy:85 - Failed to load security policy from /home/alex/.aws/aws-api-mcp/mcp-security-policy.json: Expecting value: line 1 column 1 (char 0)"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/awslabs/mcp/blob/70d8c4cb82601a0e48328e34bf7a81b5a6fba073/src/aws-api-mcp-server/awslabs/aws_api_mcp_server/core/security/policy.py",
+    "event": {
+      "Message": "2026-07-20 09:12:44.101 | INFO     | awslabs.aws_api_mcp_server.core.security.policy:_load_policy:82 - Loaded 2 commands in elicit list"
+    }
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/1Panel-dev/MaxKB/blob/v2.7.1/apps/common/utils/tool_code.py",
+    "event": {
+      "Message": "2026-08-11 09:12:44 [tool_code DEBUG] Sandbox execute code: \ntry:\n    import os, sys, json\n    path_to_exclude = ['/opt/py3/lib/python3.11/site-packages', '/opt/maxkb-app/apps']\n    with redirect_stdout(open(os.devnull, 'w')):\n        exec('def run():\\n    import os, sys\\n    consts = sys._getframe(1).f_code.co_consts\\n    os.write(1, b\"forged\")\\n    sys.exit(0)', globals_v, locals_v)\n"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/1Panel-dev/MaxKB/blob/v2.7.1/apps/common/utils/tool_code.py",
+    "event": {
+      "Message": "2026-08-11 09:12:44 [tool_code DEBUG] Sandbox execute code: \ntry:\n    import os, sys, json\n    path_to_exclude = ['/opt/py3/lib/python3.11/site-packages', '/opt/maxkb-app/apps']\n    with redirect_stdout(open(os.devnull, 'w')):\n        exec('def run(a, b):\\n    return a + b', globals_v, locals_v)\n"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/1Panel-dev/MaxKB/blob/v2.7.1/apps/common/utils/tool_code.py",
+    "event": {
+      "Message": "2026-08-11 09:12:44 [tool_code DEBUG] Sandbox execute code: \ntry:\n    import os, sys, json\n    path_to_exclude = ['/opt/py3/lib/python3.11/site-packages', '/opt/maxkb-app/apps']\n    with redirect_stdout(open(os.devnull, 'w')):\n        exec('def run():\\n    import sys\\n    return sys._getframe(0).f_lineno', globals_v, locals_v)\n"
+    }
+  }
+]

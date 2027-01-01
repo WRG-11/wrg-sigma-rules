@@ -13,6 +13,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added: samples for 23 experimental rules
+
+23 rules that had no sample event now have matching and non-matching ones, written by hand. Where
+the product's source or its advisory gives the log line or the request, the sample names it in
+`origin_ref`. Five more rules had a sample and were still on the exception list; the list goes from
+50 rules to 22.
+
 ### Added: an index of attacks on AI applications
 
 `docs/ai-attack-index.md` sorts the rules about chat applications, model servers, agents and MCP

