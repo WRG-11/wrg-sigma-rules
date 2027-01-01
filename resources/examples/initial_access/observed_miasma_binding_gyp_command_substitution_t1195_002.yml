@@ -72,9 +72,8 @@ id: 0c9ed708-b102-4d0f-b1b2-053a69c315ca
 status: experimental
 description: |
   Campaign-bound sigma detection for the "Miasma" / "Phantom Gyp" npm
-  supply-chain worm (StepSecurity + Snyk disclosure, 2026-06-03; a
-  descendant of the Shai-Hulud worm family, distinct from the earlier
-  Mini Shai-Hulud / Nx campaign cluster already in this corpus). Compromised
+  supply-chain worm (StepSecurity + Snyk disclosure, 2026-06-03; Snyk
+  places it in the Shai-Hulud worm family). Compromised
   57 npm packages across 286+ malicious versions in a rolling campaign
   under two hours, first observed via `@vapi-ai/server-sdk` (408,000+
   monthly downloads).

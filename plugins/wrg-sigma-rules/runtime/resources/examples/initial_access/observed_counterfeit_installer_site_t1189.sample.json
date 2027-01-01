@@ -1,4 +1,20 @@
 [
   {"expect_match": true, "event": {"QueryName": "baidu-pan.com.cn"}},
-  {"expect_match": false, "event": {"QueryName": "www.example.org"}}
+  {"expect_match": false, "event": {"QueryName": "www.example.org"}},
+  {"expect_match": true, "event": {"QueryName": "pc-razerzone.com.cn"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "app-microsoft-edge.com.cn"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "kaspersky-lab.hl.cn"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "sejda.hl.cn"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "translate-youdao.hl.cn"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "zh-diskgenius.com.cn"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "ocam-pc.com.cn"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "cn-drawio.com.cn"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "steelseries-cn.com.cn"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "gw-sogou.com.cn"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "calibre-ebook.com.cn"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "mindmoster.com.cn"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "gehie246.com"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "yimxg25tiy.com"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "cc8ttkv35b.com"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "n7b8t85zsg.com"}, "origin": "synthetic"}
 ]

@@ -1,16 +1,5 @@
 [
-  {
-    "expect_match": true,
-    "event": {
-      "detector": "decoy_block",
-      "evidence": "unused helper _padding_helper() found"
-    }
-  },
-  {
-    "expect_match": false,
-    "event": {
-      "detector": "decoy_block",
-      "evidence": "used helper parses request"
-    }
-  }
+  {"expect_match": true, "event": {"detector": "decoy_block", "evidence": "function pad: unused params ['x']"}, "origin": "synthetic"},
+  {"expect_match": false, "event": {"detector": "ai_prose", "evidence": "function pad: unused params ['x']"}, "origin": "synthetic"},
+  {"expect_match": false, "event": {"detector": "decoy_block", "evidence": "unused import: os"}, "origin": "synthetic"}
 ]

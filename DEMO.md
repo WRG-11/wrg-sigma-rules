@@ -212,7 +212,7 @@ With `config={"pipeline": "sysmon"}`:
 
 The difference is the leading `EventID=1`. Without it the query matches *any*
 event carrying an `Image` field, not just process creation -- it runs, returns
-results, and is scoped wrong. <!-- METRIC:windows_product_count -->177<!-- /METRIC:windows_product_count --> of the <!-- METRIC:sigma_rule_count -->389<!-- /METRIC:sigma_rule_count --> corpus rules
+results, and is scoped wrong. <!-- METRIC:windows_product_count -->176<!-- /METRIC:windows_product_count --> of the <!-- METRIC:sigma_rule_count -->389<!-- /METRIC:sigma_rule_count --> corpus rules
 are `product: windows`, so this is the common case rather than an edge one.
 
 ---
@@ -303,7 +303,7 @@ stale against the rules. Reading it returns markdown beginning:
 - Rules: 389
 - Rules from a cited source (observed_*): 264
 - Pattern rules (template_*): 125
-- Distinct ATT&CK techniques covered: 134
+- Distinct ATT&CK techniques covered: 133
 - Tactic groupings: 16
 ```
 

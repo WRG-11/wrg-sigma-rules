@@ -37,6 +37,55 @@ The sections below have the details. Counts compare the rule files with the 2.1.
 - **Status.** 28 rules are `test`, each with a recorded event. The others are `experimental`.
 - **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
 
+### Fixed: rules that did not match the incident report they cite
+
+All 138 rules that are built on an incident report were compared with the page they cite. Each has a
+`comparison` record: 135 in `docs/source-reviews/2027-01-01-incident-report-rules.yml` and three in the
+older file. 26 rules changed. No human has reviewed the records.
+
+**Could not match, or matched the wrong thing**
+
+- **LockBit wallet.** The rule looked for an address that OFAC does not list and that is not a valid
+  Bitcoin address. It now has the ten addresses OFAC lists for two LockBit affiliates.
+- **Four AI-fingerprint rules** (`ansi_color_class`, `decoy_block`, `docstring_density`,
+  `hallucinated_cvss`). They looked for the text of our own sample. The scanner writes something else,
+  so they never matched its output. They now use the detector name; `decoy_block` also leaves out
+  findings about unused imports.
+- **ClawHavoc.** The source describes skills for the OpenClaw agent and a macOS stealer. The rule looked
+  for Claude Code on Windows. It now looks on macOS for a ClawHub install followed by a download that is
+  piped to a shell, or by the address of the command server.
+- **s1ngularity (Nx).** The second step was any command with a credential file or an HTTP POST. It is now an
+  AI agent started with its safety prompts off, which is what the source describes.
+- **nx-console.** The rule matched every `cosign` signing command and any install of the extension. It now
+  looks for the malicious version, the commit it fetches and the backdoor file.
+
+**Matched ordinary work**
+
+- **SharePoint CVE-2026-58644.** `csc.exe` is gone: ASP.NET compiles pages with it on healthy servers. The
+  description no longer calls the signal corroborated, because no cited source prints a process record.
+- **NemesIIS certutil.** A `cmd.exe` parent now needs an application pool account or the web root. Before, any
+  certutil download from a command prompt matched.
+- **N-central.** `cloudflared` now has to be set up or run as a service. The description says that Huntress did
+  not see these signs and that both reports repeat the vendor.
+
+**Missed published indicators**
+
+- Names added to six domain rules: AI espionage on Linux (2), Blinder Tunnel (2), fake PDF Viewer (2), Latin
+  America DuckDNS (1), commodity loader (11), counterfeit installers (16).
+- GSocket: the path `/usr/bin/systemd-remount-d`.
+
+**Wrong text, same detection**
+
+- **Lazarus wallet.** OFAC lists the address for the Lazarus Group since 2022-04-14, not for Blender.io.
+- **axios.** Neither cited source describes two weeks of deepfake calls. The text and its tag are gone.
+- **"Nx campaign cluster".** No source links Mini Shai-Hulud, ClawHavoc, nx-console and s1ngularity as one
+  campaign. The tags `wrg.observed.cluster.nx_campaign_4_vector` and `..._complete` are gone from the four
+  rules; a filter on them finds nothing now. The Miasma text no longer mentions the cluster.
+- Storm-2949 (the level in the text), Copilot fetchPage (a version number and a path that the source does not
+  have), and two GSocket and mail server rules that said "the same intrusions" without naming them.
+
+T1564 left the coverage matrix: only ClawHavoc had the tag, and its source does not describe the technique.
+
 ### Changed: source reviews say who did them
 
 - Every record in `docs/source-reviews/` now has a `review_kind`. `comparison` means the rule was

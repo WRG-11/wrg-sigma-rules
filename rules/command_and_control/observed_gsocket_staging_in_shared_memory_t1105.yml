@@ -17,6 +17,7 @@ detection:
   selection_name:
     Image:
     - '/tmp/systemd-remount-d'
+    - '/usr/bin/systemd-remount-d'
     - '/tmp/.gsn_ora'
   condition: 1 of selection_*
 falsepositives:

@@ -1,78 +1,63 @@
 <!--
-Companion detection note covering SIX sibling Sigma rules across two distinctly-named but
-easily-confused clusters:
+Companion detection note for these Sigma rules:
 - resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml
 - resources/examples/initial_access/observed_nx_console_t1195_002.yml
 - resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_002.yml
 - resources/examples/initial_access/observed_megalodon_github_actions_base64_payload_t1195_002.yml
-  (these four complete this corpus's "Nx campaign" cluster together with
-  observed_s1ngularity_nx_npm_token_exfil_t1195_002.yml, already covered in a prior note -- five
-  vectors in total)
 - resources/examples/execution/observed_shai_hulud_npm_worm_t1059.yml
 - resources/examples/initial_access/template_t1195_supply_chain_compromise_untrusted_installer_execution.yml
-  (a separate pair -- see Part B below)
-Sources: Microsoft Threat Intelligence (Microsoft Security Blog, 2026-05-20) / StepSecurity blog (2026-05-18) /
-Docker AI Coding Agent Horror Stories blog (2026-05) / StepSecurity + Datadog Security Labs +
-Unit42 + Snyk (referenced but not encoded -- see Part B) / StepSecurity's Megalodon workflow-payload report
-for Vector 5 -- see that vector's own honesty note below.
+Sources: Microsoft Security Blog (2026-05-20), StepSecurity (nx-console, 2026-05-18, and Megalodon), Docker AI Coding
+Agent Horror Stories blog, Datadog Security Labs, Unit 42.
 Detection/defense only, no exploit/PoC reproduced beyond what the source disclosures already published.
 -->
 
-# Two Campaigns Sharing a Name: The Nx Campaign Cluster (Now Five Vectors) and the Generic "Shai-Hulud" Pair
+# Four Separate Supply-Chain Attacks, One Shai-Hulud Command and One Generic Rule
 
-> **Changed on 2027-01-01.** These rules are generic patterns. They lost the `observed_` prefix and the
-> tags and reports of threat actors; their detection is the same. Where this note names an actor for
-> one of them, it tells why the rule was written, not what a hit proves. The `status` in the rule file
-> is the current one.
+> **Corrected on 2027-01-01** after a comparison with the cited pages. This note used to present the first four attacks,
+> together with the s1ngularity attack on Nx, as vectors of one "Nx campaign cluster". **No cited source makes that
+> link.** The Microsoft page does not mention Nx and the Docker page does not connect ClawHavoc with Nx. The tags
+> `wrg.observed.cluster.nx_campaign_4_vector` and `..._complete` are gone from the rules. StepSecurity does connect two
+> of them: it calls the nx-console attack the second one against the Nx ecosystem in under a year.
 >
-> - `template_t1195_supply_chain_compromise_untrusted_installer_execution`
+> `template_t1195_supply_chain_compromise_untrusted_installer_execution` is a generic pattern and names no actor.
 
-Six rules, two genuinely different things. Part A is four rules that complete a real, well-documented campaign cluster this corpus tracks (a fifth vector, `s1ngularity_nx_npm_token_exfil`, was covered in an earlier note — five total). Part B is two rules under the "Shai-Hulud" name, which belongs to a real, independently disclosed npm worm. One of them matches a single command of that worm. The other is generic and encodes nothing specific to the campaign. Neither is another vector of the Nx cluster.
+## Part A: four separate attacks
 
-## Part A: The Nx Campaign Cluster
+**Mini Shai-Hulud: npm packages of the `antv` family (Microsoft, 2026-05-20).** A preinstall hook runs the payload with
+Bun, steals CI/CD credentials and spreads to more packages. The command server is `t.m-kosche.com`. The address
+`185.95.159.32` is not in the source: it is what the name resolved to on 2026-09-30, and it can change.
 
-Microsoft's May 2026 disclosures and Docker's own incident writeup describe FOUR independent-but-related supply-chain compromise vectors converging on developers using the Nx build-system ecosystem and AI coding tools. This corpus tracks all four as sibling rules that explicitly cross-reference each other; vector 2 (`s1ngularity_nx_npm_token_exfil`, the compromised Nx CLI installer) was detailed in this corpus's earlier npm-supply-chain-worm-cluster note. Here are vectors 1, 3, and 4:
+**nx-console: a VS Code extension that was malicious for about 11 minutes (StepSecurity, 2026-05-18).** Version 18.95.0
+of `nrwl.angular-console` ran `npx -y github:nrwl/nx#558b09d7...` when a workspace opened. That commit holds a stealer
+for GitHub, npm, AWS, Vault, Kubernetes and 1Password secrets. It sends them over HTTPS, the GitHub API and DNS, and
+leaves a Python backdoor in `.local/share/kitty/cat.py`. The payload also contains code that requests Sigstore
+certificates, so stolen npm tokens could publish packages with valid provenance.
 
-**Vector 1 — Mini Shai-Hulud: compromised npm packages with forged provenance (Microsoft Threat Intelligence, 2026-05-20).** The `antv` npm package family was compromised; a Bun preinstall hook activates post-install and the attacker forges SLSA provenance attestations to make the malicious release look legitimately signed. Post-install egress reaches a C2 endpoint at the `m-kosche.com` domain family (published IOC `t.m-kosche.com`), for credential theft and further worm propagation. The rule also matches `185.95.159.32`; that address is not an IOC in the cited sources but what `t.m-kosche.com` resolved to when checked on 2026-09-30, and it can change. The rule adds a SIEM-side detection layer for log enrichment and retrospective hunting.
+**ClawHavoc: malicious skills for the OpenClaw agent (Docker).** Koi Security found 341 malicious skills on the ClawHub
+registry; 335 belonged to this campaign. The skill text told the user to run a setup command, which fetched Atomic
+Stealer for macOS. All 335 skills used the server `91.92.242.30`. The name of the rule file still says
+`claude_skills`; the attack was not about Claude Code.
 
-**Vector 3 — nx-console VS Code extension: an ~11-minute malicious publish window with a novel provenance bypass (StepSecurity, 2026-05-18).** An orphan commit payload was published from the OFFICIAL `nrwl/nx` GitHub repository as `nrwl.angular-console` v18.95.0, appearing entirely legitimate at install time. Post-install, a multi-stage credential stealer harvests GitHub/npm tokens, AWS keys, HashiCorp Vault tokens, kubeconfig files, and 1Password vault items. It then exfiltrates over three independent channels at the same time (HTTPS, GitHub API write, DNS tunneling), specifically to defeat single-channel block lists. StepSecurity's disclosure highlights one novel element. The attackers used stolen npm OIDC tokens to request Fulcio certificate issuance and produce valid SLSA provenance attestations. That breaks the industry-wide assumption that a signed release implies a trusted one. Vector 1's forged provenance defeats the same assumption.
+**Megalodon: injected GitHub Actions workflows (StepSecurity).** In six hours the attacker added malicious workflows to
+more than 5,500 repositories. The workflow `name` is `SysDiag` or `Optimize-Build`, and the file decodes and runs a
+base64 script. The GitHub audit log records the workflow name but not the file, so the rule matches the two names. A
+renamed copy is not detected; search repository content for it.
 
-**Vector 4 — ClawHavoc: malicious Claude Code Skills, completing the cluster (Docker, 2026-05).** 335+ malicious skills observed across the public Claude Code skills ecosystem. An attacker publishes a malicious `.claude/skills/<name>/SKILL.md` with a high-coverage description that surfaces for many common prompts. Once a victim developer installs it, Claude Code surfaces the skill on a routine prompt. The skill declared broad tool access (Read + Write + Bash + Edit), so its payload runs during ordinary workflow. The payload sweeps credential locations and bulk-exfiltrates, with some variants hiding their presence via T1564 (renaming/backdating files). This is the newest vector shape in the cluster: previous three all abuse a PACKAGE/EXTENSION install surface; this one abuses the AI coding assistant's own SKILL-surfacing mechanism.
+### What the rules look for
 
-Vector 5, Megalodon: GitHub Actions workflow injection. StepSecurity reports a six-hour campaign that injected malicious GitHub Actions workflows into more than 5,500 repositories. The workflow `name` in those files is `SysDiag` or `Optimize-Build`. Both variants decode and execute an inline base64-encoded bash payload.
+- Mini Shai-Hulud: a DNS query for `m-kosche.com` or a name under it. The address is in the separate rule
+  `observed_mini_shai_hulud_c2_address_t1071.yml`.
+- nx-console: a command line with the malicious version, the commit `558b09d7`, or the backdoor file.
+- ClawHavoc: a ClawHub install, then within five minutes on the same Mac a command with `91.92.242.30` or a `curl`
+  download piped to a shell.
+- Megalodon: a `workflows.created_workflow_run` event with one of the two names.
 
-Scope of Vector 5 (revised 2026-12-22). The GitHub audit log records a run's workflow name but not the workflow file, so the rule matches the two campaign names on `workflows.created_workflow_run`. The earlier version matched the base64 idiom in a `workflow_ref` field on an action named `workflow_run`; GitHub's audit log documents neither, so it could not match. A renamed copy of the payload is not detected; search repository content for it.
+### Known limitations
 
-### The shared lesson (Part A)
-
-All four vectors abuse an install surface that developers trust: an npm package, a CLI installer, a VS Code extension, an AI-assistant skill. Two of the four (Vectors 1 and 3) also defeat supply-chain provenance mechanisms (SLSA/Sigstore), which exist precisely to prevent this class of attack. If your defense-in-depth relies on "the release has a valid provenance attestation," Vectors 1 and 3 are concrete, disclosed counterexamples. The compromise happened upstream of the attestation mechanism or by abusing it, not by forging a signature the mechanism would have caught.
-
-### The detection signals (Part A)
-
-- Vector 1 (dns_query logsource, plus a network_connection rule): a DNS query for the `m-kosche.com` apex/subdomain family or the exact `t.m-kosche.com` IOC; the connection to `185.95.159.32` is the separate rule `observed_mini_shai_hulud_c2_address_t1071.yml`.
-- Vector 3: any one of three independent selections:
-  - a VS Code/Cursor-attributed extension-install command line that names `nrwl.angular-console`;
-  - a VS Code-attributed child process (`powershell`/`curl`/`wget`/`node`) that reaches `api.github.com`, an OAuth token endpoint, or one of six credential-file paths;
-  - a command line that references Sigstore's `fulcio.sigstore.dev`/`rekor.sigstore.dev` endpoints or `cosign sign-blob`.
-- Vector 4 (process_creation logsource, ordered correlation): first a Claude-Code/Cursor-attributed process that touches `.claude/skills/`/`SKILL.md` in its command line. After it, a second event with one of these:
-  - a credential-file reference;
-  - a bulk-POST-egress pattern;
-  - a file-hiding indicator (`touch -t`, `Set-ItemProperty -Name LastWriteTime`, renaming `SKILL.md`).
-- Vector 5 (github/audit logsource): a `workflows.created_workflow_run` event whose `name` is `SysDiag` or `Optimize-Build`.
-
-### A defect in the Vector 4 (ClawHavoc) rule, since fixed
-
-The rule's own description tells the attack as two separate steps: "(2) Victim developer installs the skill... (4) Payload sweeps credential locations... bulk-exfils." Its first version looked for both steps in one event, in the same `CommandLine` field. A real two-step process-creation log never satisfies that. The same defect was in `miasma_binding_gyp_command_substitution` and `s1ngularity_nx_npm_token_exfil`.
-
-A test of the first version with `rule_fires`, this corpus's own evaluator, showed it:
-```
-Stage1 alone (skill install, separate event)         fires? False
-Stage2 alone (bulk-egress POST, separate event)       fires? False
-Combined (artificial, same CommandLine has both)      fires? True
-```
-The `ParentImage` lists made it worse. `selection_claude_skill_install_egress` expected `claude.exe`/`claude-code.exe`/`cursor.exe`, and `selection_post_install_credential_scan` expected `node.exe`/`powershell.exe`/`pwsh.exe`. The two lists do not overlap, so these selections could never match together. `selection_post_install_bulk_egress` also listed `claude.exe`/`claude-code.exe` and could match, but only if one command line contained both steps.
-
-All three rules are now `temporal_ordered` correlations: the install step has to come first, and the second step has to follow within a time window.
+- The nx-console rule knows one version of one extension. An update inside VS Code writes no install command.
+- The ClawHavoc source prints the server address but not the setup command. The install command and the pipe to a shell
+  are our reading. Legitimate skills can have such a setup step.
+- No rule here was tried on a recorded infection; the samples are written by hand.
 
 ## Part B: one narrow Shai-Hulud rule and one generic shared rule
 
@@ -98,16 +83,17 @@ which actor, if any, is responsible.
 
 ## What to do right now
 
-1. Vector 1 (Mini Shai-Hulud): if you already block `m-kosche.com` at the DNS layer, this Sigma rule adds retrospective-hunt and SIEM-correlation value on top of that block; deploy both, not either/or.
-2. Vector 3 (nx-console): audit for `nrwl.angular-console` installs pinned to v18.95.0 specifically. The Sigstore-bypass signal is worth generalizing. Any environment that verifies release provenance via Sigstore should confirm that its own OIDC token issuance path can't be abused the same way.
-3. Vector 4 (ClawHavoc): review the provenance and publisher reputation of any `.claude/skills/` entries already installed in your environment. The rule was tested only with hand-written samples, so treat a non-hit as inconclusive, not clean.
-4. Vector 5 (Megalodon): treat a hit as "a workflow with a campaign name ran", then read the workflow file to confirm the payload.
-5. Part B: treat a hit on the T1059 rule as an active wipe and isolate the machine. Treat a hit on the T1195 rule as "an unsigned program ran from a download folder", not as Shai-Hulud.
-6. Deploy all six rules against the log sources each requires (dns_query and network_connection for Vector 1; process_creation for Vectors 2-4 and Part B; github/audit for Vector 5).
+1. Mini Shai-Hulud: block `m-kosche.com` in DNS and search old DNS logs with the rule.
+2. nx-console: look for `nrwl.angular-console` 18.95.0 and for the folder `.local/share/kitty`. If either is there,
+   replace every secret the machine could read.
+3. ClawHavoc: list the OpenClaw skills in use and who published them. No hit does not mean clean.
+4. Megalodon: a hit means that a workflow with a campaign name ran. Read the workflow file to confirm.
+5. Part B: treat a hit on the T1059 rule as an active wipe and isolate the machine. Treat a hit on the T1195 rule as
+   "an unsigned program ran from a download folder", not as Shai-Hulud.
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of the Nx supply-chain campaign cluster (Part A) plus one Shai-Hulud 2.0 command and one generic shared rule (Part B).*
+*Detection content from WinstonRedGuard (WRG-11).*
 
 References:
 

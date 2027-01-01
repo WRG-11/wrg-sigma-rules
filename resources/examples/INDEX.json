@@ -963,6 +963,7 @@
     "macos": [
       "execution/observed_macos_clickfix_curl_hex_path_t1059.yml",
       "exfiltration/observed_macsync_curl_txd_gate_t1041.yml",
+      "initial_access/observed_clawhavoc_claude_skills_t1195_002.yml",
       "persistence/observed_claude_code_worktree_git_confusion_t1546_004.yml"
     ],
     "mcp_db_server": [
@@ -1211,7 +1212,6 @@
       "impact/template_t1489_security_service_stop.yml",
       "impact/template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete.yml",
       "impact/template_t1657_financial_theft_extortion_crypto_mixer_payout.yml",
-      "initial_access/observed_clawhavoc_claude_skills_t1195_002.yml",
       "initial_access/observed_counterfeit_installer_site_t1189.yml",
       "initial_access/observed_deutz_updater_writes_scripts_t1195_002.yml",
       "initial_access/observed_exec_impersonation_invoice_domains_t1566.yml",

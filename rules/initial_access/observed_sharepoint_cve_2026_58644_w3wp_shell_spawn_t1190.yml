@@ -1,22 +1,17 @@
 title: SharePoint Server RCE - w3wp.exe Starts a Shell or Script Interpreter (CVE-2026-58644)
 id: 11888dcb-4313-53f4-9b1e-2d5a6c61b0d2
 status: experimental
-description: 'Real, actively-exploited-as-a-zero-day on-premises SharePoint Server deserialization RCE (CVE-2026-58644, CVSS
-  9.8), confirmed by Microsoft''s own advisory and added to CISA''s Known Exploited Vulnerabilities catalog 2026-07-16 (agencies
-  given a 3-day remediation deadline). Post-exploitation activity including IIS machine-key theft and malware deployment is
-  documented in Microsoft''s and CISA''s advisories.
+description: >-
+  The IIS worker process of a SharePoint server starts a shell, a script interpreter, or a program
+  with an encoded PowerShell switch. CVE-2026-58644 is a deserialization flaw that runs the
+  payload inside w3wp.exe, and Rapid7 reports that it is exploited in the wild.
 
+  The cited sources do not print a process record. This rule follows from how the flaw works, so a
+  hit shows a shell under IIS and not this CVE. It leaves out the endpoint path and the web shell
+  names that other pages list.
 
-  Verification discipline: multiple independent write-ups covering this specific CVE (Rapid7, Resecurity) DISAGREE on -- or
-  in Rapid7''s case, explicitly state as not yet publicly disclosed -- the exact vulnerable endpoint path and webshell filenames
-  some secondary sources list (several of those specifics match the well-known, prior ''ToolShell'' SharePoint chain from
-  2025 and may be conflated with it rather than confirmed for this CVE). Those specifics are deliberately NOT encoded here.
-
-
-  What IS independently corroborated across sources for this exploitation wave, and is also simply how this CVE class works
-  mechanically (the deserialization payload executes inside the IIS worker process): w3wp.exe spawning a command shell or
-  script-interpreter child process, particularly PowerShell invoked with an encoded/obfuscated command flag -- a legitimate
-  SharePoint worker process has no normal reason to spawn any of these.'
+  csc.exe was removed on 2027-01-01: ASP.NET compiles pages with it under w3wp.exe on healthy
+  servers.
 references:
 - https://www.cisa.gov/known-exploited-vulnerabilities-catalog
 - https://www.rapid7.com/blog/post/etr-cve-2026-58644-microsoft-sharepoint-server-unauthenticated-remote-code-execution-vulnerability-exploited-in-the-wild/
@@ -36,7 +31,6 @@ detection:
     - \cmd.exe
     - \powershell.exe
     - \pwsh.exe
-    - \csc.exe
     - \cscript.exe
     - \wscript.exe
   selection_encoded_powershell:

@@ -1,4 +1,6 @@
 [
   {"expect_match": true, "event": {"QueryName": "pt.macbookboost.pro"}},
-  {"expect_match": false, "event": {"QueryName": "www.example.org"}}
+  {"expect_match": false, "event": {"QueryName": "www.example.org"}},
+  {"expect_match": true, "event": {"QueryName": "pt.macosboost.pro"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "c.doghodl.com"}, "origin": "synthetic"}
 ]

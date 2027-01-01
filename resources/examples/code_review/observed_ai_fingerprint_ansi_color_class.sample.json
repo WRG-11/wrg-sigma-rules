@@ -1,16 +1,4 @@
 [
-  {
-    "expect_match": true,
-    "event": {
-      "detector": "ansi_color_class",
-      "evidence": "class Colors: RED = '\\033[91m'"
-    }
-  },
-  {
-    "expect_match": false,
-    "event": {
-      "detector": "ansi_color_class",
-      "evidence": "import rich.console"
-    }
-  }
+  {"expect_match": true, "event": {"detector": "ansi_color_class", "evidence": "class Colors: 6 ANSI literals"}, "origin": "synthetic"},
+  {"expect_match": false, "event": {"detector": "ai_prose", "evidence": "class Colors: 6 ANSI literals"}, "origin": "synthetic"}
 ]
