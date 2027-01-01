@@ -67,7 +67,10 @@ detection:
   # gap (the T1027 template has the long_base64_blob selection; this
   # template does not, so the filter is the primary tradeoff knob).
   filter_legit_sccm_installer_encoded_ps:
-    ParentImage|endswith: \CcmExec.exe
+    # The client folder and the management point folder. A client installed elsewhere needs its own path here.
+    ParentImage:
+    - C:\Windows\CCM\CcmExec.exe
+    - C:\Program Files\SMS_CCM\CcmExec.exe
     CommandLine|contains: ' -NoProfile -EncodedCommand '
   selection_headless_console:
     Image|endswith: \conhost.exe

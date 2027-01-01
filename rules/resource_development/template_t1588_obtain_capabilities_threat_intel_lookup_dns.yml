@@ -3,7 +3,8 @@ id: e794c455-fa53-5332-8cc3-8c8ad888b563
 status: experimental
 description: >-
   Generic pattern for MITRE ATT&CK T1588. A program that is not a browser looks up a
-  threat-intelligence or malware-analysis site. It cites no incident and names no actor. The id
+  threat-intelligence or malware-analysis site. A program that someone puts in the folder of a
+  browser installed for one user, under the browser's name, is missed. It cites no incident and names no actor. The id
   of the observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1588/
@@ -25,13 +26,20 @@ detection:
     - joesandbox.com
     - abuse.ch
     - crt.sh
-  filter_security_tooling_host:
-    Image|endswith:
-    - \msedge.exe
-    - \chrome.exe
-    - \firefox.exe
-  condition: selection_threat_intel_lookup and not filter_security_tooling_host
+  filter_browser:
+    Image:
+    - C:\Program Files\Google\Chrome\Application\chrome.exe
+    - C:\Program Files (x86)\Google\Chrome\Application\chrome.exe
+    - C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+    - C:\Program Files\Microsoft\Edge\Application\msedge.exe
+    - C:\Program Files\Mozilla Firefox\firefox.exe
+    - C:\Program Files (x86)\Mozilla Firefox\firefox.exe
+  # Chrome and Firefox also install into the user's folder when there are no administrator rights.
+  filter_browser_of_one_user:
+    Image|re|i: '^C:\\Users\\[^\\]+\\AppData\\Local\\(?:Google\\Chrome\\Application\\chrome|Mozilla Firefox\\firefox)\.exe$'
+  condition: selection_threat_intel_lookup and not 1 of filter_*
 falsepositives:
+- Other browsers, and browsers installed in another folder
 - The security team's own enrichment tooling, which performs exactly these lookups as its normal function
 - Sandbox and malware-analysis systems resolving indicators during detonation
 level: medium

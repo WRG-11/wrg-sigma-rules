@@ -25,14 +25,23 @@ detection:
     - .ost
     - .pst
     - .nst
-  filter_mail_and_index_clients:
-    Image|endswith:
-    - \outlook.exe
-    - \searchindexer.exe
-    - \searchprotocolhost.exe
-    - \searchfilterhost.exe
-  condition: selection_mail_store and not filter_mail_and_index_clients
+  # The full path matters: any program can be named outlook.exe.
+  filter_outlook:
+    Image|startswith:
+    - C:\Program Files\Microsoft Office\
+    - C:\Program Files (x86)\Microsoft Office\
+    Image|endswith: \outlook.exe
+  filter_windows_search:
+    Image:
+    - C:\Windows\System32\SearchIndexer.exe
+    - C:\Windows\System32\SearchProtocolHost.exe
+    - C:\Windows\System32\SearchFilterHost.exe
+    - C:\Windows\SysWOW64\SearchIndexer.exe
+    - C:\Windows\SysWOW64\SearchProtocolHost.exe
+    - C:\Windows\SysWOW64\SearchFilterHost.exe
+  condition: selection_mail_store and not 1 of filter_*
 falsepositives:
+- Outlook installed in another folder or on another drive
 - Backup and archiving software, which reads mail stores wholesale by design
   and is the single most likely source of this event
 - Mailbox migration and PST-import tooling during a mail platform move
