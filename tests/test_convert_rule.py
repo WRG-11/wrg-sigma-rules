@@ -19,6 +19,7 @@ _PLUGIN_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_PLUGIN_ROOT))
 
 from tools.convert_rule import convert_rule_body  # noqa: E402
+from tools.convert_rule.convert_rule import _PIPELINE_KEYS  # noqa: E402
 from tools.draft_rule import draft_rule_body  # noqa: E402
 
 def _good_yaml() -> str:
@@ -318,12 +319,12 @@ def test_pipeline_wrong_type_is_rejected() -> None:
 
 def test_pipeline_list_longer_than_registry_is_rejected() -> None:
     result = convert_rule_body(
-        _good_yaml(), target="splunk", config={"pipeline": ["sysmon"] * 4}
+        _good_yaml(), target="splunk", config={"pipeline": ["sysmon"] * (len(_PIPELINE_KEYS) + 1)}
     )
 
     assert result["ok"] is False
     assert result["kind"] == "invalid_pipeline"
-    assert "at most 3" in result["error"]
+    assert f"at most {len(_PIPELINE_KEYS)}" in result["error"]
 
 
 def test_missing_pipeline_package_returns_actionable_envelope(

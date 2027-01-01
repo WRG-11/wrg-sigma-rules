@@ -99,7 +99,8 @@ but drops the event selection, so a `process_creation` rule matches events of
 every type that carries those fields. Pass
 `config={"pipeline": "sysmon"}` (also accepts `windows`, `windows-audit`, or
 a list). The difference is visible: only the piped Splunk query carries
-`EventID=1`.
+`EventID=1`. For Open WebUI rules on its audit log, pass
+`config={"pipeline": "open-webui"}`: the log has no `Message` field.
 
 **Correlation rules do not convert on every target.** The Lucene-family
 backends (elastic, kibana, wazuh, opensearch) cannot express them and return

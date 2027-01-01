@@ -246,13 +246,13 @@ Rule: `resources/examples/credential_access/template_t1110_brute_force_high_volu
 This is a backend limit, not a defect in the rule, and the envelope says so
 rather than returning a bare parse error that reads as "your rule is broken".
 The Lucene-family targets (`elastic`, `kibana`, `wazuh`, `opensearch`) all
-share it: measured across the corpus, they convert <!-- METRIC:lucene_convert_count -->361<!-- /METRIC:lucene_convert_count --> of
+share it: measured across the corpus, they convert <!-- METRIC:lucene_convert_count -->360<!-- /METRIC:lucene_convert_count --> of
 <!-- METRIC:sigma_rule_count -->389<!-- /METRIC:sigma_rule_count --> rules, and all four fail on exactly the same set: the
-<!-- METRIC:correlation_rule_count -->28<!-- /METRIC:correlation_rule_count --> correlation rules, and on nothing else. For Elastic, the
+<!-- METRIC:correlation_rule_count -->29<!-- /METRIC:correlation_rule_count --> correlation rules, and on nothing else. For Elastic, the
 correlation route is `esql` or `eql` from the same backend package.
 `splunk` and `opensearch-ppl` convert all <!-- METRIC:sigma_rule_count -->389<!-- /METRIC:sigma_rule_count -->.
-`esql` converts <!-- METRIC:esql_convert_count -->382<!-- /METRIC:esql_convert_count -->: every rule except the
-<!-- METRIC:temporal_ordered_rule_count -->7<!-- /METRIC:temporal_ordered_rule_count --> `temporal_ordered` correlations.
+`esql` converts <!-- METRIC:esql_convert_count -->381<!-- /METRIC:esql_convert_count -->: every rule except the
+<!-- METRIC:temporal_ordered_rule_count -->8<!-- /METRIC:temporal_ordered_rule_count --> `temporal_ordered` correlations.
 `eql` converts <!-- METRIC:eql_convert_count -->383<!-- /METRIC:eql_convert_count -->: it has no form for `value_count` or for
 unordered `temporal` correlations.
 

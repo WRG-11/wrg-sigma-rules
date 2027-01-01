@@ -14,7 +14,7 @@ modified: '2027-01-01'
 logsource:
   category: authentication
   product: open_webui
-  definition: Needs one record per sign-in request with the caller address as src_ip and the submitted address as email.
+  definition: Needs the Open WebUI audit log with AUDIT_LOG_LEVEL=REQUEST (default NONE), with source_ip carried as src_ip and the submitted address extracted from request_object as email. From v0.12.0 on the audit log leaves out the body of sign-in requests, so there the address has to come from another log (read in v0.9.5 and v0.12.0).
 detection:
   selection_signin_endpoint:
     Message|contains: /api/v1/auths/signin

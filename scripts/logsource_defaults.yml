@@ -59,6 +59,7 @@ rows:
   rules:
     - observed_litellm_key_lookup_carries_added_sql_t1190
     - observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685
+    - observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548
 - name: Windows process creation
   group: setting
   turn_on: "Process creation auditing (event 4688) with the command line. {short} of these rules read a field that only Sysmon or an EDR records."
@@ -139,4 +140,3 @@ rows:
     - observed_nltk_reviews_corpus_reader_redos_t1499
     - observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499
     - observed_open_webui_realtime_revoked_jwt_accepted_t1550
-    - observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548

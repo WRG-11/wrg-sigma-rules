@@ -1,3 +1,47 @@
+title: Open WebUI shared chat -- chat shared (base)
+name: open_webui_chat_shared_base
+id: 64458977-6d72-542a-a374-b3059524cc26
+status: experimental
+description: A user shared a chat or changed who can read it; not an alert on its own.
+references:
+- https://github.com/open-webui/open-webui/security/advisories/GHSA-vrhc-3fr6-pc3c
+- https://attack.mitre.org/techniques/T1005/
+author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+date: '2027-01-01'
+logsource:
+  category: application
+  product: open_webui
+  definition: Needs the Open WebUI audit log with AUDIT_LOG_LEVEL=METADATA or higher (default NONE) and with /chats removed from AUDIT_EXCLUDED_PATHS, which by default leaves out the share request. Reads are written only with ENABLE_AUDIT_GET_REQUESTS=true; without it only a delete is seen. Carry user.id as user_id and match the two records on it (read in v0.9.5).
+detection:
+  selection_share_or_grant:
+    Message|re: /api/v1/chats/(shared/[^/"\s]+/access/update|[^/"\s]+/share)
+  condition: selection_share_or_grant
+level: informational
+tags:
+- attack.t1005
+---
+title: Open WebUI shared chat -- file requested by id (base)
+name: open_webui_file_by_id_base
+id: 0999caf9-bd50-568b-8213-dc3e8db1ae9c
+status: experimental
+description: A request for one stored file; not an alert on its own.
+references:
+- https://github.com/open-webui/open-webui/security/advisories/GHSA-vrhc-3fr6-pc3c
+- https://attack.mitre.org/techniques/T1005/
+author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
+date: '2027-01-01'
+logsource:
+  category: application
+  product: open_webui
+  definition: Needs the Open WebUI audit log with AUDIT_LOG_LEVEL=METADATA or higher (default NONE) and with /chats removed from AUDIT_EXCLUDED_PATHS, which by default leaves out the share request. Reads are written only with ENABLE_AUDIT_GET_REQUESTS=true; without it only a delete is seen. Carry user.id as user_id and match the two records on it (read in v0.9.5).
+detection:
+  selection_file_by_id:
+    Message|re: /api/v1/files/[0-9a-fA-F-]{36}
+  condition: selection_file_by_id
+level: informational
+tags:
+- attack.t1005
+---
 title: Open WebUI shared chat -- T1005 self-shared file_id grants access to a file the caller never owned
 id: 35f92a2b-b0c9-4961-ae72-b375563c0a44
 status: experimental
@@ -18,11 +62,13 @@ description: |
   ran; the shared-chat access-grant machinery downstream simply trusted
   that the attachment was legitimate.
 
-  Detection logic flags a single log message that contains `file_id`
-  together with `share` or `has_access_to_file`. It does not follow the
-  attach, share and read steps as a sequence, does not compare file ids
-  between them, and cannot see who owns the file; ordinary sharing of a
-  chat with an attachment matches too.
+  Detection logic looks for the order the advisory describes: a user shares
+  a chat, and the same user then requests a stored file by its id within an
+  hour. The log does not show who owns the file, so a user who shares a chat
+  and then opens or deletes a file of their own matches too. An earlier
+  version looked for `file_id` and `share` in one record; Open WebUI writes
+  neither the file id into the share request nor the name of its access
+  check, so that version could not find the attack.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD), fixed in 0.9.6.
@@ -34,33 +80,21 @@ references:
 - https://attack.mitre.org/techniques/T1005/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-29'
-logsource:
-  category: application
-  product: open_webui
-  definition: 'Needs the Open WebUI audit log with AUDIT_LOG_LEVEL=REQUEST (default NONE). Paths in AUDIT_EXCLUDED_PATHS (by default /chats, /chat and /folders) are not written, and MAX_BODY_LOG_SIZE keeps the first 2048 bytes of a body (read in v0.10.0).'
-detection:
-  selection_file_attach_no_ownership_check:
-    Message|contains: file_id
-  selection_share_and_file_endpoint:
-    Message|contains:
-    - share
-    - has_access_to_file
-  condition: selection_file_attach_no_ownership_check and selection_share_and_file_endpoint
+modified: '2027-01-01'
+correlation:
+  type: temporal_ordered
+  rules:
+  - open_webui_chat_shared_base
+  - open_webui_file_by_id_base
+  group-by:
+  - user_id
+  timespan: 1h
 falsepositives:
-- A deployment already upgraded to 0.9.6+, where attaching a `file_id`
-  to a chat message requires the attaching user to actually own or have
-  read access to that file -- a matching attachment attempt on a fixed
-  deployment would be rejected before the file can ever be shared
-- A legitimate user sharing a chat that genuinely contains only files
-  they own -- this rule cannot distinguish that from the attack chain by
-  message content alone; correlate the attached `file_id`'s actual owner
-  against the sharing user's identity (from application-level audit
-  logs) to confirm an ownership mismatch
-- Review for environment-specific tuning before
-  deployment; this rule requires application-level logging that
-  correlates file attachment, chat sharing, and file-access events,
-  which most infrastructure log sources do not capture by default
+- A user who shares a chat and then opens, downloads or deletes one of their
+  own files within the hour. Compare the owner of the requested file with the
+  user in the record; the database has the owner, the log does not
+- A deployment already upgraded to 0.9.6 or later, where attaching a file
+  requires read access to it
 level: low
 tags:
 - attack.t1005

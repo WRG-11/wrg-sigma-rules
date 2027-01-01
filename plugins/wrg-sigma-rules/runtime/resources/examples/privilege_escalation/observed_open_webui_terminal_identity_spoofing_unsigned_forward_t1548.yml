@@ -37,11 +37,11 @@ references:
 - https://attack.mitre.org/techniques/T1548/
 author: WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)
 date: '2026-08-11'
-modified: '2026-12-22'
+modified: '2027-01-01'
 logsource:
   category: application
   product: open_webui
-  definition: Needs request logging that records the terminal WebSocket path with its raw, still-encoded session id.
+  definition: Needs the standard output of Open WebUI, where its web server uvicorn writes one line per accepted WebSocket with the encoded path, at the default INFO level. The audit log does not cover WebSocket connections (read in v0.9.5; the line was checked with uvicorn 0.41.0).
 detection:
   selection_terminal_ws_session_path:
     Message|contains: /api/terminals/
@@ -59,10 +59,6 @@ falsepositives:
   by `user_id`, or that binds the forwarded identity with a signed
   claim rather than a raw parameter -- the vulnerability's impact
   requires the upstream to trust the unsigned identity it receives
-- Review for environment-specific tuning before
-  deployment; this rule requires application-level logging of terminal
-  WebSocket connect parameters, which most infrastructure log sources
-  do not capture by default
 level: high
 tags:
 - attack.t1548

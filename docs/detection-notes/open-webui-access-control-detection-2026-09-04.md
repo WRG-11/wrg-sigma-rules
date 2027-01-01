@@ -41,7 +41,7 @@ Six of these seven (all but #2, which is a sandbox-configuration bug) are the sa
 
 ## The detection signals
 
-- #1 (application logsource): a `file_id` attachment followed by a chat share, followed by a file-endpoint request against the same `file_id` from the sharing user.
+- #1 (application logsource): a user shares a chat and then requests a stored file by its id within an hour. The log does not show who owns the file. Until 2027-01-01 the rule looked for `file_id` and `share` in one record, which Open WebUI does not write.
 - #2 (webserver logsource): a GET of an HTML file through `/api/v1/terminals/<id>/files/serve/`, the path the preview iframe loads.
 - #3 (webserver logsource): a `POST` to `/oauth/<provider>/token/exchange`; every request is flagged, since access logs cannot inspect the token's issuing-client claim; correlate with OAuth audit logs.
 - #4 (webserver logsource): a `DELETE` to `/api/v1/folders/<id>`; every request is flagged; correlate the caller against the folder's actual owner.

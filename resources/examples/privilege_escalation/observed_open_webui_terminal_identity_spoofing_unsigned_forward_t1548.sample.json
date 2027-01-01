@@ -1,4 +1,6 @@
 [
   {"expect_match": true, "event": {"Message": "GET /api/terminals/ws?session_id=abc%3Fuser_id%3Dadmin"}},
-  {"expect_match": false, "event": {"Message": "GET /api/terminals/ws?session_id=abc123"}}
+  {"expect_match": false, "event": {"Message": "GET /api/terminals/ws?session_id=abc123"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Message": "127.0.0.1:52840 - \"WebSocket /api/v1/terminals/s1/api/terminals/abc%3Fuser_id%3Dadmin%26x\" [accepted]"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"Message": "127.0.0.1:52841 - \"WebSocket /api/v1/terminals/s1/api/terminals/abc123\" [accepted]"}}
 ]

@@ -35,6 +35,27 @@ The sections below have the details. Counts compare the rule files with the 2.1.
 - **Status.** 14 rules are `test`, each with a recorded event. The others are `experimental`.
 - **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
 
+### Added: log settings and a field mapping for AI application rules
+
+- `docs/application-log-fields.md` says how to log what these rules read in Open WebUI, nginx and
+  Apache, and what that log then holds about your users.
+- `convert_rule` takes `{"pipeline": "open-webui"}`. The rules read `Message`, which the Open WebUI
+  audit log does not have; the pipeline maps it to the address and the body. Without it, queries for
+  that log find nothing. sigma-cli can use the same file, `resources/pipelines/open-webui-audit-log.yml`.
+- With headers, host and request size in the log, 43 of the 64 web server rules can match instead of
+  37. The other 21 need the request body.
+
+### Fixed: three Open WebUI rules compared with its source
+
+- `observed_open_webui_shared_chat_file_ownership_bypass_t1005` looked for two words in one record,
+  and Open WebUI does not write them together. It is a correlation now: a user shares a chat, then
+  requests a stored file within an hour. Opening your own file after sharing matches too. The id is
+  the same. Only the `splunk` and `eql` targets can convert it.
+- `observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548` needs no extra logging: the
+  standard output of Open WebUI already has the line. The detection is the same.
+- `observed_open_webui_signin_timing_account_enumeration_t1087` now says that the audit log leaves out
+  the sign-in address from v0.12.0 on.
+
 ### Changed: two discovery templates cover more tools
 
 - `template_t1046_nmap_network_service_discovery` now finds NetExec, masscan, Advanced IP Scanner and

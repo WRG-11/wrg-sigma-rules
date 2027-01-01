@@ -31,7 +31,8 @@ process-creation events. Pass ``config={"pipeline": "sysmon"}`` (or a
 list) to apply one; the difference is visible in the output (``EventID=1``
 appears only with the sysmon pipeline). Pipelines ship as their own PyPI
 packages and are imported lazily, so a missing one fails only the call
-that asked for it.
+that asked for it. ``open-webui`` is a file in this repository,
+``resources/pipelines/open-webui-audit-log.yml``.
 
 **Correlation semantics.** A converted correlation query can be valid syntax
 and still ask a different question than the rule: a dropped time window, an
@@ -55,6 +56,7 @@ from __future__ import annotations
 
 import importlib
 import re
+from pathlib import Path
 from typing import Any
 
 import yaml
@@ -155,8 +157,15 @@ _PIPELINE_SPECS: dict[str, tuple[str, str, str]] = {
     ),
 }
 
-_PIPELINE_KEYS: tuple[str, ...] = tuple(_PIPELINE_SPECS)
-_MAX_PIPELINE_COUNT = len(_PIPELINE_SPECS)
+# Pipelines that ship with this repository as YAML, so that sigma-cli can read the
+# same file with ``-p``. Nothing to install: a missing file is a broken checkout.
+_PIPELINE_DIR = Path(__file__).resolve().parents[2] / "resources" / "pipelines"
+_PIPELINE_FILES: dict[str, str] = {
+    "open-webui": "open-webui-audit-log.yml",
+}
+
+_PIPELINE_KEYS: tuple[str, ...] = (*_PIPELINE_SPECS, *_PIPELINE_FILES)
+_MAX_PIPELINE_COUNT = len(_PIPELINE_KEYS)
 
 # Targets whose pySigma implementations can express Sigma correlation rules.
 # Kibana and Wazuh route through the Elasticsearch Lucene backend, so they
@@ -445,6 +454,13 @@ def _load_pipeline(names: list[str]) -> tuple[Any, dict[str, Any] | None]:
     """
     combined: Any = None
     for name in names:
+        if name in _PIPELINE_FILES:
+            from sigma.processing.pipeline import ProcessingPipeline
+
+            text = (_PIPELINE_DIR / _PIPELINE_FILES[name]).read_text(encoding="utf-8")
+            pipeline = ProcessingPipeline.from_yaml(text)
+            combined = pipeline if combined is None else combined + pipeline
+            continue
         spec = _PIPELINE_SPECS.get(name)
         if spec is None:
             return None, {
