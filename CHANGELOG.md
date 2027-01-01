@@ -37,6 +37,21 @@ The sections below have the details. Counts compare the rule files with the 2.1.
 - **Status.** 28 rules are `test`, each with a recorded event. The others are `experimental`.
 - **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
 
+### Changed: where the `observed_` samples come from
+
+We went through 220 `observed_` rules whose samples did not all say where they come from. A sample got an
+`origin` only when something shows it:
+
+- **`synthetic`, 161 samples.** A detection note says the samples were written from the report, or the event
+  holds a value no real system logs: a reserved name such as `example.org`, a documentation address, a cut-off
+  hash or user id, or a made-up user name.
+- **`documented`, 10 samples for seven rules.** The source prints the command or request in full and says it ran
+  or was received. Six of these samples are new. Where the source does not print the program path, we added it
+  and `origin_ref` says so.
+- **No origin, 447 samples.** Nothing shows whether they were recorded or written by hand.
+
+No existing event changed and no rule changed.
+
 ### Changed: the AI application server rule covers the attacks Wiz recorded
 
 `observed_ai_app_server_shell_recon_or_download_t1059_004` missed the attacks in a Wiz report of

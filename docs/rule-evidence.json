@@ -597,7 +597,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -842,7 +842,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "documented",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -1192,7 +1192,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -1317,7 +1317,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -1392,7 +1392,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -1542,7 +1542,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "documented",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -1717,7 +1717,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -1742,7 +1742,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -1867,7 +1867,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -1967,7 +1967,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2497,7 +2497,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2682,7 +2682,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2732,7 +2732,7 @@
     "telemetry_manifestation": "not_supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -3152,7 +3152,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -3402,7 +3402,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -3427,7 +3427,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -3452,7 +3452,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -3477,7 +3477,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -3527,7 +3527,7 @@
     "telemetry_manifestation": "not_supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -3577,7 +3577,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -3627,7 +3627,7 @@
     "telemetry_manifestation": "not_supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -3702,7 +3702,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -3927,7 +3927,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -4212,7 +4212,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -4262,7 +4262,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -4287,7 +4287,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -4647,7 +4647,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "documented",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -4672,7 +4672,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -4722,7 +4722,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -4847,7 +4847,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -5247,7 +5247,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "documented",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -5702,7 +5702,7 @@
     "telemetry_manifestation": "not_supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -6202,7 +6202,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -6277,7 +6277,7 @@
     "telemetry_manifestation": "not_supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -6352,7 +6352,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -6527,7 +6527,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "documented",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7097,7 +7097,7 @@
     "telemetry_manifestation": "not_supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7122,7 +7122,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7147,7 +7147,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7252,7 +7252,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7327,7 +7327,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7352,7 +7352,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "documented",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7427,7 +7427,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7477,7 +7477,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7552,7 +7552,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7577,7 +7577,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "documented",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7627,7 +7627,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7942,7 +7942,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7967,7 +7967,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -8562,7 +8562,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -8658,7 +8658,7 @@
     "recorded_on": "2027-01-01"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -8683,7 +8683,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -8808,7 +8808,7 @@
     "telemetry_manifestation": "supported"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {

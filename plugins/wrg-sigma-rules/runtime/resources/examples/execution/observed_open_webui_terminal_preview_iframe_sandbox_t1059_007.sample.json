@@ -1,4 +1,4 @@
 [
-  {"expect_match": true, "event": {"cs-method": "GET", "cs-uri-stem": "/api/v1/terminals/t1/files/serve/home/u/report.html"}},
-  {"expect_match": false, "event": {"cs-method": "GET", "cs-uri-stem": "/api/v1/terminals/t1/files/serve/home/u/data.csv"}}
+  {"expect_match": true, "origin": "synthetic", "event": {"cs-method": "GET", "cs-uri-stem": "/api/v1/terminals/t1/files/serve/home/u/report.html"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"cs-method": "GET", "cs-uri-stem": "/api/v1/terminals/t1/files/serve/home/u/data.csv"}}
 ]
