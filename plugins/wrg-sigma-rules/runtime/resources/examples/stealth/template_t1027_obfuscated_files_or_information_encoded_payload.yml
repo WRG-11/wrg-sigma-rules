@@ -3,11 +3,13 @@ id: d735a2ed-439d-5a15-b31d-9c04955794cb
 status: test
 description: >-
   Generic pattern for MITRE ATT&CK T1027. PowerShell gets an encoded command, or a listed script
-  or decoding program gets a long base64 value. A renamed copy of such a program is missed. It
-  cites no incident and names no actor. The id of the observed_ rule that had the same detection
-  is listed under related.
+  or decoding program gets a long base64 value. A renamed copy of such a program is missed, and
+  so is a switch written with a long dash or two dashes. It cites no incident and names no actor.
+  The id of the observed_ rule that had the same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1027/
+- https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pwsh
+- https://github.com/PowerShell/PowerShell/blob/master/src/Microsoft.PowerShell.ConsoleHost/host/msh/CommandLineParameterParser.cs
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
 modified: '2027-01-01'
@@ -26,10 +28,39 @@ detection:
     Image|endswith:
     - \powershell.exe
     - \pwsh.exe
+    # PowerShell accepts every shortened form of -EncodedCommand, and -ec, after a dash or a slash. Long dashes work too
+    # and are not listed here.
     CommandLine|contains:
-    - ' -enc '
-    - ' -EncodedCommand '
     - ' -e '
+    - ' -en '
+    - ' -ec '
+    - ' -enc '
+    - ' -enco '
+    - ' -encod '
+    - ' -encode '
+    - ' -encoded '
+    - ' -encodedc '
+    - ' -encodedco '
+    - ' -encodedcom '
+    - ' -encodedcomm '
+    - ' -encodedcomma '
+    - ' -encodedcomman '
+    - ' -encodedcommand '
+    - ' /e '
+    - ' /en '
+    - ' /ec '
+    - ' /enc '
+    - ' /enco '
+    - ' /encod '
+    - ' /encode '
+    - ' /encoded '
+    - ' /encodedc '
+    - ' /encodedco '
+    - ' /encodedcom '
+    - ' /encodedcomm '
+    - ' /encodedcomma '
+    - ' /encodedcomman '
+    - ' /encodedcommand '
   selection_long_base64_blob:
     Image|endswith:
     - '\powershell.exe'

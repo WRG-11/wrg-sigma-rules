@@ -360,6 +360,7 @@
       "persistence/template_entra_audit_service_principal_credential_t1098_001.yml",
       "persistence/template_t1053_005_scheduled_task_creation_from_scripting_host.yml",
       "persistence/template_t1136_windows_account_created.yml",
+      "persistence/template_t1136_windows_account_creation_burst.yml",
       "persistence/template_t1543_003_service_created_user_writable_binary.yml",
       "persistence/template_t1546_event_triggered_execution_ifeo_debugger_key_persistence.yml"
     ],
@@ -390,7 +391,6 @@
       "resource_development/template_t1583_001_acquire_infrastructure_domains_lookalike_domain.yml",
       "resource_development/template_t1585_001_establish_accounts_social_media_signup_hosts.yml",
       "resource_development/template_t1585_001_social_media_signup_burst.yml",
-      "resource_development/template_t1585_establish_accounts_anomalous_account_creation_burst.yml",
       "resource_development/template_t1588_obtain_capabilities_threat_intel_lookup_dns.yml"
     ],
     "stealth": [
@@ -784,13 +784,13 @@
       "persistence/template_entra_audit_mfa_method_change_t1556_006.yml",
       "persistence/template_entra_audit_service_principal_credential_t1098_001.yml",
       "persistence/template_t1136_windows_account_created.yml",
+      "persistence/template_t1136_windows_account_creation_burst.yml",
       "persistence/template_t1543_003_service_created_user_writable_binary.yml",
       "privilege_escalation/observed_cloud_extortion_site_collection_admin_added_t1098_003.yml",
       "privilege_escalation/template_entra_audit_privileged_role_assignment_t1098_003.yml",
       "privilege_escalation/template_entra_audit_role_added_outside_pim_t1098_003.yml",
       "privilege_escalation/template_entra_audit_role_setting_update_pim_t1098_003.yml",
       "privilege_escalation/template_t1098_003_account_manipulation_aws_iam_wildcard_admin_policy_created.yml",
-      "resource_development/template_t1585_establish_accounts_anomalous_account_creation_burst.yml",
       "stealth/template_t1070_security_event_log_cleared.yml"
     ],
     "webserver": [
@@ -1252,11 +1252,11 @@
       "persistence/observed_worldproxypool_scheduled_tasks_t1053_005.yml",
       "persistence/template_t1053_005_scheduled_task_creation_from_scripting_host.yml",
       "persistence/template_t1136_windows_account_created.yml",
+      "persistence/template_t1136_windows_account_creation_burst.yml",
       "persistence/template_t1543_003_service_created_user_writable_binary.yml",
       "persistence/template_t1546_event_triggered_execution_ifeo_debugger_key_persistence.yml",
       "privilege_escalation/template_t1098_local_administrators_group_add.yml",
       "privilege_escalation/template_t1548_002_uac_bypass_via_auto_elevating_binary.yml",
-      "resource_development/template_t1585_establish_accounts_anomalous_account_creation_burst.yml",
       "resource_development/template_t1588_obtain_capabilities_threat_intel_lookup_dns.yml",
       "stealth/observed_blinder_tunnel_blackwood_sideload_t1574.yml",
       "stealth/observed_hyflock_t1036_005_edgeupdate_staging.yml",

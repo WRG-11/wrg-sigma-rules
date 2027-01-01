@@ -24,7 +24,7 @@ rows:
   turn_on: "Nothing for {covered} rules. The other {short} read a user agent, a referrer, a body or a response header that Squid's own format leaves out."
   docs: {Squid: "http://www.squid-cache.org/Doc/config/logformat/"}
   sources: ["-/proxy/-"]
-  fields: [c-uri, cs-uri-stem, cs-host, sc-status]
+  fields: [cs-method, c-uri, cs-uri-stem, cs-host, sc-status]
   extra: [c-useragent, cs-referrer, cs-body, sc(Location)]
 - name: Windows Security log
   group: stock

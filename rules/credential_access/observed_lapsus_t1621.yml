@@ -14,7 +14,7 @@ references:
 - https://twitter.com/AlvieriD
 - https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/azure/signin_logs/azure_mfa_interrupted.yml
 author: WinstonRedGuard -- sigma plugin observed rules
-date: '2026-05-10'
+date: '2026-12-23'
 modified: '2027-01-01'
 logsource:
   product: azure
@@ -46,7 +46,7 @@ references:
 - https://twitter.com/AlvieriD
 - https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/azure/signin_logs/azure_mfa_interrupted.yml
 author: WinstonRedGuard -- sigma plugin observed rules
-date: '2026-05-10'
+date: '2026-12-23'
 modified: '2027-01-01'
 correlation:
   type: event_count
