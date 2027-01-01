@@ -42,9 +42,9 @@ Each rule targets its own trigger surface rather than a shared signature, becaus
 - LoRA adapter (webserver logsource): a `POST` to `/load_lora_adapter_from_tensors`.
 - Dumper subsystem (process-creation logsource): an SGLang process whose command line sets `DUMPER_SERVER_PORT`; this flags the precondition (feature enabled), not a specific exploitation payload, since none is quoted in any source checked for this note.
 - Weight loading (webserver logsource): a `POST` to `/update_weights_from_disk` or `/update_weights_from_huggingface`.
-- Expert-backup socket (network-connection logsource): an inbound connection to a computed port in the 30000-40000 range (a coarse placeholder; see limitation below) to an SGLang process.
-- `/server_info` (webserver logsource): a `GET` to `/server_info`; every request is flagged, since access logs typically cannot inspect the response body or the deployment's configured auth mode.
-- NCCL weight broadcast (webserver logsource): a request to `/init_weights_send_group_for_remote_instance` or `/send_weights_to_remote_instance`. The advisory names both. It also names three routes that read or replace weights, which this rule does not cover: `/init_weights_update_group`, `/update_weights_from_distributed` and `/get_weights_by_name`.
+- Expert-backup socket (network-connection logsource): an inbound connection to a port between 10000 and 10100 (the default base is 10000; see limitation below) to an SGLang process.
+- `/server_info` (webserver logsource): a `GET` to `/server_info` or its older name `/get_server_info`; every request is flagged, since access logs typically cannot inspect the response body or the deployment's configured auth mode.
+- NCCL weight broadcast (webserver logsource): a request to one of the five routes the advisory names. `/init_weights_send_group_for_remote_instance` and `/send_weights_to_remote_instance` broadcast the weights. `/init_weights_update_group`, `/update_weights_from_distributed` and `/get_weights_by_name` read or replace them. Trainers for reinforcement learning call the update routes in ordinary work.
 
 ## Known limitations (apply across all six)
 
@@ -61,7 +61,7 @@ Each rule targets its own trigger surface rather than a shared signature, becaus
 
 The dumper-subsystem rule flags configuration state, not an attack. A deliberate, network-isolated debugging session on a loopback-only host also matches. Check whether the configured port is actually exposed on the network before you treat a hit as a real risk.
 
-The expert-backup rule's port range is an explicit placeholder, because the CERT/CC note does not state `SGLANG_BACKUP_PORT_BASE`'s default value. To deploy the rule, put in your actual configured base port and exclude known cluster-node source addresses. Otherwise you will alert on your own nodes' normal expert-parallel weight synchronization traffic.
+The expert-backup rule assumes the default base port. SGLang 1.0.1 sets `SGLANG_BACKUP_PORT_BASE` to 10000 and adds two for each node. If you set another base, change the range. Exclude known cluster-node source addresses too, or you will alert on your own nodes' normal expert-parallel weight synchronization.
 
 The two RCE webserver-logsource rules (LoRA adapter, weight loading) flag every request to their endpoints, whatever the payload. Access logs typically cannot inspect decoded pickle opcodes or the source repository's trust status. Correlate with network exposure; these endpoints should not be internet-reachable at all. For weight loading, also use an allowlist of approved HuggingFace repositories.
 

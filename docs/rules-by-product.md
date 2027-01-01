@@ -430,7 +430,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 | CVE-2026-15971 | [SGLang dumper subsystem -- T1059 optional debug port enables sandbox-escape RCE on inference requests](../rules/execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059.yml) | linux / process\_creation |
 | CVE-2026-15976 | [SGLang update\_weights\_from\_disk -- T1059 torch.load weights\_only=False fallback enables pickle RCE](../rules/execution/observed_sglang_weights_from_disk_pickle_rce_t1059.yml) | webserver |
 | CVE-2026-15977 | [SGLang /server\_info -- T1552 admin-api-key-only config returns API keys and SSL keyfile paths](../rules/credential_access/observed_sglang_server_info_credential_leak_t1552.yml) | webserver |
-| CVE-2026-15978 | [SGLang NCCL weight broadcast -- T1041 no-API-key deployment lets a remote caller exfiltrate all model weights](../rules/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041.yml) | webserver |
+| CVE-2026-15978 | [SGLang weight transfer -- T1041 no-API-key deployment lets a remote caller read or replace model weights](../rules/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041.yml) | webserver |
 
 ## stable-diffusion.cpp
 

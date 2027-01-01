@@ -29,8 +29,8 @@ A test in this repository checks that a rule matches its sample event. That show
 |---|---|
 | recorded log | 0 |
 | log example in the source | 0 |
-| origin not recorded | 95 |
-| written by hand | 28 |
+| origin not recorded | 92 |
+| written by hand | 31 |
 | no sample | 4 |
 
 A rule can be about a flaw that nobody has been seen using. Its description says which one it is, and its `falsepositives:` block says what else can match.
@@ -168,8 +168,8 @@ An answer, redirect or transfer carries API keys, tokens or weights to somebody 
 | [Flowise OAuth2 credential refresh -- T1528 an unauthenticated, whitelisted endpoint returns the live access\_token in its response body](../resources/examples/credential_access/observed_flowise_oauth2_refresh_whitelisted_token_leak_t1528.yml) | webserver | written by hand |
 | [Open WebUI tools API -- T1552 response-model field readmission leaks tool source + embedded credentials](../resources/examples/credential_access/observed_open_webui_tool_source_field_readmission_t1552.yml) | webserver | origin not recorded |
 | [OpenClaw MCP -- T1567 operator custom headers forwarded across a cross-origin redirect](../resources/examples/exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml) | proxy | origin not recorded |
-| [SGLang /server\_info -- T1552 admin-api-key-only config returns API keys and SSL keyfile paths](../resources/examples/credential_access/observed_sglang_server_info_credential_leak_t1552.yml) | webserver | origin not recorded |
-| [SGLang NCCL weight broadcast -- T1041 no-API-key deployment lets a remote caller exfiltrate all model weights](../resources/examples/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041.yml) | webserver | origin not recorded |
+| [SGLang /server\_info -- T1552 admin-api-key-only config returns API keys and SSL keyfile paths](../resources/examples/credential_access/observed_sglang_server_info_credential_leak_t1552.yml) | webserver | written by hand |
+| [SGLang weight transfer -- T1041 no-API-key deployment lets a remote caller read or replace model weights](../resources/examples/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041.yml) | webserver | written by hand |
 
 ## Stolen API key used to run models
 
@@ -195,7 +195,7 @@ A template, flow setting, form field or query part runs as code or SQL.
 | [RAGFlow Canvas -- T1059 unsandboxed Jinja2 SSTI in citation prompt generator](../resources/examples/execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml) | webserver | origin not recorded |
 | [SGLang Dumper Configure Endpoint Called](../resources/examples/execution/observed_sglang_dumper_configure_eval_t1059.yml) | webserver | origin not recorded |
 | [SGLang dumper subsystem -- T1059 optional debug port enables sandbox-escape RCE on inference requests](../resources/examples/execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059.yml) | linux / process\_creation | origin not recorded |
-| [SGLang expert-backup ZeroMQ PULL socket -- T1190 no-auth deserialization on a routable interface](../resources/examples/initial_access/observed_sglang_expert_backup_zeromq_pull_rce_t1190.yml) | linux / network\_connection | origin not recorded |
+| [SGLang expert-backup ZeroMQ PULL socket -- T1190 no-auth deserialization on a routable interface](../resources/examples/initial_access/observed_sglang_expert_backup_zeromq_pull_rce_t1190.yml) | linux / network\_connection | written by hand |
 
 ## Unsafe model, adapter or update file
 

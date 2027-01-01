@@ -1,4 +1,45 @@
 [
-  {"expect_match": true, "event": {"DestinationPort": 35000, "Image": "/usr/bin/sglang"}},
-  {"expect_match": false, "event": {"DestinationPort": 443, "Image": "/usr/bin/sglang"}}
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/environ.py",
+    "event": {
+      "DestinationPort": 10000,
+      "Image": "/usr/bin/sglang"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/environ.py",
+    "event": {
+      "DestinationPort": 10006,
+      "Image": "/usr/bin/sglang"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "origin_ref": "https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/environ.py",
+    "event": {
+      "DestinationPort": 35000,
+      "Image": "/usr/bin/sglang"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "DestinationPort": 443,
+      "Image": "/usr/bin/sglang"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "DestinationPort": 10000,
+      "Image": "/usr/sbin/nginx"
+    }
+  }
 ]

@@ -30,8 +30,30 @@ The sections below have the details. Counts compare the rule files with the 2.1.
   your queries again and compare them before you deploy.
 - **Actor tags.** Generic rules no longer carry `wrg.observed.actor.*` tags. A filter on them finds
   fewer rules.
+- **Severity tag.** `wrg.severity.*` is gone. Filter on `level` instead.
 - **Status.** 14 rules are `test`, each with a recorded event. The others are `experimental`.
 - **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
+
+### Fixed: printer addresses without a source
+
+Two rules looked for seven addresses on printers. Only `/cgi-bin/dynamic` had a source. It is
+narrowed to the settings pages of Lexmark and Dell printers, and the Kyocera address is now the one
+that CVE-2022-1026 uses. The other addresses are gone, some of which ordinary applications could use.
+
+- `template_t1552_unsecured_credentials_multi_vendor_printer_admin`
+- `template_t1552_printer_credential_page_burst`
+
+### Fixed: SGLang rules compared with the new advisories
+
+SGLang has published advisories for four of the six flaws since the rules were written.
+
+- The rules name the fixed versions: 0.5.21 (CVE-2026-15969), 0.5.23 (CVE-2026-15976) and 1.0.0
+  (CVE-2026-15977 and CVE-2026-15978). No fix was found for CVE-2026-15971 and CVE-2026-14890.
+- `observed_sglang_nccl_weight_broadcast_exfil_t1041` covers all five endpoints of its advisory. The
+  three new ones are also used by trainers in ordinary work.
+- `observed_sglang_server_info_credential_leak_t1552` also matches `/get_server_info`.
+- `observed_sglang_expert_backup_zeromq_pull_rce_t1190` looks at ports 10000 to 10100. SGLang's
+  default is 10000, which the old range did not hold.
 
 ### Fixed: nine rules that did not fit the record they read
 
@@ -64,8 +86,7 @@ body they read; `DEBUG=true` does.
 
 23 rules that had no sample event now have matching and non-matching ones, written by hand. Where
 the product's source or its advisory gives the log line or the request, the sample names it in
-`origin_ref`. Five more rules had a sample and were still on the exception list; the list goes from
-50 rules to 22.
+`origin_ref`. The list of experimental rules without a sample goes from 50 to 7 in this release.
 
 ### Added: an index of attacks on AI applications
 
@@ -91,7 +112,7 @@ One rule (T1583.001) carried the date of the incident as its own date. It now ha
 
 The `observed_` prefix says that a cited source describes what the rule looks for. 33 rules had that
 prefix, and 29 of them the tag of a threat actor, while their own description called the logic a
-generic pattern. No detection, level or id of a rule that stays has changed.
+generic pattern. This step changed no detection, level or id of a rule that stays.
 
 - 23 of them had the same detection as a template, so the two are one rule now. The template stays,
   takes over the clearer title and lists the old ids under `related`. If you deployed one of these
