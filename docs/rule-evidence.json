@@ -2082,7 +2082,7 @@
    "id": "626860b7-7456-5219-9252-5fe55b6fb00b",
    "title": "Credential Replay Burst from One IP",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
@@ -4437,7 +4437,7 @@
    "id": "603cca63-f53e-5ae6-8687-3515df78816c",
    "title": "Connection to a Cloud Storage Host",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
@@ -4457,7 +4457,7 @@
    "id": "8e21adce-4a25-5905-923b-8e86c89665e0",
    "title": "Connection to a File-Sharing Host Such as Mega or Anonfiles",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
@@ -4477,7 +4477,7 @@
    "id": "dd85979f-4400-558d-ba48-c3655c20beb0",
    "title": "Repeated Connections to One File-Sharing Host",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
@@ -5522,7 +5522,7 @@
    "id": "ba8ddef6-769d-5972-83be-6cac159bbb41",
    "title": "Crypto Wallet Interacts with a Listed Mixer Address",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
@@ -5702,7 +5702,7 @@
    "id": "ed72a309-7043-5291-96af-9c4dd5c61345",
    "title": "Connection to a Cryptocurrency Mixer, Exchange or Wallet Site",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
@@ -6867,7 +6867,7 @@
    "id": "cbfc4dea-f9fa-5a47-b349-3ea823d02b44",
    "title": "Burst of Network or RDP Logons for One Account",
    "status": "test",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
@@ -8407,7 +8407,7 @@
    "id": "e794c455-fa53-5332-8cc3-8c8ad888b563",
    "title": "Threat-Intelligence or Sandbox Site Looked Up Outside a Browser",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
@@ -8452,7 +8452,7 @@
    "id": "33550986-f326-5c9c-8345-c377e837117e",
    "title": "Request to a Look-Alike News, Brand or Government Domain",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },

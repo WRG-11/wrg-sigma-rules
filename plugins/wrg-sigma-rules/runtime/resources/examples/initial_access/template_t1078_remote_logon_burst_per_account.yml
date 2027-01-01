@@ -45,7 +45,9 @@ id: 7f5c87e2-ae14-56fd-b6f9-dd0c449f9a45
 status: test
 description: >-
   Generic pattern for MITRE ATT&CK T1078. One account has four network or RDP logons in 15
-  minutes, successful or failed. A burst from a stolen computer account is missed. It cites no
+  minutes, successful or failed. A match does not show that the account was stolen: service
+  accounts and administrators pass the threshold in normal work. Tune it by source address before
+  alerting on it. A burst from a stolen computer account is missed. It cites no
   incident and names no actor.
 references:
 - https://attack.mitre.org/techniques/T1078/
@@ -75,7 +77,7 @@ falsepositives:
   by source address, not by account name.
 - A service account repeating network logons passes the threshold easily; tune by source
   address or an exact account list, not by a name prefix.
-level: medium
+level: low
 tags:
 - attack.initial-access
 - attack.persistence

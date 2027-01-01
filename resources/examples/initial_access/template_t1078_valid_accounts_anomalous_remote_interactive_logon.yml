@@ -3,7 +3,8 @@ id: fc76de4b-2390-51e2-9139-9de3120d8e1e
 status: test
 description: >-
   Generic pattern for MITRE ATT&CK T1078. A network or RDP logon, successful or failed, with
-  most computer accounts left out. A logon with a stolen computer account is missed. It cites no
+  most computer accounts left out. A match does not show that the account was misused: ordinary
+  logons match until you add your own known accounts or addresses. A logon with a stolen computer account is missed. It cites no
   incident and names no actor. The id of the observed_ rule that had the same detection is
   listed under related.
 references:

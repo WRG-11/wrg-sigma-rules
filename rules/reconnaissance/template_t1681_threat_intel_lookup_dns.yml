@@ -3,7 +3,8 @@ id: e794c455-fa53-5332-8cc3-8c8ad888b563
 status: experimental
 description: >-
   Generic pattern for MITRE ATT&CK T1681. A program that is not a browser looks up a
-  threat-intelligence or malware-analysis site. A program that someone puts in the folder of a
+  threat-intelligence or malware-analysis site. A match does not show that an attacker made the
+  lookup: your own security tools match until you leave them out. A program that someone puts in the folder of a
   browser installed for one user, under the browser's name, is missed. It cites no incident and names no actor. The id
   of the observed_ rule that had the same detection is listed under related.
 references:
@@ -42,7 +43,7 @@ falsepositives:
 - Other browsers, and browsers installed in another folder
 - The security team's own enrichment tooling, which performs exactly these lookups as its normal function
 - Sandbox and malware-analysis systems resolving indicators during detonation
-level: medium
+level: low
 tags:
 - attack.t1681
 - wrg.template

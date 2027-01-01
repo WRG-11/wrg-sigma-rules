@@ -3,7 +3,8 @@ id: 002bd902-f6ee-54dc-9693-235badec6aaf
 status: test
 description: >-
   Generic pattern for MITRE ATT&CK T1204.002. An unsigned program or library is loaded from a Temp,
-  Downloads or Installers folder. Files in installer unpack folders under Temp are skipped
+  Downloads or Installers folder. A match does not show that a user opened the file.
+  Files in installer unpack folders under Temp are skipped
   unless a Windows program loads them, so an attacker who starts their own program from a folder
   with such a name is missed. It cites no incident and names no actor. The id of the observed_
   rule that had the same detection is listed under related.
