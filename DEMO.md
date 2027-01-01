@@ -9,7 +9,8 @@ rules named in each section.
 
 Captured with pySigma 2.x (+ `pysigma-backend-splunk`,
 `pysigma-backend-elasticsearch`, `pysigma-backend-opensearch` and the sysmon
-pipeline). All outputs are real tool invocations, not hand-edited.
+pipeline). The outputs are from real tool calls; some leave out fields such as `config_used`.
+`tests/test_demo_outputs.py` runs the calls again and compares.
 
 ---
 
@@ -19,25 +20,14 @@ pipeline). All outputs are real tool invocations, not hand-edited.
 title: Mini Shai-Hulud - npm Supply Chain C2 Egress to m-kosche.com
 id: 6d9183d6-562c-5445-987a-1df5f450f9af
 status: experimental
-description: 'Campaign-bound sigma detection for Mini Shai-Hulud npm supply chain
-  attack (Microsoft Threat Intelligence, 2026-05-20). Detects outbound C2 communication
-  to the m-kosche.com domain family (apex + wildcard subdomains; published IOC
-  t.m-kosche.com). The address that domain resolved to is covered by the separate
-  rule observed_mini_shai_hulud_c2_address_t1071. Initial infection vector:
-  compromised npm packages (antv family confirmed; Bun preinstall hook activation
-  + SLSA provenance forge) -- post-install egress to credential-theft + worm
-  propagation C2 endpoint. The rule adds a SIEM-side detection layer for log
-  enrichment and retrospective hunting.
+description: >-
+  DNS lookup of m-kosche.com or a name under it. Microsoft lists t.m-kosche.com as the command
+  server of the Mini Shai-Hulud compromise of npm packages in the antv family (2026-05-20). A
+  preinstall hook runs the payload with Bun, steals CI/CD credentials and spreads to more
+  packages.
 
-  Aggregated from 1 active campaign disclosure 2026-05-20 (Microsoft Threat
-  Intelligence).
-
-  Related rules: Mini Shai-Hulud is the 1st vector (npm package compromise) of the Nx campaign cluster;
-  cross-reference observed_s1ngularity_nx_npm_token_exfil_t1195_002.yml (2nd
-  vector; CLI installer), observed_nx_console_t1195_002.yml (3rd vector; VS
-  Code extension), and observed_clawhavoc_claude_skills_t1195_002.yml (4th
-  vector; Claude Code Skills) in the same corpus for campaign-wide detection
-  coverage.'
+  The address the domain resolved to is in the separate rule
+  observed_mini_shai_hulud_c2_address_t1071.
 references:
 - https://attack.mitre.org/techniques/T1071/
 - https://attack.mitre.org/techniques/T1195/002/
@@ -66,8 +56,6 @@ tags:
 - attack.t1195.002
 - attack.t1041
 - wrg.observed.campaign.mini_shai_hulud
-- wrg.observed.cluster.nx_campaign_4_vector
-- wrg.observed.cluster.nx_campaign_4_vector_complete
 - wrg.observed.ioc.m_kosche_com_domain_family
 - wrg.observed.ioc.ip_185_95_159_32
 - wrg.observed.vector.npm_supply_chain_bun_preinstall_hook
@@ -188,14 +176,14 @@ A sigma rule is written against abstract logsource taxonomy
 what a SIEM actually stores is a pySigma *processing pipeline*'s job. Without
 one, the emitted query keeps the field names and drops the event selection.
 
-Rule: `resources/examples/execution/template_t1059_001_powershell_encoded_command_execution.yml`
+Rule: `resources/examples/command_and_control/template_t1090_netsh_portproxy_configuration.yml`
 
 Without a pipeline:
 
 ```json
 {
   "ok": true,
-  "query": "(Image=\"*\\\\powershell.exe\" (CommandLine IN (\"* -enc *\", \"* -EncodedCommand *\", \"* -e *\")) NOT (ParentImage=\"*\\\\CcmExec.exe\" CommandLine=\"* -NoProfile -EncodedCommand *\")) OR (Image=\"*\\\\conhost.exe\" CommandLine=\"*--headless*\" CommandLine=\"*powershell*\")",
+  "query": "Image=\"*\\\\netsh.exe\" CommandLine=\"*portproxy*\" CommandLine=\"* add *\"",
   "pipelines_applied": []
 }
 ```
@@ -205,7 +193,7 @@ With `config={"pipeline": "sysmon"}`:
 ```json
 {
   "ok": true,
-  "query": "EventID=1 ((Image=\"*\\\\powershell.exe\" (CommandLine IN (\"* -enc *\", \"* -EncodedCommand *\", \"* -e *\")) NOT (ParentImage=\"*\\\\CcmExec.exe\" CommandLine=\"* -NoProfile -EncodedCommand *\")) OR (Image=\"*\\\\conhost.exe\" CommandLine=\"*--headless*\" CommandLine=\"*powershell*\"))",
+  "query": "EventID=1 Image=\"*\\\\netsh.exe\" CommandLine=\"*portproxy*\" CommandLine=\"* add *\"",
   "pipelines_applied": ["sysmon"]
 }
 ```
@@ -334,14 +322,15 @@ print(json.dumps(convert_rule_body(rule, target='splunk'), indent=2))
 print(json.dumps(convert_rule_body(rule, target='elasticsearch'), indent=2))
 
 # Demo 4 -- the same rule with and without a processing pipeline
-enc = open('resources/examples/execution/template_t1059_001_powershell_encoded_command_execution.yml', encoding='utf-8').read()
-print(convert_rule_body(enc, target='splunk')['query'])
-print(convert_rule_body(enc, target='splunk', config={'pipeline': 'sysmon'})['query'])
+proxy = open('resources/examples/command_and_control/template_t1090_netsh_portproxy_configuration.yml', encoding='utf-8').read()
+print(convert_rule_body(proxy, target='splunk')['query'])
+print(convert_rule_body(proxy, target='splunk', config={'pipeline': 'sysmon'})['query'])
 
 # Demo 5 -- a correlation rule on a backend that cannot express it
 corr = open('resources/examples/credential_access/template_t1110_brute_force_high_volume_failed_logons.yml', encoding='utf-8').read()
 print(json.dumps(convert_rule_body(corr, target='splunk'), indent=2))
 print(json.dumps(convert_rule_body(corr, target='elastic'), indent=2))
+print(json.dumps(convert_rule_body(corr, target='opensearch-ppl'), indent=2))
 
 # Demo 6 -- the coverage resource
 print(coverage_matrix_body())

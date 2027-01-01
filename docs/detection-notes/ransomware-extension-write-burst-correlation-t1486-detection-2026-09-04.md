@@ -1,10 +1,8 @@
 <!--
 Companion detection note for ONE shared Sigma rule, merged from seven single-actor rules:
 - resources/examples/impact/template_t1486_data_encrypted_for_impact_ransomware_extension_marker.yml
-Until 2026-09-30 the same logic lived in seven single-actor files (observed_blackwater_t1486,
-observed_crpxo_t1486, observed_genesis_t1486, observed_global_secret_group_t1486,
-observed_lockbit_t1486, observed_panzer_t1486, observed_securotrop_t1486). They were merged into
-the shared rule; its `related` field lists their ids with `type: merged`. The rule is a Sigma
+Until 2026-09-30 the same logic lived in seven single-actor files that are gone now. The `related`
+field of the template lists their ids with `type: merged`. The rule is a Sigma
 correlation pair (a base event-match rule + a `type: event_count` correlation
 document).
 Detection/defense only, no exploit/PoC reproduced.
@@ -19,17 +17,17 @@ Detection/defense only, no exploit/PoC reproduced.
 >
 > - `template_t1486_data_encrypted_for_impact_ransomware_extension_marker`
 
-Same pattern as the T1567 exfil-host note: this corpus used to ship this signature as seven single-actor rules with an identical field, identical modifier and identical eight-item extension list. On 2026-09-30 they were merged into one shared rule that carries all seven actor tags. It is the corpus's generic ransomware-encryption-in-progress signature, mechanically attributed to seven named actors rather than encoding anything actor-specific.
+Same pattern as the T1567 exfil-host note: this corpus used to ship this signature as seven single-actor rules with an identical field, identical modifier and identical eight-item extension list. On 2026-09-30 they were merged into one shared rule. It carried all seven actor tags then and carries none now. It is the corpus's generic ransomware-encryption-in-progress signature, mechanically attributed to seven named actors rather than encoding anything actor-specific.
 
 ## The shared detection logic
 
 Base rule (`file_event` logsource): a single file write whose `TargetFilename` ends with one of eight known ransomware-appended extensions - `.encrypted`, `.locked`, `.enc`, `.crypto`, `.lockbit`, `.alphv`, `.akira`, `.clop`. One such write, alone, is not the alert (encryption tooling, archival software and other legitimate processes can produce a single file with one of these extensions).
 
-Correlation rule: the alert fires only when the SAME `Image` (the process doing the writing) produces this pattern at least 21 times (`gte: 21`) within a 5-minute window. LockBit's file wrote the threshold as `gt: 20`; for an integer event count that selects exactly the same groups, so it merged into the same rule. A high bar deliberately - mass, rapid, same-process file renaming at this volume is what actual ransomware encryption looks like; a handful of files is not.
+Correlation rule: the alert fires only when the SAME `Image` (the process doing the writing) produces this pattern more than 20 times (`gt: 20`) within a 5-minute window. The other files wrote it as `gte: 21`, which selects the same groups. A high bar deliberately - mass, rapid, same-process file renaming at this volume is what actual ransomware encryption looks like; a handful of files is not.
 
 ## What used to differ between the seven files
 
-Only the actor name, `date`/`references`, and `level` (ranged `informational` through `high`) varied — same shape as the T1567 note: severity reflected each actor's own documented track record, not this detection's strength. The shared rule keeps every actor's references and the highest member level (`high`).
+Only the actor name, `date`/`references`, and `level` (ranged `informational` through `high`) varied — same shape as the T1567 note: severity reflected each actor's own documented track record, not this detection's strength. The merge kept the highest level (`high`). The rule is `medium` now, and its references to actors are gone.
 
 ## Actor tags removed on 2026-12-25
 

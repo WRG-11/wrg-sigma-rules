@@ -9,7 +9,7 @@ in its own way.
 git clone https://github.com/WRG-11/wrg-sigma-rules.git
 cd wrg-sigma-rules
 pip install -r requirements.txt
-claude plugin marketplace add .
+claude plugin marketplace add ./
 claude plugin install wrg-sigma-rules@wrg-11
 ```
 

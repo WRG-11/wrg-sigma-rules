@@ -1,13 +1,8 @@
 <!--
 Companion detection note for ONE shared Sigma rule, merged from fourteen single-actor rules:
 - resources/examples/exfiltration/template_t1567_file_sharing_host_burst.yml
-Until 2026-09-30 the same logic lived in fourteen single-actor files (observed_barracuda_t1567,
-observed_blackwater_t1567, observed_crpxo_t1567, observed_emperador_t1567, observed_genesis_t1567,
-observed_global_secret_group_t1567, observed_kairos_t1567_002, observed_krybit_t1567,
-observed_ms13_089_t1567, observed_panzer_t1567, observed_securotrop_t1567,
-observed_shai_hulud_npm_worm_t1567, observed_unknown_supply_chain_2025_03_t1567,
-observed_worldleaks_t1567). They were merged into the shared rule; its `related` field lists
-their ids with `type: merged`. The rule is a Sigma correlation pair (a base
+Until 2026-09-30 the same logic lived in fourteen single-actor files that are gone now. The `related`
+field of the template lists their ids with `type: merged`. The rule is a Sigma correlation pair (a base
 event-match rule + a `type: event_count` correlation document). Sources vary per actor (see the
 per-actor list below); this note documents both the shared mechanism and each actor's own
 basis for naming it. The rule itself holds no tradecraft of a single actor.
@@ -25,7 +20,7 @@ Detection/defense only, no exploit/PoC reproduced.
 > - `template_t1552_printer_credential_page_burst`
 > - `template_t1567_file_sharing_host_burst`
 
-This corpus used to ship this signature as fourteen single-actor rules whose `detection:` blocks were **identical, byte-for-byte**, down to the exact same five hostnames in the exact same order. On 2026-09-30 they were merged into one shared rule that carries all fourteen actor tags. What the rule encodes is ONE generic exfiltration signature, mechanically attributed to fourteen different ransomware/extortion actors because each actor has at least one documented breach in the corpus this rule set is derived from. The value here is not "this rule detects how Barracuda operates" — it's "this rule detects a common exfil channel, and fourteen named actors happen to be the ones with a citation attached."
+This corpus used to ship this signature as fourteen single-actor rules whose `detection:` blocks were **identical, byte-for-byte**, down to the exact same five hostnames in the exact same order. On 2026-09-30 they were merged into one shared rule. It carried all fourteen actor tags then and carries none now. What the rule encodes is ONE generic exfiltration signature, mechanically attributed to fourteen different ransomware/extortion actors because each actor has at least one documented breach in the corpus this rule set is derived from. The value here is not "this rule detects how Barracuda operates" — it's "this rule detects a common exfil channel, and fourteen named actors happen to be the ones with a citation attached."
 
 ## The shared detection logic
 
@@ -35,7 +30,7 @@ Base rule (`network_connection` logsource): a single outbound connection whose `
 
 ## What used to differ between the fourteen files
 
-Only three things varied file-to-file: the actor name, the `date`/`references` fields (each actor's own documented breach and profile links), and `level` (ranged from `informational` through `high`, seemingly reflecting how well-corroborated or severe each actor's documented incident count is — WorldLeaks and Genesis, both citing multiple observed incidents, sit at `high`; single-incident, thinner-sourced entries like Global Secret Group and Panzer sit at `informational`). The detection LOGIC — the actual thing that decides whether a hit fires — did not differ at all. The shared rule keeps the references of every actor and the highest member level (`high`), so no deployment's alert severity dropped in the merge; the level still describes the most severe actor's record, not the strength of this evidence.
+Only three things varied file-to-file: the actor name, the `date`/`references` fields (each actor's own documented breach and profile links), and `level` (ranged from `informational` through `high`, seemingly reflecting how well-corroborated or severe each actor's documented incident count is — WorldLeaks and Genesis, both citing multiple observed incidents, sit at `high`; single-incident, thinner-sourced entries like Global Secret Group and Panzer sit at `informational`). The detection LOGIC — the actual thing that decides whether a hit fires — did not differ at all. The merge kept the highest level (`high`). The rule is `medium` now, because the level says what a match proves, and its references to actors are gone.
 
 ## Actor tags removed on 2026-12-25
 
@@ -56,7 +51,7 @@ The Global Secret Group and Kairos tags were removed on 2026-12-26. Their source
 
 **False-positive surface is real and shared**: legitimate use of any of these five services (a developer using `transfer.sh` for a large build artifact, an employee using Bitwarden Send for a password rotation, anyone with a personal Mega.nz account syncing files from a work machine) can cross the 4-in-10-minutes threshold during ordinary bursty use (e.g. a folder sync uploading many small files that resolve to repeat connections to the same hostname).
 
-**Attribution confidence varies far more than the rule suggests.** Before the merge a Genesis/WorldLeaks hit came from a `level: high` file and a Global Secret Group/Panzer hit from a `level: informational` one, on EXACT SAME underlying evidence (a hostname burst): the level reflected how well-sourced each actor's OWN breach history is, not the strength of THIS detection. The shared rule carries the highest of those levels. Do not read its "high severity" as "this evidence is stronger"; read it as "the most severe actor on the list has that track record, per the cited sources."
+**Attribution confidence varies far more than the rule suggests.** Before the merge a Genesis/WorldLeaks hit came from a `level: high` file and a Global Secret Group/Panzer hit from a `level: informational` one, on EXACT SAME underlying evidence (a hostname burst): the level reflected how well-sourced each actor's OWN breach history is, not the strength of THIS detection. The rule names no actor now and is `medium`: a hit does not say who is responsible.
 
 ## What to do with a hit
 
