@@ -238,8 +238,8 @@ name, level or detection.
 - **Network scans and trusts** (T1046, T1482) cover more tools, NetExec and SharpHound among them. Expect
   more matches if your IT team scans the network.
 - **Other new forms:** System Restore off by registry (T1490), `cipher /w:` (T1485), `netsh int` (T1090.001),
-  `python -c` with base64 and Python started by `pwsh.exe` (T1059.006), `wmic.exe` (T1082), six system process names (T1036.005), and
-  ScreenConnect and MeshAgent (T1219.002).
+  `python -c` with base64 and Python started by `pwsh.exe` (T1059.006), `wmic.exe` (T1082), six system
+  process names (T1036.005), and ScreenConnect and MeshAgent (T1219.002).
 - **Less noise on clean Windows logs:** browsers in their own profile, Tcl character tables, `MRT.exe` and
   `WmiPrvSE.exe` at LSASS, installers, Evernote and the "Open with" window.
 - **Printers** (T1552): only addresses with a source are left, for Lexmark, Dell and Kyocera.
