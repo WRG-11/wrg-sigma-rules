@@ -47,7 +47,7 @@ detection:
     - customReadCSV
     - pythonCode
   selection_dunder_with_non_ascii:
-    Message|re: '__[a-zA-Z0-9]*([^ -~]|\\+u[0-9a-fA-F]{4})([^ -/:-@\[\\\]^_`{-~]|\\+u[0-9a-fA-F]{4})*__'
+    Message|re: '__[a-zA-Z0-9]*([^ -~][^ -/:-@\[\\\]^_`{-~]*|\\+u[0-9a-fA-F]{4}[a-zA-Z0-9\\]*)__'
   condition: selection_customreadcsv_or_pythoncode_field and selection_dunder_with_non_ascii
 falsepositives:
 - A deployment already upgraded past the fix, where the validator

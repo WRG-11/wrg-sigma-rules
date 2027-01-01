@@ -62,10 +62,13 @@ chat. Restrict who can read the file, keep it for a short time, and tell your us
 | `cs-uri`, `cs-uri-stem`, `cs-uri-query` | `request_uri`, the whole address |
 | `cs-body` | `request_object`, the body as text |
 | `cs-method` | `verb` |
-| `sc-status` | `response_status_code`. Empty unless `AUDIT_LOG_LEVEL=REQUEST_RESPONSE`, which also writes the answer, sign-in tokens included |
+| `sc-status` | `response_status_code` |
 | `cs-user-agent` | `user_agent` |
 | `src_ip`, `c-ip` | `source_ip` |
 | `user_id` | `user.id` |
+
+`response_status_code` is empty unless `AUDIT_LOG_LEVEL` is `REQUEST_RESPONSE`. That level also writes the
+answers, and an answer can hold a sign-in token.
 
 [`open-webui-audit-log.yml`](../resources/pipelines/open-webui-audit-log.yml) does this mapping. It is
 a pySigma processing pipeline, and `convert_rule` knows it as `open-webui`.
