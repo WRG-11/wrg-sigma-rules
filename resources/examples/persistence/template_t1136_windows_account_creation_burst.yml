@@ -1,8 +1,8 @@
 title: Burst of Windows accounts created by one user (base)
-name: t1585_anomalous_account_creation_base
+name: windows_account_creation_base
 id: 555480a7-c3ce-5eaa-9d97-c72491f267d4
 status: experimental
-description: Base event match for the T1585 anomalous-account-creation burst correlation
+description: Base event match for the T1136 account creation burst correlation
   below -- a single account creation event, on its own, is not the alert.
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
@@ -20,17 +20,17 @@ detection:
   condition: selection_anomalous_account_creation_burst
 level: informational
 tags:
-- attack.t1585
+- attack.t1136
 ---
 title: Burst of Windows accounts created by one user
 id: feb5d2c9-944a-518f-ac82-03392c1f7769
 status: experimental
 description: >-
-  Generic pattern for MITRE ATT&CK T1585. One user creates more than five Windows accounts in an
+  Generic pattern for MITRE ATT&CK T1136. One user creates more than five Windows accounts in an
   hour. It cites no incident and names no actor. The id of the observed_ rule that had the same
   detection is listed under related.
 references:
-- https://attack.mitre.org/techniques/T1585/
+- https://attack.mitre.org/techniques/T1136/
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
 modified: '2027-01-01'
@@ -40,7 +40,7 @@ related:
 correlation:
   type: event_count
   rules:
-  - t1585_anomalous_account_creation_base
+  - windows_account_creation_base
   group-by:
   - SubjectUserName
   timespan: 1h
@@ -51,7 +51,7 @@ falsepositives:
 - IAM migration tooling provisioning accounts in batches
 level: medium
 tags:
-- attack.t1585
+- attack.t1136
 - wrg.template
-- wrg.tactic.resource_development
+- wrg.tactic.persistence
 - wrg.correlation

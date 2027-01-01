@@ -13,6 +13,21 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed: shortened PowerShell switches, PHP and Tomcat, and one wrong technique
+
+These rules match more than before. Check your own exclusions after you update.
+
+- The T1059.001 and T1027 templates looked for `-e`, `-enc` and `-EncodedCommand` only. PowerShell takes every
+  shortened form of the switch, and `-ec`, after a dash or a slash. All of them match now; a long dash or two
+  dashes, which PowerShell takes too, are still missed. The T1059.001 template also covers `pwsh.exe`.
+- The template for a web server that starts a shell covers `php-cgi.exe` and the Tomcat service
+  (`tomcat7.exe` to `tomcat11.exe`). A Tomcat started from a batch file runs as `java.exe` and is still missed.
+- The template that counts new Windows accounts carried T1585, which is about accounts an attacker opens
+  outside your network. It is T1136 now and was renamed to `template_t1136_windows_account_creation_burst`. Its
+  id and detection are the same.
+- Rules in 27 files carried the date of an incident as their own date. They now have the day the rule was written.
+- A test fails when a rule has a date older than the first rule here, or a `wrg.severity.*` tag.
+
 ### Removed: the severity tag
 
 The tag `wrg.severity.*` said how bad the reported incident or flaw was. `level` says what a match proves, so
@@ -23,8 +38,6 @@ no script used it, so a reader saw two ratings and no reason. Now only `level` i
 - `draft_rule` no longer writes the tag. It still accepts `severity`, but the value changes nothing, and the
   `id` of a draft no longer depends on it. Use `level`.
 - No detection changed.
-
-One rule (T1583.001) carried the date of the incident as its own date. It now has the day it joined the corpus.
 
 ### Changed: 33 generic rules are templates now
 
@@ -67,7 +80,7 @@ Merged into a template:
 | `initial_access/observed_shared_t1195_unsigned_binary_from_download_folders` | `template_t1195_supply_chain_compromise_untrusted_installer_execution` |
 | `lateral_movement/observed_shared_t1021_001_rdp_logon` | `template_t1021_001_remote_services_rdp_eventid_4624_logontype_10` |
 | `resource_development/observed_apt45_t1588` | `template_t1588_obtain_capabilities_threat_intel_lookup_dns` |
-| `resource_development/observed_iran_nexus_tortoiseshell_t1585` | `template_t1585_establish_accounts_anomalous_account_creation_burst` |
+| `resource_development/observed_iran_nexus_tortoiseshell_t1585` | `template_t1136_windows_account_creation_burst` |
 | `stealth/observed_iran_nexus_tortoiseshell_t1684_001` | `template_t1684_001_impersonation_persona_generation_tooling_on_host` |
 | `stealth/observed_shared_t1027_encoded_powershell_or_long_base64_blob` | `template_t1027_obfuscated_files_or_information_encoded_payload` |
 

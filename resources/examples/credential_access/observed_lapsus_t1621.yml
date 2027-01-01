@@ -4,7 +4,7 @@ id: 4b1f2d9c-8e35-5c70-a6d1-0f7b3a925e44
 status: experimental
 description: A sign-in whose MFA request failed. One event on its own is not the alert.
 author: WinstonRedGuard -- sigma plugin observed rules
-date: '2026-05-10'
+date: '2026-12-23'
 modified: '2026-12-28'
 logsource:
   product: azure
@@ -36,7 +36,7 @@ references:
 - https://twitter.com/AlvieriD
 - https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/azure/signin_logs/azure_mfa_interrupted.yml
 author: WinstonRedGuard -- sigma plugin observed rules
-date: '2026-05-10'
+date: '2026-12-23'
 modified: '2026-12-28'
 correlation:
   type: event_count

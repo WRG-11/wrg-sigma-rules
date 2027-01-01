@@ -3,10 +3,13 @@ id: 43e1c806-e80d-5489-bc06-3620cb6bf257
 status: test
 description: >-
   Generic pattern for MITRE ATT&CK T1059.001. PowerShell starts with an encoded command, or
-  conhost.exe starts it without a visible window. It cites no incident and names no actor. The
-  id of the observed_ rule that had the same detection is listed under related.
+  conhost.exe starts it without a visible window. A switch written with a long dash or two dashes
+  is missed. It cites no incident and names no actor. The id of the observed_ rule that had the
+  same detection is listed under related.
 references:
 - https://attack.mitre.org/techniques/T1059/001/
+- https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pwsh
+- https://github.com/PowerShell/PowerShell/blob/master/src/Microsoft.PowerShell.ConsoleHost/host/msh/CommandLineParameterParser.cs
 author: WinstonRedGuard -- sigma plugin canonical templates
 date: '2026-05-21'
 modified: '2027-01-01'
@@ -18,11 +21,42 @@ logsource:
   product: windows
 detection:
   selection_pwsh_encoded:
-    Image|endswith: \powershell.exe
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+    # PowerShell accepts every shortened form of -EncodedCommand, and -ec, after a dash or a slash. Long dashes work too
+    # and are not listed here.
     CommandLine|contains:
-    - ' -enc '
-    - ' -EncodedCommand '
     - ' -e '
+    - ' -en '
+    - ' -ec '
+    - ' -enc '
+    - ' -enco '
+    - ' -encod '
+    - ' -encode '
+    - ' -encoded '
+    - ' -encodedc '
+    - ' -encodedco '
+    - ' -encodedcom '
+    - ' -encodedcomm '
+    - ' -encodedcomma '
+    - ' -encodedcomman '
+    - ' -encodedcommand '
+    - ' /e '
+    - ' /en '
+    - ' /ec '
+    - ' /enc '
+    - ' /enco '
+    - ' /encod '
+    - ' /encode '
+    - ' /encoded '
+    - ' /encodedc '
+    - ' /encodedco '
+    - ' /encodedcom '
+    - ' /encodedcomm '
+    - ' /encodedcomma '
+    - ' /encodedcomman '
+    - ' /encodedcommand '
   # Legit SCCM / installer / management-context
   # PowerShell uses the `-NoProfile -EncodedCommand <short payload>`
   # combination for system-context execution; the selection_*
@@ -39,7 +73,9 @@ detection:
     Image|endswith: \conhost.exe
     CommandLine|contains|all:
     - '--headless'
+    CommandLine|contains:
     - powershell
+    - pwsh
   condition: (selection_pwsh_encoded and not filter_legit_sccm_installer_encoded_ps) or selection_headless_console
 falsepositives:
 - Configuration-management and deployment tooling (SCCM, Intune, GPO startup scripts), which routinely invokes PowerShell with -EncodedCommand

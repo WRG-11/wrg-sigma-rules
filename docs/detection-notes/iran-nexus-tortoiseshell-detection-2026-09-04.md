@@ -7,7 +7,7 @@ recruitment-deception attack chain:
 - resources/examples/initial_access/template_t1566_002_spearphishing_link_proxy_side_suspicious_link.yml
 - resources/examples/execution/template_t1204_001_user_execution_malicious_link_click_follow_through.yml
 - resources/examples/stealth/template_t1684_001_social_media_profile_edit_burst.yml (base + correlation pair)
-- resources/examples/resource_development/template_t1585_establish_accounts_anomalous_account_creation_burst.yml (base + correlation pair)
+- resources/examples/persistence/template_t1136_windows_account_creation_burst.yml (base + correlation pair)
 - resources/examples/resource_development/template_t1585_001_social_media_signup_burst.yml (base + correlation pair)
 - resources/examples/persistence/observed_ta456_lempo_run_key_t1547_001.yml
 Sources: Meta/Facebook's own 2021-07-08 official takedown disclosure ("Taking Action Against
@@ -29,7 +29,7 @@ generic and say so in their description. Only the domain rule (T1583.001) and th
 > - `template_t1204_001_user_execution_malicious_link_click_follow_through`
 > - `template_t1566_002_spearphishing_link_proxy_side_suspicious_link`
 > - `template_t1585_001_social_media_signup_burst`
-> - `template_t1585_establish_accounts_anomalous_account_creation_burst`
+> - `template_t1136_windows_account_creation_burst`
 > - `template_t1684_001_impersonation_persona_generation_tooling_on_host`
 > - `template_t1684_001_social_media_profile_edit_burst`
 
@@ -49,7 +49,7 @@ Three of the eight (T1684.001 profile setup, T1585, T1585.001) are a structurall
 
 5. Defense evasion: the fake persona editing its own cover profile at scale (T1684.001 profile setup). A base-rule match is a single profile-edit request against a major social platform (LinkedIn, X/Twitter, Facebook, GitHub, Medium) whose request body sets a display-name/bio/job-title field to an executive- or press-credibility-signaling value (`CEO`, `CFO`, `CTO`, `director`, `VP`, `founder`, `spokesperson`, `journalist`, `reporter`, `professor`, `researcher`, `analyst`): one such edit is nothing (any real person legitimately updates their own title once). The correlation rule only fires when the SAME host sees six or more such edits within 30 minutes, which is the actual signal: an operator iterating through a persona's credibility-signaling fields repeatedly while building it out, not a single legitimate profile update.
 
-6. Resource development: bursts of fabricated accounts on the operator's own infrastructure (T1585). A base-rule match is a single Windows Security-log account creation (`EventID 4720`), which is routine IT activity on its own. The correlation rule fires only when the SAME `SubjectUserName` creates six or more accounts within an hour, catching an operator provisioning a batch of sockpuppet accounts from one admin identity in a short window, not ordinary day-to-day account administration.
+6. Resource development: bursts of fabricated accounts on the operator's own infrastructure (T1585). A base-rule match is a single Windows Security-log account creation (`EventID 4720`), which is routine IT activity on its own. The rule carries T1136 since January 2027: this event records a new account on your own Windows machines, not one the operator opens elsewhere. The correlation rule fires only when the SAME `SubjectUserName` creates six or more accounts within an hour, catching an operator provisioning a batch of sockpuppet accounts from one admin identity in a short window, not ordinary day-to-day account administration.
 
 **7. Resource development: bursts of new social-media persona signups (T1585.001).** A base-rule match is a single signup/registration request against a major platform (X/Twitter, Facebook, Instagram, LinkedIn, TikTok), again unremarkable alone. The correlation rule fires when the SAME host produces six or more signup attempts within 30 minutes, catching an operator batch-provisioning the persona accounts that stages #5 (T1684.001 profile setup) will later go on to edit and maintain.
 
