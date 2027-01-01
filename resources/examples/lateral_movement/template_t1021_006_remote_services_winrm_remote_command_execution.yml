@@ -1,6 +1,6 @@
 title: Remote Command Execution through WinRM (wsmprovhost Child Process)
 id: 75282b72-5e6a-585a-ab27-857166f7a113
-status: experimental
+status: test
 description: >-
   Canonical sigma detection template for MITRE ATT&CK T1021.006
   (Remote Services: Windows Remote Management). Anything executed over WinRM on

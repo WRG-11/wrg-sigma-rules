@@ -27,19 +27,19 @@ The sections below have the details. Counts compare the rule files with the 2.1.
   rule, now `template_t1136_windows_account_creation_burst`. Update any path you point to.
 - **Titles and author.** Most titles changed and `author` is the same in every rule. Look rules up
   by `id`.
-- **Levels.** 118 rules have a lower `level` and two a higher one. If you only alert on `high` and
+- **Levels.** 128 rules have a lower `level` and two a higher one. If you only alert on `high` and
   `critical`, some rules no longer reach you.
 - **Detection.** Most rules that stayed have a changed detection, correlation or log source. Convert
   your queries again and compare them before you deploy.
 - **Actor tags.** Generic rules no longer carry `wrg.observed.actor.*` tags. A filter on them finds
   fewer rules.
 - **Severity tag.** `wrg.severity.*` is gone. Filter on `level` instead.
-- **Status.** 14 rules are `test`, each with a recorded event. The others are `experimental`.
+- **Status.** 28 rules are `test`, each with a recorded event. The others are `experimental`.
 - **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
 
 ### Changed: one form for titles and one author name
 
-- **Titles.** 360 of 426 titles changed. They no longer hold the ATT&CK technique number, which is in
+- **Titles.** 360 titles changed. They no longer hold the ATT&CK technique number, which is in
   `tags`, or the word `Template`, and none is longer than 110 characters. Long ones were shortened; the
   description has the details. If your alerts or dashboards look for a title, switch to the rule `id`,
   which did not change.
@@ -67,6 +67,27 @@ The sections below have the details. Counts compare the rule files with the 2.1.
   standard output of Open WebUI already has the line. The detection is the same.
 - `observed_open_webui_signin_timing_account_enumeration_t1087` now says that the audit log leaves out
   the sign-in address from v0.12.0 on.
+
+### Changed: rules recounted on recorded logs
+
+All rules ran on seven clean Windows machines (6.4 million events), 124 attack recordings of OTRF
+Security-Datasets and 883 attack steps of CAM-LDS. These are test machines, so the counts are not the
+alert rate of a company network.
+
+- **Less noise.** The T1082 template no longer matches the two commands that Evernote runs to read the
+  system drive. The Rundll32 template (T1218.011) no longer matches the "Open with" window of Windows.
+  Both still match the same attack recordings.
+- **Lower levels.** Nine templates moved from `medium` to `low`, because one ordinary action is enough
+  to match: archive tool on user paths (T1005), SMB admin shares (T1021.002), process discovery
+  (T1057), system discovery (T1082), new account (T1136), web page written (T1491), key file created
+  (T1552.004), service started (T1569.002) and unsigned DLL from Temp (T1574). The service from a
+  user-writable path (T1543.003) moved from `high` to `medium`; an antivirus installer does the same.
+- **Recorded samples.** 14 more templates have a sample copied from a recording and are `test` now:
+  T1003.001, T1021.002, T1021.006, T1047, T1053.005, T1136, T1190 (path traversal and XSS), T1204,
+  T1548.002, T1552.004, T1558.003, T1569.002 and T1595.002. T1057, T1059 and T1082 also have one, but
+  from event 4688 with two fields renamed, so they stay `experimental`.
+- Three rules for npm and skill attacks had `status: test` on their base events without a recording.
+  They say `experimental` now, like the rule that alerts.
 
 ### Changed: two discovery templates cover more tools
 
@@ -229,10 +250,10 @@ Renamed:
 
 ### Changed: `status: test` needs a recorded event
 
-- 14 rules have that status, down from 38. Each has a sample with a field-by-field copy of an event
-  from a public recording: OTRF Security-Datasets, the regression data of SigmaHQ or the Nextron EVTX
-  baseline. The other rules are `experimental`, because no recording was found that shows what they
-  look for. `ORIGIN_UNKNOWN_BASELINE.json` is empty.
+- 28 rules have that status, down from 38. Each has a sample with a field-by-field copy of an event
+  from a public recording: OTRF Security-Datasets, CAM-LDS, the regression data of SigmaHQ or the
+  Nextron EVTX baseline. The other rules are `experimental`. For most of them no recording was found
+  that shows what they look for. `ORIGIN_UNKNOWN_BASELINE.json` is empty.
 - The LSASS rule is one of those. It stays silent on five recorded credential dumps, because it asks
   for more than five opens. Its description says so.
 

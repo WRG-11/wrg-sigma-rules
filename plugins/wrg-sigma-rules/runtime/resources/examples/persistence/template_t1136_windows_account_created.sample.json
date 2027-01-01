@@ -1,4 +1,5 @@
 [
   {"expect_match": true, "event": {"EventID": 4720, "TargetUserName": "svc_update", "SubjectUserName": "alice"}},
-  {"expect_match": false, "event": {"EventID": 4722, "TargetUserName": "svc_update", "SubjectUserName": "alice"}}
+  {"expect_match": false, "event": {"EventID": 4722, "TargetUserName": "svc_update", "SubjectUserName": "alice"}},
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/lateral_movement/host/empire_wmic_add_user_backdoor.zip", "event": {"EventID": 4720, "TargetUserName": "backdoor", "TargetDomainName": "WORKSTATION6", "SubjectUserName": "pgustavo", "SubjectDomainName": "THESHIRE"}}
 ]

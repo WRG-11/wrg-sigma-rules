@@ -8,5 +8,6 @@
   {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "ParentImage": "C:\\Windows\\System32\\svchost.exe", "CommandLine": "sc.exe start updsvc"}},
   {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "ParentImage": "C:\\Windows\\System32\\svchost.exe", "CommandLine": "C:\\Windows\\system32\\sc.exe start pushtoinstall registration"}},
   {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "ParentImage": "C:\\Windows\\System32\\svchost.exe", "CommandLine": "C:\\Windows\\system32\\sc.exe start w32time task_started"}},
-  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "ParentImage": "C:\\Windows\\System32\\svchost.exe", "CommandLine": "\"C:\\Windows\\system32\\sc.exe\" start InventorySvc"}}
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\sc.exe", "ParentImage": "C:\\Windows\\System32\\svchost.exe", "CommandLine": "\"C:\\Windows\\system32\\sc.exe\" start InventorySvc"}},
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/lateral_movement/host/empire_shell_dcerpc_smb_service_dll_hijack.zip", "event": {"Image": "C:\\Windows\\System32\\sc.exe", "CommandLine": "\"C:\\windows\\system32\\sc.exe\" \\\\WORKSTATION6 start IKEEXT", "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"}}
 ]

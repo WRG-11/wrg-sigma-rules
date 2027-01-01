@@ -1,6 +1,6 @@
 title: Downloaded File Run by the User
 id: 682df058-4191-5746-b355-b0e8bfccde5a
-status: experimental
+status: test
 description: Canonical sigma detection template for MITRE ATT&CK T1204 (User Execution (downloaded-file follow-through)).
   Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
   before deployment.

@@ -1,7 +1,7 @@
 title: ClawHavoc Claude Code Skills - Skill Install or Egress Touchpoint (Base)
 name: clawhavoc_skill_install_egress_base
 id: 9c850d8a-0d5a-4a30-a2a0-4ae28c284e23
-status: test
+status: experimental
 description: Base event match for the ClawHavoc correlation below -- a Claude
   Code/Cursor-attributed process touching `.claude/skills/`/`SKILL.md`, on its
   own, is not the alert (an ordinary developer installing a legitimate skill
@@ -42,7 +42,7 @@ tags:
 title: ClawHavoc Claude Code Skills - Credential Scan, Bulk Egress or Artifact Hiding After Install (Base)
 name: clawhavoc_post_install_suspicious_base
 id: 62efec82-2802-4237-9d48-eed1aa8fe8be
-status: test
+status: experimental
 description: Base event match for the ClawHavoc correlation below -- a
   post-install process touching credential locations, egressing via a
   bulk-POST-shaped command, or hiding its own artifacts, on its own, is not

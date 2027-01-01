@@ -1,6 +1,6 @@
 title: LSASS Memory Opened with a Narrow Access Mask
 id: 082694ed-73a8-5a38-ad65-2a84f91aaa1e
-status: experimental
+status: test
 description: >-
   Canonical sigma detection template for MITRE ATT&CK T1003.001. One open of lsass.exe
   with access 0x1010, 0x1438 or 0x143a is enough, so it covers a tool that opens the

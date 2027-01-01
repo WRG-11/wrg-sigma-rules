@@ -4,6 +4,7 @@ status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1574 (Hijack Execution Flow (DLL search-order hijack / side-loading)).
   Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
   before deployment. Files in installer unpack folders under Temp are skipped unless a Windows program loads them, so an attacker who starts their own program from a folder with such a name is missed.
+  A match shows an unsigned DLL loaded from Temp, Downloads or Public, not that a search order was abused.
 references:
 - https://attack.mitre.org/techniques/T1574/
 author: WinstonRedGuard
@@ -35,7 +36,7 @@ falsepositives:
 - Installers and self-updating applications unpacking unsigned helper DLLs into a Temp directory and loading them for the duration of the install (MSI custom actions, Electron and Squirrel updaters, driver setup packages)
 - Locally compiled DLLs, unsigned by construction, loaded by a debugger or test runner from a build output under a Temp or Users\Public working directory
 - Sensors that never populate the Signed field, which leaves filter_signed inert and makes every load in these paths match -- confirm the field is mapped before trusting the filter to carry the rule
-level: medium
+level: low
 tags:
 - attack.t1574
 - wrg.template

@@ -1,6 +1,6 @@
 title: Web Scanner User-Agent in HTTP Access Logs
 id: 63b6ba50-eb67-5076-bade-690ce0ff0993
-status: experimental
+status: test
 description: >-
   Canonical Sigma detection template for MITRE ATT&CK T1595.002 (Active
   Scanning: Vulnerability Scanning). Detects HTTP access logs where the

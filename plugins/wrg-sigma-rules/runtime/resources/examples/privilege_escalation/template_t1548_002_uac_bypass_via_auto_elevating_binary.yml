@@ -1,6 +1,6 @@
 title: UAC Bypass via Auto-Elevating Binary
 id: 4697aab6-f752-5dcf-b9f2-f1e654416387
-status: experimental
+status: test
 description: >-
   Canonical sigma detection template for MITRE ATT&CK T1548.002
   (Abuse Elevation Control Mechanism: Bypass User Account Control). A small set

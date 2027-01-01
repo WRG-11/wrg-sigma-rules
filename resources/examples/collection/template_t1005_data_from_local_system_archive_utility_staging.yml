@@ -4,6 +4,8 @@ status: experimental
 description: Canonical sigma detection template for MITRE ATT&CK T1005 (Data from Local System (archive utility staging)).
   Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
   before deployment.
+  It does not check what the program does with the path. Unpacking an archive matches, and so does
+  any PowerShell command line that names a folder under Users.
 references:
 - https://attack.mitre.org/techniques/T1005/
 author: WinstonRedGuard
@@ -32,7 +34,7 @@ falsepositives:
 - Users archiving their own documents before a laptop refresh or project handover -- same archiver, same Documents/Desktop paths
 - Backup and mailbox-migration tooling packaging .pst files on a schedule
 - Helpdesk collecting a user profile or log bundle for a support case
-level: medium
+level: low
 tags:
 - attack.t1005
 - wrg.template

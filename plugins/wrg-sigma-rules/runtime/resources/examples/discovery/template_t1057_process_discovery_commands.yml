@@ -5,6 +5,7 @@ description: >-
   Detects common Windows command-line utilities used to enumerate running
   processes. Process discovery can help an intruder identify security tools,
   privileged applications, and targets for follow-on actions.
+  One run of tasklist is enough to match.
 references:
   - https://attack.mitre.org/techniques/T1057/
 author: WinstonRedGuard
@@ -30,7 +31,7 @@ detection:
 falsepositives:
   - Approved endpoint inventory, troubleshooting, or asset-management tooling
   - Administrators investigating performance or application incidents
-level: medium
+level: low
 tags:
   - attack.t1057
   - wrg.template

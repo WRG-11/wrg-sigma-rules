@@ -1,6 +1,6 @@
 title: WMIC Remote Process Creation
 id: f362bd4b-6e2d-517e-88eb-3c3b6094210d
-status: experimental
+status: test
 description: >-
   Canonical Sigma detection template for MITRE ATT&CK T1047 (Windows Management
   Instrumentation). Detects WMIC issuing a remote process-create request, a

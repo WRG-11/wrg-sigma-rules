@@ -1,7 +1,7 @@
 title: s1ngularity Nx CLI Token Exfiltration - Nx Install Step (Base)
 name: s1ngularity_nx_install_base
 id: fe118be0-6775-4394-b039-562938fb0925
-status: test
+status: experimental
 description: Base event match for the s1ngularity Nx correlation below -- an npm
   install targeting the Nx package family, on its own, is not the alert (legitimate
   new-project bootstrap looks identical).
@@ -40,7 +40,7 @@ tags:
 title: s1ngularity Nx CLI Token Exfiltration - Credential Scan or Bulk Egress After Install (Base)
 name: s1ngularity_nx_post_install_suspicious_base
 id: 7ae7d624-ead6-463d-917c-767d4f08b626
-status: test
+status: experimental
 description: Base event match for the s1ngularity Nx correlation below -- a
   post-install process touching known credential-file locations, OR egressing via
   a bulk-POST-shaped command, on its own, is not the alert.

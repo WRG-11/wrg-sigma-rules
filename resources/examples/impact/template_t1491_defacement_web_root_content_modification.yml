@@ -5,6 +5,7 @@ description: >-
   Generic pattern for MITRE ATT&CK T1491. A process other than the web server writes a page file
   under a web root. It cites no incident and names no actor. The id of the observed_ rule that
   had the same detection is listed under related.
+  Installing a web application matches once for each page; one XAMPP installation gave 100 events.
 references:
 - https://attack.mitre.org/techniques/T1491/
 author: WinstonRedGuard
@@ -42,7 +43,7 @@ detection:
 falsepositives:
 - A CI/CD pipeline deploying to the web root during a release
 - CMS updates and plugin installs rewriting files in place
-level: medium
+level: low
 tags:
 - attack.t1491
 - wrg.template

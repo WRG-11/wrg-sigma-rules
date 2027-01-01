@@ -1,4 +1,5 @@
 [
   {"expect_match": true, "event": {"ParentImage": "C:\\Windows\\System32\\wsmprovhost.exe", "Image": "C:\\Windows\\System32\\whoami.exe"}},
-  {"expect_match": false, "event": {"ParentImage": "C:\\Windows\\System32\\wsmprovhost.exe", "Image": "C:\\Windows\\System32\\notepad.exe"}}
+  {"expect_match": false, "event": {"ParentImage": "C:\\Windows\\System32\\wsmprovhost.exe", "Image": "C:\\Windows\\System32\\notepad.exe"}},
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/lateral_movement/host/purplesharp_ad_playbook_I.zip", "event": {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "\"C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\"", "ParentImage": "C:\\Windows\\System32\\wsmprovhost.exe"}}
 ]
