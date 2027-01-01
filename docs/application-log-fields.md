@@ -152,7 +152,8 @@ access_log /var/log/nginx/sigma.json sigma;
 ```
 
 Use `$request_uri`, not `$uri`: nginx resolves `../` in `$uri`, and the path traversal rule looks for
-it. Use `$http_host`, not `$host`, which drops the port.
+it. Use `$http_host`, not `$host`, which drops the port. nginx 1.31.6 answers 400 to a path that climbs
+above the root, such as `/a/../../etc/hosts`, and leaves `$request_uri` empty. Only `$request` shows that path.
 
 ### nginx: the body, only where a rule needs it
 

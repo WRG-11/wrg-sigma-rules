@@ -30,8 +30,8 @@ Three Open WebUI XSS bugs, each a different rendering surface, share one shape: 
 
 ## The detection signals
 
-- **#1 (application/open_webui logsource):** a stored chat message containing both a math-block delimiter (`$$` or `\(`) and script-injection markup (`<img`, `<script`, `<svg`, `onerror=`, `onload=`) in the same content.
-- **#2 (application/open_webui logsource):** a Markdown file preview request whose content contains a ` ```mermaid ` fenced block with embedded `<script`, `onerror=`, `onload=`, or `javascript:` markup.
+- **#1 (application/open_webui logsource):** a chat message with a run of 100 or more `{` after a `$`, which is what the first 2048 bytes of the advisory's payload look like, or one containing both a math-block delimiter (`$$` or `\(`) and script-injection markup (`<img`, `<script`, `<svg`, `onerror=`, `onload=`) in the same content.
+- **#2 (application/open_webui logsource):** logged Markdown text that contains a ` ```mermaid ` fenced block with embedded `<script`, `onerror=`, `onload=`, or `javascript:` markup.
 - **#3 (application/open_webui logsource):** a model-update request whose `profile_image_url` value is a `data:image/svg+xml` URI — legitimate model profile images are raster formats or hosted URLs, not inline base64 SVG.
 
 ## Known limitations (per rule)

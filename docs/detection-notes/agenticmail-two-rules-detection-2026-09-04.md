@@ -23,7 +23,7 @@ Both bugs are "an authentication check exists somewhere in this system, and a sp
 
 ## The detection signals
 
-- #1 (webserver logsource): an unauthenticated (no `Authorization` header) request to the `/mcp` endpoint naming one of the master-key-protected tools (`setup_email_relay`, `setup_email_domain`, `delete_agent`, `cleanup_agents`, `send_test_email`).
+- #1 (webserver logsource): an unauthenticated (no `Authorization` header) request to the `/mcp` endpoint naming one of the master-key-protected tools (all 12 names in `MASTER_KEY_TOOLS` of 0.9.26, among them `setup_email_relay`, `delete_agent` and the `setup_guide` of the PoC).
 - #2: no rule. The function names the rule looked for exist only in the code. The line AgenticMail does write is the same for every wake-up, so the rule was removed on 2026-12-29.
 
 ## Known limitations (per rule)

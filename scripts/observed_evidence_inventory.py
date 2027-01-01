@@ -4,7 +4,9 @@
 This script intentionally does not infer that a source proves a rule.  It
 reports facts that can be established locally (references, logsource, ATT&CK
 tags and companion notes), then leaves attribution, platform and telemetry
-manifestation as ``not_assessed`` for human source review.
+manifestation as ``not_assessed`` unless a source-review record covers them.
+A record is either a ``human`` review or a ``comparison`` of the rule with the
+source text.  Only a ``human`` record ends the wait for human source review.
 
 Usage:
     python scripts/observed_evidence_inventory.py
@@ -30,6 +32,8 @@ NOTES_DIR = REPO_ROOT / "docs" / "detection-notes"
 SOURCE_REVIEWS_DIR = REPO_ROOT / "docs" / "source-reviews"
 _RULE_PATH_RE = re.compile(r"resources/examples/[A-Za-z0-9_./-]+\.ya?ml")
 _REVIEW_STATUSES = frozenset({"not_assessed", "supported", "not_supported"})
+_REVIEW_KINDS = frozenset({"comparison", "human"})
+_REVIEW_SCHEMA_VERSION = 2
 _WRG_BREACH_CATALOG_RE = re.compile(r"\bWRG\s+breach\s+catalog\b", re.IGNORECASE)
 _MAX_SOURCE_REVIEW_QUOTE_CHARS = 1_000
 _REPORT_CONTRACT = {"tool": "observed_evidence_inventory", "version": 1}
@@ -110,15 +114,16 @@ def _documents(path: Path) -> list[dict[str, Any]]:
 
 
 def _review_error(path: Path, message: str) -> ValueError:
-    """Return a contextual error for a malformed human-review record."""
+    """Return a contextual error for a malformed source-review record."""
     return ValueError(f"source review {path}: {message}")
 
 
 def load_source_reviews(reviews_dir: Path) -> dict[str, dict[str, Any]]:
-    """Load explicit human-review outcomes without interpreting prose notes.
+    """Load explicit source-review outcomes without interpreting prose notes.
 
     A review record is deliberately narrow: it names one corpus rule, one
-    source already listed by that rule, an ISO review date, and an outcome for
+    source already listed by that rule, the kind of review (``comparison`` or
+    ``human``), an ISO review date, and an outcome for
     each of CONTRIBUTING.md's three source matches.  ``supported`` and
     ``not_supported`` require a short source quote or location so a future
     reviewer can audit the judgment.  Missing records remain ``not_assessed``.
@@ -134,8 +139,8 @@ def load_source_reviews(reviews_dir: Path) -> dict[str, dict[str, Any]]:
             raise _review_error(path, f"cannot parse YAML: {exc}") from exc
         if not isinstance(document, dict):
             raise _review_error(path, "must contain a mapping")
-        if document.get("schema_version") != 1:
-            raise _review_error(path, "schema_version must be 1")
+        if document.get("schema_version") != _REVIEW_SCHEMA_VERSION:
+            raise _review_error(path, f"schema_version must be {_REVIEW_SCHEMA_VERSION}")
         entries = document.get("reviews")
         if not isinstance(entries, list):
             raise _review_error(path, "reviews must be a list")
@@ -147,6 +152,7 @@ def load_source_reviews(reviews_dir: Path) -> dict[str, dict[str, Any]]:
                 {
                     "rule",
                     "source",
+                    "review_kind",
                     "reviewed_on",
                     "attribution_evidence",
                     "platform_evidence",
@@ -161,6 +167,7 @@ def load_source_reviews(reviews_dir: Path) -> dict[str, dict[str, Any]]:
                 )
             rule = entry.get("rule")
             source = entry.get("source")
+            review_kind = entry.get("review_kind")
             reviewed_on = entry.get("reviewed_on")
             if (
                 not isinstance(rule, str)
@@ -170,6 +177,10 @@ def load_source_reviews(reviews_dir: Path) -> dict[str, dict[str, Any]]:
                 raise _review_error(path, f"review {index} has an invalid rule path")
             if not _is_safe_review_source_url(source):
                 raise _review_error(path, f"review {index} has an invalid source URL")
+            if not isinstance(review_kind, str) or review_kind not in _REVIEW_KINDS:
+                raise _review_error(
+                    path, f"review {index} review_kind must be comparison or human"
+                )
             try:
                 is_iso_date = isinstance(reviewed_on, str) and (
                     date.fromisoformat(reviewed_on).isoformat() == reviewed_on
@@ -223,6 +234,7 @@ def load_source_reviews(reviews_dir: Path) -> dict[str, dict[str, Any]]:
                     outcomes[f"_{field}_quote"] = quote.strip()
 
             outcomes["_source"] = source
+            outcomes["_review_kind"] = review_kind
             outcomes["_reviewed_on"] = reviewed_on
             outcomes["_record_path"] = path.relative_to(reviews_dir).as_posix()
             reviews[rule] = outcomes
@@ -248,7 +260,7 @@ def build_inventory(
 
     ``observed_*`` is a provenance claim.  This inventory makes missing or
     MITRE-only references visible, but all three CONTRIBUTING.md source-review
-    matches deliberately remain human-assessed fields.
+    matches stay ``not_assessed`` unless a source-review record covers them.
     """
     covered = _covered_rule_paths(notes_dir)
     source_reviews = source_reviews or {}
@@ -313,6 +325,7 @@ def build_inventory(
                 "source_review": (
                     {
                         "source": review["_source"],
+                        "review_kind": review["_review_kind"],
                         "reviewed_on": review["_reviewed_on"],
                         "record": review.get("_record_path"),
                         "evidence": {
@@ -351,6 +364,11 @@ def summarize(records: list[dict[str, Any]]) -> dict[str, int]:
         "platform_evidence",
         "telemetry_manifestation_evidence",
     )
+    compared = sum(
+        record["source_review"] is not None
+        and any(record[field] != "not_assessed" for field in evidence_fields)
+        for record in records
+    )
     return {
         "observed_rule_files": len(records),
         "with_non_mitre_reference": sum(
@@ -384,8 +402,13 @@ def summarize(records: list[dict[str, Any]]) -> dict[str, int]:
             and any(record[field] == "not_supported" for field in evidence_fields)
             for record in records
         ),
+        "compared_with_source": compared,
+        "not_compared_with_source": len(records) - compared,
+        # A comparison record is not a human review, however complete it is.
         "awaiting_human_source_review": sum(
-            any(record[field] == "not_assessed" for field in evidence_fields)
+            record["source_review"] is None
+            or record["source_review"]["review_kind"] != "human"
+            or any(record[field] == "not_assessed" for field in evidence_fields)
             for record in records
         ),
     }
@@ -423,7 +446,7 @@ def main(argv: list[str] | None = None) -> int:
         "--source-reviews-dir",
         type=Path,
         default=SOURCE_REVIEWS_DIR,
-        help="structured human source-review records (default: docs/source-reviews)",
+        help="structured source-review records (default: docs/source-reviews)",
     )
     args = parser.parse_args(argv)
 
@@ -455,7 +478,10 @@ def main(argv: list[str] | None = None) -> int:
             "review cue, not a source-quality verdict. "
             "Only cited structured source-review records may change those "
             "fields from not_assessed; their recorded evidence locators are "
-            "preserved with the review result and linked to the ledger file."
+            "preserved with the review result and linked to the ledger file. "
+            "source_review.review_kind separates a comparison with the source "
+            "text from a human review; only a human review lowers "
+            "awaiting_human_source_review."
         ),
     }
 
@@ -466,7 +492,7 @@ def main(argv: list[str] | None = None) -> int:
     print("[observed-evidence-inventory]")
     for key, value in summary.items():
         print(f"  {key}: {value}")
-    print("  evidence fields remain not_assessed until a human reviews the source.")
+    print("  a comparison record is not a human review and leaves that count unchanged.")
     return 0
 
 

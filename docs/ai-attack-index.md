@@ -30,8 +30,8 @@ A test in this repository checks that a rule matches its sample event. That show
 | recorded log | 0 |
 | log example in the source | 0 |
 | origin not recorded | 90 |
-| written by hand | 33 |
-| no sample | 4 |
+| written by hand | 34 |
+| no sample | 3 |
 
 A rule can be about a flaw that nobody has been seen using. Its description says which one it is, and its `falsepositives:` block says what else can match.
 
@@ -185,7 +185,7 @@ A template, flow setting, form field or query part runs as code or SQL.
 |---|---|---|
 | [agno ClickHouse Vector Store - SQL Injection in delete\_by\_metadata](../resources/examples/execution/observed_agno_clickhouse_metadata_sqli_t1059.yml) | clickhouse / application | origin not recorded |
 | [AutoGPT Platform - RCE through Pickle Deserialization from the Redis Cache](../resources/examples/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059.yml) | linux / process\_creation | origin not recorded |
-| [banks Prompt Templating - Unsandboxed Jinja2 SSTI to RCE](../resources/examples/execution/observed_banks_prompt_jinja2_ssti_t1059.yml) | python / application | no sample |
+| [banks Prompt Templating - Unsandboxed Jinja2 SSTI to RCE](../resources/examples/execution/observed_banks_prompt_jinja2_ssti_t1059.yml) | python / application | written by hand |
 | [Flowise CSVAgent - Data URI Segment Escapes a Python String and Reaches the Pyodide js Bridge](../resources/examples/execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059.yml) | application | origin not recorded |
 | [Flowise Record Manager and Memory Nodes - additionalConfig Loads Arbitrary JS through TypeORM](../resources/examples/execution/observed_flowise_typeorm_datasource_entities_rce_t1059.yml) | application | written by hand |
 | [Flowise SQLite Record Manager - RCE through a Database Path Set in additionalConfig](../resources/examples/execution/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059.yml) | application | written by hand |
@@ -272,7 +272,7 @@ One request uses up the memory, time or engine of a model server or chat applica
 | [Open WebUI Skill Mention Parsing - Regex Backtracking on an Unclosed \<$](../resources/examples/impact/observed_open_webui_skill_mention_regex_redos_t1499.yml) | open\_webui / application | origin not recorded |
 | [vLLM Audio Transcription - Size Limit Ignores the Decoded Audio](../resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499.yml) | webserver | origin not recorded |
 | [vLLM Audio Transcription Upload - File Held in Memory Before the Size Check](../resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml) | webserver | origin not recorded |
-| [vLLM Completions - Request with Only Prompt Embeddings Crashes EngineCore on an M-RoPE Model](../resources/examples/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml) | webserver | origin not recorded |
+| [vLLM Completions - Request with Prompt Embeddings Crashes EngineCore on an M-RoPE Model](../resources/examples/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml) | webserver | origin not recorded |
 | [vLLM structured\_outputs.regex - Adversarial Regex Hangs an Inference Worker](../resources/examples/impact/observed_vllm_structured_outputs_regex_redos_t1499.yml) | vllm / application | written by hand |
 
 ## Left out

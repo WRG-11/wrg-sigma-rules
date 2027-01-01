@@ -14,7 +14,9 @@ description: |
   vector dimensions, content/metadata payload keys -- with no
   pagination and no authorization scoping.
 
-  Detection logic flags every `GET /api/v1/upsert-history` request. It
+  Detection logic flags every `GET /api/v1/upsert-history` request without an id.
+  The web interface asks for one flow, `/api/v1/upsert-history/<id>`, and does
+  not match. The rule
   does not look at the response size: the >100MB figure is one production
   instance, and a small deployment leaks the same data in a small
   response. Compare the logged response bytes with what one workspace
@@ -37,7 +39,7 @@ logsource:
   category: webserver
 detection:
   selection_upsert_history_endpoint:
-    cs-uri-stem|contains: /api/v1/upsert-history
+    cs-uri-stem|re: '/api/v1/upsert-history/?$'
   selection_get_method:
     cs-method: GET
   condition: selection_upsert_history_endpoint and selection_get_method

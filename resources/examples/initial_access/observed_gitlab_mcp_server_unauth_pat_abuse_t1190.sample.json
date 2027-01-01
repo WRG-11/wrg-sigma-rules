@@ -21,5 +21,50 @@
       "cs(Authorization)": "-",
       "cs-body": "{\\x22jsonrpc\\x22:\\x222.0\\x22,\\x22id\\x22:1,\\x22method\\x22:\\x22tools/call\\x22,\\x22params\\x22:{\\x22name\\x22:\\x22delete_repository\\x22,\\x22arguments\\x22:{}}}"
     }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/messages",
+      "cs(Authorization)": "-",
+      "cs-body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_group\", \"arguments\": {\"project_id\": \"a/b\"}}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/messages",
+      "cs(Authorization)": "-",
+      "cs-body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"create_merge_request\", \"arguments\": {\"project_id\": \"a/b\"}}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/messages",
+      "cs(Authorization)": "-",
+      "cs-body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"update_project\", \"arguments\": {\"project_id\": \"a/b\"}}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/messages",
+      "cs(Authorization)": "-",
+      "cs-body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"update_repository_settings\", \"arguments\": {\"project_id\": \"a/b\"}}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/messages",
+      "cs(Authorization)": "-",
+      "cs-body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"list_issues\", \"arguments\": {}}}"
+    }
   }
 ]

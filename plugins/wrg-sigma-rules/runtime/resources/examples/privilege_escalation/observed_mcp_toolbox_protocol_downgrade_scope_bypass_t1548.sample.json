@@ -37,5 +37,14 @@
       "c-uri": "/mcp",
       "cs-body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_only_query\",\"arguments\":{\"user\":\"admin\"}}}"
     }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs(MCP-Protocol-Version)": "",
+      "c-uri": "/mcp",
+      "cs-body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"admin_delete_table\", \"arguments\": {}}}"
+    }
   }
 ]

@@ -4,7 +4,8 @@ status: experimental
 description: |
   Vendor-disclosed detection for CVE-2026-12045 (CVSS 9.4 CRITICAL), a
   read-only-transaction bypass in pgAdmin 4's AI Assistant, affecting
-  versions 9.13 through 9.16 (fixed in 9.16, commit `bf4792444`).
+  versions from 9.13 up to, but not including, 9.16 (fixed in 9.16, commit
+  `bf4792444`).
 
   The AI Assistant's `execute_sql_query` tool runs LLM-generated SQL
   inside a `BEGIN TRANSACTION READ ONLY` wrapper specifically to prevent

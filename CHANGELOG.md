@@ -37,6 +37,72 @@ The sections below have the details. Counts compare the rule files with the 2.1.
 - **Status.** 28 rules are `test`, each with a recorded event. The others are `experimental`.
 - **Converter.** It needs pySigma 2.5 or later. Queries differ from the 1.x output for many rules.
 
+### Fixed: 21 advisory rules that did not match their source
+
+64 rules built on a security advisory were compared with it. 21 had an error.
+
+**11 rules have a changed detection.** Convert these queries again:
+
+| Rule | What the source shows | What the rule does now |
+|---|---|---|
+| `observed_banks_prompt_jinja2_ssti_t1059` | The payload is only the template text | Also matches text with `{{` or `{%`, without `Prompt(` |
+| `observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548` | The delimiter has to survive one decode | Also matches `%253F` and `%2526` |
+| `observed_nvidia_triton_mlflow_model_name_traversal_t1005` | The fix refuses `/` and the exact name `..` | No longer matches names such as `model..1` |
+| `observed_apostrophecms_apos_create_password_injection_t1059_004` | `$()` also runs a command; CLI 3.6.1 has the fix | Also matches `$(`; no longer says there is no fix |
+| `observed_autogpt_redis_pickle_cache_poisoning_rce_t1059` | The official container runs Python 3.13 | Matches any `python3.x` and `python -m backend.` |
+| `observed_gpt_sovits_webui_shell_injection_t1059` | The shell expands `$()` inside quotes | Also matches `$(` and a backtick in a quoted argument |
+| `observed_open_webui_katex_stack_overflow_xss_t1059_007` | 100000 `{` come before the markup | Also matches a run of 100 `{` after `$` |
+| `observed_open_webui_automation_recurrence_dos_t1499` | Hourly rules cost 0.34 s and are not a real risk | Matches minutely rules only |
+| `observed_open_webui_channel_message_cross_channel_overwrite_t1565_001` | The request names the message as `id` | Also matches `id` |
+| `observed_open_webui_vega_resource_loader_ssrf_t1190` | An image mark can load a URL too | Also matches such a mark and `localhost` |
+| `observed_claude_code_worktree_git_confusion_t1546_004` | The worktree is named `.git` | Also matches a path that ends in `/.git` |
+
+**10 rules have a changed text only.** pgAdmin 9.16 is the fixed version, not an affected one. The
+Open WebUI image permission flaw has a version range, 0.7.0 until 0.11.0. The others said that the
+rule or its source does something it does not do.
+
+`docs/source-reviews/2027-01-01-advisory-rules.yml` has one record for each of the 64 rules. The
+source of one of them, a post on X, was not read.
+
+### Fixed: 62 web server and proxy rules compared with their sources
+
+Each rule was compared with the text it cites. The request from the source, and an ordinary request
+to the same path, went through a local nginx 1.31.6 without network access; the log line was then
+matched with the rule. All samples are synthetic. No vulnerable product was run.
+
+- **Missed the request in the source.** The three Flyto2 rules for a web server log now read calls
+  through `/mcp`, and two of them list every module the advisories name. The AgenticMail rule
+  has all 12 master key tools. The GitLab MCP rule has four more tools. The Open WebUI `url_idx` rule
+  reads the `/ollama/v1/` routes. The Falcon C2 rule reads `/html`. The Marimo rule and the MCP
+  Toolbox rule accept a header that was not sent in a JSON log, where nginx writes an empty text.
+- **Address that does not exist.** The SGLang weight update rule no longer names
+  `/update_weights_from_huggingface`; the source of the server has no such path.
+- **vLLM prompt embeddings.** A text prompt, even an empty one, hid the request. It no longer does.
+- **Matched ordinary use.** The Flowise upsert history rule no longer matches the history of one
+  flow, and the Open WebUI sync rule no longer matches the compare step. The Flowise Custom MCP rule
+  is `medium` now, because the web interface sends the same header.
+- **Claude Code null byte.** The two rules no longer read DNS queries. The name is cut before the
+  query is sent, so a DNS log cannot hold the null byte.
+- **Text only.** Fixed versions or facts in the RAGFlow, vLLM audio, Langflow, and three Open WebUI
+  rules.
+
+The records are in `docs/source-reviews/2027-01-01-web-rules.yml`. Three sources did not open and were
+not read; the records of the three rules that cite them say so.
+
+The 17 template rules for web server and proxy logs went through the same nginx, without a source to
+compare. One changed: the SQL injection rule for sign-in pages now reads `+` as a space and an encoded
+form body.
+
+### Changed: source reviews say who did them
+
+- Every record in `docs/source-reviews/` now has a `review_kind`. `comparison` means the rule was
+  compared with the text of its source; `human` means a human read the source. The ledger format is
+  now `schema_version: 2`, and a record without a kind is rejected.
+- `scripts/observed_evidence_inventory.py` counts compared and not compared rules separately. Only a
+  complete `human` record lowers `awaiting_human_source_review`.
+- The three records from 1.11.0 are marked `comparison`, because nothing in the repository shows that
+  a human read those sources. The count of rules waiting for a human review is now all 264.
+
 ### Changed: one form for titles and one author name
 
 - **Titles.** 360 titles changed. They no longer hold the ATT&CK technique number, which is in

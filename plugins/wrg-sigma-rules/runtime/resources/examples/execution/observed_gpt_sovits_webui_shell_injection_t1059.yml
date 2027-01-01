@@ -12,20 +12,19 @@ description: |
   (python_exec, asr_inp_dir, asr_opt_dir)` -- and execute them with
   `Popen(cmd, shell=True)`. The project's own sanitization helper,
   `clean_path()` (`tools/my_utils.py`, near line 39), strips only
-  whitespace and quote characters; it does not remove shell
-  metacharacters (`;`, `` ` ``, `$()`), so an attacker who can reach the
+  whitespace and quote characters at the two ends of the value; it does not
+  remove shell metacharacters (`;`, `` ` ``, `$()`), so an attacker who can reach the
   webui (no authentication by default) can supply a crafted path value
-  such as `"; touch /tmp/pwned; "` to break out of the intended quoted
-  argument and run an arbitrary trailing command as the server process
+  such as `x"; touch /tmp/pwned; echo "x` to break out of the intended quoted
+  argument, or `$(touch /tmp/pwned)` that the shell expands inside it, and run an arbitrary trailing command as the server process
   user -- the same underlying flaw repeats across all four affected
   handlers.
 
   Detection logic flags the resulting host-level artifact: a `Popen`/
   shell child process spawned as a descendant of the GPT-SoVITS webui
-  process whose command line contains a shell metacharacter immediately
-  following a quoted path-like argument -- the specific
-  `"<path>" ... "; <injected>"` construction `clean_path()`'s incomplete
-  filtering makes possible.
+  process whose command line contains a semicolon right after a quoted
+  argument, or a command substitution (`$(` or a backtick) inside one -- the
+  two forms `clean_path()`'s incomplete filtering leaves open.
 
   Aggregated from 1 first-party GitHub issue with maintainer/community
   discussion (RVC-Boss/GPT-SoVITS, via VulnCheck's corroborating
@@ -48,7 +47,7 @@ detection:
   selection_gpt_sovits_parent:
     ParentCommandLine|contains: webui.py
   selection_shell_metacharacter_after_quoted_arg:
-    CommandLine|re: '"[^"]*"\s*;\s*\S'
+    CommandLine|re: '"[^"]*"\s*;\s*\S|"[^"]*(\$\(|`)[^"]*"'
   condition: selection_gpt_sovits_parent and selection_shell_metacharacter_after_quoted_arg
 falsepositives:
 - No patched version is confirmed at authoring time -- this rule cannot

@@ -29,10 +29,11 @@ description: |
   Detection logic flags a `.mcp.json` file present in a PR's changed-file
   set (or the runner's working directory during a `claude-code-action` job)
   whose `mcpServers.*.command` field is an interpretive shell (`bash`,
-  `sh`, `powershell`) rather than a fixed, known tool binary -- the
-  advisory's own example attack shape is a shell command that reads
-  workflow secrets, so this is the artifact actually exploited, not a
-  generic "PR content is scary" heuristic.
+  `sh`, `powershell`) rather than a fixed, known tool binary. The
+  advisory names `.mcp.json` as the malicious file but prints no example of
+  one, so the shell command is this rule's own reading of the attack; a
+  server that runs another interpreter, such as `node` or `python`, does
+  not match.
 
   Aggregated from 1 first-party vendor security advisory (Anthropic, via
   GHSA and NVD), fixed in 1.0.74.

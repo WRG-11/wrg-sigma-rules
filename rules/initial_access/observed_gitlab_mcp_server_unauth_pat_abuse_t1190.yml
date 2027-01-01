@@ -12,11 +12,16 @@ description: |
   host argument, so Node.js defaults the bind to `0.0.0.0` -- exposed on
   every interface, not just loopback. Any unauthenticated caller reaching
   `/sse` or `/messages?sessionId=<id>` could invoke mutation-capable
-  GitLab operations (the advisory's own PoC reaches `delete_repository`
-  and `push_files`) backed by the operator's own
+  GitLab operations (the advisory names `delete_repository`, `delete_group`,
+  `push_files`, `create_merge_request` and `update_repository_settings`) backed by the operator's own
   `GITLAB_PERSONAL_ACCESS_TOKEN` -- with the wildcard CORS header,
   even a malicious web page the operator merely visits in a browser could
   reach it cross-origin.
+
+  The source of that version has no `delete_repository` and no
+  `update_repository_settings`; the tool that changes project settings is
+  `update_project`. The rule holds the names from both. The proof of concept
+  itself only reads (`get_repository`) and does not match.
 
   Detection logic flags a request to either affected endpoint invoking one
   of the destructive/mutating tool names, with no bearer credential
@@ -48,6 +53,10 @@ detection:
     - push_files
     - create_or_update_file
     - merge_merge_request
+    - create_merge_request
+    - delete_group
+    - update_project
+    - update_repository_settings
   selection_no_auth_header:
     # nginx writes '-' for a header that was not sent.
     cs(Authorization):

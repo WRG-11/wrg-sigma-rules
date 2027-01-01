@@ -18,13 +18,6 @@ description: |
   URL-to-markdown conversion, or web-search content retrieval, with the
   internal response body returned to the requesting user.
 
-  This corpus already carries a Pydantic AI rule for a structurally
-  identical class of bug (`CVE-2026-46678`/`CVE-2026-48782`-style IPv6
-  transition-encoding blocklist bypass is NOT yet in this corpus, but the
-  underlying pattern -- checking the wrapper form instead of the
-  unwrapped target -- recurs across multiple SSRF-protection
-  implementations); this rule is Open WebUI's own specific instance.
-
   Detection logic flags a URL-ingestion request whose body carries an address
   in the NAT64 well-known prefix `64:ff9b:`. Other transition encodings the fix
   also rejects are not covered.

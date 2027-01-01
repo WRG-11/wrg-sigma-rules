@@ -17,11 +17,12 @@ description: |
   `localStorage` can be stolen, and if the viewer is an administrator,
   their account can be taken over entirely.
 
-  Detection logic flags a stored chat message whose content contains both
-  a math-block delimiter (KaTeX/LaTeX's `$$` or `\(`/`\)`) and
-  script-injection markup within it -- the specific combination this
-  fallback path turns into executable HTML, distinct from an ordinary
-  malformed-but-inert math expression.
+  Detection logic flags a chat message that opens a math block with a run
+  of a hundred or more `{` characters, or that contains both a math-block
+  delimiter (KaTeX/LaTeX's `$$` or `\(`/`\)`) and script-injection markup.
+  The advisory's payload is one `$`, 100000 `{` and only then the markup, so
+  a log that keeps the first 2048 bytes of a body shows the braces and not
+  the markup.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD, which cites the exact component file and PR), fixed in
@@ -50,7 +51,9 @@ detection:
     - '<svg'
     - onerror=
     - onload=
-  condition: selection_math_block_delimiter and selection_script_injection_markup
+  selection_deep_brace_nesting:
+    Message|re: '\$\s*\{{100}'
+  condition: (selection_math_block_delimiter and selection_script_injection_markup) or selection_deep_brace_nesting
 falsepositives:
 - A deployment already upgraded to 0.11.0+, where the catch branch no
   longer renders the fallback via `{@html}` -- a matching message on a

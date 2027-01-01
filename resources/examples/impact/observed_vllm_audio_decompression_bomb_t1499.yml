@@ -3,13 +3,13 @@ id: f4286f0f-0639-4c83-bd16-62e4a7006c21
 status: experimental
 description: |
   Vendor-disclosed detection for CVE-2026-54233 (GHSA-6pr9-rp53-2pmc,
-  CVSS 6.5 MEDIUM), affecting vLLM prior to 0.23.1rc0.
+  CVSS 6.5 MEDIUM), affecting vLLM before 0.24.0.
 
   `/v1/audio/transcriptions` limits the COMPRESSED upload size but never
   bounds the DECODED PCM output size -- a classic decompression-bomb
   shape. The advisory's own measured ratio: a 25MB OPUS file (within the
-  compressed limit) expands to approximately 14.9GB of float32 PCM at
-  decode time. A caller submitting an ordinary, size-compliant compressed
+  compressed limit) decodes to about 5.7GB of float32 PCM, and a second copy
+  brings the peak memory of one request to about 14.9GB. A caller submitting an ordinary, size-compliant compressed
   audio file can therefore still cause the server to allocate gigabytes
   of decoded audio data, exhausting memory regardless of the compressed
   upload staying comfortably under the documented limit -- the same
@@ -23,8 +23,7 @@ description: |
   expands many times over.
 
   Aggregated from 1 first-party vendor security advisory (vllm-project,
-  via GHSA and NVD, citing the exact fix PR and the measured 25MB->14.9GB
-  expansion ratio), fixed in 0.23.1rc0.
+  via GHSA and NVD, citing the exact fix PR and the measured figures), fixed in 0.24.0.
 references:
 - https://github.com/vllm-project/vllm/security/advisories/GHSA-6pr9-rp53-2pmc
 - https://github.com/vllm-project/vllm/pull/44970

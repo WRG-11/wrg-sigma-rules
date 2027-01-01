@@ -30,5 +30,8 @@
     "event": {
       "Message": "{\"id\": \"3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\", \"timestamp\": 1786439564, \"user\": {\"id\": \"3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44\", \"role\": \"user\"}, \"audit_level\": \"REQUEST\", \"verb\": \"POST\", \"request_uri\": \"https://chat.example/api/v1/channels/3f6d2c1e-7a0b-4b57-9d1e-0c2f5a7b9e44/messages/post\", \"response_status_code\": 200, \"source_ip\": \"192.0.2.10\", \"user_agent\": \"Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0\", \"request_object\": \"{\\\"content\\\": \\\"The router is http://192.168.1.10/\\\"}\", \"response_object\": \"\", \"extra\": {}}"
     }
-  }
+  },
+  {"expect_match": true, "origin": "synthetic", "event": {"Message": "{\"request_object\": \"{\\\"content\\\": \\\"```vega-lite\\\\n{\\\\\\\"data\\\\\\\": {\\\\\\\"values\\\\\\\": [{\\\\\\\"x\\\\\\\": 1}]}, \\\\\\\"mark\\\\\\\": {\\\\\\\"type\\\\\\\": \\\\\\\"image\\\\\\\", \\\\\\\"url\\\\\\\": \\\\\\\"http://attacker.example/beacon.png\\\\\\\"}}\\\\n```\\\"}\"}"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Message": "```vega-lite\n{\"data\":{\"url\":\"http://localhost:11434/api/tags\"},\"mark\":\"point\"}\n```"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"Message": "```vega-lite\n{\"data\":{\"url\":\"https://vega.github.io/data/image.csv\"},\"mark\":{\"type\":\"point\"}}\n```"}}
 ]

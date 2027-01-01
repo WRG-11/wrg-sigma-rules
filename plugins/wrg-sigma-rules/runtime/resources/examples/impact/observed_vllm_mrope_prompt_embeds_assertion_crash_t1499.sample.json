@@ -14,17 +14,33 @@
     }
   },
   {
-    "expect_match": false,
+    "expect_match": true,
     "event": {
       "cs-uri-stem": "/v1/completions",
       "cs-body": "{\"prompt\": \"hello\", \"prompt_embeds\": \"AAAA\"}"
     }
   },
   {
-    "expect_match": false,
+    "expect_match": true,
     "event": {
       "cs-uri-stem": "/v1/completions",
       "cs-body": "{\\x22prompt\\x22: \\x22hello\\x22, \\x22prompt_embeds\\x22: \\x22AAAA\\x22}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/v1/completions",
+      "cs-body": "{\"prompt\": \"\", \"prompt_embeds\": \"AAAA\"}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/v1/completions",
+      "cs-body": "{\"prompt\": null, \"prompt_embeds\": \"AAAA\"}"
     }
   }
 ]

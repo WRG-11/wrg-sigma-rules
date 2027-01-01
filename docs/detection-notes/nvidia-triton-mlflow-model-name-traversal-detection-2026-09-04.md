@@ -16,7 +16,7 @@ The Triton MLflow plugin accepts a caller-supplied model name that's used to bui
 
 ## The detection signal
 
-The plugin is a client of the MLflow deployments command line, not a network service. The rule flags an `mlflow deployments` create, update or delete for the `triton` target whose `--name` holds `/` or `..`, the two the upstream fix (commit `04af2a624`) rejects.
+The plugin is a client of the MLflow deployments command line, not a network service. The rule flags an `mlflow deployments` create, update or delete for the `triton` target whose `--name` holds `/` or is exactly `..`, the two the upstream fix (commit `04af2a624`) rejects.
 
 ## Known limitation
 

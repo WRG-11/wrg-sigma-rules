@@ -25,13 +25,13 @@ The part that makes this reachable by anyone, not just an insider: the trigger r
 
 ## The detection signal
 
-The corpus rule (`execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059.yml`) looks for the exact string shape the exploit needs to survive Flowise's own Python string interpolation: a chatflow-prediction log message containing `csvFile`, together with both `";` (the string-literal terminator) and `import js` (the bridge import). All three conditions must be true in the same message.
+The corpus rule (`execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059.yml`) looks for the exact string shape the exploit needs to survive Flowise's own Python string interpolation: a logged request, such as the one that saves the chatflow, containing `csvFile`, together with both `";` (the string-literal terminator) and `import js` (the bridge import). All three conditions must be true in the same message.
 
 That specificity is deliberate. `";` alone is common in ordinary text; `import js` alone could appear in unrelated Python snippets a user pastes. The pairing — a string terminator immediately followed by the exact bridge-import statement the exploit needs — is what the rule's own `falsepositives:` block calls out as narrow "well outside any valid base64 payload." A legitimate CSV upload's base64 content has no reason to contain either token, let alone both in sequence.
 
 ## Known limitation: this needs a log source most environments do not have
 
-This is the rule's most important caveat, and it is not hidden: **it requires application-level logging of chatflow prediction request bodies** (a `Message` field carrying the request payload). Most infrastructure logging — access logs, reverse-proxy logs, standard Node/Express logs — captures the route and status code, not the JSON body of a `POST /api/v1/prediction/:id` call. Without body-level logging at the Flowise application layer (or a WAF/API-gateway configured to log request bodies for this specific route), this rule has nothing to match against and will not fire, silently.
+This is the rule's most important caveat, and it is not hidden: **it requires application-level logging of request bodies** (a `Message` field carrying the request payload). The crafted `csvFile` is stored with the chatflow, so the request that saves it carries the payload and the later prediction requests do not. Most infrastructure logging — access logs, reverse-proxy logs, standard Node/Express logs — captures the route and status code, not the JSON body. Without body-level logging at the Flowise application layer (or a WAF/API-gateway configured to log the request bodies that save a chatflow), this rule has nothing to match against and will not fire, silently.
 
 If you run Flowise and want this detection live, the actionable step is upstream of the Sigma rule: turn on application-level request-body logging for the prediction endpoint before you rely on this signal to catch an exploit attempt.
 

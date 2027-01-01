@@ -27,12 +27,11 @@ description: |
   RBAC permissions.
 
   Detection logic flags the specific flag PAIR that makes this
-  redirect-and-capture possible: a `kubectl_generic` invocation whose
-  flags include both `--server` pointing outside the cluster's known API
-  endpoint set AND `--insecure-skip-tls-verify` -- neither flag alone is
-  unusual (a legitimate multi-cluster operator may pass `--server`; a lab
-  environment may pass the TLS-skip flag), but the combination pointed at
-  an unrecognized host is what completes the credential-capture chain.
+  redirect-and-capture possible: a `kubectl` process whose command line
+  includes both `--server` and `--insecure-skip-tls-verify` -- neither flag
+  alone is unusual (a legitimate multi-cluster operator may pass `--server`;
+  a lab environment may pass the TLS-skip flag). The rule does not know the
+  cluster's own API endpoints, so it does not check where `--server` points.
 
   Aggregated from 1 first-party vendor security advisory (Flux159, via
   GHSA and NVD), fixed in 3.7.0 (flag allowlist).

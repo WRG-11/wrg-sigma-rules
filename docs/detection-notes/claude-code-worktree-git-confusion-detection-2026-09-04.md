@@ -18,7 +18,7 @@ This is a **chained** attack, not a network-reachable exploit on its own: the ad
 
 ## The detection signal
 
-The corpus rule flags a `git worktree add` invocation whose target name is literally `.git` — ordinary worktree usage never names a worktree this way, since it collides with git's own internal directory name. This is a high-precision signal on the specific artifact, not a heuristic on worktree usage in general.
+The corpus rule flags a `git worktree add` invocation whose target is named `.git`, alone or at the end of a path such as `nested/.git` — ordinary worktree usage never names a worktree this way, since it collides with git's own internal directory name. This is a high-precision signal on the specific artifact, not a heuristic on worktree usage in general.
 
 ## Known limitation
 

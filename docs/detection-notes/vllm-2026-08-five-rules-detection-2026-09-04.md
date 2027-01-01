@@ -40,7 +40,7 @@ Three of the five have a rule. Each targets its own trigger:
 - #2: no rule. The client sends the tensor as base64 and vLLM does not log its indices, so the rule was removed on 2026-12-29.
 - **#3 (application/vllm logsource):** a `structured_outputs.regex` request containing a nested-quantifier pattern shape.
 - **#4 (process-creation logsource):** a vLLM process command line containing `-O` or `PYTHONOPTIMIZE=1` — this flags the PRECONDITION, not a specific exploitation attempt.
-- **#5 (webserver logsource):** a `/v1/completions` request with a `prompt_embeds` field and no accompanying `"prompt":"` field.
+- **#5 (webserver logsource):** a `/v1/completions` request with a `prompt_embeds` field. A text prompt next to it does not change the result: the server runs the two as separate prompts.
 
 Update, 2026-12-28: rule #3 now reads the `regex` value itself, from the JSON request body or from the "Received request" line vLLM writes with `--enable-log-requests`.
 
@@ -50,7 +50,7 @@ Update, 2026-12-28: rule #3 now reads the `regex` value itself, from the JSON re
 
 **#4** flags configuration state, not an attack — a deployment running in optimized mode for legitimate performance reasons that never loads untrusted models will also match. Treat a hit as "review whether this deployment loads untrusted HuggingFace models," not as an attack alert by itself.
 
-**#5** cannot distinguish the vulnerable M-RoPE-model case from the safe, supported non-M-RoPE prompt-embeds-only use case by request content alone — correlate with which model the request actually targets.
+**#5** cannot distinguish the vulnerable M-RoPE-model case from the safe, supported non-M-RoPE prompt-embeds use case by request content alone — correlate with which model the request actually targets.
 
 All three: on a deployment already upgraded past its respective fix, a matching event reflects safe, handled behavior rather than a real risk — check your version against each rule's specific fix version before treating a hit as urgent.
 

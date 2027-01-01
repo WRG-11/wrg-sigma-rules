@@ -34,7 +34,7 @@ Six unrelated vulnerabilities across six projects, each distinct enough to stand
 ## The detection signals
 
 - #1 (application logsource): the log line `Failed to load read operations index: ` at MCP server startup, which is the failure the advisory describes, or `Failed to load security policy from`, a second failure with the same effect.
-- #2 (application logsource): the Jinja2 sandbox-escape idiom appearing together with `banks.Prompt`/`Prompt(` context.
+- #2 (application logsource): the Jinja2 sandbox-escape idiom appearing together with `banks.Prompt`, `Prompt(` or a Jinja2 delimiter (`{{` or `{%`). The advisory's payload is the template text alone, so the delimiter is what a log of that text has.
 - #3 (application logsource): a `pip install` command whose extras-group brackets contain a shell metacharacter (`$(`, backtick, `;`, whitespace).
 - #4 (application logsource): the literal `import` + block-comment + `(` sequence together with `child_process` reference.
 - #5 (webserver logsource): a gateway request whose User-Agent (or other captured header) contains instruction-shaped phrasing aimed at an AI agent.

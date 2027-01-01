@@ -47,14 +47,15 @@ For a fixed corpus and option set, report arrays are emitted deterministically;
 JSON object-member order is not a compatibility guarantee, so consumers should
 parse fields rather than byte-diff raw JSON.
 The inventory retains its attribution, platform and
-telemetry-manifestation fields as `not_assessed` until a human has documented
+telemetry-manifestation fields as `not_assessed` until a source-review record covers
 the three source matches in [`CONTRIBUTING.md`](../CONTRIBUTING.md). Those
 review records live under [`docs/source-reviews/`](source-reviews/): each
-must cite a URL already on the rule, record a review date that is not in the
+must cite a URL already on the rule, say whether it is a `comparison` with the
+source text or a `human` review, record a review date that is not in the
 future, and include a source quote for every supported or not-supported
 conclusion. The inventory rejects malformed or future-dated records rather
 than treating them as evidence; source or rule drift still requires human
-re-review.
+re-review. A `comparison` record never lowers `awaiting_human_source_review`.
 It also records whether a rule's text cites a private catalog that readers
 cannot open (`has_wrg_breach_catalog_mention`) and whether a multi-document
 rule keeps references only in a later document. Both are public

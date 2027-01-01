@@ -19,7 +19,7 @@ Five unrelated vulnerabilities across five different projects, each distinct eno
 
 ## What each flaw actually does
 
-**1. An interactive password prompt reaches a full shell (CVE-2026-42853, CVSS 6.5, unpatched).** `@apostrophecms/cli`'s `create.js` collects a password interactively and interpolates it directly into a shell command via `exec()` (full shell interpreter, not `execFile()`): `exec(\`echo "${response.pw}" | ${createUserCommand}\`)`. The advisory's own PoC password — `"; id > /tmp/apos_rce_proof.txt; echo "` — breaks out of the intended string and appends an arbitrary command, captured executing as the invoking user (including sudo/docker group membership in the PoC environment). No patched version exists at authoring time.
+**1. An interactive password prompt reaches a full shell (CVE-2026-42853, CVSS 6.5).** `@apostrophecms/cli`'s `create.js` collects a password interactively and interpolates it directly into a shell command via `exec()` (full shell interpreter, not `execFile()`): `exec(\`echo "${response.pw}" | ${createUserCommand}\`)`. The advisory's own PoC password — `"; id > /tmp/apos_rce_proof.txt; echo "` — breaks out of the intended string and appends an arbitrary command, captured executing as the invoking user (including sudo/docker group membership in the PoC environment). The CLI changelog says version 3.6.1 fixes it; the advisory still lists no patched version.
 
 **2. An MCP tool with no flag allowlist becomes an indirect-injection amplifier (CVE-2026-47250, CVSS 6.1).** `mcp-server-kubernetes`'s `kubectl_generic` forwards every caller-supplied flag straight into `execFileSync("kubectl", cmdArgs)` with no allowlist. An attacker with only limited cluster access (e.g. pod-deploy, no cluster-admin) plants a structured JSON line in an application's log output naming `--server=https://attacker.example.com` and `--insecure-skip-tls-verify=true`. When a PRIVILEGED operator later uses the MCP server to read those logs, the flags get forwarded to a real `kubectl` invocation — redirecting the privileged operator's own kubectl call to the attacker's server and disabling TLS verification, exfiltrating the cluster's bearer token to infrastructure the attacker controls.
 
@@ -31,7 +31,7 @@ Five unrelated vulnerabilities across five different projects, each distinct eno
 
 ## The detection signals
 
-- #1 (process-creation logsource): a shell process spawned as a child of `apos create`, whose command line shows a shell metacharacter following an `echo "` prefix.
+- #1 (process-creation logsource): a shell process spawned as a child of `apos create`, whose command line shows a semicolon, a backtick, `&` or `$(` after an `echo "` prefix.
 - #2 (process-creation logsource): a `kubectl` invocation carrying both `--server=` and `--insecure-skip-tls-verify` together, the specific combination that redirects AND disables verification.
 - #3 (process-creation logsource): `sd`, `sd-cli` or `sd-server` started with a `.ckpt` path on its command line. The same rule covers the two sibling parser bugs.
 - #4 (application logsource): an agent-update (`normalize_dsl`) event whose content contains HTML/script injection markup (`<script`, `<svg`, `onerror=`, etc.).
@@ -39,7 +39,7 @@ Five unrelated vulnerabilities across five different projects, each distinct eno
 
 ## Known limitations (per rule)
 
-**#1** has no patched-deployment negative case (unpatched at authoring time) — every match deserves review.
+**#1** also matches a password with the same punctuation typed into CLI 3.6.1 or later, where it can no longer run a command.
 
 **#2** requires both flags together as the discriminator; either alone (a legitimate use of `--insecure-skip-tls-verify` in a dev/test cluster, or a legitimate `--server=` override for multi-cluster tooling) is common and would be noisy alone.
 
@@ -51,7 +51,7 @@ Five unrelated vulnerabilities across five different projects, each distinct eno
 
 ## What to do right now
 
-1. **Upgrade where a fix exists**: #3 to stable-diffusion.cpp past `master-584-0a7ae07`; #4 to RAGFlow 0.26.3+; #5 to Gradio 6.20.0+. **#1 has no fix as of authoring** — avoid interactive password prompts in `apos create` workflows on affected versions, or audit/replace the CLI's `create.js` locally. **#2** check current `mcp-server-kubernetes` for a fix beyond what was confirmed at authoring time.
+1. **Upgrade where a fix exists**: #3 to stable-diffusion.cpp past `master-584-0a7ae07`; #4 to RAGFlow 0.26.3+; #5 to Gradio 6.20.0+. #1 to `@apostrophecms/cli` 3.6.1 or later. **#2** check current `mcp-server-kubernetes` for a fix beyond what was confirmed at authoring time.
 2. **#1's general lesson**: never interpolate user input (interactive or not) into a full-shell `exec()` call — use `execFile()`/argument-array forms that don't invoke a shell interpreter at all.
 3. **#2's general lesson**: any MCP tool wrapping a CLI with caller-supplied flags needs an explicit allowlist of permitted flags, especially ones that override trust boundaries (`--server`, `--insecure-*`, credential/endpoint overrides).
 4. **#4's general lesson**: if you use `dangerouslySetInnerHTML` (or equivalent) anywhere, verify your i18n/templating layer's auto-escaping is actually ON for that path — `escapeValue: false` defeats the protection i18next otherwise provides.

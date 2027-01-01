@@ -18,10 +18,9 @@ description: |
   not just its own creator.
 
   Detection logic flags the creation of an automation with a
-  `FREQ=MINUTELY` or `FREQ=HOURLY` recurrence rule -- the specific rule
-  granularity the fixed-epoch walk makes catastrophically expensive; a
-  `FREQ=DAILY` or coarser rule does not trigger the same magnitude of
-  enumeration.
+  `FREQ=MINUTELY` recurrence rule. The advisory measured 18.9 s of blocking
+  CPU for one evaluation of it, and 0.34 s for `FREQ=HOURLY`, which it calls
+  not materially exploitable on its own; the rule leaves hourly rules out.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD, citing the exact source file), fixed in 0.11.0.
@@ -39,20 +38,18 @@ logsource:
 detection:
   selection_automation_create:
     Message|contains: automation
-  selection_minutely_or_hourly_freq:
-    Message|contains:
-    - FREQ=MINUTELY
-    - FREQ=HOURLY
-  condition: selection_automation_create and selection_minutely_or_hourly_freq
+  selection_minutely_freq:
+    Message|contains: FREQ=MINUTELY
+  condition: selection_automation_create and selection_minutely_freq
 falsepositives:
 - A deployment already upgraded to 0.11.0+, where recurrence parsing no
   longer anchors at a fixed distant epoch -- a `FREQ=MINUTELY` rule on a
   fixed deployment computes the next run efficiently, without the
   quarter-century walk
-- A legitimate automation that genuinely needs minutely/hourly
+- A legitimate automation that genuinely needs minutely
   recurrence -- this rule flags every such rule creation since it cannot
   distinguish intent from recurrence granularity alone; on an unpatched
-  deployment, EVERY minutely/hourly rule is expensive by construction,
+  deployment, EVERY minutely rule is expensive by construction,
   not only malicious ones, so this is closer to a configuration-risk
   signal than an attack-only one
 level: medium

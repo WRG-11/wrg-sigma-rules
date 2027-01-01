@@ -17,7 +17,7 @@ The backend's cache layer writes values to Redis with `pickle.dumps(...)` and re
 
 ## The detection signal
 
-The corpus rule flags the resulting host-level artifact: a Python process attributed to the AutoGPT backend spawning a child process as a direct consequence of a cache read — legitimate cache reads never spawn subprocesses, so any subprocess creation immediately following a `cache.py` read call in the same process is the anomaly this bug makes possible.
+The corpus rule flags the resulting host-level artifact: a Python process of the AutoGPT backend that starts a shell. Process events do not show the cache read, so the rule cannot tie the shell to one. It covers the entry points of the official container (`rest`, `executor` and others under `/app/autogpt_platform/backend`) and `python -m backend.`, with any Python 3 version in the image name.
 
 ## Known limitation
 

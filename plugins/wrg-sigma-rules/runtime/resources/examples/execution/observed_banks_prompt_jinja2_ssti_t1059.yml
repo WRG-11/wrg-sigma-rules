@@ -27,9 +27,9 @@ description: |
 
   Detection logic flags the same sandbox-escape idioms as the sibling
   RAGFlow rule -- `__globals__`, `__builtins__`, `__import__`,
-  `__subclasses__`, `__mro__` -- appearing in content passed to a prompt-
-  template renderer, since these have no legitimate reason to appear in
-  ordinary prompt text.
+  `__subclasses__`, `__mro__` -- in a log line that names `Prompt(` or holds
+  a Jinja2 delimiter (`{{` or `{%`). The advisory's payload is the template
+  text alone, so a log that writes only that text never names `Prompt(`.
 
   Aggregated from 1 first-party vendor security advisory (masci, via
   GHSA and NVD; also tracked as RHSA via Red Hat/Bugzilla 2481713 for
@@ -59,6 +59,8 @@ detection:
     Message|contains:
     - banks.Prompt
     - 'Prompt('
+    - '{{'
+    - '{%'
   condition: selection_jinja2_ssti_idiom and selection_banks_prompt_context
 falsepositives:
 - A deployment already upgraded to 2.4.2+, where `SandboxedEnvironment`

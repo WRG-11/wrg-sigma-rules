@@ -32,9 +32,11 @@ description: 'Detects exploitation of CVE-2026-65920 -- an out-of-directory
   TELEMETRY REQUIREMENT -- read this before deploying. The manifestation is
   a file READ, and the dominant file-telemetry source (Sysmon EventID 11,
   FileCreate) records writes. This rule therefore uses `category:
-  file_access`, which maps to Windows EventID 4663 (object-access auditing,
-  OFF by default and requiring a SACL on the target path) or Linux auditd
-  file watches. On a host without that telemetry the rule cannot fire at
+  file_access`, which Sigma takes on Windows from the ETW provider
+  Microsoft-Windows-Kernel-File with the path in `FileName`. Windows EventID
+  4663 (object-access auditing, OFF by default and requiring a SACL on the
+  target path) or Linux auditd file watches also record reads, but their path
+  field has to be mapped to `FileName` first. On a host without that telemetry the rule cannot fire at
   all -- it will look clean because nothing is being collected, which is not
   the same as clean.
 

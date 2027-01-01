@@ -1,4 +1,28 @@
 [
-  {"expect_match": true, "event": {"c-uri": "https://x.example/config/ab12/hta"}},
-  {"expect_match": false, "event": {"c-uri": "https://x.example/config/theme/dark"}}
+  {
+    "expect_match": true,
+    "event": {
+      "c-uri": "https://x.example/config/ab12/hta"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "c-uri": "https://x.example/config/theme/dark"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "c-uri": "https://x.example/config/ab12/html"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "c-uri": "https://x.example/config/ab12/index.html"
+    }
+  }
 ]

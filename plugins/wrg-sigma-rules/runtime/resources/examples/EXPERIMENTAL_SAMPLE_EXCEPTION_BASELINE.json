@@ -5,7 +5,6 @@
     "resources/examples/credential_access/template_t1005_mcp_db_sql_lfi_local_file_read.yml",
     "resources/examples/credential_access/template_t1552_005_mcp_db_sql_ssrf_internal_metadata_target.yml",
     "resources/examples/defense_impairment/template_scanner_crash_t1027.yml",
-    "resources/examples/execution/observed_banks_prompt_jinja2_ssti_t1059.yml",
     "resources/examples/impact/template_t1565_mcp_db_sql_readonly_write_bypass.yml",
     "resources/examples/stealth/template_audit_log_gap_t1070.yml",
     "resources/examples/stealth/template_crypto_r2_mixer.yml"

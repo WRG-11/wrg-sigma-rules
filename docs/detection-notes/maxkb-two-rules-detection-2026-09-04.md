@@ -24,7 +24,7 @@ Both bugs are "the enforcement mechanism assumed one specific API surface was th
 
 ## The detection signals
 
-- #1 (application logsource): sandboxed output showing the frame-introspection idiom (`_getframe`, `f_code.co_consts`) together with a raw `os.write(1` followed by `sys.exit(0)`.
+- #1 (application logsource): submitted tool code, as written to MaxKB's debug log, with the frame-introspection idiom (`_getframe` or `f_code.co_consts`) together with `os.write(1` or `sys.exit(0)`. The order of the calls is not checked.
 - #2 (network-connection logsource): a TCP connection from the `sandbox` account to a loopback or link-local address. The tool code runs from a file, so `MSG_FASTOPEN` appears in no command line; a connection that reaches a blocked address shows the hooked `connect()` was bypassed.
 
 ## Known limitations (per rule)

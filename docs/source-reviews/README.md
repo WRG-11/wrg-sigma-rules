@@ -1,13 +1,23 @@
 # Source-review ledger
 
-`observed_*` rules make claims about the world. Before a reviewer records an
-outcome here, they must read the cited primary source and evaluate the three
-matches in [`CONTRIBUTING.md`](../../CONTRIBUTING.md): attribution, platform,
-and telemetry manifestation.
+`observed_*` rules make claims about the world. A record here says how one rule
+compares with the primary source it cites, on the three matches in
+[`CONTRIBUTING.md`](../../CONTRIBUTING.md): attribution, platform, and telemetry manifestation.
+
+Every record has a `review_kind`:
+
+- `comparison`: the rule was compared with the text of the source. This is not a
+  human review.
+- `human`: a human has read the cited source and judged the three matches.
+
+Only a `human` record lowers the inventory's `awaiting_human_source_review`
+count. A `comparison` record counts under `compared_with_source` instead. A
+record without a kind, or with any other value, is rejected.
 
 Create a `*.yml` file from `TEMPLATE.yml.example`. Every record must name a
-single rule, an HTTPS source URL already present in that rule's `references:`, and an
-ISO `reviewed_on` date that is not in the future. Each outcome is one of:
+single rule, an HTTPS source URL already present in that rule's `references:`, a
+`review_kind`, and an ISO `reviewed_on` date that is not in the future. Each
+outcome is one of:
 
 - `not_assessed`: no source-backed conclusion is recorded.
 - `supported`: the source supports this one match; include a short `quote` or
@@ -30,7 +40,7 @@ source changes behind a stable URL or the rule changes while retaining the same
 reference. `reviewed_on` is only a human-facing freshness cue; re-review is a
 manual decision.
 
-Schema version 1 accepts only the documented fields. Do not attach a quote to
+Schema version 2 accepts only the documented fields. Do not attach a quote to
 `not_assessed`: that status records no conclusion. Add a later version rather
 than silently extending a record with custom fields.
 
