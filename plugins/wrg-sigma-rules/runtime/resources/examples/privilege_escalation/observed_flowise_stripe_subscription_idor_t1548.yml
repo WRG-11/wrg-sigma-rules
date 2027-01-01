@@ -26,6 +26,7 @@ description: |
   Aggregated from 1 first-party vendor security advisory (FlowiseAI, via
   GHSA, citing the exact controller functions, source files, and a full
   request/response proof of concept), fixed in Flowise 3.1.3 (verified via live GHSA lookup, 2026-09-04 -- the rule's original authoring predates the vendor's patch release; this note corrects a stale claim, not the detection logic itself).
+  A normal plan change sends the same request; the rule does not show whether the subscription belongs to another organization.
 references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-gmmw-qg98-6j6p
 - https://attack.mitre.org/techniques/T1068/
@@ -53,7 +54,7 @@ falsepositives:
   body's `subscriptionId` or the caller's own organization to compare
   against; correlate with application-level authorization logs to
   confirm a cross-tenant identifier was actually used
-level: medium
+level: low
 tags:
 - attack.t1068
 - wrg.observed.cve.cve_2026_70476

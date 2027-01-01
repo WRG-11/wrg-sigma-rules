@@ -35,6 +35,7 @@ description: |
   Aggregated from 1 first-party vendor disclosure (Google/googleapis, via
   the merged fix PRs), fixed in v1.3.0 (2026-05-21). PR #3335, which
   the CVE record also cites, moved the check to one place in v1.4.0.
+  An older client that calls a tool matches too; the rule does not show that the caller lacked the scope.
 references:
 - https://nvd.nist.gov/vuln/detail/CVE-2026-11719
 - https://github.com/googleapis/mcp-toolbox/pull/3049
@@ -79,7 +80,7 @@ falsepositives:
 - A call that passes an argument called `name` with `admin` in its value, such
   as creating a user -- the pattern reads the body as text and cannot tell
   that field from the tool name
-level: medium
+level: low
 tags:
 - attack.t1068
 - wrg.observed.cve.cve_2026_11719

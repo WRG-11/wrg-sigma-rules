@@ -27,6 +27,7 @@ description: |
   The fallback came with 0.5.8 and is gone in 0.5.23, which rejects legacy
   `.tar` checkpoints. The SGLang advisory and a write-up by one of the
   reporters describe it.
+  A normal weight update sends the same request; the rule does not show which repository the weights come from.
 references:
 - https://github.com/sgl-project/sglang/security/advisories/GHSA-f4vj-wx52-xw47
 - https://nvd.nist.gov/vuln/detail/CVE-2026-15976
@@ -51,7 +52,7 @@ falsepositives:
   since network proxy logs typically cannot inspect the source
   repository's trust status; correlate against an allowlist of approved
   HuggingFace repositories to reduce false positives
-level: medium
+level: low
 tags:
 - attack.t1059.006
 - wrg.observed.cve.cve_2026_15976

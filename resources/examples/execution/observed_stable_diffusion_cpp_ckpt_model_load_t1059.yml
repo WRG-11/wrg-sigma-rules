@@ -26,6 +26,7 @@ description: |
 
   The three earlier rules looked for this in file-creation events, which
   record a file being written, not a model being loaded.
+  Loading any .ckpt model matches; the rule does not show whether the file is crafted.
 references:
 - https://github.com/leejet/stable-diffusion.cpp/security/advisories/GHSA-2c29-5hxg-fv9g
 - https://github.com/leejet/stable-diffusion.cpp/commit/0a7ae07f948eff4611968a65a22bd7c7031ad74f
@@ -51,7 +52,7 @@ detection:
 falsepositives:
 - A trusted .ckpt model, or a build at or after master-584-0a7ae07; the command line cannot tell either apart
 - Another program installed under the name sd (a text-replacement tool uses it) run against a .ckpt path
-level: medium
+level: low
 tags:
 - attack.t1203
 - wrg.observed.cve.cve_2026_47749

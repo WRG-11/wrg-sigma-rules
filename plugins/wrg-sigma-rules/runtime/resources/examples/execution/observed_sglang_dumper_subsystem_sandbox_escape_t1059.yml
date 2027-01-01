@@ -24,6 +24,7 @@ description: |
   filter expression to `eval()`, so treat every version as affected and leave
   `DUMPER_SERVER_PORT` unset in production. CERT/CC and a write-up by one of
   the reporters describe the flaw.
+  The rule sees that the dumper is switched on; it does not show that anybody attacked it.
 references:
 - https://www.kb.cert.org/vuls/id/281278
 - https://nvd.nist.gov/vuln/detail/CVE-2026-15971
@@ -52,7 +53,7 @@ falsepositives:
   deployment; this rule detects the PRECONDITION (feature enabled), not
   a specific exploitation payload, since none is quoted in the source
   material available at authoring time
-level: medium
+level: low
 tags:
 - attack.t1059.006
 - wrg.observed.cve.cve_2026_15971

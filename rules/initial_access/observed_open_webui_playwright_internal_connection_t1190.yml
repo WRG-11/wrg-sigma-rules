@@ -19,6 +19,7 @@ description: |
   Detection logic flags a network connection that a Playwright-managed browser
   opens to a private, loopback or link-local address. Both flaws end in that
   connection; web and proxy logs on the way in cannot show it.
+  A loader that reads internal pages on purpose matches too; the rule does not show which page asked for the address.
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-jrfp-m64g-pcwv
 - https://attack.mitre.org/techniques/T1190/
@@ -50,7 +51,7 @@ falsepositives:
 - A loader that is meant to read internal pages
 - End-to-end tests that drive a local application with Playwright on the same host
 - A release from 0.11.0, where the browser is not allowed to make these connections
-level: medium
+level: low
 tags:
 - attack.t1190
 - wrg.observed.cve.cve_2026_54018

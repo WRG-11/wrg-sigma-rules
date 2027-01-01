@@ -31,6 +31,7 @@ description: |
   The LoRA endpoint came with 0.5.8. Both are fixed in 0.5.21. From 1.0.0
   they also refuse a caller without the admin key. The SGLang advisory and a
   write-up by one of the reporters describe it.
+  A normal adapter or weight update sends the same request; the rule does not show what the payload holds.
 references:
 - https://github.com/sgl-project/sglang/security/advisories/GHSA-fpcf-r8v9-57v9
 - https://nvd.nist.gov/vuln/detail/CVE-2026-15969
@@ -59,7 +60,7 @@ falsepositives:
   network proxy logs typically cannot inspect decoded pickle opcode
   content; correlate with network-exposure scope (this endpoint should
   not be internet-reachable) to prioritize investigation
-level: medium
+level: low
 tags:
 - attack.t1059.006
 - wrg.observed.cve.cve_2026_15969

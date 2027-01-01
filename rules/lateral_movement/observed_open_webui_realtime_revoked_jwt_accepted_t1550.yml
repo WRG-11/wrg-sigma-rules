@@ -83,6 +83,7 @@ description: |
   reporter proof-of-concept demonstrating HTTP 401 alongside a
   successful realtime connection on the same revoked token), fixed in
   v0.10.0.
+  A user who signs in again matches too; the rule does not show that the old token was used.
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-855v-hq7w-jmjw
 - https://attack.mitre.org/techniques/T1550/001/
@@ -100,7 +101,7 @@ correlation:
 falsepositives:
 - The same user signing in again within the hour and opening a new realtime connection with the new token
 - A deployment already upgraded to v0.10.0 or later, where a revoked token is rejected
-level: medium
+level: low
 tags:
 - attack.t1550.001
 - wrg.observed.cve.cve_2026_59219

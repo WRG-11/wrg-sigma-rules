@@ -74,6 +74,7 @@ description: |
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD, describing the researcher's own cross-origin
   attacker-page validation), fixed in 0.9.6.
+  A user who follows a link and then writes a prompt matches too; the rule does not show a posted message.
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-3vv5-8xxp-4f55
 - https://attack.mitre.org/techniques/T1189/
@@ -91,7 +92,7 @@ correlation:
 falsepositives:
 - A user who follows a link from another site to Open WebUI and sends a prompt within a minute
 - A deployment already upgraded to 0.9.6, where the posted message is ignored
-level: medium
+level: low
 tags:
 - attack.t1189
 - wrg.observed.cve.cve_2026_54007

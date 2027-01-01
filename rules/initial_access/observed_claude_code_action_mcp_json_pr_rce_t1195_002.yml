@@ -37,6 +37,7 @@ description: |
 
   Aggregated from 1 first-party vendor security advisory (Anthropic, via
   GHSA and NVD), fixed in 1.0.74.
+  An ordinary .mcp.json that starts a shell matches too; the rule does not show that the file came from a pull request.
 references:
 - https://github.com/anthropics/claude-code-action/security/advisories/GHSA-8q5r-mmjf-575q
 - https://github.com/anthropics/claude-code-action/commit/9ddce40de8c1ab71fb6303a125fdad0968dc1312
@@ -76,7 +77,7 @@ falsepositives:
   wrapper for benign reasons (e.g. a `bash -c` one-liner invoking a real
   tool) -- this rule is pattern-library-only and needs environment-specific
   tuning against known-good `.mcp.json` shapes before deployment
-level: medium
+level: low
 tags:
 - attack.t1195.001
 - wrg.observed.cve.cve_2026_47751

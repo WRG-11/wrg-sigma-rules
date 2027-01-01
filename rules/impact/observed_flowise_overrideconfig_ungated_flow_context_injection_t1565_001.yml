@@ -34,6 +34,7 @@ description: |
   GHSA, citing the exact two ungated spread locations, contrasting them
   against the correctly-gated sibling code path, and three concrete
   attack scenarios each with a working curl reproduction), fixed in Flowise 3.1.3 (verified via live GHSA lookup, 2026-09-04 -- the rule's original authoring predates the vendor's patch release; this note corrects a stale claim, not the detection logic itself).
+  An integration that sets its own session matches too; the rule does not show whose session was named.
 references:
 - https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-6vh2-wg4h-4vwj
 - https://attack.mitre.org/techniques/T1565/001/
@@ -66,7 +67,7 @@ falsepositives:
   deployment; this rule requires application-level logging of
   prediction request bodies, which most infrastructure log sources do
   not capture by default
-level: medium
+level: low
 tags:
 - attack.t1565.001
 - wrg.observed.cve.cve_2026_69258

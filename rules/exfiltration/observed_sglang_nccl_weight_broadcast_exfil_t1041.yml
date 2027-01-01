@@ -28,6 +28,7 @@ description: |
   The three endpoints came with 0.4.0 and the two that broadcast with 0.5.3.
   Version 1.0.0 refuses all five without the admin key. The SGLang advisory
   and a write-up by one of the reporters describe the flaw.
+  A training setup that syncs weights sends the same requests; the rule does not show who receives the weights.
 references:
 - https://github.com/sgl-project/sglang/security/advisories/GHSA-cpqq-22v3-2wfm
 - https://thoughts.apoorvdayal.com/posts/sglang-disclosures/
@@ -53,7 +54,7 @@ falsepositives:
 - An operator's own SGLang instances that copy weights to each other. Exclude
   the addresses of the trainer and the cluster nodes
 - A server on 1.0.0 or later, which answers 403 without the admin key
-level: medium
+level: low
 tags:
 - attack.t1048
 - wrg.observed.cve.cve_2026_15978

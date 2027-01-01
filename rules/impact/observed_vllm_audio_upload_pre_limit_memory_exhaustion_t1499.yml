@@ -27,6 +27,7 @@ description: |
   Aggregated from 1 first-party vendor security advisory (vllm-project,
   via GHSA and NVD, citing the exact fix commit and PR), fixed in 0.24.0
   (checks size before buffering, not after).
+  A large but harmless recording matches too; the rule does not show that memory ran out.
 references:
 - https://github.com/vllm-project/vllm/security/advisories/GHSA-v82g-2437-67m2
 - https://github.com/vllm-project/vllm/commit/b997071ec493765abbed990c65843ed05e4708a8
@@ -59,7 +60,7 @@ falsepositives:
   deployment; the exact byte threshold here assumes the documented 25MB
   default and should be tuned to match a given deployment's configured
   `VLLM_MAX_AUDIO_CLIP_FILESIZE_MB` value
-level: medium
+level: low
 tags:
 - attack.t1499.004
 - wrg.observed.cve.cve_2026_55646

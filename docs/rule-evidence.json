@@ -512,7 +512,7 @@
    "id": "ebfea9e7-5c66-43b5-911e-60ad247335b4",
    "title": "Open WebUI Chat Completions - File of Another User Read through image_url",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -612,7 +612,7 @@
    "id": "fc0a4037-8e28-5227-8e9d-fa07d3e02d81",
    "title": "Vortex - SharePoint or OneDrive Files Read by python-httpx",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -1682,7 +1682,7 @@
    "id": "a7b2c8d4-1e9f-4a3b-bc5e-d6f1a9b3c8e7",
    "title": "Kali365 PhaaS - OAuth Device Code Phishing",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -1782,7 +1782,7 @@
    "id": "c472e8a9-425e-5d8c-9627-d9357b51c494",
    "title": "n0n - Chrome Driven over Remote Debugging with a Chosen Profile Directory",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -1907,7 +1907,7 @@
    "id": "493339cf-96e6-4648-80e9-dfc0fbaf1ea5",
    "title": "SGLang /server_info - API Keys and SSL Keyfile Paths Returned",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -1932,7 +1932,7 @@
    "id": "f6d00e7b-213f-51c7-b88d-40f044191e09",
    "title": "Storm-2949 - Azure Management Plane Credential Harvesting After Account Takeover",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -3117,7 +3117,7 @@
    "id": "0b043573-42a0-53cc-8839-5ec0cb6f1618",
    "title": "PsExec Service Runs or Starts a Process",
    "status": "test",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -3467,7 +3467,7 @@
    "id": "5b0c7d2a-9e14-4f3b-a8d6-1c2e3f4a5b60",
    "title": "Open WebUI Chat Listener - Cross-Origin postMessage Submits a Prompt in the Victim Session",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -3717,7 +3717,7 @@
    "id": "3495f9ea-013d-5fcd-88c8-556258b22bc6",
    "title": "SGLang Dumper Configure Endpoint Called",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -3742,7 +3742,7 @@
    "id": "2d4f713e-d42b-45e5-b8aa-d0bed95303aa",
    "title": "SGLang Dumper Subsystem - Sandbox Escape RCE through the Optional Debug Port",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -3767,7 +3767,7 @@
    "id": "3d66875f-f9bc-4bc5-883a-f11d6966aad7",
    "title": "SGLang Tensor Upload - Unauthenticated RCE Past the SafeUnpickler Denylist",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -3792,7 +3792,7 @@
    "id": "7b099f43-2ff1-4400-9d53-238db84358a1",
    "title": "SGLang update_weights_from_disk - Pickle RCE through the torch.load Fallback",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -3892,7 +3892,7 @@
    "id": "1c6e8f34-5a92-5d07-b4c8-7e21f9a3d650",
    "title": "stable-diffusion.cpp Started with a Pickle .ckpt Model (CVE-2026-47748, CVE-2026-47749, CVE-2026-47750)",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -4302,7 +4302,7 @@
    "id": "3fc3f65d-89ff-4f6f-bce8-b299c716d3a7",
    "title": "SGLang Weight Transfer - Model Weights Read or Replaced without an API Key",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -4812,7 +4812,7 @@
    "id": "fa4195ff-8d78-49b8-8523-193007c6bc01",
    "title": "Flowise Prediction API - overrideConfig Injects Session and Chat History Into the Flow",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -4987,7 +4987,7 @@
    "id": "d9396552-574d-426e-958d-776827964339",
    "title": "Open WebUI Automation Recurrence - Minutely Rule from a Fixed Date Blocks the Server",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -5212,7 +5212,7 @@
    "id": "002b0420-2d38-5a67-a205-9b7c23b6a5fd",
    "title": "SGLang Router HA Mesh Shutdown Requested",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -5387,7 +5387,7 @@
    "id": "b0de60f7-5dec-495b-913c-1675234a258d",
    "title": "vLLM Audio Transcription Upload - File Held in Memory Before the Size Check",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -5412,7 +5412,7 @@
    "id": "eb420530-eeed-4b45-a302-97b0bbd67a5b",
    "title": "vLLM Completions - Request with Prompt Embeddings Crashes EngineCore on an M-RoPE Model",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -5692,7 +5692,7 @@
    "id": "0d248950-6a2f-4991-9e36-c0209dd23ae2",
    "title": "Claude Code Action - RCE through .mcp.json from a Pull Request Head Branch",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -5842,7 +5842,7 @@
    "id": "1e1e13a9-d9cb-41a8-8323-8a538d87070d",
    "title": "Flyto2 Core Guarded HTTP Modules - Redirect to an Internal Address Skips the SSRF Guard",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -6267,7 +6267,7 @@
    "id": "a398628a-116c-5e54-898d-2f877d4b3c8a",
    "title": "NLTK pathsec urlopen - DNS Rebinding Defeats the SSRF Filter",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -6417,7 +6417,7 @@
    "id": "9d4f2c71-3b86-4e0a-8f5d-6a1b7c9e2d48",
    "title": "Open WebUI Playwright Web Loader - Browser Connects to an Internal Address",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -6717,7 +6717,7 @@
    "id": "9d6db84b-e169-47f4-9b90-468e1012a729",
    "title": "vLLM Activation Function Loading - Security Check Disabled by python -O",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -7087,7 +7087,7 @@
    "id": "0a8d3f61-6b24-5e9c-9d17-c4b2a70e5f83",
    "title": "Open WebUI Realtime Auth - Revoked JWT Still Opens Socket.IO or Terminal Connections",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -7932,7 +7932,7 @@
    "id": "2967f3da-dd4c-539a-8f7c-e16006aef50d",
    "title": "Site Collection Administrator Added in SharePoint or OneDrive",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -8007,7 +8007,7 @@
    "id": "0469d862-8142-4da8-b9f1-02a6bdf99e0f",
    "title": "Flowise Organization Billing - subscriptionId Reaches the Stripe Subscription of Another Tenant",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -8032,7 +8032,7 @@
    "id": "46156388-5f93-4540-b526-0f2cfb0bd0d1",
    "title": "MCP Toolbox for Databases - Scope Check Bypass through a Protocol Downgrade",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -8157,7 +8157,7 @@
    "id": "726b87d3-4dd0-4f34-82df-5c17c05d32e1",
    "title": "Open WebUI - url_idx Reaches an Ollama Backend the Admin Disabled",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,

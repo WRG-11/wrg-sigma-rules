@@ -28,6 +28,7 @@ description: |
   GHSA and NVD), fixed in 0.9.6 (adds `validate_ollama_backend_idx()`,
   returning 403 for any non-admin caller-supplied `url_idx` not in the
   requested model's allowed URLs).
+  Normal use of several Ollama servers sends the same requests; the rule does not show whether the caller was allowed to use that server.
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-9rpj-v7hf-vv2w
 - https://attack.mitre.org/techniques/T1068/
@@ -51,7 +52,7 @@ falsepositives:
   cannot distinguish that from an unauthorized cross-backend request by
   URL shape alone; correlate the accessed index against the caller's
   actual model permissions for confirmation
-level: medium
+level: low
 tags:
 - attack.t1068
 - wrg.observed.cve.cve_2026_54021

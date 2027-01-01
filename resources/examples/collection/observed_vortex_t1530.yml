@@ -3,11 +3,12 @@ id: fc0a4037-8e28-5227-8e9d-fa07d3e02d81
 status: experimental
 description: 'Files opened or downloaded from SharePoint or OneDrive by a client that identifies as python-httpx,
   the scripted collection Unit 42 describes. Volume per account is the signal to review: the source describes
-  bulk access.'
+  bulk access. One file read by this client is ordinary automation; the rule does not show bulk access.'
 references:
 - https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
 author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   product: m365
   service: audit
@@ -21,7 +22,7 @@ detection:
   condition: selection_agent and selection_read
 falsepositives:
 - Backup, migration or indexing jobs written with httpx; allow-list their service accounts.
-level: medium
+level: low
 tags:
 - attack.t1530
 - attack.t1213.002

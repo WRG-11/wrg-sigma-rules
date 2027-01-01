@@ -27,6 +27,7 @@ description: |
   Aggregated from 2 independent sources (vLLM's own GHSA advisory + the
   huntr.com bounty report that discovered it), fixed in 0.22.0 (replaces
   the assert with an unconditional check that survives optimized mode).
+  The rule sees that vLLM runs in optimized mode; it does not show that a malicious model was loaded.
 references:
 - https://github.com/vllm-project/vllm/security/advisories/GHSA-q8gq-377p-jq3r
 - https://huntr.com/bounties/dcb05b04-e625-41e7-adbc-bbae0cc2d64c
@@ -52,7 +53,7 @@ falsepositives:
   untrusted HuggingFace model -- this rule flags the configuration
   precondition, not confirmed exploitation; treat a hit as "review
   whether this deployment loads untrusted models", not as an attack alert
-level: medium
+level: low
 tags:
 - attack.t1203
 - wrg.observed.cve.cve_2026_41523

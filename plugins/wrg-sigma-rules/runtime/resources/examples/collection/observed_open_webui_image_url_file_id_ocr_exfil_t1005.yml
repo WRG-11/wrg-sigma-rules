@@ -25,6 +25,7 @@ description: |
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
   GHSA and NVD), fixed in 0.9.6.
+  The rule does not show who owns the file.
 references:
 - https://github.com/open-webui/open-webui/security/advisories/GHSA-wch8-mhj5-9frg
 - https://attack.mitre.org/techniques/T1213/
@@ -56,7 +57,7 @@ falsepositives:
   deployment; this rule requires application-level logging of the
   actual request body content, which most infrastructure log sources
   do not capture by default
-level: medium
+level: low
 tags:
 - attack.t1213
 - wrg.observed.cve.cve_2026_54009
