@@ -1,28 +1,20 @@
 title: UNC1069 WAVESHAPER.V2 - axios npm Supply Chain C2 Egress to sfrclak.com
 id: 1f6988d3-331b-5d42-a024-38291b29847b
 status: experimental
-description: 'Campaign-bound sigma detection for the axios npm supply chain attack (Google Threat Intelligence Group, 2026-03-31
-  disclosure, 00:21-03:20 UTC). Attacker (UNC1069, North Korea-nexus, financially motivated, active since >=2018) injected
-  a malicious dependency plain-crypto-js (v4.2.0/v4.2.1, published ~22 minutes before the malicious axios release) into axios
-  releases v1.14.1 and v0.30.4 (100M+ / 83M+ weekly downloads). The dependency''s postinstall hook runs an obfuscated dropper
-  that deploys WAVESHAPER.V2 -- an updated variant of the WAVESHAPER backdoor previously attributed to UNC1069 -- across Windows/macOS/Linux.
-  Detects DNS resolution of sfrclak.com. The address GTIG reports it resolving to is covered by the separate rule observed_unc1069_axios_waveshaper_c2_address_t1071.
+description: >-
+  DNS lookup of sfrclak.com, the command server in the axios npm compromise of 2026-03-31. Google
+  Threat Intelligence Group attributes it to UNC1069, a financially motivated group with a North
+  Korea nexus, because the WAVESHAPER.V2 backdoor and the infrastructure match earlier UNC1069
+  activity.
 
+  The attacker added the dependency plain-crypto-js to axios 1.14.1 and 0.30.4. Version 4.2.0 of
+  that dependency was a clean decoy published about 18 hours earlier; 4.2.1 carried the dropper
+  and came about 22 minutes before the first bad axios release. Its postinstall hook installs
+  WAVESHAPER.V2 on Windows, macOS and Linux.
 
-  Attribution basis (GTIG): backdoor variant match + infrastructure overlap with prior UNC1069 operations + VPN node connections.
-
-
-  Notable: initial access to the axios maintainer''s publish rights was obtained via approximately two weeks of AI-generated
-  / deepfake-enhanced social engineering (video calls, a fabricated collaborative-code-review pretext) -- not a technical
-  exploit.
-
-
-  Cross-verified via 2 independent sources (Google Cloud GTIG blog, Tenable FAQ) before encoding; the source blog also reports
-  exact file hashes and additional file-path artifacts, deliberately omitted here because this rule''s second source did not
-  independently corroborate them -- covers only the network indicators both sources agree on.
-
-
-  Aggregated from 1 active campaign disclosure 2026-03-31 (Google Threat Intelligence Group).'
+  The address the domain resolved to is in the separate rule
+  observed_unc1069_axios_waveshaper_c2_address_t1071. File hashes and paths from the report are
+  not covered.
 references:
 - https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
 - https://www.tenable.com/blog/faq-about-the-axios-npm-supply-chain-attack-by-north-korea-nexus-threat-actor-unc1069
@@ -51,6 +43,5 @@ tags:
 - wrg.observed.ioc.sfrclak_com_domain
 - wrg.observed.ioc.ip_142_11_206_73
 - wrg.observed.vector.npm_supply_chain_postinstall_dropper
-- wrg.observed.social_engineering.ai_deepfake_maintainer_trust
 - wrg.observed
 - wrg.tactic.command_and_control

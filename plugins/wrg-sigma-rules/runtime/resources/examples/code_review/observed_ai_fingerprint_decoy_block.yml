@@ -15,8 +15,7 @@ logsource:
 detection:
   selection:
     detector: decoy_block
-    evidence|contains:
-    - unused helper _padding_helper()
+    evidence|startswith: 'function '
   condition: selection
 falsepositives:
 - Legitimate dead code awaiting cleanup

@@ -29,8 +29,8 @@ A test in this repository checks that a rule matches its sample event. That show
 |---|---|
 | recorded log | 0 |
 | log example in the source | 0 |
-| origin not recorded | 90 |
-| written by hand | 34 |
+| origin not recorded | 89 |
+| written by hand | 35 |
 | no sample | 3 |
 
 A rule can be about a flaw that nobody has been seen using. Its description says which one it is, and its `falsepositives:` block says what else can match.
@@ -66,7 +66,7 @@ A repository, skill, model folder or package brings a file that the agent loads 
 |---|---|---|
 | [Claude Code Action - RCE through .mcp.json from a Pull Request Head Branch](../resources/examples/initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_002.yml) | github / application | origin not recorded |
 | [Claude Code Worktree Named .git - Shell Configuration Overwritten Outside the Sandbox](../resources/examples/persistence/observed_claude_code_worktree_git_confusion_t1546_004.yml) | macos / process\_creation | origin not recorded |
-| [ClawHavoc Claude Code Skills - Malicious Skill Execution](../resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_002.yml) | windows / process\_creation | origin not recorded |
+| [ClawHavoc - OpenClaw Skill Install Followed by a Download Piped to a Shell](../resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_002.yml) | macos / process\_creation | written by hand |
 | [cook.pth Written Into a Python Library Directory](../resources/examples/persistence/observed_litellm_cook_pth_in_site_packages_t1546.yml) | linux / file\_event | origin not recorded |
 | [LM Studio Writes an MCP Bridge Configuration](../resources/examples/persistence/observed_lmstudio_writes_mcp_bridge_config_t1546.yml) | file\_event | origin not recorded |
 | [Miasma npm Worm - Configuration Poisoning of AI-Assisted IDEs](../resources/examples/persistence/observed_miasma_ai_ide_config_poisoning_t1546.yml) | windows / file\_event | origin not recorded |

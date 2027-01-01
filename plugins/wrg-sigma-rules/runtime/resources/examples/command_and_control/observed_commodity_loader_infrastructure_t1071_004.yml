@@ -6,6 +6,7 @@ references:
 - https://unit42.paloaltonetworks.com/ppi-network-malware-campaign-analysis/
 author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: dns_query
   product: windows
@@ -312,6 +313,17 @@ detection:
     - 'yamsmell.xyz'
     - 'yardvalue.cfd'
     - 'zephyrhall.cfd'
+    - 'aa.amazingshield.xyz'
+    - 'stryper.info'
+    - 'crowdstri.com'
+    - 'reg.pcsdkflyer.ca'
+    - 'vendralo.info'
+    - 'finersto.com'
+    - 'drelto.info'
+    - 'mqsearch.com'
+    - 'extentrack.com'
+    - 'igk.filexspace.com'
+    - 'ikx.filexspace.com'
   selection_sub:
     QueryName|endswith:
     - '.atthelake.info'
@@ -614,6 +626,17 @@ detection:
     - '.yamsmell.xyz'
     - '.yardvalue.cfd'
     - '.zephyrhall.cfd'
+    - '.aa.amazingshield.xyz'
+    - '.stryper.info'
+    - '.crowdstri.com'
+    - '.reg.pcsdkflyer.ca'
+    - '.vendralo.info'
+    - '.finersto.com'
+    - '.drelto.info'
+    - '.mqsearch.com'
+    - '.extentrack.com'
+    - '.igk.filexspace.com'
+    - '.ikx.filexspace.com'
   condition: 1 of selection_*
 falsepositives:
 - 'Analysis tools resolving the indicators.'

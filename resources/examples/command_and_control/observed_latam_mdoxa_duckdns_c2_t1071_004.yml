@@ -6,6 +6,7 @@ references:
 - https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/
 author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: dns_query
   product: windows
@@ -17,6 +18,7 @@ detection:
     - 'm-doxa-intel.duckdns.org'
     - 'm-doxa-vacunas.duckdns.org'
     - 'm-doxa-repuve.duckdns.org'
+    - 'm-doxa-sre.duckdns.org'
   selection_sub:
     QueryName|endswith:
     - '.m-doxa-apodo.duckdns.org'
@@ -24,6 +26,7 @@ detection:
     - '.m-doxa-intel.duckdns.org'
     - '.m-doxa-vacunas.duckdns.org'
     - '.m-doxa-repuve.duckdns.org'
+    - '.m-doxa-sre.duckdns.org'
   condition: 1 of selection_*
 falsepositives:
 - 'Analysis tools resolving the indicators.'

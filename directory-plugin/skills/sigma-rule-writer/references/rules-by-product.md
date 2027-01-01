@@ -17,7 +17,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 | [AWS API MCP Server](#aws-api-mcp-server) | 1 |
 | [AWS Bedrock AgentCore](#aws-bedrock-agentcore) | 1 |
 | [banks](#banks) | 1 |
-| [Claude Code](#claude-code) | 6 |
+| [Claude Code](#claude-code) | 5 |
 | [Code Runner MCP Server](#code-runner-mcp-server) | 1 |
 | [Diffusers](#diffusers) | 1 |
 | [F5-TTS](#f5-tts) | 1 |
@@ -53,7 +53,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 | [NVIDIA Triton Inference Server](#nvidia-triton-inference-server) | 1 |
 | [Ollama](#ollama) | 3 |
 | [Open WebUI](#open-webui) | 31 |
-| [OpenClaw](#openclaw) | 1 |
+| [OpenClaw](#openclaw) | 2 |
 | [pgAdmin 4](#pgadmin-4) | 1 |
 | [PraisonAI](#praisonai) | 1 |
 | [RAGFlow](#ragflow) | 2 |
@@ -116,7 +116,6 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 | CVE-2026-46406 | [Claude Code /copy - Symlink Created in Advance at a Predictable Path](https://github.com/WRG-11/wrg-sigma-rules/blob/main/rules/credential_access/observed_claude_code_copy_tmp_symlink_t1552.yml) | linux / process\_creation |
 | CVE-2026-47751 | [Claude Code Action - RCE through .mcp.json from a Pull Request Head Branch](https://github.com/WRG-11/wrg-sigma-rules/blob/main/rules/initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_002.yml) | github / application |
 | CVE-2026-55607 | [Claude Code Worktree Named .git - Shell Configuration Overwritten Outside the Sandbox](https://github.com/WRG-11/wrg-sigma-rules/blob/main/rules/persistence/observed_claude_code_worktree_git_confusion_t1546_004.yml) | macos / process\_creation |
-| none | [ClawHavoc Claude Code Skills - Skill Install or Egress Touchpoint (Base)](https://github.com/WRG-11/wrg-sigma-rules/blob/main/rules/initial_access/observed_clawhavoc_claude_skills_t1195_002.yml) | windows / process\_creation |
 
 ## Code Runner MCP Server
 
@@ -392,6 +391,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 | CVE or advisory | Rule | Log source |
 |---|---|---|
 | CVE-2026-53840 | [OpenClaw MCP - Custom Headers Forwarded Across a Cross-Origin Redirect](https://github.com/WRG-11/wrg-sigma-rules/blob/main/rules/exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml) | proxy |
+| none | [ClawHavoc - Skill Installed from ClawHub (Base)](https://github.com/WRG-11/wrg-sigma-rules/blob/main/rules/initial_access/observed_clawhavoc_claude_skills_t1195_002.yml) | macos / process\_creation |
 
 ## pgAdmin 4
 

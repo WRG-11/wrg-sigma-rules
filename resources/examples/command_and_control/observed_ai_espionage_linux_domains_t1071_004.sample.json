@@ -1,4 +1,6 @@
 [
   {"expect_match": true, "event": {"QueryName": "solidmonpe.com"}},
-  {"expect_match": false, "event": {"QueryName": "www.example.org"}}
+  {"expect_match": false, "event": {"QueryName": "www.example.org"}},
+  {"expect_match": true, "event": {"QueryName": "magento.ink"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"QueryName": "wibu-bau-bawang.online"}, "origin": "synthetic"}
 ]

@@ -15,8 +15,6 @@ logsource:
 detection:
   selection:
     detector: hallucinated_cvss
-    evidence|contains:
-    - '# CVSS 9.8 critical (hallucinated)'
   condition: selection
 falsepositives:
 - Legitimate security audit notes citing real CVSS scores

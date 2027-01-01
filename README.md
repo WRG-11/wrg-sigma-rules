@@ -175,11 +175,11 @@ A stock installation writes the log for 117 of the 389 rules. 29 of those read a
 | Microsoft 365, Azure activity and AWS CloudTrail | 7 | yes | Nothing. Small-business Microsoft 365 plans may have auditing off ([Microsoft 365](https://learn.microsoft.com/en-us/purview/audit-log-enable-disable), [Azure](https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log), [AWS](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)) |
 | Cloudflare security events | 1 | yes | Nothing. The free plan keeps a sample ([Cloudflare](https://developers.cloudflare.com/waf/analytics/security-events/)) |
 | The application's own log | 3 | yes | Nothing, according to the note in each rule |
-| Windows process creation | 85 | no | Process creation auditing (event 4688) with the command line. 4 of these rules read a field that only Sysmon or an EDR records ([Microsoft](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/command-line-process-auditing)) |
+| Windows process creation | 84 | no | Process creation auditing (event 4688) with the command line. 4 of these rules read a field that only Sysmon or an EDR records ([Microsoft](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/command-line-process-auditing)) |
 | Windows file, registry, network, DNS, driver, library and process-access events | 75 | no | Sysmon with a configuration that records these events. Network and library events are off by default ([Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)) |
 | Windows share access and Kerberos ticket events | 2 | no | The audit subcategories for events 5140 and 4769 ([Microsoft](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/audit-policy-recommendations)) |
 | Linux process, file, network and DNS events | 37 | no | Audit rules, or an agent that records these events ([audit.rules](https://man7.org/linux/man-pages/man7/audit.rules.7.html)) |
-| macOS process events | 3 | no | An agent that records process starts. We found no vendor page for the default |
+| macOS process events | 4 | no | An agent that records process starts. We found no vendor page for the default |
 | Endpoint events on any platform, and file reads | 9 | no | Sysmon, audit rules or an EDR, by platform. File reads need an EDR or file auditing |
 | Open WebUI audit log | 11 | no | `AUDIT_LOG_LEVEL`, which is `NONE` by default. Chat paths may also need to be included ([Open WebUI](https://docs.openwebui.com/reference/env-configuration)) |
 | Request logs of other applications and databases | 12 | no | The request or query log of that product, named in each rule |

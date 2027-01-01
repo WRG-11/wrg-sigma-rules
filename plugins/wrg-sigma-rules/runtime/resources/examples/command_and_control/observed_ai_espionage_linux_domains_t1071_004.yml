@@ -7,6 +7,7 @@ references:
 - https://unit42.paloaltonetworks.com/ai-campaign-targets-linux-infrastructure/
 author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: dns_query
   product: linux
@@ -15,10 +16,14 @@ detection:
     QueryName:
     - 'beraskencur.site'
     - 'solidmonpe.com'
+    - 'magento.ink'
+    - 'wibu-bau-bawang.online'
   selection_sub:
     QueryName|endswith:
     - '.beraskencur.site'
     - '.solidmonpe.com'
+    - '.magento.ink'
+    - '.wibu-bau-bawang.online'
   condition: 1 of selection_*
 falsepositives:
 - 'Analysis tools resolving the indicators.'

@@ -14,8 +14,6 @@ logsource:
 detection:
   selection:
     detector: docstring_density
-    evidence|contains:
-    - docstring_ratio=0.62
   condition: selection
 falsepositives:
 - Heavily documented public libraries

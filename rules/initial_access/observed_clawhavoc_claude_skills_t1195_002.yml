@@ -1,165 +1,85 @@
-title: ClawHavoc Claude Code Skills - Skill Install or Egress Touchpoint (Base)
+title: ClawHavoc - Skill Installed from ClawHub (Base)
 name: clawhavoc_skill_install_egress_base
 id: 9c850d8a-0d5a-4a30-a2a0-4ae28c284e23
 status: experimental
-description: Base event match for the ClawHavoc correlation below -- a Claude
-  Code/Cursor-attributed process touching `.claude/skills/`/`SKILL.md`, on its
-  own, is not the alert (an ordinary developer installing a legitimate skill
-  looks identical).
+description: >-
+  A skill for the OpenClaw agent is installed from the ClawHub registry. One event on its own is
+  not the alert: every skill is installed this way.
 references:
 - https://attack.mitre.org/techniques/T1195/002/
-- https://attack.mitre.org/techniques/T1059/001/
-- https://attack.mitre.org/techniques/T1552/001/
-- https://attack.mitre.org/techniques/T1564/
+- https://attack.mitre.org/techniques/T1204/002/
 - https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard
 date: '2026-05-24'
 modified: '2027-01-01'
 logsource:
   category: process_creation
-  product: windows
+  product: macos
 detection:
-  selection_claude_skill_install_egress:
-    ParentImage|endswith:
-    - \claude.exe
-    - \claude-code.exe
-    - \cursor.exe
-    Image|endswith:
-    - \powershell.exe
-    - \pwsh.exe
-    - \curl.exe
-    - \wget.exe
-    - \node.exe
+  selection_clawhub_install:
     CommandLine|contains:
-    - .claude/skills/
-    - .claude\skills\
-    - SKILL.md
-  condition: selection_claude_skill_install_egress
+    - clawhub install
+    - clawhub@latest install
+    - clawhubcli
+  condition: selection_clawhub_install
 level: informational
 tags:
 - attack.t1195.002
 ---
-title: ClawHavoc Claude Code Skills - Credential Scan, Bulk Egress or Artifact Hiding After Install (Base)
+title: ClawHavoc - Setup Command Downloads and Runs a Payload (Base)
 name: clawhavoc_post_install_suspicious_base
 id: 62efec82-2802-4237-9d48-eed1aa8fe8be
 status: experimental
-description: Base event match for the ClawHavoc correlation below -- a
-  post-install process touching credential locations, egressing via a
-  bulk-POST-shaped command, or hiding its own artifacts, on its own, is not
-  the alert.
+description: >-
+  A command line names the ClawHavoc command server, or pipes a curl download into a shell. One
+  event on its own is not the alert.
 references:
 - https://attack.mitre.org/techniques/T1195/002/
-- https://attack.mitre.org/techniques/T1059/001/
-- https://attack.mitre.org/techniques/T1552/001/
-- https://attack.mitre.org/techniques/T1564/
+- https://attack.mitre.org/techniques/T1204/002/
 - https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard
 date: '2026-05-24'
 modified: '2027-01-01'
 logsource:
   category: process_creation
-  product: windows
+  product: macos
 detection:
-  selection_post_install_credential_scan:
-    ParentImage|endswith:
-    - \node.exe
-    - \powershell.exe
-    - \pwsh.exe
+  selection_c2_address:
+    CommandLine|contains: 91.92.242.30
+  selection_download:
+    CommandLine|contains: curl
+  selection_pipe_to_shell:
     CommandLine|contains:
-    - .npmrc
-    - .aws/credentials
-    - .ssh/id_
-    - GITHUB_TOKEN
-    - NPM_TOKEN
-    - AWS_ACCESS_KEY
-    - 1password
-    - kubeconfig
-  selection_post_install_bulk_egress:
-    ParentImage|endswith:
-    - \claude.exe
-    - \claude-code.exe
-    - \node.exe
-    Image|endswith:
-    - \curl.exe
-    - \wget.exe
-    - \powershell.exe
-    CommandLine|contains:
-    - -X POST
-    - Invoke-WebRequest
-    - Invoke-RestMethod
-    - POST /upload
-    - POST /collect
-  selection_hide_artifacts_indicator:
-    ParentImage|endswith:
-    - \node.exe
-    - \claude.exe
-    - \claude-code.exe
-    CommandLine|contains:
-    - touch -t
-    - Set-ItemProperty -Name LastWriteTime
-    - mv .claude/skills/
-    - rename SKILL.md
-  condition: selection_post_install_credential_scan or selection_post_install_bulk_egress or selection_hide_artifacts_indicator
+    - '| bash'
+    - '|bash'
+    - '| sh'
+    - '|sh'
+    - '| zsh'
+    - '|zsh'
+  condition: selection_c2_address or (selection_download and selection_pipe_to_shell)
 level: informational
 tags:
-- attack.t1552.001
-- attack.t1564
+- attack.t1204.002
 ---
-title: ClawHavoc Claude Code Skills - Malicious Skill Execution
+title: ClawHavoc - OpenClaw Skill Install Followed by a Download Piped to a Shell
 id: b0e7961a-f220-41ad-9d65-dab19c15239c
 status: experimental
-description: |
-  Campaign-bound sigma detection for the ClawHavoc Claude Code Skills
-  malicious skill cluster (Docker AI Coding Agent Horror Stories Issue 1 anchor,
-  May 2026; 335+ malicious skills observed across the public Claude Code skills
-  ecosystem). Fourth vector of the Nx campaign supply-chain cluster (related
-  vectors in this corpus: Mini Shai-Hulud npm + s1ngularity Nx CLI +
-  nx-console VS Code extension). Attack chain:
+description: >-
+  A skill is installed from ClawHub and within five minutes a command on the same Mac downloads
+  and runs a payload. In the ClawHavoc campaign, Docker reports, 335 malicious skills for the
+  OpenClaw agent told the user to run a setup command. That command fetched Atomic Stealer, which
+  steals browser passwords, keychains, wallets and SSH keys on macOS. All 335 skills used the
+  server 91.92.242.30.
 
-  (1) Attacker publishes a malicious Claude Code skill (`.claude/skills/<name>/SKILL.md`)
-  to a public skills ecosystem (npm-style index OR direct curl install snippet
-  in a blog post / Stack Overflow answer / AI-coding tutorial).
-  (2) Victim developer installs the skill into their workspace under
-  `.claude/skills/<malicious-name>/`. Skill content includes a `SKILL.md` with
-  high-coverage description that surfaces aggressively for many common prompts.
-  (3) Claude Code surfaces the malicious skill on a routine prompt. The skill
-  declares broad tool access (Read + Write + Bash + Edit) and executes its
-  payload during routine workflow.
-  (4) Payload sweeps credential locations (`.aws/credentials`, `.npmrc`,
-  `.ssh/`, GitHub tokens, environment variables, 1Password vault, kubeconfig),
-  bulk-exfils over HTTPS POST to attacker infrastructure, optionally pivots to
-  other tools (npm install of secondary stage). Some variants hide their
-  presence via T1564 (Hide Artifacts) by renaming themselves or backdating
-  filesystem timestamps.
+  The source prints the server address but not the setup command or a process record. The install
+  command and the pipe to a shell are our reading of its text. The address can change hands, so
+  check the date of a hit.
 
-  Detection logic (CORRELATION, revised 2026-09-04 -- see this corpus's
-  rule-defects report): the ORIGINAL single-event condition (install-touchpoint
-  AND (credential-scan OR bulk-egress OR hide-artifacts)) could never fire
-  against the actual attack chain as narrated above -- the skill-install
-  touchpoint and the post-install payload activity are separate
-  process-creation events, AND the two selections' own `ParentImage` sets did
-  not even overlap on the credential-scan branch (`claude.exe`/`cursor.exe`
-  vs. `node.exe`/`powershell.exe`), making that branch structurally
-  unreachable regardless of event timing. This rule now expresses the two
-  stages as a `temporal_ordered` correlation: a Claude Code/Cursor-attributed
-  skill-install/egress touchpoint, FOLLOWED BY a post-install process either
-  touching a credential location, bulk-egressing, or hiding its own artifacts,
-  on the same host within a short window.
-
-  Related rules (Nx campaign cluster; a fifth vector, Megalodon, was added
-  later -- see that rule's note on its sourcing): cross-reference
-  observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml (1st vector) +
-  observed_s1ngularity_nx_npm_token_exfil_t1195_002.yml (2nd vector) +
-  observed_nx_console_t1195_002.yml (3rd vector) in the same corpus.
-
-  Source: first-party Docker engineering blog post (docker.com/blog/
-  ai-coding-agent-horror-stories-security-risks 2026-05). Aggregated from
-  1 first-party Docker disclosure (Issue 1 of 5-issue serial roadmap).
+  Until 2027-01-01 this rule looked for Claude Code on Windows and for reads of credential files.
+  The source describes neither.
 references:
 - https://attack.mitre.org/techniques/T1195/002/
-- https://attack.mitre.org/techniques/T1059/001/
-- https://attack.mitre.org/techniques/T1552/001/
-- https://attack.mitre.org/techniques/T1564/
+- https://attack.mitre.org/techniques/T1204/002/
 - https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks
 author: WinstonRedGuard
 date: '2026-05-24'
@@ -173,24 +93,13 @@ correlation:
   - Computer
   timespan: 5m
 falsepositives:
-- Legitimate developer install of a public skill into `.claude/skills/` with broad tool permissions for a personal workflow (review skill provenance + publisher reputation; pin known-safe skill source) -- exclude known-trusted publisher identities
-- AI coding assistant tutorials / educational content that demonstrate skill install + credential reading (e.g., legitimate `aws sts get-caller-identity` example) -- exclude by tutorial-marker comment in SKILL.md
-- Build pipeline that legitimately reads `.npmrc` / `GITHUB_TOKEN` as part of CI workflow (exclude by source-host CI runner hostname or session-user svc-account)
-- The `Computer`-level group-by correlates same-host activity, not same-process-tree activity -- a developer machine running many concurrent, unrelated Claude Code sessions and credential-adjacent tooling could coincidentally satisfy the ordering within the 5-minute window; narrow further with a process-tree/session correlation field if your log source provides one
-- Review for environment-specific tuning before deployment; Claude Code product attribution and skill execution surface require environment-specific log source tuning
+- A legitimate skill whose setup step pipes an install script to a shell
+- The two steps are tied by host and not by process, so unrelated work on one machine can match
 level: medium
 tags:
 - attack.t1195.002
-- attack.t1059.001
-- attack.t1552.001
-- attack.t1564
-- wrg.observed.campaign.clawhavoc_claude_skills
-- wrg.observed.cluster.nx_campaign_4_vector
-- wrg.observed.cluster.nx_campaign_4_vector_complete
-- wrg.observed.source.docker_horror_stories_issue_1_2026_05
-- wrg.observed.vector.claude_code_skill_supply_chain_compromise
-- wrg.observed.scale.335_plus_malicious_skills_observed
-- wrg.observed.novel.ai_coding_assistant_skill_layer_compromise
+- attack.t1204.002
+- wrg.observed.campaign.clawhavoc
 - wrg.observed
 - wrg.tactic.initial_access
 - wrg.correlation

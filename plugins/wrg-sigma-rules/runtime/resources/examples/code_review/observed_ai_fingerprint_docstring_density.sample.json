@@ -1,16 +1,4 @@
 [
-  {
-    "expect_match": true,
-    "event": {
-      "detector": "docstring_density",
-      "evidence": "metrics docstring_ratio=0.62"
-    }
-  },
-  {
-    "expect_match": false,
-    "event": {
-      "detector": "docstring_density",
-      "evidence": "metrics docstring_ratio=0.12"
-    }
-  }
+  {"expect_match": true, "event": {"detector": "docstring_density", "evidence": "density=0.62 vocab_hits=3 sample='comprehensive'"}, "origin": "synthetic"},
+  {"expect_match": false, "event": {"detector": "ai_prose", "evidence": "density=0.62 vocab_hits=3 sample='comprehensive'"}, "origin": "synthetic"}
 ]

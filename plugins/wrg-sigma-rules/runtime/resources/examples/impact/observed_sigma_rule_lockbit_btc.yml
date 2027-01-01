@@ -1,25 +1,35 @@
-title: Crypto Wallet Interacts with OFAC-Sanctioned Address bc1qjnt7vjqyzpyjs6ne5xfu44p4uy4xyl0vudr4dp
+title: Crypto Wallet Interacts with an OFAC-Listed LockBit Affiliate Address
 id: 9db813f7-014a-4701-a844-9c985ac7da9a
 status: experimental
-description: 'Wallet interacted with OFAC-sanctioned address
+description: >-
+  A wallet interacts with one of the ten addresses that OFAC listed on 2024-02-20 for two
+  affiliates of the LockBit ransomware group (program CYBER2): nine Bitcoin addresses and one
+  Ethereum address.
 
-  bc1qjnt7vjqyzpyjs6ne5xfu44p4uy4xyl0vudr4dp (designation:
-
-  LockBit operator BTC (Treasury JY2114), program CYBER2,
-
-  dated 2024-02-20).
-
-  '
+  Until 2027-01-01 this rule looked for one other address. That address is not in the OFAC entry
+  and is not a valid Bitcoin address, so the rule could not match.
 date: '2026-05-21'
 modified: '2027-01-01'
 logsource:
   product: blockchain
   category: transaction
 detection:
-  selection:
-    counterparty_address: bc1qjnt7vjqyzpyjs6ne5xfu44p4uy4xyl0vudr4dp
+  selection_btc:
+    counterparty_address:
+    - bc1q5jqgm7nvrhaw2rh2vk0dk8e4gg5g373g0vz07r
+    - 32pTjxTNi7snk8sodrgfmdKao3DEn1nVJM
+    - 15cRqR3TXS1JehBGWERuxFE8NhWZzfoeeU
+    - 1A7SKE2dQtezLktCY8peLsdAtkqxV9r1dC
+    - bc1q8ew45w2agdffrnwp6adt2gqrc9n4mkev9ns29c
+    - bc1qagp0gy58v8hqvw4p2wsphcxg067rrppp45hexr
+    - bc1qn6segn8km4nfdp9vueu6msfjsaxaqgun9h60n9
+    - bc1qx9upga7f09tsetqf78wa3qrmcjar58mkwz6ng6
+    - 18gaXypKj9M23S2zT9qZfL9iPbLFM372Q5
     counterparty_chain: btc
-  condition: selection
+  selection_eth:
+    counterparty_address: '0xf3701f445b6bdafedbca97d1e477357839e4120d'
+    counterparty_chain: eth
+  condition: 1 of selection_*
 falsepositives:
 - Blockchain-analytics and research platforms, which interact with sanctioned
   addresses precisely because they are tracing them
@@ -34,4 +44,5 @@ tags:
 - wrg.tactic.impact
 references:
 - https://home.treasury.gov/news/press-releases/jy2114
+- https://ofac.treasury.gov/recent-actions/20240220
 author: WinstonRedGuard

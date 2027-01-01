@@ -1,5 +1,8 @@
 [
-  {"expect_match": true, "event": {"counterparty_address": "bc1qjnt7vjqyzpyjs6ne5xfu44p4uy4xyl0vudr4dp", "counterparty_chain": "btc"}},
-  {"expect_match": false, "event": {"counterparty_address": "bc1qjnt7vjqyzpyjs6ne5xfu44p4uy4xyl0vudr4dp", "counterparty_chain": "eth"}},
-  {"expect_match": false, "event": {"counterparty_address": "bc1qzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz", "counterparty_chain": "btc"}}
+  {"expect_match": true, "event": {"counterparty_address": "bc1q5jqgm7nvrhaw2rh2vk0dk8e4gg5g373g0vz07r", "counterparty_chain": "btc"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"counterparty_address": "15cRqR3TXS1JehBGWERuxFE8NhWZzfoeeU", "counterparty_chain": "btc"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"counterparty_address": "18gaXypKj9M23S2zT9qZfL9iPbLFM372Q5", "counterparty_chain": "btc"}, "origin": "synthetic"},
+  {"expect_match": true, "event": {"counterparty_address": "0xf3701f445b6bdafedbca97d1e477357839e4120d", "counterparty_chain": "eth"}, "origin": "synthetic"},
+  {"expect_match": false, "event": {"counterparty_address": "bc1q5jqgm7nvrhaw2rh2vk0dk8e4gg5g373g0vz07r", "counterparty_chain": "eth"}, "origin": "synthetic"},
+  {"expect_match": false, "event": {"counterparty_address": "bc1qzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz", "counterparty_chain": "btc"}, "origin": "synthetic"}
 ]

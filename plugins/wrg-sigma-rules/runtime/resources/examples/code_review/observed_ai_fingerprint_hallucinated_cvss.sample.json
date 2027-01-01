@@ -1,16 +1,4 @@
 [
-  {
-    "expect_match": true,
-    "event": {
-      "detector": "hallucinated_cvss",
-      "evidence": "# CVSS 9.8 critical (hallucinated)"
-    }
-  },
-  {
-    "expect_match": false,
-    "event": {
-      "detector": "hallucinated_cvss",
-      "evidence": "# CVSS assessment documented in review"
-    }
-  }
+  {"expect_match": true, "event": {"detector": "hallucinated_cvss", "evidence": "# Severity: CVSS 9.8 (critical)"}, "origin": "synthetic"},
+  {"expect_match": false, "event": {"detector": "ai_prose", "evidence": "# Severity: CVSS 9.8 (critical)"}, "origin": "synthetic"}
 ]

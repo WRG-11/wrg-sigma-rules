@@ -1,11 +1,15 @@
 title: Counterfeit Installer Download Site
 id: 9f72f6a2-782a-5e3a-8260-3245a02b8103
 status: experimental
-description: 'A fake download site of the counterfeit installer campaign.'
+description: >-
+  Fake vendor sites of the counterfeit installer campaign and the hosts that served the archives,
+  as far as Microsoft lists them by full name. The report names more sites without their full
+  domain; they are not covered.
 references:
 - https://www.microsoft.com/en-us/security/blog/2026/09/01/counterfeit-installers-system-compromise-tracking-deceptive-software-download-campaign/
 author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: dns_query
   product: windows
@@ -13,9 +17,41 @@ detection:
   selection_exact:
     QueryName:
     - 'baidu-pan.com.cn'
+    - 'pc-razerzone.com.cn'
+    - 'app-microsoft-edge.com.cn'
+    - 'kaspersky-lab.hl.cn'
+    - 'sejda.hl.cn'
+    - 'translate-youdao.hl.cn'
+    - 'zh-diskgenius.com.cn'
+    - 'ocam-pc.com.cn'
+    - 'cn-drawio.com.cn'
+    - 'steelseries-cn.com.cn'
+    - 'gw-sogou.com.cn'
+    - 'calibre-ebook.com.cn'
+    - 'mindmoster.com.cn'
+    - 'gehie246.com'
+    - 'yimxg25tiy.com'
+    - 'cc8ttkv35b.com'
+    - 'n7b8t85zsg.com'
   selection_sub:
     QueryName|endswith:
     - '.baidu-pan.com.cn'
+    - '.pc-razerzone.com.cn'
+    - '.app-microsoft-edge.com.cn'
+    - '.kaspersky-lab.hl.cn'
+    - '.sejda.hl.cn'
+    - '.translate-youdao.hl.cn'
+    - '.zh-diskgenius.com.cn'
+    - '.ocam-pc.com.cn'
+    - '.cn-drawio.com.cn'
+    - '.steelseries-cn.com.cn'
+    - '.gw-sogou.com.cn'
+    - '.calibre-ebook.com.cn'
+    - '.mindmoster.com.cn'
+    - '.gehie246.com'
+    - '.yimxg25tiy.com'
+    - '.cc8ttkv35b.com'
+    - '.n7b8t85zsg.com'
   condition: 1 of selection_*
 falsepositives:
 - 'Analysis tools resolving the indicators.'

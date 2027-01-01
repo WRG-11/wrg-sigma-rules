@@ -1,4 +1,5 @@
 [
   {"expect_match": true, "event": {"QueryName": "m-doxa-repuve.duckdns.org"}},
-  {"expect_match": false, "event": {"QueryName": "www.example.org"}}
+  {"expect_match": false, "event": {"QueryName": "www.example.org"}},
+  {"expect_match": true, "event": {"QueryName": "m-doxa-sre.duckdns.org"}, "origin": "synthetic"}
 ]

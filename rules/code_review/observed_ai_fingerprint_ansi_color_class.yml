@@ -14,8 +14,6 @@ logsource:
 detection:
   selection:
     detector: ansi_color_class
-    evidence|contains:
-    - 'class Colors: RED = ''\033[91m'''
   condition: selection
 falsepositives:
 - Pre-LLM scripts that genuinely use raw ANSI escape codes
