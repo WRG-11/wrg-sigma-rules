@@ -20,10 +20,9 @@ detection:
 falsepositives:
 - Comments that cite a real CVE or CVSS score, for example next to a security fix
 - Source code of vulnerability scanners and databases
-level: medium
+level: low
 tags:
-- attack.t1027
-- attack.t1059
+- attack.t1588.007
 - wrg.ai_fingerprint
 - wrg.detector.hallucinated_cvss
 - wrg.observed

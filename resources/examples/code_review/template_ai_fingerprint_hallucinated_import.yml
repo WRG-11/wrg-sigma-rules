@@ -21,7 +21,7 @@ falsepositives:
 - A module in your own project that has the same name
 level: medium
 tags:
-- attack.t1195.002
+- attack.t1195.001
 - wrg.ai_fingerprint
 - wrg.detector.hallucinated_import
 - wrg.template

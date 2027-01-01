@@ -21,10 +21,9 @@ detection:
 falsepositives:
 - Callbacks and overridden methods that must accept a parameter they do not use
 - Short functions with a long comment that explains them
-level: medium
+level: low
 tags:
-- attack.t1027.005
-- attack.t1622
+- attack.t1027.016
 - wrg.ai_fingerprint
 - wrg.detector.decoy_block
 - wrg.observed

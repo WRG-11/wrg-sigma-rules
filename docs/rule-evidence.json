@@ -37,7 +37,7 @@
    "id": "67764bde-a15e-58a9-b8b0-c7a2cdf84762",
    "title": "LLM-Typical Decoy / Padding Code Structure",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,
@@ -87,7 +87,7 @@
    "id": "f6df2c93-3e57-5bf7-b3c4-0aa7322c7423",
    "title": "CVSS Score or CVE ID in a Python Comment or Docstring",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "compared",
     "human_review": false,

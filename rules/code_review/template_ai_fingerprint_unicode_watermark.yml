@@ -23,7 +23,6 @@ falsepositives:
 - Joined emoji, and scripts that need zero-width joiners
 level: low
 tags:
-- attack.t1027
 - attack.t1036
 - wrg.ai_fingerprint
 - wrg.detector.unicode_watermark

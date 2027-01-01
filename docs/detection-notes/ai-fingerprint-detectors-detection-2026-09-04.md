@@ -45,6 +45,18 @@ Each rule matches the name in the `detector:` field, so it fires on every findin
 
 The rules need the scanner's output as events. They do not search source code themselves.
 
+## ATT&CK tags
+
+A tag names the technique a finding could belong to. It does not say that an attack took place.
+
+| Tag | Rules | Why |
+|---|---|---|
+| T1588.007, Artificial Intelligence | `ai_prose`, `ai_provenance`, `ansi_color_class`, `docstring_density`, `hallucinated_cvss` | MITRE lists malware that analysts judged to be written with a model from its comments and coding patterns (LazyWiper, NIMBUS MANTICORE) |
+| T1588.007, Artificial Intelligence | `prompt_artifacts` | MITRE lists LAMEHUG, Python malware that asks a model for commands |
+| T1027.016, Junk Code Insertion | `decoy_block` | Google's report gives this technique for the decoy code in CANFAIL and LONGSTREAM |
+| T1195.001, Compromise Software Dependencies and Development Tools | `hallucinated_import` | MITRE names packages with misleading names as a way to reach users of a dependency |
+| T1036, Masquerading | `unicode_watermark` | Applies to look-alike letters in a name, not to curly quotes |
+
 ## Limits
 
 - No false-positive rate was measured for these rules. We ran the scanner on 778 Python files and compared its findings with the rules, but nobody marked which files a model wrote.

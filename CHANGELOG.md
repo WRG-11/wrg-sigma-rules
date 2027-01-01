@@ -27,7 +27,7 @@ The sections below have the details. Counts compare the rule files with the 2.1.
   rule, now `template_t1136_windows_account_creation_burst`. Update any path you point to.
 - **Titles and author.** Most titles changed and `author` is the same in every rule. Look rules up
   by `id`.
-- **Levels.** 129 rules have a lower `level` and two a higher one. If you only alert on `high` and
+- **Levels.** 131 rules have a lower `level` and two a higher one. If you only alert on `high` and
   `critical`, some rules no longer reach you.
 - **Detection.** Most rules that stayed have a changed detection, correlation or log source. Convert
   your queries again and compare them before you deploy.
@@ -328,6 +328,10 @@ We compared each description and false-positive list with the scanner's code and
   finding does not prove that a model wrote the code.
 - Four templates cited a Google report that does not mention their pattern. They now cite a source that does.
 - `hallucinated_cvss` has a new title, because the scanner does not check whether the score is real.
+- `hallucinated_cvss` and `decoy_block` moved from `medium` to `low`. Any CVE ID in a comment matches the first,
+  and one unused parameter matches the second.
+- ATT&CK tags that did not fit are gone, and each remaining tag was checked on the MITRE page. Six rules now
+  have T1588.007, `decoy_block` T1027.016, `hallucinated_import` T1195.001 and `unicode_watermark` only T1036.
 
 ### Changed: 106 template samples say where they come from
 
