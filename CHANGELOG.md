@@ -13,6 +13,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added: an index of attacks on AI applications
+
+`docs/ai-attack-index.md` sorts the rules about chat applications, model servers, agents and MCP
+servers by attack. It links the matching exercises and code rules, and says what has no rule and
+what the sample of each rule rests on. `scripts/ai_attack_table.py` writes it from
+`scripts/ai_attacks.yml` and stops when a rule about AI has no place there.
+
 ### Added: a text-only plugin for the Claude plugin directory
 
 The directory accepts local MCP servers and scripts only from verified organizations, so it has

@@ -16,6 +16,8 @@ is marked stable yet.
 
 - To look up a product or CVE, open [`docs/rules-by-product.md`](docs/rules-by-product.md), for
   example Open WebUI, Flowise, vLLM or Ollama.
+- To look up an attack on an AI application, agent or MCP server, open
+  [`docs/ai-attack-index.md`](docs/ai-attack-index.md). It also says where a rule is missing.
 - To take the files, copy [`rules/`](rules/). It holds 388 files: the 412 in
   [`resources/examples/`](resources/examples/) minus 24 templates that repeat the detection of an
   `observed_*` rule. There are <!-- METRIC:tactic_category_count -->16<!-- /METRIC:tactic_category_count --> directories, mostly one per ATT&CK tactic.
