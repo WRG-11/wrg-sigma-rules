@@ -138,7 +138,7 @@ You need Python 3.12 or later. For Claude Code:
 git clone https://github.com/WRG-11/wrg-sigma-rules.git
 cd wrg-sigma-rules
 pip install -r requirements.txt
-claude plugin marketplace add .
+claude plugin marketplace add ./
 claude plugin install wrg-sigma-rules@wrg-11
 ```
 
