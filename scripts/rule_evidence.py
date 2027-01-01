@@ -72,6 +72,8 @@ def source_comparison(path: str, reviews: dict[str, dict[str, Any]]) -> dict[str
     if review is None:
         observed = Path(path).name.startswith("observed_")
         return {"result": "not_compared" if observed else "pattern_rule"}
+    if all(review[f"{match}_evidence"] == "not_assessed" for match in MATCHES):
+        return {"result": "not_assessed", "recorded_on": review["_reviewed_on"]}
     return {
         "result": "compared",
         "human_review": review["_review_kind"] == "human",
@@ -146,7 +148,7 @@ def _source(card: dict[str, Any]) -> str:
     found = card["source_comparison"]
     if found["result"] == "compared":
         return " / ".join(_ANSWER[found[match]] for match in MATCHES)
-    return {"not_compared": "not compared", "pattern_rule": "pattern rule"}[found["result"]]
+    return {"not_compared": "not compared", "not_assessed": "source not assessed", "pattern_rule": "pattern rule"}[found["result"]]
 
 
 def _clean(card: dict[str, Any]) -> str:
@@ -174,7 +176,7 @@ def render(data: dict[str, Any]) -> str:
     clean = Counter(c["clean_windows"]["result"] for c in cards)
     hits = [n for c in cards if (n := c["clean_windows"].get("detections"))]
     default = Counter(c["default_log"] for c in cards)
-    observed = source["compared"] + source["not_compared"]
+    observed = source["compared"] + source["not_assessed"] + source["not_compared"]
     lines = [
         "# Evidence for each rule",
         "",
@@ -186,7 +188,7 @@ def render(data: dict[str, Any]) -> str:
         "| Question | Answer |",
         "|---|---|",
         f"| Was it compared with the source it cites? | {source['compared']} of the {observed} `observed_*` rules. "
-        f"{source['not_compared']} not compared. The other {source['pattern_rule']} are pattern rules, which claim no incident |",
+        f"{source['not_assessed']} has a record that answers none of the three questions, {source['not_compared']} have no record. The other {source['pattern_rule']} are pattern rules, which claim no incident |",
         f"| Did a human review that comparison? | {human} rules |",
         f"| Where does the event it must match come from? | Recorded log: {sample['capture']}. "
         f"Copied from a document: {sample['documented']}. Written by hand: {sample['synthetic']}. "
@@ -201,7 +203,8 @@ def render(data: dict[str, Any]) -> str:
         "",
         "- **Source.** Three answers: does the source support the actor or flaw, the platform, and the trace in "
         "the log? \"open\" means that no conclusion was recorded. A program-assisted comparison with the text "
-        "is not a human review. The quotes are in [source-reviews](source-reviews/).",
+        "is not a human review. \"source not assessed\" means that a record exists and all three answers are open, "
+        "for example because the source could not be read. The quotes are in [source-reviews](source-reviews/).",
         "- **Sample.** Only \"recorded\" means that the rule matched an event from a real log.",
         f"- **Clean logs.** Detections in the [{logs['name']}]({logs['url']}): {logs['machines']} Windows machines, "
         f"{logs['events']:,} events. Nobody attacked them, so each detection is a false alert.",

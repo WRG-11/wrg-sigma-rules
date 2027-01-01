@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -52,10 +53,11 @@ def _root(tmp_path: Path, docs: list[dict[str, Any]] | None = None, entry: dict[
     return root
 
 
-def _review(root: Path, kind: str, telemetry: dict[str, str]) -> None:
+def _review(root: Path, kind: str, telemetry: dict[str, str],
+            attribution: dict[str, str] | None = None) -> None:
     record = {
         "rule": RULE, "source": SOURCE, "review_kind": kind, "reviewed_on": "2027-01-01",
-        "attribution_evidence": {"status": "supported", "quote": "q"},
+        "attribution_evidence": attribution or {"status": "supported", "quote": "q"},
         "platform_evidence": {"status": "not_assessed"}, "telemetry_manifestation_evidence": telemetry,
     }
     text = yaml.safe_dump({"schema_version": 2, "reviews": [record]})
@@ -142,6 +144,23 @@ def test_the_source_answers_and_who_gave_them(tmp_path: Path, kind: str) -> None
     }
     assert "| yes / open / no |" in _line(root)
     assert f"| Did a human review that comparison? | {int(kind == 'human')} rules |" in ev.render(ev.build(root))
+
+
+def test_a_record_without_an_answer_is_not_a_comparison(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _review(root, "comparison", {"status": "not_assessed"}, {"status": "not_assessed"})
+    assert _card(root)["source_comparison"] == {"result": "not_assessed", "recorded_on": "2027-01-01"}
+    assert "| source not assessed |" in _line(root)
+    assert "| 0 of the 1 `observed_*` rules. 1 has a record" in ev.render(ev.build(root))
+
+
+def test_the_readme_and_the_cards_count_the_same_comparisons() -> None:
+    readme = " ".join((ev.ROOT / "README.md").read_text(encoding="utf-8").split())
+    claim = re.search(r"(\d+) of the (\d+) were compared with the text of a source", readme)
+    assert claim
+    cards = json.loads((ev.ROOT / ev.DATA).read_text(encoding="utf-8"))["rules"]
+    results = [c["source_comparison"]["result"] for c in cards if c["source_comparison"]["result"] != "pattern_rule"]
+    assert (int(claim[1]), int(claim[2])) == (results.count("compared"), len(results))
 
 
 @pytest.mark.parametrize(("name", "words"), [(NAME, "| not compared |"), ("template_a", "| pattern rule |")])

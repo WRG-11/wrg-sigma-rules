@@ -8654,12 +8654,8 @@
    "status": "experimental",
    "level": "medium",
    "source_comparison": {
-    "result": "compared",
-    "human_review": false,
-    "compared_on": "2027-01-01",
-    "attribution": "not_assessed",
-    "platform": "not_assessed",
-    "telemetry_manifestation": "not_assessed"
+    "result": "not_assessed",
+    "recorded_on": "2027-01-01"
    },
    "matching_sample": {
     "origin": "unknown",

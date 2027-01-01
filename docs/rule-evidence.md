@@ -6,7 +6,7 @@ There is no score, because one number would hide which part is missing.
 
 | Question | Answer |
 |---|---|
-| Was it compared with the source it cites? | 264 of the 264 `observed_*` rules. 0 not compared. The other 125 are pattern rules, which claim no incident |
+| Was it compared with the source it cites? | 263 of the 264 `observed_*` rules. 1 has a record that answers none of the three questions, 0 have no record. The other 125 are pattern rules, which claim no incident |
 | Did a human review that comparison? | 0 rules |
 | Where does the event it must match come from? | Recorded log: 31. Copied from a document: 0. Written by hand: 52. Origin not stated: 300. No such sample: 6 |
 | How many detections on clean Windows logs? | 422 from 17 rules. 136 rules had 0. 236 cannot be measured there, 0 not measured, 0 measured on an older version |
@@ -14,7 +14,7 @@ There is no score, because one number would hide which part is missing.
 
 ## How to read the table
 
-- **Source.** Three answers: does the source support the actor or flaw, the platform, and the trace in the log? "open" means that no conclusion was recorded. A program-assisted comparison with the text is not a human review. The quotes are in [source-reviews](source-reviews/).
+- **Source.** Three answers: does the source support the actor or flaw, the platform, and the trace in the log? "open" means that no conclusion was recorded. A program-assisted comparison with the text is not a human review. "source not assessed" means that a record exists and all three answers are open, for example because the source could not be read. The quotes are in [source-reviews](source-reviews/).
 - **Sample.** Only "recorded" means that the rule matched an event from a real log.
 - **Clean logs.** Detections in the [Nextron EVTX baseline v0.8.5](https://github.com/NextronSystems/evtx-baseline/releases/tag/v0.8.5): 7 Windows machines, 6,410,875 events. Nobody attacked them, so each detection is a false alert.
   - "0": the rule stayed silent, and it could have matched. The log and its fields were there, and so were the programs and event IDs the rule names. A product that only a path or a domain points to may still have been absent.
@@ -471,7 +471,7 @@ There is no score, because one number would hide which part is missing.
 | [m3rx - PowerShell Overwrites a File with Random Bytes Until It Can Be Deleted](../resources/examples/stealth/observed_m3rx_t1070_004_powershell_self_overwrite.yml) | experimental, high | yes / yes / yes | origin not stated | 0 | needs a setting or an agent |
 | [MaxKB Code Sandbox - Tool Result Forged through Frame Introspection](../resources/examples/stealth/observed_maxkb_frame_introspection_result_spoofing_t1036.yml) | experimental, medium | yes / yes / no | written by hand | cannot be measured: no python application log | no standard log |
 | [Open WebUI Terminal Proxy - Path Traversal through Ninefold Percent-Encoding](../resources/examples/stealth/observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1027.yml) | experimental, high | yes / yes / yes | origin not stated | cannot be measured: no webserver log | yes |
-| [Dataset Card Pretext Jailbreak in an LLM Gateway Prompt](../resources/examples/stealth/observed_pliny_dataset_card_pretext_jailbreak_t1027.yml) | experimental, medium | open / open / open | origin not stated | cannot be measured: no llm\_gateway application prompt\_log log | no standard log |
+| [Dataset Card Pretext Jailbreak in an LLM Gateway Prompt](../resources/examples/stealth/observed_pliny_dataset_card_pretext_jailbreak_t1027.yml) | experimental, medium | source not assessed | origin not stated | cannot be measured: no llm\_gateway application prompt\_log log | no standard log |
 | [PROMPTFLUX - LLM Self-Regeneration Artifacts of a VBScript Dropper](../resources/examples/stealth/observed_promptflux_llm_self_regenerating_vbscript_t1027.yml) | experimental, high | yes / yes / yes | origin not stated | 0 | needs a setting or an agent |
 | [Silent Ransom Group - Rclone Running Under Another File Name](../resources/examples/stealth/observed_silent_ransom_group_t1036_003_renamed_rclone.yml) | experimental, medium | yes / yes / yes | origin not stated | cannot be measured: never seen: rclone.exe | needs a setting or an agent |
 | [LockScreenContentServer Loads dui70.dll Outside Windows](../resources/examples/stealth/observed_terminalfix_dui70_sideload_t1574.yml) | experimental, high | yes / yes / yes | origin not stated | cannot be measured: never seen: lockscreencontentserver.exe | needs a setting or an agent |
