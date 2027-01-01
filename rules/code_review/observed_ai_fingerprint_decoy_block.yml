@@ -26,6 +26,5 @@ tags:
 - attack.t1622
 - wrg.ai_fingerprint
 - wrg.detector.decoy_block
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.code_review

@@ -65,6 +65,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_frvj_c5qp_xj4w
 - wrg.observed.vector.fixed_depth_decode_cap_bypass
 - wrg.observed.vector.incomplete_prior_fix
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.stealth

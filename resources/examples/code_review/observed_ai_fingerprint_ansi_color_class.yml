@@ -24,6 +24,5 @@ tags:
 - attack.t1027
 - wrg.ai_fingerprint
 - wrg.detector.ansi_color_class
-- wrg.severity.informational
 - wrg.observed
 - wrg.tactic.code_review

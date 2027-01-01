@@ -70,6 +70,5 @@ tags:
 - wrg.observed.source.flowise_ghsa_g32j_mmxr_gfq5
 - wrg.observed.vector.unrestricted_orm_datasource_options
 - wrg.observed.vector.entities_option_loads_arbitrary_js
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.execution

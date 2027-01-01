@@ -66,6 +66,5 @@ tags:
 - wrg.observed.source.nltk_ghsa_fg7f_2386_8897
 - wrg.observed.vector.unbounded_regex_label_backtracking
 - wrg.observed.vector.quadratic_redos
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.impact

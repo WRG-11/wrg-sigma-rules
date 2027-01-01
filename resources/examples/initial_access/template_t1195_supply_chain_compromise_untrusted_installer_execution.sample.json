@@ -1,63 +1,23 @@
 [
-  {
-    "expect_match": true,
-    "event": {
-      "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\version.dll",
-      "Signed": "false"
-    }
-  },
-  {
-    "expect_match": false,
-    "event": {
-      "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\nsa1F2.tmp\\System.dll",
-      "Signed": "false"
-    }
-  },
-  {
-    "expect_match": false,
-    "event": {
-      "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\version.dll",
-      "Signed": "true"
-    }
-  },
-  {
-    "expect_match": false,
-    "event": {
-      "Image": "C:\\Users\\user\\Downloads\\setup.exe",
-      "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\2\\nsa1F2.tmp\\System.dll",
-      "Signed": "false"
-    }
-  },
-  {
-    "expect_match": false,
-    "event": {
-      "Image": "C:\\Users\\user\\AppData\\Local\\Temp\\7zS037D65BC\\setup.exe",
-      "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\7zS037D65BC\\core.dll",
-      "Signed": "false"
-    }
-  },
-  {
-    "expect_match": false,
-    "event": {
-      "Image": "C:\\Users\\user\\AppData\\Local\\Temp\\is-AB12C.tmp\\setup.tmp",
-      "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\is-9Q8RT.tmp\\_isetup\\_iscrypt.dll",
-      "Signed": "false"
-    }
-  },
-  {
-    "expect_match": true,
-    "event": {
-      "Image": "C:\\Windows\\System32\\rundll32.exe",
-      "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\nsa1F2.tmp\\System.dll",
-      "Signed": "false"
-    }
-  },
-  {
-    "expect_match": true,
-    "event": {
-      "Image": "C:\\Users\\user\\AppData\\Local\\Temp\\nsa1F2.tmp\\viewer.exe",
-      "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\nsa1F2.tmp\\version.dll",
-      "Signed": "false"
-    }
-  }
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/defense_evasion/host/auditpol_system_user_auditpolicy_modification.zip", "event": {"Image": "C:\\Users\\pedro\\Downloads\\payload.exe", "ImageLoaded": "C:\\Users\\pedro\\Downloads\\payload.exe", "Signed": "false"}},
+  {"expect_match": true, "event": {"ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\version.dll", "Signed": "false"}},
+  {"expect_match": false, "event": {"ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\nsa1F2.tmp\\System.dll", "Signed": "false"}},
+  {"expect_match": false, "event": {"ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\version.dll", "Signed": "true"}},
+  {"expect_match": false, "event": {"Image": "C:\\Users\\user\\Downloads\\setup.exe", "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\2\\nsa1F2.tmp\\System.dll", "Signed": "false"}},
+  {"expect_match": false, "event": {"Image": "C:\\Users\\user\\AppData\\Local\\Temp\\7zS037D65BC\\setup.exe", "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\7zS037D65BC\\core.dll", "Signed": "false"}},
+  {"expect_match": false, "event": {"Image": "C:\\Users\\user\\AppData\\Local\\Temp\\is-AB12C.tmp\\setup.tmp", "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\is-9Q8RT.tmp\\_isetup\\_iscrypt.dll", "Signed": "false"}},
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\rundll32.exe", "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\nsa1F2.tmp\\System.dll", "Signed": "false"}},
+  {"expect_match": true, "event": {"Image": "C:\\Users\\user\\AppData\\Local\\Temp\\nsa1F2.tmp\\viewer.exe", "ImageLoaded": "C:\\Users\\user\\AppData\\Local\\Temp\\nsa1F2.tmp\\version.dll", "Signed": "false"}},
+  {"expect_match": true, "event": {"ImageLoaded": "C:\\Users\\dev\\AppData\\Local\\Temp\\update.exe"}},
+  {"expect_match": false, "event": {"ImageLoaded": "C:\\Users\\dev\\AppData\\Local\\Temp\\update.exe", "Signed": "true"}},
+  {"expect_match": false, "event": {"ImageLoaded": "C:\\Program Files\\nodejs\\node.exe"}},
+  {"expect_match": true, "event": {"ImageLoaded": "C:\\Users\\dev\\AppData\\Local\\Temp\\ci-runner-payload.dll"}},
+  {"expect_match": false, "event": {"ImageLoaded": "C:\\Users\\dev\\AppData\\Local\\Temp\\ci-runner-payload.dll", "Signed": "true"}},
+  {"expect_match": false, "event": {"ImageLoaded": "C:\\Windows\\System32\\notepad.exe"}},
+  {"expect_match": true, "event": {"ImageLoaded": "C:\\Users\\dev\\Downloads\\changed-files-installer.exe"}},
+  {"expect_match": false, "event": {"ImageLoaded": "C:\\Users\\dev\\Downloads\\changed-files-installer.exe", "Signed": "true"}},
+  {"expect_match": false, "event": {"ImageLoaded": "C:\\Program Files\\App\\app.exe"}},
+  {"expect_match": true, "event": {"ImageLoaded": "C:\\Users\\victim\\Downloads\\tool_setup.exe"}},
+  {"expect_match": true, "event": {"ImageLoaded": "C:\\Users\\victim\\AppData\\Local\\Temp\\payload.dll"}},
+  {"expect_match": false, "event": {"ImageLoaded": "C:\\Users\\victim\\Downloads\\tool_setup.exe", "Signed": "true"}}
 ]

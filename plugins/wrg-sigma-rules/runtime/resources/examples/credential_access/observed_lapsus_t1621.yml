@@ -55,6 +55,5 @@ tags:
 - attack.t1621
 - wrg.observed
 - wrg.observed.actor.lapsus
-- wrg.severity.high
 - wrg.correlation
 - wrg.tactic.credential_access

@@ -1,16 +1,23 @@
 <!--
 Companion detection note for ONE shared Sigma rule, merged from seven single-actor rules:
-- resources/examples/impact/observed_shared_t1486_ransom_extension_write_burst.yml (shared rule; merged 2026-09-30 from single-actor files)
+- resources/examples/impact/template_t1486_data_encrypted_for_impact_ransomware_extension_marker.yml
 Until 2026-09-30 the same logic lived in seven single-actor files (observed_blackwater_t1486,
 observed_crpxo_t1486, observed_genesis_t1486, observed_global_secret_group_t1486,
 observed_lockbit_t1486, observed_panzer_t1486, observed_securotrop_t1486). They were merged into
 the shared rule; its `related` field lists their ids with `type: merged`. The rule is a Sigma
-correlation pair (a `status: test` base event-match rule + a `type: event_count` correlation
+correlation pair (a base event-match rule + a `type: event_count` correlation
 document).
 Detection/defense only, no exploit/PoC reproduced.
 -->
 
 # One Shared Signature, Seven Actors: Ransomware File-Extension Write Burst
+
+> **Changed on 2027-01-01.** These rules are generic patterns. They lost the `observed_` prefix and the
+> tags and reports of threat actors; their detection is the same. Where this note names an actor for
+> one of them, it tells why the rule was written, not what a hit proves. The `status` in the rule file
+> is the current one.
+>
+> - `template_t1486_data_encrypted_for_impact_ransomware_extension_marker`
 
 Same pattern as the T1567 exfil-host note: this corpus used to ship this signature as seven single-actor rules with an identical field, identical modifier and identical eight-item extension list. On 2026-09-30 they were merged into one shared rule that carries all seven actor tags. It is the corpus's generic ransomware-encryption-in-progress signature, mechanically attributed to seven named actors rather than encoding anything actor-specific.
 

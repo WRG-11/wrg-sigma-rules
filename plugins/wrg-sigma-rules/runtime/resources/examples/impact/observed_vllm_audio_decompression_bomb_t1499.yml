@@ -53,6 +53,5 @@ tags:
 - wrg.observed.source.vllm_ghsa_6pr9_rp53_2pmc
 - wrg.observed.vector.compressed_size_check_ignores_decoded_expansion
 - wrg.observed.cluster.vllm_audio_endpoint_dos
-- wrg.severity.low
 - wrg.observed
 - wrg.tactic.impact

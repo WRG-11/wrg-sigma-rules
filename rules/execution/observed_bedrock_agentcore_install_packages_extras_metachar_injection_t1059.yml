@@ -68,6 +68,5 @@ tags:
 - wrg.observed.source.bedrock_agentcore_ghsa_j6g5_3hh3_pgw8
 - wrg.observed.vector.extras_group_regex_too_permissive
 - wrg.observed.vector.missing_shell_quoting
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.execution

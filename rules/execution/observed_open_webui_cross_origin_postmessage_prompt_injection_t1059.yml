@@ -91,6 +91,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_3vv5_8xxp_4f55
 - wrg.observed.vector.postmessage_missing_origin_check
 - wrg.observed.vector.cross_site_forced_model_execution
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.execution

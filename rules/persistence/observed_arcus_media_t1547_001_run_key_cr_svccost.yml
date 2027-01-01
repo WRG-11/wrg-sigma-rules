@@ -24,5 +24,4 @@ tags:
 - attack.t1547.001
 - wrg.observed
 - wrg.observed.actor.arcus_media
-- wrg.severity.medium
 - wrg.tactic.persistence

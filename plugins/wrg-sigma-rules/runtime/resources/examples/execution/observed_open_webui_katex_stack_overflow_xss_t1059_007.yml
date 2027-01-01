@@ -70,6 +70,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_pwxh_7358_jq2x
 - wrg.observed.vector.error_fallback_dangerously_renders_html
 - wrg.observed.vector.stored_xss_shared_chat
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.execution

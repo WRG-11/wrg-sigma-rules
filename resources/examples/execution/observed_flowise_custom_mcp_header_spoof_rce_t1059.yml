@@ -64,6 +64,5 @@ tags:
 - wrg.observed.source.vulncheck_corroboration
 - wrg.observed.vector.internal_request_header_spoof
 - wrg.observed.vector.mcp_config_command_injection
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.execution

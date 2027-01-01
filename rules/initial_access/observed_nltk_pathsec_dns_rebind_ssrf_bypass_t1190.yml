@@ -118,6 +118,5 @@ tags:
 - wrg.observed.source.nltk_ghsa_qvv7_cg9c_w4x3
 - wrg.observed.vector.dns_rebinding_ssrf_filter_bypass
 - wrg.observed.vector.validation_connection_resolution_mismatch
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access

@@ -59,7 +59,6 @@ tags:
 - wrg.observed.source.leejet_ghsa_2c29_5hxg_fv9g
 - wrg.observed.vector.pickle_opcode_sign_confusion
 - wrg.observed.vector.untrusted_ckpt_heap_corruption
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.execution
 - wrg.observed.cve.cve_2026_47750

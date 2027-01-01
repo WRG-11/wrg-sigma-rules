@@ -25,5 +25,4 @@ tags:
 - attack.t1486
 - wrg.observed
 - wrg.observed.actor.aurora
-- wrg.severity.high
 - wrg.tactic.impact

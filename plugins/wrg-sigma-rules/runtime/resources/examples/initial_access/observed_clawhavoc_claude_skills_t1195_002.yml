@@ -177,7 +177,6 @@ tags:
 - wrg.observed.vector.claude_code_skill_supply_chain_compromise
 - wrg.observed.scale.335_plus_malicious_skills_observed
 - wrg.observed.novel.ai_coding_assistant_skill_layer_compromise
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access
 - wrg.correlation

@@ -1,9 +1,9 @@
 <!--
 Companion detection note covering FOUR unrelated Sigma rules -- three ransomware/RaaS groups plus one
 actively-exploited CVE, each with its own independent vendor/CISA sourcing:
-- resources/examples/initial_access/observed_inc_ransom_t1566_001.yml
-- resources/examples/initial_access/observed_interlock_t1189.yml
-- resources/examples/lateral_movement/observed_shared_t1021_001_rdp_logon.yml (shared rule; merged 2026-09-30 from single-actor files)
+- resources/examples/initial_access/template_t1566_001_spearphishing_attachment_office_app_child_process.yml
+- resources/examples/initial_access/template_t1189_drive_by_compromise_legacy_plugin_ua_payload_fetch.yml
+- resources/examples/lateral_movement/template_t1021_001_remote_services_rdp_eventid_4624_logontype_10.yml
 - resources/examples/initial_access/observed_sharepoint_cve_2026_58644_w3wp_shell_spawn_t1190.yml
 Sources: BleepingComputer + Microsoft Security blog (INC Ransom) / BleepingComputer (Interlock) /
 BleepingComputer + TrendMicro (Anubis) / CISA KEV + Microsoft's own advisory + Rapid7 (SharePoint CVE-2026-58644).
@@ -11,6 +11,15 @@ Detection/defense only, no exploit/PoC reproduced beyond what the sources alread
 -->
 
 # Four more threats: Office programs that start a shell, fake IT tools from Interlock, email attachments from Anubis, and an exploited SharePoint zero-day
+
+> **Changed on 2027-01-01.** These rules are generic patterns. They lost the `observed_` prefix and the
+> tags and reports of threat actors; their detection is the same. Where this note names an actor for
+> one of them, it tells why the rule was written, not what a hit proves. The `status` in the rule file
+> is the current one.
+>
+> - `template_t1021_001_remote_services_rdp_eventid_4624_logontype_10`
+> - `template_t1189_drive_by_compromise_legacy_plugin_ua_payload_fetch`
+> - `template_t1566_001_spearphishing_attachment_office_app_child_process`
 
 Four independently-sourced threats — three ransomware operations and one CVSS-9.8 actively-exploited-as-zero-day SharePoint vulnerability — each targeting a different stage of the intrusion chain (phishing delivery, drive-by payload fetch, lateral movement, remote code execution).
 
@@ -28,7 +37,7 @@ Four independently-sourced threats — three ransomware operations and one CVSS-
 
 - #1 (process_creation logsource): an Office application (`winword.exe`, `excel.exe`, `powerpnt.exe`, `outlook.exe`) spawning a shell/script-interpreter child (`cmd.exe`, `powershell.exe`, `wscript.exe`, `mshta.exe`) - the classic macro-enabled-document-shells-out pattern.
 - #2 (proxy logsource): a request carrying a legacy-plugin User-Agent string (`Java/1.`, `Java/6`, `Java/7`, `Shockwave Flash`, `Silverlight`) AND fetching a payload-shaped URI (`.exe`, `.jar`, `.hta`, `.js`, `.vbs`) - the combination is the discriminator, since either condition alone is common browsing noise.
-- #3 (Windows security logsource): `EventID: 4624` + `LogonType: 10` (any successful interactive/RDP logon). Deliberately broad. Since 2026-09-30 it is the same rule as Akira's (`observed_shared_t1021_001_rdp_logon.yml`, see companion batch1 note), but without the Anubis tag since 2026-12-25.
+- #3 (Windows security logsource): `EventID: 4624` + `LogonType: 10` (any successful interactive/RDP logon). Deliberately broad. Since 2026-09-30 it is the same rule as Akira's (`template_t1021_001_remote_services_rdp_eventid_4624_logontype_10.yml`, see companion batch1 note), but without the Anubis tag since 2026-12-25.
 - #4 (process_creation logsource): `w3wp.exe` as parent spawning a shell/interpreter child, OR `w3wp.exe` as parent with a command line containing an encoded-PowerShell flag (`-EncodedCommand`, `-enc `, `-ec `) - either condition alone is sufficient.
 
 ## Known limitations (per rule)

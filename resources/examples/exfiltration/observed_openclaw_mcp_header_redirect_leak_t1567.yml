@@ -80,6 +80,5 @@ tags:
 - wrg.observed.source.openclaw_ghsa_rjxq_qqhf_8hwh
 - wrg.observed.vector.cross_origin_redirect_header_leak
 - wrg.observed.vector.mcp_custom_header_exfiltration
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.exfiltration

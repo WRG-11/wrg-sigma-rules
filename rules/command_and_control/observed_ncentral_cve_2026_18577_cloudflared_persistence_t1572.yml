@@ -53,6 +53,5 @@ tags:
 - wrg.observed.campaign.ncentral_cve_2026_18577
 - wrg.observed.vector.rmm_auth_bypass
 - wrg.observed.vector.cloudflare_tunnel_persistence
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.command_and_control

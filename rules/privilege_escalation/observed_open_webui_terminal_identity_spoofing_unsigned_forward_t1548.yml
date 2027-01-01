@@ -70,6 +70,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_j657_m4c4_24jq
 - wrg.observed.vector.unsigned_identity_forwarding
 - wrg.observed.vector.query_parameter_injection
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.privilege_escalation

@@ -27,5 +27,4 @@ tags:
 - attack.t1486
 - wrg.observed
 - wrg.observed.actor.termite
-- wrg.severity.medium
 - wrg.tactic.impact

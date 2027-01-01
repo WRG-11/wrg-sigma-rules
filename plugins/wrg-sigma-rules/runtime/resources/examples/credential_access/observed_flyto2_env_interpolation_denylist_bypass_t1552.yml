@@ -72,6 +72,5 @@ tags:
 - wrg.observed.source.flyto_core_ghsa_hr7p_wg7r_hg9m
 - wrg.observed.vector.template_interpolation_bypasses_module_policy
 - wrg.observed.vector.denylist_covers_module_not_syntax
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.credential_access

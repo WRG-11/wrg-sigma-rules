@@ -72,6 +72,5 @@ tags:
 - wrg.observed.source.cert_pl_writeup
 - wrg.observed.vector.unsigned_update_no_patch
 - wrg.observed.vector.header_driven_path_traversal
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.persistence

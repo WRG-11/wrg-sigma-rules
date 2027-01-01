@@ -57,6 +57,5 @@ tags:
 - wrg.observed.cve.cve_2026_54014
 - wrg.observed.source.open_webui_ghsa_j2c8_v969_8r5c
 - wrg.observed.vector.startswith_missing_trailing_separator
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.collection

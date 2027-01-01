@@ -49,7 +49,6 @@ tags:
   - wrg.observed.cve.cve_2026_35033_jellyfin_ffmpeg_arg_injection
   - wrg.observed.vector.ffmpeg_argument_injection_drawtext_textfile_lfi
   - wrg.observed.source.jellyfin_advisory_ghsa_jh22_fw8w_2v9x
-  - wrg.severity.high
 logsource:
   category: process_creation
 detection:

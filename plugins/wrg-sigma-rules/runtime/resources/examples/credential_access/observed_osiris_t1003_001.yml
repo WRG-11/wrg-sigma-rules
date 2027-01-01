@@ -24,5 +24,4 @@ tags:
 - attack.t1003.001
 - wrg.observed
 - wrg.observed.actor.osiris
-- wrg.severity.high
 - wrg.tactic.credential_access

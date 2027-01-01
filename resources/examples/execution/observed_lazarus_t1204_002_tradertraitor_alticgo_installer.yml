@@ -28,5 +28,4 @@ tags:
 - attack.t1204.002
 - wrg.observed
 - wrg.observed.actor.lazarus
-- wrg.severity.high
 - wrg.tactic.execution

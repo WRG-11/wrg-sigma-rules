@@ -153,7 +153,6 @@ tags:
 - wrg.observed.source.docker_horror_stories_issue_1_2026_05
 - wrg.observed.vector.npm_post_install_hook_credential_harvest
 - wrg.observed.scale.1000_plus_tokens_exfiltrated
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access
 - wrg.correlation

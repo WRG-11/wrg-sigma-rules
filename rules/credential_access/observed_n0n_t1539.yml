@@ -27,5 +27,4 @@ tags:
 - attack.t1539
 - wrg.observed
 - wrg.observed.actor.n0n
-- wrg.severity.medium
 - attack.credential-access

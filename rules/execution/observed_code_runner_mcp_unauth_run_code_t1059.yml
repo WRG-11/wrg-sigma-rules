@@ -72,6 +72,5 @@ tags:
 - wrg.observed.source.cert_pl_writeup
 - wrg.observed.vector.mcp_unauth_arbitrary_code_execution
 - wrg.observed.vector.no_patch_available
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.execution

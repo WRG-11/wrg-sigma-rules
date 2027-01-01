@@ -6,14 +6,23 @@ from secondary/aggregator threat-intel sites (socradar, ransomware.live, cyberpr
 CISA/first-party-vendor advisories -- the source-quality difference from this corpus's primary-sourced CVE
 notes is deliberately called out below, not glossed over.
 - resources/examples/execution/observed_crpxo_t1204_002.yml
-- resources/examples/impact/observed_coinbase_cartel_t1657.yml
-- resources/examples/impact/observed_shared_t1490_shadow_copy_or_catalog_deletion.yml (shared rule; merged 2026-09-30 from single-actor files)
-- resources/examples/impact/observed_nullsec_nigeria_t1491_defacement.yml
+- resources/examples/impact/template_t1657_financial_theft_extortion_crypto_mixer_payout.yml
+- resources/examples/impact/template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete.yml
+- resources/examples/impact/template_t1491_defacement_web_root_content_modification.yml
 Detection/defense only, no exploit/PoC involved -- these are generic technique detections
 associated with named actors via breach-catalog attribution, not actor-specific TTP research.
 -->
 
 # One actor-specific rule and three generic ones: CRPxO's script folder, Coinbase Cartel's mixer egress, Dire Wolf's shadow-copy wipe, and a web-root write rule
+
+> **Changed on 2027-01-01.** These rules are generic patterns. They lost the `observed_` prefix and the
+> tags and reports of threat actors; their detection is the same. Where this note names an actor for
+> one of them, it tells why the rule was written, not what a hit proves. The `status` in the rule file
+> is the current one.
+>
+> - `template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete`
+> - `template_t1491_defacement_web_root_content_modification`
+> - `template_t1657_financial_theft_extortion_crypto_mixer_payout`
 
 Four Sigma rules. Since 2026-12-26 the CRPxO rule matches a folder name that a vendor report describes. The other three detect a generic technique (egress to mixer infrastructure, shadow-copy deletion, web-root file writes). Coinbase Cartel and Dire Wolf are attached to theirs through a breach catalog, not through behavior that only they show, and the fourth names no actor.
 
@@ -23,7 +32,7 @@ Four Sigma rules. Since 2026-12-26 the CRPxO rule matches a folder name that a v
 
 2. Coinbase Cartel - network egress to known cryptocurrency mixer/exchange infrastructure (T1657). Coinbase Cartel is documented (Bitdefender, Fortiguard, socradar, Infostealers.com) as an extortion group whose initial access chain runs through infostealer-harvested credentials, with a claimed 100+-company spree. The rule's actual detection logic is a static domain allowlist of known mixer/no-KYC-exchange infrastructure (Tornado Cash, Blender.io, ChipMixer, Wasabi Wallet and others) - this is the same "known-bad infrastructure" detection shape as this corpus's OFAC-sanctioned-address rules, generalized from a single address to a domain list, and is not specific to Coinbase Cartel's own operations at all; any actor or legitimate researcher reaching the same infrastructure fires identically.
 
-3. Dire Wolf: Volume Shadow Copy deletion via the standard three tools (T1490). Dire Wolf is a newer ransomware group (CSOonline reports a Singapore government alert naming it as targeting global tech/manufacturing firms specifically). The detection logic is the textbook `vssadmin`/`wmic`/`wbadmin` shadow-copy-deletion command pattern used by essentially every ransomware family for at least a decade. This is a near-universal ransomware-impact signature, not evidence specific to Dire Wolf. Since 2026-09-30 it is part of a shared rule (`observed_shared_t1490_shadow_copy_or_catalog_deletion.yml`).
+3. Dire Wolf: Volume Shadow Copy deletion via the standard three tools (T1490). Dire Wolf is a newer ransomware group (CSOonline reports a Singapore government alert naming it as targeting global tech/manufacturing firms specifically). The detection logic is the textbook `vssadmin`/`wmic`/`wbadmin` shadow-copy-deletion command pattern used by essentially every ransomware family for at least a decade. This is a near-universal ransomware-impact signature, not evidence specific to Dire Wolf. Since 2026-09-30 it is part of a shared rule (`template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete.yml`).
 
 4. Web-root file writes outside the legitimate webserver process (T1491, defacement). This rule's SOLE incident source is a single X.com/Twitter post from a dark-web-monitoring account, the weakest sourcing basis of the four rules in this note. The detection logic (a write to a common web-root path ending in a server-executable extension, excluding writes attributed to the webserver process itself) is a reasonable generic defacement-detection pattern, but the post reports a claimed website hack and data leak by Nullsec Nigeria and does not mention defacement. The rule therefore carries no actor tag.
 

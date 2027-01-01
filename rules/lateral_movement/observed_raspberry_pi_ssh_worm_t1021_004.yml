@@ -27,5 +27,4 @@ tags:
 - attack.lateral-movement
 - attack.t1021.004
 - wrg.observed
-- wrg.severity.high
 - wrg.tactic.lateral_movement

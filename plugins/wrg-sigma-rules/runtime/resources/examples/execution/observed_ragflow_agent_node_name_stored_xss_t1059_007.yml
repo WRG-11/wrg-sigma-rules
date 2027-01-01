@@ -70,6 +70,5 @@ tags:
 - wrg.observed.source.infiniflow_commit_572f1ea9_vulncheck
 - wrg.observed.vector.unsanitized_field_dangerously_set_inner_html
 - wrg.observed.vector.cross_user_trust_boundary_xss
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.execution

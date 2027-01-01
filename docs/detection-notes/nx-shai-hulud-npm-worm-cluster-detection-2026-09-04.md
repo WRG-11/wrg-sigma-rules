@@ -9,7 +9,7 @@ easily-confused clusters:
   observed_s1ngularity_nx_npm_token_exfil_t1195_002.yml, already covered in a prior note -- five
   vectors in total)
 - resources/examples/execution/observed_shai_hulud_npm_worm_t1059.yml
-- resources/examples/initial_access/observed_shared_t1195_unsigned_binary_from_download_folders.yml (shared rule; merged 2026-09-30 from single-actor files)
+- resources/examples/initial_access/template_t1195_supply_chain_compromise_untrusted_installer_execution.yml
   (a separate pair -- see Part B below)
 Sources: Microsoft Threat Intelligence (Microsoft Security Blog, 2026-05-20) / StepSecurity blog (2026-05-18) /
 Docker AI Coding Agent Horror Stories blog (2026-05) / StepSecurity + Datadog Security Labs +
@@ -19,6 +19,13 @@ Detection/defense only, no exploit/PoC reproduced beyond what the source disclos
 -->
 
 # Two Campaigns Sharing a Name: The Nx Campaign Cluster (Now Five Vectors) and the Generic "Shai-Hulud" Pair
+
+> **Changed on 2027-01-01.** These rules are generic patterns. They lost the `observed_` prefix and the
+> tags and reports of threat actors; their detection is the same. Where this note names an actor for
+> one of them, it tells why the rule was written, not what a hit proves. The `status` in the rule file
+> is the current one.
+>
+> - `template_t1195_supply_chain_compromise_untrusted_installer_execution`
 
 Six rules, two genuinely different things. Part A is four rules that complete a real, well-documented campaign cluster this corpus tracks (a fifth vector, `s1ngularity_nx_npm_token_exfil`, was covered in an earlier note — five total). Part B is two rules that share the "Shai-Hulud" name with a real, independently-disclosed npm worm but whose OWN description and detection logic never actually encode that campaign's specifics — worth reading as a documented content gap, not another vector of anything.
 
@@ -68,7 +75,7 @@ Datadog published from the code of Shai-Hulud 2.0: on Windows the worm passes `c
 that deletes everything under the user profile and then runs `cipher /W:%USERPROFILE%`. The
 generic logic is still in the T1059 template.
 
-The T1195 rule, `observed_shared_t1195_unsigned_binary_from_download_folders.yml`, is
+The T1195 rule, `template_t1195_supply_chain_compromise_untrusted_installer_execution.yml`, is
 shared by four actors and is still generic. Its description says that a hit does not say
 which actor, if any, is responsible.
 

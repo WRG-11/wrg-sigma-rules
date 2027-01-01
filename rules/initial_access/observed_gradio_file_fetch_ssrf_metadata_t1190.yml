@@ -56,6 +56,5 @@ tags:
 - wrg.observed.source.gradio_app_pr_13596_vulncheck
 - wrg.observed.vector.unvalidated_redirect_ssrf
 - wrg.observed.vector.cloud_metadata_credential_theft
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.initial_access

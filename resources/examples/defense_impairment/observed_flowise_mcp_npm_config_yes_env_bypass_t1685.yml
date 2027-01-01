@@ -78,6 +78,5 @@ tags:
 - wrg.observed.source.flowise_ghsa_xc48_889x_5qmw
 - wrg.observed.vector.denylist_by_name_incomplete
 - wrg.observed.vector.env_config_reproduces_blocked_flag
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.defense_impairment

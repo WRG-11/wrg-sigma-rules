@@ -82,6 +82,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_7rw5_9f7q_xj36
 - wrg.observed.vector.timing_side_channel
 - wrg.observed.vector.bcrypt_only_on_match
-- wrg.severity.low
 - wrg.observed
 - wrg.tactic.discovery

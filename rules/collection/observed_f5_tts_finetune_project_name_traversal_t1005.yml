@@ -61,6 +61,5 @@ tags:
 - wrg.observed.source.swivid_f5_tts_pr_1294
 - wrg.observed.vector.os_path_join_absolute_path_bypass
 - wrg.observed.vector.unauthenticated_arbitrary_directory_write
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.collection

@@ -26,6 +26,5 @@ tags:
 - attack.t1059
 - wrg.ai_fingerprint
 - wrg.detector.hallucinated_cvss
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.code_review

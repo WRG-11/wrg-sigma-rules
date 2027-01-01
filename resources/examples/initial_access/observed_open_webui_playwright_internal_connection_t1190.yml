@@ -57,7 +57,6 @@ tags:
 - wrg.observed.source.open_webui_ghsa_jrfp_m64g_pcwv
 - wrg.observed.vector.redirect_revalidation_gap
 - wrg.observed.vector.initial_url_only_ssrf_check
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access
 - wrg.observed.cve.cve_2026_70479

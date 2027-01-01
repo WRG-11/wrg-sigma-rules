@@ -64,6 +64,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_v8qj_hxv7_mgvv
 - wrg.observed.vector.mermaid_loose_security_level
 - wrg.observed.vector.innerhtml_svg_injection
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.execution

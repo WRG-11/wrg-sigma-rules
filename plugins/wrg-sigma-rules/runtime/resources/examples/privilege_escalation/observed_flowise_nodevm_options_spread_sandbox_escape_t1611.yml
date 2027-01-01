@@ -75,6 +75,5 @@ tags:
 - wrg.observed.source.flowise_ghsa_3769_jgqc_cxm7
 - wrg.observed.vector.spread_operator_overrides_security_defaults
 - wrg.observed.vector.absolute_path_require_bypasses_allowlist
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.privilege_escalation

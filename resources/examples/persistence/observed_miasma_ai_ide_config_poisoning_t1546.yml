@@ -87,6 +87,5 @@ tags:
 - wrg.observed.source.stepsecurity_snyk_2026_06
 - wrg.observed.vector.ai_ide_config_poisoning
 - wrg.observed.technique.novel_ttp_not_prior_covered
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.persistence

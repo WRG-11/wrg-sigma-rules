@@ -73,6 +73,5 @@ tags:
 - wrg.observed.source.flowise_ghsa_6vh2_wg4h_4vwj
 - wrg.observed.vector.ungated_spread_distinct_from_prior_fix
 - wrg.observed.vector.session_id_controls_memory_scope
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.impact

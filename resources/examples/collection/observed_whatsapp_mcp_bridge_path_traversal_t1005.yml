@@ -60,6 +60,5 @@ tags:
 - wrg.observed.source.verygoodplugins_ghsa_7jj9_4qqq_4xc4
 - wrg.observed.vector.mcp_bridge_unauth_local_api
 - wrg.observed.vector.dns_rebinding_reachable
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.collection

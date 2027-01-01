@@ -70,6 +70,5 @@ tags:
 - wrg.observed.source.flux159_ghsa_6mx4_4h42_r8vh
 - wrg.observed.vector.log_planted_indirect_prompt_injection
 - wrg.observed.vector.kubectl_server_flag_token_capture
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.credential_access

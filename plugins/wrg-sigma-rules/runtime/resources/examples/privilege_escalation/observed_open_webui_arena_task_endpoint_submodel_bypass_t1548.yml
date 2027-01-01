@@ -64,6 +64,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_m3qf_58wf_w979
 - wrg.observed.vector.alternate_path_bypass_filter_true
 - wrg.observed.vector.arena_wrapper_submodel_leak
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.privilege_escalation

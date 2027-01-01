@@ -1,8 +1,22 @@
 [
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/SigmaHQ/sigma/tree/master/regression_data/rules/windows/process_creation/proc_creation_win_reg_system_restore_modification", "event": {"Image": "C:\\Windows\\System32\\reg.exe", "CommandLine": "reg  add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore\" /v \"DisableConfig\" /t \"REG_DWORD\" /d \"1\" /f", "ParentImage": "C:\\Windows\\System32\\cmd.exe"}},
   {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin delete shadows /all /quiet"}},
   {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\reg.exe", "CommandLine": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore\" /v DisableSR /t REG_DWORD /d 1 /f"}},
   {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\reg.exe", "CommandLine": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore\" /d 1 /t reg_dword /v disableconfig /f"}},
   {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin list shadows"}},
   {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\reg.exe", "CommandLine": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore\" /v DisableSR /t REG_DWORD /d 0 /f"}},
-  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\reg.exe", "CommandLine": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore\" /v RPSessionInterval /t REG_DWORD /d 1 /f"}}
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\reg.exe", "CommandLine": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore\" /v RPSessionInterval /t REG_DWORD /d 1 /f"}},
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin.exe delete shadows /all /quiet"}},
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\wbadmin.exe", "CommandLine": "wbadmin delete catalog -quiet"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin.exe list shadows"}},
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\wmic.exe", "CommandLine": "wmic shadowcopy delete"}},
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin delete shadows /all"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\wmic.exe", "CommandLine": "wmic process list"}},
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\reg.exe", "CommandLine": "REG ADD \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore\" /d 0x1 /t REG_DWORD /v DisableConfig /f"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\reg.exe", "CommandLine": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore\" /v DisableSR /t REG_DWORD /d 10 /f"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\reg.exe", "CommandLine": "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore\" /v DisableSR /d 1"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\reg.exe", "CommandLine": "reg add \"HKLM\\SOFTWARE\\Example\" /v DisableSR /t REG_DWORD /d 1 /f"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\notepad.exe", "CommandLine": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore\" /v DisableSR /t REG_DWORD /d 1 /f"}},
+  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\reg.exe", "CommandLine": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore\" /v DisableSR /t REG_DWORD /D \"1\" /f"}},
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\notepad.exe", "CommandLine": "notepad.exe C:\\notes\\vssadmin delete shadows.txt"}}
 ]

@@ -73,6 +73,5 @@ tags:
 - wrg.observed.source.1panel_dev_ghsa_f3c8_p474_xwfv
 - wrg.observed.vector.frame_introspection_secret_recovery
 - wrg.observed.vector.result_channel_spoofing
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.stealth

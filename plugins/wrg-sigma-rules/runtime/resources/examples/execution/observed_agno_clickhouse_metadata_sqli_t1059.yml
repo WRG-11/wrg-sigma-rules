@@ -72,6 +72,5 @@ tags:
 - wrg.observed.source.agno_agi_issue_7866_vulncheck
 - wrg.observed.vector.unsafe_fstring_sql_interpolation
 - wrg.observed.vector.vector_store_metadata_injection
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.execution

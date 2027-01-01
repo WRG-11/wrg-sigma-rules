@@ -65,6 +65,5 @@ tags:
 - wrg.observed.source.pgadmin_issue_10022
 - wrg.observed.vector.multistatement_transaction_bypass
 - wrg.observed.vector.ai_assistant_prompt_injection
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.execution

@@ -121,6 +121,5 @@ tags:
 - wrg.observed.source.praisonai_ghsa_xp85_6wwf_r67c
 - wrg.observed.vector.pr_branch_name_command_injection
 - wrg.observed.cluster.github_actions_pr_content_supply_chain
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.execution

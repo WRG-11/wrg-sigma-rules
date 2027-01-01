@@ -68,6 +68,5 @@ tags:
 - wrg.observed.cve.cve_2026_46406
 - wrg.observed.source.anthropic_ghsa_4vp2_6q8c_pvq2
 - wrg.observed.vector.predictable_path_symlink_race
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.credential_access

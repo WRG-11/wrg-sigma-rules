@@ -68,6 +68,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_vrhc_3fr6_pc3c
 - wrg.observed.vector.unchecked_file_attachment
 - wrg.observed.vector.shared_chat_access_grant_trust
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.collection

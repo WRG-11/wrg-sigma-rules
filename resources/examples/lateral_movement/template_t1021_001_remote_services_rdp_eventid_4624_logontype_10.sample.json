@@ -1,5 +1,10 @@
 [
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip", "event": {"EventID": 4624, "LogonType": 10, "TargetUserName": "pgustavo", "IpAddress": "1.2.3.4", "AuthenticationPackageName": "Negotiate"}},
   {"expect_match": true, "event": {"EventID": 4624, "LogonType": 10, "TargetUserName": "operator"}},
   {"expect_match": true, "event": {"EventID": 4624, "LogonType": 10, "TargetUserName": "admin_dave"}},
-  {"expect_match": false, "event": {"EventID": 4624, "LogonType": 3, "TargetUserName": "admin_dave"}}
+  {"expect_match": false, "event": {"EventID": 4624, "LogonType": 3, "TargetUserName": "admin_dave"}},
+  {"expect_match": true, "event": {"EventID": 4624, "LogonType": 10}},
+  {"expect_match": false, "event": {"EventID": 4624, "LogonType": 3}},
+  {"expect_match": false, "event": {"EventID": 4625, "LogonType": 10}},
+  {"expect_match": false, "event": {"EventID": 4634, "LogonType": 10}}
 ]

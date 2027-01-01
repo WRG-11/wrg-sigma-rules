@@ -1,0 +1,68 @@
+title: PowerShell with an Encoded Command or Long Base64 Blob
+id: d735a2ed-439d-5a15-b31d-9c04955794cb
+status: test
+description: >-
+  Generic pattern for MITRE ATT&CK T1027. PowerShell gets an encoded command, or a listed script
+  or decoding program gets a long base64 value. A renamed copy of such a program is missed. It
+  cites no incident and names no actor. The id of the observed_ rule that had the same detection
+  is listed under related.
+references:
+- https://attack.mitre.org/techniques/T1027/
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: c63c068e-58f0-5920-b556-acd1b4bb4563
+  type: merged
+- id: c4ec65bc-6e83-589a-932e-8180abb3f7e8
+  type: merged
+- id: eea38eb6-606c-5548-b0b1-36dfaf7b1c5d
+  type: merged
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_encoded_powershell:
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+    CommandLine|contains:
+    - ' -enc '
+    - ' -EncodedCommand '
+    - ' -e '
+  selection_long_base64_blob:
+    Image|endswith:
+    - '\powershell.exe'
+    - '\pwsh.exe'
+    - '\cmd.exe'
+    - '\wscript.exe'
+    - '\cscript.exe'
+    - '\mshta.exe'
+    - '\certutil.exe'
+    - '\rundll32.exe'
+    - '\regsvr32.exe'
+    - '\python.exe'
+    CommandLine|re: '[A-Za-z0-9+/]{200,}={0,2}'
+  # Legit SCCM / installer / management-context
+  # PowerShell uses the `-NoProfile -EncodedCommand <short payload>`
+  # combination for system-context execution; the selection_* blocks
+  # above match on the bare `-EncodedCommand` substring and previously
+  # fired on this benign pattern (prior false-positive finding).
+  # Tradeoff: adversaries appending `-NoProfile` to bare encoded PS
+  # would evade this filter, even with a long payload. Where the
+  # payload lengths of legitimate tooling are known, exempting
+  # selection_long_base64_blob (200+ char payload) from the filter
+  # closes that gap.
+  filter_legit_sccm_installer_encoded_ps:
+    ParentImage|endswith: \CcmExec.exe
+    CommandLine|contains: ' -NoProfile -EncodedCommand '
+  condition: (selection_encoded_powershell or selection_long_base64_blob) and not filter_legit_sccm_installer_encoded_ps
+falsepositives:
+- Chromium-based applications and software updaters, which pass long base64 values in their own arguments
+- Software deployment tooling writing base64-encoded configuration or certificate blobs
+- CI/CD agents materialising encoded build artefacts on disk
+level: medium
+tags:
+- attack.t1027
+- wrg.template
+- wrg.tactic.stealth

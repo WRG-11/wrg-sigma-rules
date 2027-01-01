@@ -76,6 +76,5 @@ tags:
 - wrg.observed.source.microsoft_ghsa_q5pp_gvjg_h7v4
 - wrg.observed.vector.symlink_dereference_on_read_text
 - wrg.observed.vector.security_gate_followlinks_false_gap
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access

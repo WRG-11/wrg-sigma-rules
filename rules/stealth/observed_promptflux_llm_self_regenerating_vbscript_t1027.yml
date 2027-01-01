@@ -53,5 +53,4 @@ tags:
   - wrg.observed
   - wrg.observed.family.promptflux
   - wrg.observed.novel.llm_metamorphic_self_modification
-  - wrg.severity.high
   - wrg.tactic.stealth

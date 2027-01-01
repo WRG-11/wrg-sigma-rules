@@ -27,5 +27,4 @@ tags:
 - attack.t1213.002
 - wrg.observed
 - wrg.observed.actor.vortex
-- wrg.severity.medium
 - attack.collection

@@ -52,6 +52,5 @@ tags:
 - wrg.observed.source.aws_api_mcp_server_ghsa_29w2_fq35_v728
 - wrg.observed.vector.fail_open_on_startup_load_error
 - wrg.observed.vector.silent_process_lifetime_bypass
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.defense_impairment

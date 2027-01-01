@@ -75,6 +75,5 @@ tags:
 - wrg.observed.source.langroid_ghsa_mxfr_6hcw_j9rq
 - wrg.observed.vector.llm_generated_sql_prompt_injection
 - wrg.observed.vector.dialect_specific_rce_primitive
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.execution

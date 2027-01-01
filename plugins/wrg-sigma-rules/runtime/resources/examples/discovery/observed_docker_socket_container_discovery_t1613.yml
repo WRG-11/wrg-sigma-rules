@@ -31,5 +31,4 @@ tags:
 - attack.discovery
 - attack.t1613
 - wrg.observed
-- wrg.severity.medium
 - wrg.tactic.discovery

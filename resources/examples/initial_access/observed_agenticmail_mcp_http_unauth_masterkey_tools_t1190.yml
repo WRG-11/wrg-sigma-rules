@@ -68,6 +68,5 @@ tags:
 - wrg.observed.source.agenticmail_ghsa_63gr_g7jc_v8rg
 - wrg.observed.vector.mcp_http_unauth_masterkey_tools
 - wrg.observed.vector.confused_deputy_server_credential
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access

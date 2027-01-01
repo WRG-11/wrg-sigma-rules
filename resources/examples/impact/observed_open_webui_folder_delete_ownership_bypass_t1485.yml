@@ -58,6 +58,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_3cg5_48j3_v4gv
 - wrg.observed.vector.inherited_write_grant_treated_as_ownership
 - wrg.observed.vector.shared_folder_cascade_delete
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.impact

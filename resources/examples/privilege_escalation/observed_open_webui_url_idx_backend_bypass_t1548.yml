@@ -58,6 +58,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_9rpj_v7hf_vv2w
 - wrg.observed.vector.unchecked_backend_index_parameter
 - wrg.observed.vector.disabled_backend_not_rechecked
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.privilege_escalation

@@ -1,44 +1,8 @@
 [
-  {
-    "expect_match": true,
-    "event": {
-      "EventID": 4624,
-      "LogonType": 3,
-      "AuthenticationPackageName": "Kerberos"
-    }
-  },
-  {
-    "expect_match": false,
-    "event": {}
-  },
-  {
-    "expect_match": true,
-    "event": {
-      "EventID": 4624,
-      "LogonType": 3,
-      "AuthenticationPackageName": "Kerberos",
-      "TargetUserName": "partner_admin",
-      "IpAddress": "192.0.2.7"
-    }
-  },
-  {
-    "expect_match": false,
-    "event": {
-      "EventID": 4624,
-      "LogonType": 3,
-      "AuthenticationPackageName": "Kerberos",
-      "TargetUserName": "WS01$",
-      "IpAddress": "192.0.2.7"
-    }
-  },
-  {
-    "expect_match": true,
-    "event": {
-      "EventID": 4624,
-      "LogonType": 3,
-      "AuthenticationPackageName": "Kerberos",
-      "TargetUserName": "svc_sync$",
-      "IpAddress": "-"
-    }
-  }
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/credential_access/host/covenant_dcsync_dcerpc_drsuapi_DsGetNCChanges.zip", "event": {"EventID": 4624, "LogonType": 3, "TargetUserName": "pgustavo", "IpAddress": "172.18.39.5", "AuthenticationPackageName": "Kerberos"}},
+  {"expect_match": true, "event": {"EventID": 4624, "LogonType": 3, "AuthenticationPackageName": "Kerberos"}},
+  {"expect_match": false, "event": {}},
+  {"expect_match": true, "event": {"EventID": 4624, "LogonType": 3, "AuthenticationPackageName": "Kerberos", "TargetUserName": "partner_admin", "IpAddress": "192.0.2.7"}},
+  {"expect_match": false, "event": {"EventID": 4624, "LogonType": 3, "AuthenticationPackageName": "Kerberos", "TargetUserName": "WS01$", "IpAddress": "192.0.2.7"}},
+  {"expect_match": true, "event": {"EventID": 4624, "LogonType": 3, "AuthenticationPackageName": "Kerberos", "TargetUserName": "svc_sync$", "IpAddress": "-"}}
 ]

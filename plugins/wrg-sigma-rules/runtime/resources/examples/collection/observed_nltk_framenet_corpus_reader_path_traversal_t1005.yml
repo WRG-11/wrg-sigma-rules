@@ -71,6 +71,5 @@ tags:
 - wrg.observed.source.nltk_ghsa_xh95_f55m_82fw
 - wrg.observed.vector.builtin_open_bypasses_sandbox
 - wrg.observed.vector.string_path_not_pathpointer
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.collection

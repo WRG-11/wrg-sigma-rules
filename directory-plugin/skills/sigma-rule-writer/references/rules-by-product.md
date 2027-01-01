@@ -1,10 +1,10 @@
 # Rules by product
 
-132 of the 412 rules here are about one of these 54 products or product types. The other rules are not listed.
+132 of the 389 rules here are about one of these 54 products or product types. The other rules are not listed.
 
 A rule can be about a flaw that nobody has been seen using. Its description says which one it is, and its `falsepositives:` block says what else can match. "none" means there is no CVE or advisory number in the rule's title or tags.
 
-The links go to `rules/`, which holds 388 files: the 412 in `resources/examples/` minus 24 templates that repeat the detection of an `observed_*` rule.
+The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/` minus 1 templates that repeat the detection of an `observed_*` rule.
 
 `python scripts/product_table.py` writes this page; do not edit it.
 

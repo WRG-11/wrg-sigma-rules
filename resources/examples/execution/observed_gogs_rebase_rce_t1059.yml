@@ -1,6 +1,6 @@
 title: Gogs Rebase RCE (argument injection via --exec) -- T1059
 id: c1c6a4a7-9795-5282-80c7-11da044740ae
-status: test
+status: experimental
 description: Detects the Gogs authenticated argument-injection RCE (CVE-2026-52806, CWE-88, fixed in 0.14.3)
   in which a pull request with a malicious base-branch name injects an --exec flag into the git rebase that Gogs runs during
   "Rebase before merging". Because the base branch name is passed to git rebase without a -- separator, a branch named like
@@ -15,7 +15,7 @@ references:
 - https://thehackernews.com/2026/05/critical-gogs-rce-vulnerability-lets.html
 author: WinstonRedGuard -- sigma plugin observed rules
 date: '2026-06-01'
-modified: '2026-12-29'
+modified: '2027-01-01'
 logsource:
   category: process_creation
   product: linux
@@ -53,5 +53,4 @@ tags:
 - attack.t1190
 - wrg.observed
 - wrg.observed.campaign.gogs_rebase_rce
-- wrg.severity.critical
 - wrg.tactic.execution

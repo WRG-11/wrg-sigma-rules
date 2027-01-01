@@ -81,6 +81,5 @@ tags:
 - wrg.observed.source.stepsecurity_snyk_2026_06
 - wrg.observed.vector.github_graphql_commit_injection
 - wrg.observed.ioc.liuende501_exfil_account
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.exfiltration

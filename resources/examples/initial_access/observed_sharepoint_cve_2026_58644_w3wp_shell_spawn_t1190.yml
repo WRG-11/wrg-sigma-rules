@@ -56,6 +56,5 @@ tags:
 - cve.2026-58644
 - wrg.observed.campaign.sharepoint_cve_2026_58644
 - wrg.observed.vector.iis_worker_process_shell_spawn
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.initial_access

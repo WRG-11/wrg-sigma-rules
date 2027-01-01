@@ -30,6 +30,5 @@ tags:
 - wrg.observed.campaign.axios_npm_waveshaper
 - wrg.observed.actor.unc1069
 - wrg.observed.ioc.ip_142_11_206_73
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.command_and_control

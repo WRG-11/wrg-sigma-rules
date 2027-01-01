@@ -71,6 +71,5 @@ tags:
 - wrg.observed.source.ruflo_ghsa_c4hm_4h84_2cf3
 - wrg.observed.vector.mcp_protocol_unauth_tool_call
 - wrg.observed.technique.mcp_server_own_threat_model
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.initial_access

@@ -31,6 +31,5 @@ level: medium
 tags:
 - attack.t1555
 - wrg.observed.actor.qilin
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.credential_access

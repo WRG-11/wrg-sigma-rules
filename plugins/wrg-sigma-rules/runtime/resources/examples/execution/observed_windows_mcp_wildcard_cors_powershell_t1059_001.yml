@@ -70,6 +70,5 @@ tags:
 - wrg.observed.source.cursortouch_ghsa_vrxg_gm77_7q5g
 - wrg.observed.vector.wildcard_cors_unauth_control_plane
 - wrg.observed.vector.mcp_tool_to_powershell_execution
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.execution

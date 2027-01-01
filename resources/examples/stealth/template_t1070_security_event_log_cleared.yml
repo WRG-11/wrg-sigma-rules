@@ -1,0 +1,27 @@
+title: Windows Security Event Log Cleared
+id: 6241b4e4-ab74-59df-811d-2982ddac3cfb
+status: test
+description: >-
+  Generic pattern for MITRE ATT&CK T1070. The Windows Security event log was cleared. It cites
+  no incident and names no actor.
+references:
+- https://attack.mitre.org/techniques/T1070/
+- https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-12-24'
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_log_cleared:
+    EventID: 1102
+  condition: selection_log_cleared
+falsepositives:
+- Planned log rotation or a rebuild script that clears the Security log. Covers log
+  clearing only, not other forms of indicator removal.
+level: medium
+tags:
+- attack.t1070
+- attack.stealth
+- wrg.template
+modified: '2027-01-01'

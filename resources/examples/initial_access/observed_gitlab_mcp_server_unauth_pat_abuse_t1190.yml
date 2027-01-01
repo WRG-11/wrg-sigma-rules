@@ -71,6 +71,5 @@ tags:
 - wrg.observed.source.yoda_digital_ghsa_8jr5_6gvj_rfpf
 - wrg.observed.vector.no_host_argument_default_bind
 - wrg.observed.vector.pat_backed_confused_deputy
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.initial_access

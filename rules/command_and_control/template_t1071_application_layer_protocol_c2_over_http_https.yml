@@ -1,0 +1,79 @@
+title: Script Host Making Repeated Web Connections (base)
+name: c2_http_application_layer_base
+id: 638088a7-254d-5bfe-86d0-87d91c20c319
+status: test
+description: Base event match for the T1071 C2-over-HTTP burst correlation below --
+  a single script-interpreter web connection, on its own, is not the alert.
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: 6a430754-2696-575c-b2e8-e1e24cc62953
+  type: merged
+- id: 53d1b353-e232-59ea-b873-9df419eac70a
+  type: merged
+- id: 7591b320-62a5-5682-869a-6c304ce0ddc2
+  type: merged
+- id: 9b77e269-9a4c-5224-927e-93d344524a26
+  type: merged
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_c2_http:
+    DestinationPort:
+    - 80
+    - 443
+    - 8080
+    - 8443
+    Image|endswith:
+    - \powershell.exe
+    - \cmd.exe
+    - \wscript.exe
+    - \mshta.exe
+    - \rundll32.exe
+  condition: selection_c2_http
+level: informational
+tags:
+- attack.t1071
+---
+title: Script Host Making Repeated Web Connections
+id: 2ed4ce19-84bc-5e84-988d-e2d2111aff26
+status: test
+description: >-
+  Generic pattern for MITRE ATT&CK T1071. A shell or script host connects to one web destination
+  more than 30 times in 30 minutes. It cites no incident and names no actor. The id of the
+  observed_ rule that had the same detection is listed under related.
+references:
+- https://attack.mitre.org/techniques/T1071/
+author: WinstonRedGuard -- sigma plugin canonical templates
+date: '2026-05-21'
+modified: '2027-01-01'
+related:
+- id: 27ea92c7-6af2-57c9-85df-4c6b307cf572
+  type: merged
+- id: 8274e0ce-8dfe-5873-ba8e-fd19f9c9188a
+  type: merged
+- id: 1fd40fe8-9fe3-5545-ada1-299a1a0b42ca
+  type: merged
+- id: 9f4263c8-8726-5d99-95bf-6c8ab1ee2dfe
+  type: merged
+correlation:
+  type: event_count
+  rules:
+  - c2_http_application_layer_base
+  group-by:
+  - DestinationHostname
+  timespan: 30m
+  condition:
+    gt: 30
+falsepositives:
+- PowerShell-based software deployment and patching (Intune, Chocolatey, WSUS wrappers) fetching packages over 443
+- Monitoring or licence-check scripts that call a vendor API from a scripting host
+- rundll32 loading a legitimate COM component that performs its own HTTP update check
+level: medium
+tags:
+- attack.t1071
+- wrg.template
+- wrg.tactic.command_and_control
+- wrg.correlation

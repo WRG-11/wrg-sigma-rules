@@ -70,6 +70,5 @@ tags:
 - wrg.observed.source.significant_gravitas_ghsa_rfg2_37xq_w4m9
 - wrg.observed.vector.pickle_deserialization_rce
 - wrg.observed.vector.shared_cache_poisoning
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.execution

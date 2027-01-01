@@ -69,6 +69,5 @@ tags:
 - wrg.observed.source.flowise_ghsa_x3hf_7cj6_3r4m
 - wrg.observed.vector.config_spread_overwrites_intended_path
 - wrg.observed.vector.sqlite_binary_encoding_injection
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.execution

@@ -63,6 +63,5 @@ tags:
 - wrg.observed.vector.safeunpickler_incomplete_denylist
 - wrg.observed.vector.pickle_deserialization_rce
 - wrg.observed.cluster.sglang_2026_08_disclosure_series
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.execution

@@ -27,5 +27,4 @@ tags:
 - attack.t1530
 - wrg.observed
 - wrg.observed.actor.cinder
-- wrg.severity.medium
 - attack.collection

@@ -106,6 +106,5 @@ tags:
 - wrg.observed.source.open_webui_ghsa_h6x2_583h_x99r
 - wrg.observed.vector.dns_rebind_toctou
 - wrg.observed.vector.oauth_token_forwarding_ssrf
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.initial_access

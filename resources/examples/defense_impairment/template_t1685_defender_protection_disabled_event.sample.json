@@ -1,0 +1,7 @@
+[
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/NextronSystems/evtx-baseline/releases/tag/v0.8.5 (win11-client-2023.tgz, Microsoft Defender operational log, record 150)", "event": {"EventID": 5001, "Product Name": "Microsoft Defender Antivirus", "Product Version": "4.18.23090.2008"}},
+  {"expect_match": true, "event": {"EventID": 5001}},
+  {"expect_match": true, "event": {"EventID": 5010}},
+  {"expect_match": false, "event": {"EventID": 5000}},
+  {"expect_match": false, "event": {"EventID": 1116}}
+]

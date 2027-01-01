@@ -66,6 +66,5 @@ tags:
 - wrg.observed.source.rvc_boss_issue_2793_vulncheck
 - wrg.observed.vector.incomplete_shell_metacharacter_sanitization
 - wrg.observed.vector.gradio_textbox_to_shell_true
-- wrg.severity.critical
 - wrg.observed
 - wrg.tactic.execution

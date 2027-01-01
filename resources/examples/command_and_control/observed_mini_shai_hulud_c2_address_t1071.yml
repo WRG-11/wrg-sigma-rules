@@ -27,6 +27,5 @@ tags:
 - attack.t1195.002
 - wrg.observed.campaign.mini_shai_hulud
 - wrg.observed.ioc.ip_185_95_159_32
-- wrg.severity.medium
 - wrg.observed
 - wrg.tactic.command_and_control

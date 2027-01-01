@@ -71,7 +71,6 @@ tags:
 - wrg.observed.ioc.m_kosche_com_domain_family
 - wrg.observed.ioc.ip_185_95_159_32
 - wrg.observed.vector.npm_supply_chain_bun_preinstall_hook
-- wrg.severity.high
 - wrg.observed
 - wrg.tactic.command_and_control
 ```
@@ -213,7 +212,7 @@ With `config={"pipeline": "sysmon"}`:
 
 The difference is the leading `EventID=1`. Without it the query matches *any*
 event carrying an `Image` field, not just process creation -- it runs, returns
-results, and is scoped wrong. <!-- METRIC:windows_product_count -->196<!-- /METRIC:windows_product_count --> of the <!-- METRIC:sigma_rule_count -->412<!-- /METRIC:sigma_rule_count --> corpus rules
+results, and is scoped wrong. <!-- METRIC:windows_product_count -->177<!-- /METRIC:windows_product_count --> of the <!-- METRIC:sigma_rule_count -->389<!-- /METRIC:sigma_rule_count --> corpus rules
 are `product: windows`, so this is the common case rather than an edge one.
 
 ---
@@ -247,14 +246,14 @@ Rule: `resources/examples/credential_access/template_t1110_brute_force_high_volu
 This is a backend limit, not a defect in the rule, and the envelope says so
 rather than returning a bare parse error that reads as "your rule is broken".
 The Lucene-family targets (`elastic`, `kibana`, `wazuh`, `opensearch`) all
-share it: measured across the corpus, they convert <!-- METRIC:lucene_convert_count -->379<!-- /METRIC:lucene_convert_count --> of
-<!-- METRIC:sigma_rule_count -->412<!-- /METRIC:sigma_rule_count --> rules, and all four fail on exactly the same set: the
-<!-- METRIC:correlation_rule_count -->33<!-- /METRIC:correlation_rule_count --> correlation rules, and on nothing else. For Elastic, the
+share it: measured across the corpus, they convert <!-- METRIC:lucene_convert_count -->361<!-- /METRIC:lucene_convert_count --> of
+<!-- METRIC:sigma_rule_count -->389<!-- /METRIC:sigma_rule_count --> rules, and all four fail on exactly the same set: the
+<!-- METRIC:correlation_rule_count -->28<!-- /METRIC:correlation_rule_count --> correlation rules, and on nothing else. For Elastic, the
 correlation route is `esql` or `eql` from the same backend package.
-`splunk` and `opensearch-ppl` convert all <!-- METRIC:sigma_rule_count -->412<!-- /METRIC:sigma_rule_count -->.
-`esql` converts <!-- METRIC:esql_convert_count -->405<!-- /METRIC:esql_convert_count -->: every rule except the
+`splunk` and `opensearch-ppl` convert all <!-- METRIC:sigma_rule_count -->389<!-- /METRIC:sigma_rule_count -->.
+`esql` converts <!-- METRIC:esql_convert_count -->382<!-- /METRIC:esql_convert_count -->: every rule except the
 <!-- METRIC:temporal_ordered_rule_count -->7<!-- /METRIC:temporal_ordered_rule_count --> `temporal_ordered` correlations.
-`eql` converts <!-- METRIC:eql_convert_count -->406<!-- /METRIC:eql_convert_count -->: it has no form for `value_count` or for
+`eql` converts <!-- METRIC:eql_convert_count -->383<!-- /METRIC:eql_convert_count -->: it has no form for `value_count` or for
 unordered `temporal` correlations.
 
 Converting is not the same as keeping the rule. The same rule on
@@ -301,9 +300,9 @@ stale against the rules. Reading it returns markdown beginning:
 ```markdown
 ## Summary
 
-- Rules: 412
-- Rules from a cited source (observed_*): 297
-- Pattern rules (template_*): 115
+- Rules: 389
+- Rules from a cited source (observed_*): 264
+- Pattern rules (template_*): 125
 - Distinct ATT&CK techniques covered: 135
 - Tactic groupings: 16
 ```

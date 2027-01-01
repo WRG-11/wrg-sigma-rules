@@ -27,5 +27,4 @@ tags:
 - attack.t1486
 - wrg.observed
 - wrg.observed.actor.chaos
-- wrg.severity.critical
 - wrg.tactic.impact
