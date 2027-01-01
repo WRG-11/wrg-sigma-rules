@@ -711,7 +711,8 @@
     "recorded_events": 0
    },
    "clean_windows": {
-    "result": "measured_on_older_version",
+    "result": "measured",
+    "detections": 0,
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -2210,7 +2211,8 @@
     "recorded_events": 1
    },
    "clean_windows": {
-    "result": "measured_on_older_version",
+    "result": "measured",
+    "detections": 16,
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -2289,7 +2291,8 @@
     "recorded_events": 0
    },
    "clean_windows": {
-    "result": "measured_on_older_version",
+    "result": "measured",
+    "detections": 0,
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -2398,7 +2401,8 @@
     "recorded_events": 0
    },
    "clean_windows": {
-    "result": "measured_on_older_version",
+    "result": "measured",
+    "detections": 0,
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -2902,7 +2906,8 @@
     "recorded_events": 0
    },
    "clean_windows": {
-    "result": "measured_on_older_version",
+    "result": "cannot_be_measured",
+    "reason": "no linux process_creation log",
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -3991,7 +3996,8 @@
     "recorded_events": 1
    },
    "clean_windows": {
-    "result": "measured_on_older_version",
+    "result": "measured",
+    "detections": 0,
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -5485,7 +5491,8 @@
     "recorded_events": 0
    },
    "clean_windows": {
-    "result": "measured_on_older_version",
+    "result": "measured",
+    "detections": 1,
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -5504,7 +5511,8 @@
     "recorded_events": 0
    },
    "clean_windows": {
-    "result": "measured_on_older_version",
+    "result": "measured",
+    "detections": 0,
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -5563,7 +5571,8 @@
     "recorded_events": 0
    },
    "clean_windows": {
-    "result": "measured_on_older_version",
+    "result": "measured",
+    "detections": 101,
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -8432,7 +8441,8 @@
     "recorded_events": 0
    },
    "clean_windows": {
-    "result": "measured_on_older_version",
+    "result": "measured",
+    "detections": 0,
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -8727,7 +8737,8 @@
     "recorded_events": 0
    },
    "clean_windows": {
-    "result": "measured_on_older_version",
+    "result": "cannot_be_measured",
+    "reason": "never seen: lockscreencontentserver.exe",
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -8751,7 +8762,8 @@
     "recorded_events": 0
    },
    "clean_windows": {
-    "result": "measured_on_older_version",
+    "result": "cannot_be_measured",
+    "reason": "never seen: gatherosstate.exe",
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -8885,7 +8897,8 @@
     "recorded_events": 1
    },
    "clean_windows": {
-    "result": "measured_on_older_version",
+    "result": "measured",
+    "detections": 0,
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"

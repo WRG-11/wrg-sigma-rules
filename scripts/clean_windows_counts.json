@@ -129,7 +129,7 @@
   },
   "0bbf2225-8b36-5a9e-bf56-ff8ed41f02ee": {
    "counted_on": "2027-01-01",
-   "detection_sha256": "b44d27e5ed3138018ea7213a2f66f7d95f1da367b0c8f4ca0be238c9fdf7b37e",
+   "detection_sha256": "4367ad4b42fa15e0b392dcd9b0b9eca0d041030c19fa768150106a0ee9a7dedd",
    "detections": 0
   },
   "0bce09f3-6639-47d7-b2b9-bda371eb7335": {
@@ -149,7 +149,7 @@
   },
   "0f11ecbf-da68-59fc-8e4f-f82279febbb2": {
    "counted_on": "2027-01-01",
-   "detection_sha256": "6a67de0fff01b9037a6fdfc243ffba57091e95877c14432c863377225201ec30",
+   "detection_sha256": "9998d8d36201afd97abab2b3fc0d1ac4a1259d3381fce0214518fc1f833ebc6f",
    "detections": 0
   },
   "0f5e2c97-f67b-5e7d-9ed9-8e02a2717ea5": {
@@ -354,7 +354,7 @@
   },
   "2a4b29dc-7df3-5e31-ba12-320fcb54aaf6": {
    "counted_on": "2027-01-01",
-   "detection_sha256": "ccb0e25b5135e64e08df4b2c69886b5bb61c1e564eb4c6c2306caf36fb032419",
+   "detection_sha256": "b3d98da67d74f8610be3aaac511aa89ef4533329e491ebad29ee1cf0b2840147",
    "cannot_be_measured": "never seen: gatherosstate.exe"
   },
   "2a7e9c14-5d38-4b6f-9a01-8c4e2f6b1d93": {
@@ -374,7 +374,7 @@
   },
   "2d6c8e17-b5f3-4a08-9d72-64e0a1b9f35c": {
    "counted_on": "2027-01-01",
-   "detection_sha256": "38a82089c5855f92751569cd287f2522278574e35c6ddfbe53cd0c4482c76c18",
+   "detection_sha256": "e67f38ec7dd0260453632aa713c1880650e06fc6139ea4cb785f0a207f7f1c5d",
    "cannot_be_measured": "no linux process_creation log"
   },
   "31e2152d-bb9f-5e16-a54b-09a5933b26e3": {
@@ -394,7 +394,7 @@
   },
   "331ca6e3-720a-5896-bf12-0f3d70e68bd9": {
    "counted_on": "2027-01-01",
-   "detection_sha256": "8faec0da4b85194629ff8debbe5394816db35aa5989f1eb98d5930d461a53511",
+   "detection_sha256": "0725eb593f84b834025e933ecf1ca2e82faaaf25e8e3741baa67a0986494378c",
    "detections": 0
   },
   "33550986-f326-5c9c-8345-c377e837117e": {
@@ -484,7 +484,7 @@
   },
   "43e1c806-e80d-5489-bc06-3620cb6bf257": {
    "counted_on": "2027-01-01",
-   "detection_sha256": "38496d5606930537996663f741aee938a3c0c33c81c4d0d1212aab7a6e99ea7e",
+   "detection_sha256": "b8d4ad79875cc56470b8b7b96de4e1f0b65a3b2d8236263c07085439a84f54dd",
    "detections": 0
   },
   "4581f6a5-5f77-4eb6-a9e8-512c6d3ce9db": {
@@ -764,7 +764,7 @@
   },
   "6499bdf4-3115-5584-93bb-a587dddd962d": {
    "counted_on": "2027-01-01",
-   "detection_sha256": "22be093e53e75631384891f4d83cfab7c50dcb62ee82cdd6affe98814bf09d37",
+   "detection_sha256": "24633a9ce79202fe1a6dce0cfe8ad20ccd743f752abd7f5b8cd79b9a6d4b29c1",
    "detections": 0
   },
   "64f7123f-193b-552e-8f42-f8738634b717": {
@@ -969,7 +969,7 @@
   },
   "7dd6c56e-020e-5cca-9473-fc8572ee2582": {
    "counted_on": "2027-01-01",
-   "detection_sha256": "e5b998f2125b731ca17fd7e9b1e77a246d7d06d3c732f4905a423b9ccfde88ab",
+   "detection_sha256": "15a36445701c1c9249d453a118fcfef23c0ec59155ad4f45f06e361606460a5f",
    "detections": 101
   },
   "7e7ddfef-5a65-4416-a264-85047fc2f840": {
@@ -1109,7 +1109,7 @@
   },
   "92797e29-fa9d-5c24-9b14-5f510b73ce4e": {
    "counted_on": "2027-01-01",
-   "detection_sha256": "3253358a52a3084e8a522b17bf9825af78d55f6ac3d50ac8fcc301cbac25ae38",
+   "detection_sha256": "d7eca84403fd7df1b583e353b2f31f7e39c668dc37130e496f13a32f24f4ff68",
    "cannot_be_measured": "never seen: lockscreencontentserver.exe"
   },
   "9295f215-9f6d-47ad-a853-2f00af651f92": {
@@ -1264,7 +1264,7 @@
   },
   "a2c30152-fc4a-512f-8c93-c583228ecc3b": {
    "counted_on": "2027-01-01",
-   "detection_sha256": "05cd9ac8867916755268140b73e62b5bf75e5b3cdf2acce459e33a775c6a5e1d",
+   "detection_sha256": "c87f025aadc26b5d965a3c118c14e32c37036978741fb075f533ae4024a30af9",
    "detections": 16
   },
   "a35a88f8-86bb-562f-aa05-146b6e06a668": {
@@ -1414,7 +1414,7 @@
   },
   "b8dc85b5-b548-543e-b98f-f6fbcf8d6978": {
    "counted_on": "2027-01-01",
-   "detection_sha256": "d653e57eb3f0ad46836cd48f0d6d8b79e1207f1055fe09cad43449e6a117b38e",
+   "detection_sha256": "c4e6a73907ac5750e0f956f16a475edcf2d0a94787dd63d198e62583f10a1ba8",
    "detections": 1
   },
   "b8e2f1a4-3c7d-4e9f-9a2b-5d8c1f7e4b3a": {
@@ -1624,7 +1624,7 @@
   },
   "d735a2ed-439d-5a15-b31d-9c04955794cb": {
    "counted_on": "2027-01-01",
-   "detection_sha256": "2677a7d1b9e484d9050b96e4fe1412e2b40b34a51bfecb22c781fb05fa5eb991",
+   "detection_sha256": "2c4b697a7bd717eb5c1a15d1cc02aea5e41c2764c0ad4c4d0c3cba78d1194fb3",
    "detections": 0
   },
   "d82d4797-8738-578f-bd8a-d5f10fa2c84c": {
@@ -1719,7 +1719,7 @@
   },
   "e794c455-fa53-5332-8cc3-8c8ad888b563": {
    "counted_on": "2027-01-01",
-   "detection_sha256": "533b2c0fd236c4a856aae510cd7a0133063bfab6a30769685d76d0b9e9bd4395",
+   "detection_sha256": "52edf83dff6f0efa9ca46b5cec6a59fb62ed39f7a58db2b2808c36299a306b90",
    "detections": 0
   },
   "e7af9d2f-d8ab-5260-a707-2d3256c9672a": {
