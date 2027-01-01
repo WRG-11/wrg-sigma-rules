@@ -22,8 +22,9 @@ The sections below have the details. Counts compare the rule files with the 2.1.
   under `related`. The other 11 have no successor: nine could not give a true alert, and two
   searched domain names for made-up words. `docs/retired-rule-ids.json` has the ids that no rule
   lists any more, with the reasons.
-- **Renamed rules.** 13 files from 2.1.0 have a new name and the same id. The tables are under
-  "33 generic rules are templates now" and "what `observed_*` means". Update any path you point to.
+- **Renamed rules.** 14 files from 2.1.0 have a new name and the same id. 13 are in the tables under
+  "33 generic rules are templates now" and "what `observed_*` means"; the other is the Windows account
+  rule, now `template_t1136_windows_account_creation_burst`. Update any path you point to.
 - **Levels.** 118 rules have a lower `level` and two a higher one. If you only alert on `high` and
   `critical`, some rules no longer reach you.
 - **Detection.** Most rules that stayed have a changed detection, correlation or log source. Convert
