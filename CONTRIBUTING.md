@@ -113,6 +113,10 @@ Every rule:
       a new product goes into `scripts/products.yml`
 - [ ] `python scripts/ai_attack_table.py` run so `docs/ai-attack-index.md` is current; a rule
       about an AI application goes under its attack in `scripts/ai_attacks.yml`
+- [ ] `python scripts/rule_evidence.py` run so `docs/rule-evidence.md` and its JSON file are current.
+      A new rule shows "not measured" and a changed detection "measured on an older version"; that
+      is correct, so leave `scripts/clean_windows_counts.json` alone. Only when a rule file is
+      removed, delete its id there
 - [ ] `python scripts/sync_codex_runtime.py` run so the Codex package and `rules/`
       carry the same corpus (CI fails when they differ)
 - [ ] `python -m pytest -q` green
