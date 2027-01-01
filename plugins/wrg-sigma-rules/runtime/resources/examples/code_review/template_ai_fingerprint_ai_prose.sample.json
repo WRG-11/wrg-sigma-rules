@@ -1,18 +1,5 @@
 [
-  {
-    "expect_match": true,
-    "origin": "synthetic",
-    "event": {
-      "detector": "ai_prose",
-      "evidence": "scan ai_phrase: 'it is worth noting'; ai_vocab: delve, meticulous"
-    }
-  },
-  {
-    "expect_match": false,
-    "origin": "synthetic",
-    "event": {
-      "detector": "ai_prose",
-      "evidence": "human-authored release notes"
-    }
-  }
+  {"expect_match": true, "origin": "synthetic", "event": {"detector": "ai_prose", "evidence": "ai_vocab: delve, meticulous"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"detector": "ai_prose", "evidence": "ai_phrase: 'it is worth noting'"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"detector": "hallucinated_cvss", "evidence": "Severity: CVSS 9.8 (critical)"}}
 ]

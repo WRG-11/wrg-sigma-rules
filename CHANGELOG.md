@@ -275,6 +275,17 @@ alert rate of a company network.
 - Three rules for npm and skill attacks had `status: test` on their base events without a recording.
   They say `experimental` now, like the rule that alerts.
 
+### Fixed: five AI-fingerprint templates now match what the scanner writes
+
+`ai_prose`, `ai_provenance`, `hallucinated_import`, `prompt_artifacts` and `unicode_watermark` looked for one
+fixed text. We compared them with real scanner output, 2,698 findings in 778 Python files: `prompt_artifacts`
+and `unicode_watermark` matched none of their 76 and 51 findings, `ai_prose` 5 of 240 and `ai_provenance` 15
+of 52. The rules now use the detector name and match all of them.
+
+- **Expect more matches.** To get only some findings, add a condition on `evidence`.
+- `unicode_watermark` moved from `medium` to `low`, because one curly quote is enough to match.
+- The samples are scanner output for test files we wrote, so they stay `synthetic`.
+
 ### Changed: 106 template samples say where they come from
 
 80 template sample files had 288 entries without an `origin`. 106 entries have one now:
@@ -286,7 +297,7 @@ alert rate of a company network.
   `template_entra_audit_service_principal_credential_t1098_001`, is `test` now.
 - 182 have no proof either way and stay without a label.
 
-No event changed.
+Labelling changed no event. The entries of the five AI-fingerprint templates above were replaced after that.
 
 ### Added: recorded samples for two more templates
 

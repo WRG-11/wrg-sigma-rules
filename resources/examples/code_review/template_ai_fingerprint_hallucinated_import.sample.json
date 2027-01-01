@@ -1,17 +1,5 @@
 [
-  {
-    "expect_match": true,
-    "event": {
-      "detector": "hallucinated_import",
-      "evidence": "hallucinated package import: 'huggingface_cli'"
-    }
-  },
-  {
-    "expect_match": false,
-    "origin": "synthetic",
-    "event": {
-      "detector": "hallucinated_import",
-      "evidence": "package import: 'huggingface_hub'"
-    }
-  }
+  {"expect_match": true, "origin": "synthetic", "event": {"detector": "hallucinated_import", "evidence": "hallucinated package import: 'huggingface_cli'"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"detector": "hallucinated_import", "evidence": "hallucinated package import: 'huggingface_cli.download'"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"detector": "decoy_block", "evidence": "unused import: huggingface_hub"}}
 ]

@@ -51,7 +51,7 @@ The referenced background (Google Cloud's threat-intelligence writeup on AI-assi
 
 ## The detection signal (shared shape across all nine)
 
-Each rule matches on a `detector:` field naming the specific detector plus an `evidence` string the underlying `ai_fingerprint_sigma` tool already computed — these rules are the Sigma-formatted output of a purpose-built Python analysis tool, not a generic text-pattern match against raw source. Deploying them means running that tool's actual detectors against your codebase (or CI diff), not writing a standalone grep.
+Each rule matches the name in the `detector:` field, so it fires on every line that detector writes. Only `decoy_block` also reads `evidence`, to leave out findings about unused imports. A file with two findings from one detector gives two matches. These rules are the Sigma-formatted output of a purpose-built Python analysis tool, not a generic text-pattern match against raw source. Deploying them means running that tool's actual detectors against your codebase (or CI diff), not writing a standalone grep.
 
 ## Known limitations (per detector, as the rules' own falsepositives already state)
 

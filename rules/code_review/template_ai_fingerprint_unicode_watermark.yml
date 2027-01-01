@@ -16,14 +16,12 @@ logsource:
 detection:
   selection:
     detector: unicode_watermark
-    evidence|contains:
-    - 'zero-width char U+200B at column 10'
   condition: selection
 falsepositives:
 - Genuine multilingual comments/strings in non-Latin script (flagged only when a confusable character is embedded inside
   an otherwise-Latin word, not for bare non-Latin text)
 - Copy-pasted text from a word processor (smart quotes) with no AI involvement
-level: medium
+level: low
 tags:
 - attack.t1027
 - attack.t1036

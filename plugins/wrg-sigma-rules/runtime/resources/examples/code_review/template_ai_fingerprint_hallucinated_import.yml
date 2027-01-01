@@ -19,8 +19,6 @@ logsource:
 detection:
   selection:
     detector: hallucinated_import
-    evidence|contains:
-    - 'hallucinated package import: ''huggingface_cli'''
   condition: selection
 falsepositives:
 - None expected for a listed name -- if it becomes a real, legitimately-registered package after the entry was added, remove

@@ -14,8 +14,6 @@ logsource:
 detection:
   selection:
     detector: prompt_artifacts
-    evidence|contains:
-    - 'Core Judgment Rules:'
   condition: selection
 falsepositives:
 - Legitimate prompt-engineering tooling

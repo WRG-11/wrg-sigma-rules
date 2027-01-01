@@ -18,9 +18,6 @@ logsource:
 detection:
   selection:
     detector: ai_prose
-    evidence|contains:
-    - 'ai_phrase: ''it is worth noting'''
-    - 'ai_vocab: delve, meticulous'
   condition: selection
 falsepositives:
 - Human-authored prose that uses em-dashes or AI-adjacent vocabulary

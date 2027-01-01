@@ -8,7 +8,7 @@ There is no score, because one number would hide which part is missing.
 |---|---|
 | Was it compared with the source it cites? | 263 of the 264 `observed_*` rules. 1 has a record that answers none of the three questions, 0 have no record. The other 125 are pattern rules, which claim no incident |
 | Did a human review that comparison? | 0 rules |
-| Where does the event it must match come from? | Recorded log: 34. Copied from a document: 0. Written by hand: 77. Origin not stated: 272. No such sample: 6 |
+| Where does the event it must match come from? | Recorded log: 34. Copied from a document: 0. Written by hand: 80. Origin not stated: 269. No such sample: 6 |
 | How many detections on clean Windows logs? | 422 from 17 rules. 136 rules had 0. 236 cannot be measured there, 0 not measured, 0 measured on an older version |
 | Does a stock installation write its log? | Yes: 88. Yes, but a field is missing: 29. Needs a setting or an agent: 238. No standard log: 34 |
 
@@ -33,10 +33,10 @@ There is no score, because one number would hide which part is missing.
 | [LLM-Typical Tutorial Density in Production Code](../resources/examples/code_review/observed_ai_fingerprint_docstring_density.yml) | experimental, low | yes / open / yes | written by hand | cannot be measured: no wrg\_ai\_fingerprint code\_review log | no standard log |
 | [AI-Generated Code with Hallucinated CVSS Reference](../resources/examples/code_review/observed_ai_fingerprint_hallucinated_cvss.yml) | experimental, medium | yes / open / yes | written by hand | cannot be measured: no wrg\_ai\_fingerprint code\_review log | no standard log |
 | [LLM-Typical AI-Prose / Linguistic Tells](../resources/examples/code_review/template_ai_fingerprint_ai_prose.yml) | experimental, low | pattern rule | written by hand | cannot be measured: no wrg\_ai\_fingerprint code\_review log | no standard log |
-| [Literal AI-Tool Self-Declaration in Source Code](../resources/examples/code_review/template_ai_fingerprint_ai_provenance.yml) | experimental, low | pattern rule | origin not stated | cannot be measured: no wrg\_ai\_fingerprint code\_review log | no standard log |
-| [Import of a Documented AI-Hallucinated (Slopsquatting) Package Name](../resources/examples/code_review/template_ai_fingerprint_hallucinated_import.yml) | experimental, medium | pattern rule | origin not stated | cannot be measured: no wrg\_ai\_fingerprint code\_review log | no standard log |
+| [Literal AI-Tool Self-Declaration in Source Code](../resources/examples/code_review/template_ai_fingerprint_ai_provenance.yml) | experimental, low | pattern rule | written by hand | cannot be measured: no wrg\_ai\_fingerprint code\_review log | no standard log |
+| [Import of a Documented AI-Hallucinated (Slopsquatting) Package Name](../resources/examples/code_review/template_ai_fingerprint_hallucinated_import.yml) | experimental, medium | pattern rule | written by hand | cannot be measured: no wrg\_ai\_fingerprint code\_review log | no standard log |
 | [LLM Prompt Artifact in Source Code](../resources/examples/code_review/template_ai_fingerprint_prompt_artifacts.yml) | experimental, low | pattern rule | written by hand | cannot be measured: no wrg\_ai\_fingerprint code\_review log | no standard log |
-| [Unicode Watermarking / Homoglyph Signature in Source Code](../resources/examples/code_review/template_ai_fingerprint_unicode_watermark.yml) | experimental, medium | pattern rule | origin not stated | cannot be measured: no wrg\_ai\_fingerprint code\_review log | no standard log |
+| [Unicode Watermarking / Homoglyph Signature in Source Code](../resources/examples/code_review/template_ai_fingerprint_unicode_watermark.yml) | experimental, low | pattern rule | written by hand | cannot be measured: no wrg\_ai\_fingerprint code\_review log | no standard log |
 
 ## collection
 

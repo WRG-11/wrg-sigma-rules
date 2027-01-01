@@ -137,7 +137,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -157,7 +157,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -192,12 +192,12 @@
    "id": "9e486fcf-547e-5ff7-815d-8c5b78d9eabc",
    "title": "Unicode Watermarking / Homoglyph Signature in Source Code",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {

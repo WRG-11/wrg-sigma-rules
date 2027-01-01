@@ -16,8 +16,6 @@ logsource:
 detection:
   selection:
     detector: ai_provenance
-    evidence|contains:
-    - 'provenance marker: ''co-authored-by: claude'''
   condition: selection
 falsepositives:
 - Tooling that quotes the marker strings as literal data (e.g. a hook that detects/strips AI trailers)
