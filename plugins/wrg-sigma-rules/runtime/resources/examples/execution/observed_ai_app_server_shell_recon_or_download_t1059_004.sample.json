@@ -668,5 +668,65 @@
       "Image": "/usr/bin/dash",
       "CommandLine": "sh -c ping -c 1 203-0-113-9.q7x2k9m4.oast.fun"
     }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "ParentImage": "/usr/local/bin/node",
+      "ParentCommandLine": "node-red",
+      "Image": "/bin/bash",
+      "CommandLine": "bash -c {echo,ZWNobyB0ZXN0}|{base64,-d}|{bash,-i}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "ParentImage": "/usr/local/bin/python3.12",
+      "ParentCommandLine": "/app/.venv/bin/python /app/.venv/bin/langflow run --host 0.0.0.0",
+      "Image": "/bin/bash",
+      "CommandLine": "bash -c {echo,ZWNobyB0ZXN0} | {base64,--decode} | {sh,-s}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "ParentImage": "/usr/local/bin/node",
+      "ParentCommandLine": "node-red",
+      "Image": "/bin/bash",
+      "CommandLine": "bash -c {echo,ZWNobyB0ZXN0}|{base64,-d}|{jq,.items}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "ParentImage": "/usr/local/bin/node",
+      "ParentCommandLine": "node-red",
+      "Image": "/bin/bash",
+      "CommandLine": "bash -c {echo,hello}|{base64,-w0}|{bash,/data/scripts/store.sh}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "ParentImage": "/usr/local/bin/node",
+      "ParentCommandLine": "node-red",
+      "Image": "/bin/bash",
+      "CommandLine": "bash -c {base64,-d} /tmp/in.b64 > /tmp/report.txt; {bash,/data/scripts/store.sh}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "ParentImage": "/usr/local/bin/node",
+      "ParentCommandLine": "node-red",
+      "Image": "/bin/bash",
+      "CommandLine": "bash -c cp /data/{flows,flows.bak}.json"
+    }
   }
 ]

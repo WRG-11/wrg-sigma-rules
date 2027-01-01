@@ -14,7 +14,7 @@ The rule finds commands that attackers run through Langflow, LiteLLM, n8n, Flowi
 |---|---|---|
 | `python -c` with `urlretrieve(` | all six | Wiz: a miner download on LiteLLM |
 | A name under `oast.fun`, `.live`, `.me`, `.online`, `.pro` or `.site` | all six | Wiz: `ping` to `oast.fun`. The other five are in the Interactsh documentation |
-| `base64 -d` into `sh`, `bash` or `dash` | all six | Wiz: Node-RED |
+| `base64 -d` into `sh`, `bash` or `dash` | all six | Wiz: Node-RED. The form without spaces, `{base64,-d}\|{bash,-i}`, is our addition |
 | A program directly in a `.claude` folder | all six | Wiz: a miner named `unicorn` on Langflow |
 | `id`, `whoami`, `curl`, `wget`, `/etc/passwd` | Langflow, LiteLLM, n8n | Sysdig, and the n8n and LiteLLM advisories |
 
@@ -33,10 +33,11 @@ Wiz saw each of the first four on one or some of these servers. The rule looks f
 - An n8n Execute Command node that runs `curl` does match. List its command lines and filter them.
 - Claude Code can be installed in `.claude/local/`. The rule does not match programs there.
 
-The sample file has 43 ordinary or unrelated events that must not match. They are written by hand. The number of false alerts on a real server is not measured.
+The sample file has 47 ordinary or unrelated events that must not match. They are written by hand. The number of false alerts on a real server is not measured.
 
 ## What the rule does not cover
 
 - A miner started by the Python code, or from a shell that the attacker already has. Its parent is no longer the server.
 - A DNS query without a command, and files written to a `.claude` folder. Other log sources record those.
+- The same action written another way, for example Python code that downloads with `urlopen`.
 - Code that stays inside the server process.

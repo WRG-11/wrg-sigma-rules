@@ -10,6 +10,8 @@ description: |
   that is decoded into a shell, and a program started from a .claude folder.
   In Langflow, LiteLLM and n8n it also looks for id, whoami, curl, wget and /etc/passwd. The other
   three are left out there, because a Node-RED or Flowise flow can run curl in normal use.
+  A command that does the same thing in another form, such as Python code that downloads with urlopen,
+  is missed.
   Code that stays inside the server, such as reading its environment variables, leaves no such trace.
 references:
 - https://www.wiz.io/blog/ai-infrastructure-honeypot
@@ -49,7 +51,10 @@ detection:
     - '.oast.pro'
     - '.oast.site'
   selection_attack_base64_shell:
-    CommandLine|re: 'base64\s+(-d|--decode)\s*\|\s*(/\S*/)?(ba|da)?sh([\s;|&)"''`]|$)'
+    CommandLine|re:
+    - 'base64\s+(-d|--decode)\s*\|\s*(/\S*/)?(ba|da)?sh([\s;|&)"''`]|$)'
+    # The same command without spaces, which bash expands.
+    - '\{base64,(-d|--decode)\}\s*\|\s*\{(ba)?sh,'
   selection_attack_claude_folder:
     # A program directly in the folder. Claude Code can be installed below it, in .claude/local/.
     CommandLine|re: '(^|-c\s+|[;|&(`]\s*)["'']?[~/.]([^\s"'']*/)?\.claude/[^/\s"''`;|&)]+([\s;|&)"''`]|$)'
