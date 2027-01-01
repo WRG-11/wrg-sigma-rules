@@ -13,6 +13,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed: the setting that puts request bodies in the Flowise log
+
+Seven Flowise rules asked for `LOG_LEVEL=debug`. In 3.0.13 that setting does not add the request
+body they read; `DEBUG=true` does.
+
 ### Added: samples for 23 experimental rules
 
 23 rules that had no sample event now have matching and non-matching ones, written by hand. Where
