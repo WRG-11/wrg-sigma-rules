@@ -8,6 +8,7 @@
   },
   {
     "expect_match": false,
+    "origin": "synthetic",
     "event": {
       "detector": "unicode_watermark",
       "evidence": "plain ASCII identifier"

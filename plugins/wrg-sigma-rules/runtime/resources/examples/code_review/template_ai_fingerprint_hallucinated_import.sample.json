@@ -8,6 +8,7 @@
   },
   {
     "expect_match": false,
+    "origin": "synthetic",
     "event": {
       "detector": "hallucinated_import",
       "evidence": "package import: 'huggingface_hub'"

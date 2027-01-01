@@ -117,7 +117,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -177,7 +177,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -667,7 +667,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -1412,7 +1412,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2087,7 +2087,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2107,7 +2107,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2127,7 +2127,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2147,7 +2147,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2167,7 +2167,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2327,7 +2327,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2537,7 +2537,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2557,7 +2557,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -5507,7 +5507,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -6852,7 +6852,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -6872,7 +6872,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7072,7 +7072,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7717,7 +7717,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7737,7 +7737,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7757,7 +7757,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7817,8 +7817,8 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
+    "origin": "capture",
+    "recorded_events": 1
    },
    "clean_windows": {
     "result": "cannot_be_measured",
@@ -7877,7 +7877,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -8207,7 +8207,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -8227,7 +8227,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -8417,7 +8417,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -8933,7 +8933,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -9093,7 +9093,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {

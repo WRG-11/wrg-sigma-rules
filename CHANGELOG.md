@@ -275,6 +275,18 @@ alert rate of a company network.
 - Three rules for npm and skill attacks had `status: test` on their base events without a recording.
   They say `experimental` now, like the rule that alerts.
 
+### Changed: 106 template samples say where they come from
+
+80 template sample files had 288 entries without an `origin`. 106 entries have one now:
+
+- 102 are `synthetic`. The notes of the people who added them say so, or the entry itself shows it, for
+  example with an address reserved for documentation.
+- 4 are `capture`. Three are harmless events that were found again, field by field, in the clean Windows
+  logs. One is an Entra audit event from splunk/attack_data.
+- 182 have no proof either way and stay without a label.
+
+No event changed.
+
 ### Added: recorded samples for two more templates
 
 Seven rules matched a recorded attack but had no sample from one. Two have it now and are `test`:

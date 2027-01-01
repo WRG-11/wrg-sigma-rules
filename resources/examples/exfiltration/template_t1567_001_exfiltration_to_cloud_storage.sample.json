@@ -8,6 +8,7 @@
   },
   {
     "expect_match": false,
+    "origin": "synthetic",
     "event": {
       "DestinationHostname": "updates.example.com",
       "DestinationPort": 443

@@ -1,6 +1,7 @@
 [
   {
     "expect_match": true,
+    "origin": "synthetic",
     "events": [
       {
         "Image": "\\7z.exe",
@@ -30,6 +31,7 @@
   },
   {
     "expect_match": false,
+    "origin": "synthetic",
     "events": [
       {
         "Image": "\\7z.exe",

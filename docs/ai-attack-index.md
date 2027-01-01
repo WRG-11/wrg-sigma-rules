@@ -29,8 +29,8 @@ A test in this repository checks that a rule matches its sample event. That show
 |---|---|
 | recorded log | 0 |
 | log example in the source | 0 |
-| origin not recorded | 89 |
-| written by hand | 35 |
+| origin not recorded | 88 |
+| written by hand | 36 |
 | no sample | 3 |
 
 A rule can be about a flaw that nobody has been seen using. Its description says which one it is, and its `falsepositives:` block says what else can match.
@@ -153,7 +153,7 @@ The server trusts a header, a token for another service or a session that has en
 | Rule | Log source | Basis of the sample |
 |---|---|---|
 | [Flowise Custom MCP - Unsandboxed RCE through a Spoofed x-request-from Header](../resources/examples/execution/observed_flowise_custom_mcp_header_spoof_rce_t1059.yml) | webserver | origin not recorded |
-| [MCP OAuth Authorize Request with an Unlisted Redirect Address](../resources/examples/credential_access/template_t1528_mcp_oauth_authorize_unlisted_redirect.yml) | webserver | origin not recorded |
+| [MCP OAuth Authorize Request with an Unlisted Redirect Address](../resources/examples/credential_access/template_t1528_mcp_oauth_authorize_unlisted_redirect.yml) | webserver | written by hand |
 | [Open WebUI OAuth Token Exchange - Provider Token Accepted without an Audience Check](../resources/examples/credential_access/observed_open_webui_oauth_token_exchange_audience_confusion_t1528.yml) | webserver | origin not recorded |
 | [Open WebUI Realtime Auth - Revoked JWT Still Opens Socket.IO or Terminal Connections](../resources/examples/lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550.yml) | open\_webui / application | origin not recorded |
 | [Open WebUI Sign-in - Response Timing Reveals Registered E-mail Addresses](../resources/examples/discovery/observed_open_webui_signin_timing_account_enumeration_t1087.yml) | open\_webui / authentication | origin not recorded |
