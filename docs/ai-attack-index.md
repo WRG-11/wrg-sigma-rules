@@ -29,8 +29,8 @@ A test in this repository checks that a rule matches its sample event. That show
 |---|---|
 | recorded log | 0 |
 | log example in the source | 0 |
-| origin not recorded | 91 |
-| written by hand | 32 |
+| origin not recorded | 90 |
+| written by hand | 33 |
 | no sample | 4 |
 
 A rule can be about a flaw that nobody has been seen using. Its description says which one it is, and its `falsepositives:` block says what else can match.
@@ -142,7 +142,7 @@ The caller is known, and nobody asks whether the record or action is theirs.
 | [Open WebUI Image Edit - Global Switch and User Permission Not Checked](../resources/examples/privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1548.yml) | webserver | origin not recorded |
 | [Open WebUI Knowledge Sync Cleanup - Write Access to One Knowledge Base Deletes from Another](../resources/examples/impact/observed_open_webui_sync_cleanup_cross_kb_delete_t1485.yml) | webserver | origin not recorded |
 | [Open WebUI Milvus Multitenancy - Expression Injection through the Collection Name](../resources/examples/initial_access/observed_open_webui_milvus_collection_name_injection_t1190.yml) | webserver | origin not recorded |
-| [Open WebUI Shared Chat - Self-Shared file\_id Opens a File of Another User](../resources/examples/collection/observed_open_webui_shared_chat_file_ownership_bypass_t1005.yml) | open\_webui / application | origin not recorded |
+| [Open WebUI Shared Chat - User Shares a Chat Then Requests a Stored File](../resources/examples/collection/observed_open_webui_shared_chat_file_ownership_bypass_t1005.yml) | open\_webui / application | written by hand |
 | [Open WebUI Task Endpoints - Restricted Model Reached through an Arena Model](../resources/examples/privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1548.yml) | webserver | origin not recorded |
 | [SGLang Router HA Mesh Shutdown Requested](../resources/examples/impact/observed_sglang_router_ha_shutdown_t1489.yml) | webserver | origin not recorded |
 

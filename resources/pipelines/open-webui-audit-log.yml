@@ -1,0 +1,50 @@
+# pySigma processing pipeline for the audit log of Open WebUI.
+#
+# The rules search one text field, `Message`. The audit log has no field with that
+# name: it writes one JSON object per request, with the address in `request_uri` and
+# the body in `request_object`. A rule can need both, so `Message` becomes either one.
+#
+# Rules written for a web server log work on this log too, as long as they only read
+# the method, the path, the query, the status, the user agent or the body. The audit
+# log holds no other request header, and a rule that needs one stops the conversion.
+#
+# Field names were read in the Open WebUI source, v0.9.5 to v0.14.3:
+# https://github.com/open-webui/open-webui/blob/v0.14.3/backend/open_webui/utils/logger.py
+#
+# How to turn the log on: docs/application-log-fields.md
+name: Open WebUI audit log
+priority: 50
+transformations:
+  - id: open_webui_message
+    type: field_name_mapping
+    mapping:
+      Message: [request_uri, request_object]
+      src_ip: source_ip
+      user_id: user.id
+    rule_conditions:
+      - type: logsource
+        product: open_webui
+  - id: open_webui_web_fields_not_logged
+    type: detection_item_failure
+    message: The Open WebUI audit log does not record this header. Use a reverse proxy log.
+    field_name_conditions:
+      - type: include_fields
+        mode: re
+        fields: ['cs\(.*\)', cs-host, cs-cookie, cs-bytes, cs-referer]
+    rule_conditions:
+      - type: logsource
+        category: webserver
+  - id: open_webui_web_fields
+    type: field_name_mapping
+    mapping:
+      cs-method: verb
+      cs-uri: request_uri
+      cs-uri-stem: request_uri
+      cs-uri-query: request_uri
+      cs-body: request_object
+      cs-user-agent: user_agent
+      sc-status: response_status_code
+      c-ip: source_ip
+    rule_conditions:
+      - type: logsource
+        category: webserver
