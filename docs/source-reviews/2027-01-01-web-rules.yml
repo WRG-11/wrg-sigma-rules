@@ -29,7 +29,7 @@ reviews:
       # The advisory text does not say that the web interface sends the same header.
       status: supported
       quote: "curl -XPOST -H \"x-request-from: internal\""
-  - rule: resources/examples/execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml
+  - rule: resources/examples/execution/observed_ragflow_canvas_jinja2_ssti_t1059_006.yml
     source: https://github.com/infiniflow/ragflow/security/advisories/GHSA-wpg4-h5g2-jxm6
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -43,7 +43,7 @@ reviews:
       # The advisory names no patched version. The version in the rule comes from the source code of RAGFlow.
       status: supported
       quote: "<CITATION_GUIDELINES>{% set g = cycler.__init__.__globals__ %}"
-  - rule: resources/examples/exfiltration/observed_socks5_null_byte_egress_t1041.yml
+  - rule: resources/examples/exfiltration/observed_socks5_null_byte_egress_t1048.yml
     source: https://www.securityweek.com/anthropic-silently-patches-claude-code-sandbox-bypass/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -59,7 +59,7 @@ reviews:
       # the Cyber Security News article and the HackerOne report.
       status: not_supported
       quote: "the OS truncates at the null byte and dials attacker-host.com"
-  - rule: resources/examples/exfiltration/observed_socks5_null_byte_egress_t1041_extension.yml
+  - rule: resources/examples/exfiltration/observed_socks5_null_byte_egress_t1048_extension.yml
     source: https://www.securityweek.com/anthropic-silently-patches-claude-code-sandbox-bypass/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -74,7 +74,7 @@ reviews:
       # because it did not open: the HackerOne report.
       status: not_supported
       quote: "The attacker sends a hostname like attacker-host.com\\x00.google.com."
-  - rule: resources/examples/stealth/observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1027.yml
+  - rule: resources/examples/initial_access/observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1190.yml
     source: https://github.com/open-webui/open-webui/security/advisories/GHSA-frvj-c5qp-xj4w
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -87,7 +87,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "A 9x percent-encoded `../...` path parameter remains once-encoded after the loop"
-  - rule: resources/examples/collection/observed_f5_tts_finetune_project_name_traversal_t1005.yml
+  - rule: resources/examples/initial_access/observed_f5_tts_finetune_project_name_traversal_t1190.yml
     source: https://github.com/SWivid/F5-TTS/pull/1294
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -231,7 +231,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "can invoke the run-code MCP tool to supply arbitrary source code"
-  - rule: resources/examples/execution/observed_open_webui_cross_origin_postmessage_prompt_injection_t1059.yml
+  - rule: resources/examples/initial_access/observed_open_webui_cross_origin_postmessage_prompt_injection_t1189.yml
     source: https://github.com/open-webui/open-webui/security/advisories/GHSA-3vv5-8xxp-4f55
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -258,7 +258,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "setting a graph node name to a JavaScript payload"
-  - rule: resources/examples/execution/observed_sglang_dumper_configure_eval_t1059.yml
+  - rule: resources/examples/execution/observed_sglang_dumper_configure_eval_t1059_006.yml
     source: https://nvd.nist.gov/vuln/detail/CVE-2026-111391
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -271,7 +271,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "running code in the scheduler process on the next forward pass"
-  - rule: resources/examples/execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059.yml
+  - rule: resources/examples/execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059_006.yml
     source: https://github.com/sgl-project/sglang/security/advisories/GHSA-fpcf-r8v9-57v9
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -284,7 +284,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "block `/update_weights_from_tensor` and `/load_lora_adapter_from_tensors`"
-  - rule: resources/examples/execution/observed_sglang_weights_from_disk_pickle_rce_t1059.yml
+  - rule: resources/examples/execution/observed_sglang_weights_from_disk_pickle_rce_t1059_006.yml
     source: https://github.com/sgl-project/sglang/security/advisories/GHSA-f4vj-wx52-xw47
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -297,7 +297,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "a client that can call `/update_weights_from_disk` points it at a checkpoint the attacker controls"
-  - rule: resources/examples/exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml
+  - rule: resources/examples/credential_access/observed_openclaw_mcp_header_redirect_leak_t1528.yml
     source: https://github.com/openclaw/openclaw/security/advisories/GHSA-rjxq-qqhf-8hwh
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -310,7 +310,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "when the MCP endpoint responded with a cross-origin redirect"
-  - rule: resources/examples/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041.yml
+  - rule: resources/examples/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1048.yml
     source: https://github.com/sgl-project/sglang/security/advisories/GHSA-cpqq-22v3-2wfm
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -335,7 +335,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "call POST /ha/shutdown"
-  - rule: resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml
+  - rule: resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499_004.yml
     source: https://github.com/vllm-project/vllm/security/advisories/GHSA-v82g-2437-67m2
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -348,7 +348,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "routes call `await request.file.read()` before vLLM checks that limit"
-  - rule: resources/examples/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml
+  - rule: resources/examples/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499_004.yml
     source: https://github.com/vllm-project/vllm/security/advisories/GHSA-33cg-gxv8-3p8g
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -556,7 +556,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "/route?prefill_dp_rank=-1&prefill_cp_rank=-1&target_tp_rank=-1&target_pp_rank=-1"
-  - rule: resources/examples/privilege_escalation/observed_flowise_stripe_subscription_idor_t1548.yml
+  - rule: resources/examples/privilege_escalation/observed_flowise_stripe_subscription_idor_t1068.yml
     source: https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-gmmw-qg98-6j6p
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -568,7 +568,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "POST /api/v1/organization/update-subscription-plan"
-  - rule: resources/examples/privilege_escalation/observed_mcp_toolbox_protocol_downgrade_scope_bypass_t1548.yml
+  - rule: resources/examples/privilege_escalation/observed_mcp_toolbox_protocol_downgrade_scope_bypass_t1068.yml
     source: https://nvd.nist.gov/vuln/detail/CVE-2026-11719
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -581,7 +581,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "specifying an older protocol version in the MCP-Protocol-Version header, or by omitting the header entirely"
-  - rule: resources/examples/privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1548.yml
+  - rule: resources/examples/privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1068.yml
     source: https://github.com/open-webui/open-webui/security/advisories/GHSA-9rpj-v7hf-vv2w
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -595,7 +595,7 @@ reviews:
       # The source does not name the /ollama/api/show route, which the rule also reads.
       status: supported
       quote: "POST /ollama/v1/chat/completions/{url_idx}"
-  - rule: resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1583_001.yml
+  - rule: resources/examples/initial_access/observed_iran_nexus_tortoiseshell_t1566_002.yml
     source: https://about.fb.com/news/2021/07/taking-action-against-hackers-in-iran/
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -608,7 +608,7 @@ reviews:
       # All 187 domains of the rule are in the list of the source. The list dates from 2021.
       status: supported
       quote: "support-ymail-team[.]online"
-  - rule: resources/examples/collection/observed_flowise_upsert_history_server_wide_disclosure_t1005.yml
+  - rule: resources/examples/collection/observed_flowise_upsert_history_server_wide_disclosure_t1213.yml
     source: https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-fr6g-7cq8-fg82
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -633,7 +633,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "can be exfiltrated by uploading the resulting model artifact through the /api/push endpoint"
-  - rule: resources/examples/collection/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1005.yml
+  - rule: resources/examples/impact/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1565_001.yml
     source: https://github.com/open-webui/open-webui/security/advisories/GHSA-7r7x-gjvr-448g
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -646,7 +646,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "can upload an arbitrary file and set `metadata={\"knowledge_id\":\"<target knowledge id>\"}`"
-  - rule: resources/examples/credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1552.yml
+  - rule: resources/examples/credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1528.yml
     source: https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-wch5-xp77-fxg4
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -671,7 +671,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "Attacker calls `POST /api/v1/oauth2-credential/refresh/:credentialId` (no auth required)"
-  - rule: resources/examples/credential_access/observed_open_webui_oauth_token_exchange_audience_confusion_t1528.yml
+  - rule: resources/examples/lateral_movement/observed_open_webui_oauth_token_exchange_audience_confusion_t1550_001.yml
     source: https://github.com/open-webui/open-webui/security/advisories/GHSA-rq84-p6rr-vf89
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -773,7 +773,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "endpoint `POST /api/v1/knowledge/{id}/sync/cleanup`"
-  - rule: resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499.yml
+  - rule: resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499_004.yml
     source: https://github.com/vllm-project/vllm/security/advisories/GHSA-6pr9-rp53-2pmc
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -786,7 +786,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "endpoint limits compressed upload size but not decoded PCM output"
-  - rule: resources/examples/privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1548.yml
+  - rule: resources/examples/privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1068.yml
     source: https://github.com/open-webui/open-webui/security/advisories/GHSA-m3qf-58wf-w979
     review_kind: comparison
     reviewed_on: "2027-01-01"
@@ -799,7 +799,7 @@ reviews:
     telemetry_manifestation_evidence:
       status: supported
       quote: "through task endpoints such as `/api/v1/tasks/moa/completions`"
-  - rule: resources/examples/privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1548.yml
+  - rule: resources/examples/privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1068.yml
     source: https://github.com/open-webui/open-webui/security/advisories/GHSA-rqj7-6wrp-6g2g
     review_kind: comparison
     reviewed_on: "2027-01-01"

@@ -2,11 +2,11 @@
 Companion detection note covering SIX CVEs, five of them with a Sigma rule, in open-webui/open-webui, all tagged
 privilege_escalation (T1068) -- grouped by shared mechanism (one access-controlled path in a feature has a
 sibling/alternate path that reaches the same privileged action without the same check):
-- resources/examples/privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548.yml
-- resources/examples/privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1548.yml
-- resources/examples/privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1548.yml
-- resources/examples/privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1548.yml
-- resources/examples/privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1548.yml
+- resources/examples/privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1068.yml
+- resources/examples/privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1068.yml
+- resources/examples/privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1068.yml
+- resources/examples/privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1068.yml
+- resources/examples/privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1068.yml
 Advisory sources: GHSA-j657-m4c4-24jq / GHSA-5gpj-vj23-vhhv / GHSA-9rpj-v7hf-vv2w / GHSA-m3qf-58wf-w979 /
 GHSA-g423-grf7-98rv / GHSA-rqj7-6wrp-6g2g, all fetched via `gh api repos/open-webui/open-webui/security-advisories/<id>`.
 RESOLVED correction (2026-09-04): the terminal-identity-spoofing rule's description originally stated

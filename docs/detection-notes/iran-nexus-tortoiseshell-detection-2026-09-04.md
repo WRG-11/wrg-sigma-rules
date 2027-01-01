@@ -2,7 +2,7 @@
 Companion detection note covering EIGHT sibling Sigma rules for a single actor cluster (Iran-nexus
 Tortoiseshell / Imperial Kitten / TA456), each covering one stage of the same
 recruitment-deception attack chain:
-- resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1583_001.yml
+- resources/examples/initial_access/observed_iran_nexus_tortoiseshell_t1566_002.yml
 - resources/examples/stealth/template_t1684_001_impersonation_persona_generation_tooling_on_host.yml
 - resources/examples/initial_access/template_t1566_002_spearphishing_link_proxy_side_suspicious_link.yml
 - resources/examples/execution/template_t1204_001_user_execution_malicious_link_click_follow_through.yml
@@ -37,7 +37,7 @@ Eight Sigma rules covering stages and signals of a single social-engineering-led
 
 Three of the eight (T1684.001 profile setup, T1585, T1585.001) have a different shape. Each is a Sigma **correlation** pair. A base rule matches a single event. A second document (`type: event_count`) refers to it and alerts only once the base rule's pattern repeats past a threshold within a time window.
 
-This is the right way to express "this single event is unremarkable on its own, but N of them in a short window is the actual signal". A same-event `and` across steps that are logged separately can never fire on a multi-step attack. Three other rules in this corpus had that defect: `observed_miasma_binding_gyp_command_substitution_t1195_002`, `observed_s1ngularity_nx_npm_token_exfil_t1195_002` and `observed_clawhavoc_claude_skills_t1195_002`. They have since been rewritten as ordered correlations.
+This is the right way to express "this single event is unremarkable on its own, but N of them in a short window is the actual signal". A same-event `and` across steps that are logged separately can never fire on a multi-step attack. Three other rules in this corpus had that defect: `observed_miasma_binding_gyp_command_substitution_t1195_001`, `observed_s1ngularity_nx_npm_token_exfil_t1195_001` and `observed_clawhavoc_claude_skills_t1195_001`. They have since been rewritten as ordered correlations.
 
 ## What each stage of the chain actually does
 

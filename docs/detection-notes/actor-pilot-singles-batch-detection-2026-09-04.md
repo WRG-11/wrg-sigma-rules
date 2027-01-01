@@ -1,7 +1,7 @@
 <!--
 Companion detection note covering FIVE unrelated, individually-distinct Sigma rules, grouped for
 one page (each stands alone, no shared vendor/campaign/mechanism):
-- resources/examples/initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_002.yml
+- resources/examples/initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_001.yml
 - resources/examples/persistence/observed_ollama_windows_update_rce_startup_t1547_001.yml
 - resources/examples/credential_access/observed_storm_2949_azure_mgmt_plane_credential_harvest_t1552.yml
 - resources/examples/collection/observed_github_copilot_fetchpage_file_uri_exfil_t1005.yml
@@ -44,7 +44,7 @@ This note covers five unrelated disclosures. They are a vendor's own official po
 
 - #1 (github/audit logsource): a `workflows.created_workflow_run` event whose `event` is `pull_request_target`. The audit log does not record whether the pull request came from a fork (revised 2026-12-22).
 - #2 (file_event logsource): a new executable created inside a user's Startup folder (`...\Microsoft\Windows\Start Menu\Programs\Startup\`), attributed to a process image containing `ollama`.
-- #3 (azure activitylogs logsource): any single occurrence of the three named ARM operations (publish-profile retrieval, SQL firewall-rule write, storage-account key listing). The level is `high`, not `critical`, because each is a real admin action on its own. True correlation (same caller, multiple operations, short window) needs a Sigma correlation document, which this rule does not have.
+- #3 (azure activitylogs logsource): any single occurrence of the three named ARM operations (publish-profile retrieval, SQL firewall-rule write, storage-account key listing). The level is `low`, because each is a real admin action on its own and the event does not show who was behind the account. True correlation (same caller, multiple operations, short window) needs a Sigma correlation document, which this rule does not have.
 - #4 (file_access logsource): a `Code.exe`/`code.exe`-attributed process reading a sensitive out-of-workspace path (`/etc/passwd`, `/etc/shadow`, `.ssh/id_`, `.aws/credentials`). File telemetry records the resolved path, so the `file://` scheme itself is not visible to the rule.
 - #5 (process_creation logsource): an image named `svchost.exe` running from a `\Documents\` path, or a `cloudflared` command line that sets up a service or is started by `services.exe`. Either one is enough.
 

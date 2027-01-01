@@ -1,0 +1,44 @@
+title: UNC1069 WAVESHAPER.V2 - axios npm Supply Chain C2 Egress to sfrclak.com
+id: 1f6988d3-331b-5d42-a024-38291b29847b
+status: experimental
+description: >-
+  DNS lookup of sfrclak.com, the command server in the axios npm compromise of 2026-03-31. Google
+  Threat Intelligence Group attributes it to UNC1069, a financially motivated group with a North
+  Korea nexus, because the WAVESHAPER.V2 backdoor and the infrastructure match earlier UNC1069
+  activity.
+
+  The attacker added the dependency plain-crypto-js to axios 1.14.1 and 0.30.4. Version 4.2.0 of
+  that dependency was a clean decoy published about 18 hours earlier; 4.2.1 carried the dropper
+  and came about 22 minutes before the first bad axios release. Its postinstall hook installs
+  WAVESHAPER.V2 on Windows, macOS and Linux.
+
+  The address the domain resolved to is in the separate rule
+  observed_unc1069_axios_waveshaper_c2_address_t1071_001. File hashes and paths from the report are
+  not covered.
+references:
+- https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
+- https://www.tenable.com/blog/faq-about-the-axios-npm-supply-chain-attack-by-north-korea-nexus-threat-actor-unc1069
+- https://attack.mitre.org/techniques/T1071/001/
+author: WinstonRedGuard
+date: '2026-08-05'
+modified: '2027-01-01'
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_dns_query_c2:
+    QueryName|contains: sfrclak.com
+  condition: selection_dns_query_c2
+falsepositives:
+- Threat-intel enrichment tooling or a sandbox resolving the indicator domain during analysis
+- The security team's own verification lookups after this rule fires
+level: high
+tags:
+- attack.t1071.001
+- wrg.observed.campaign.axios_npm_waveshaper
+- wrg.observed.actor.unc1069
+- wrg.observed.ioc.sfrclak_com_domain
+- wrg.observed.ioc.ip_142_11_206_73
+- wrg.observed.vector.npm_supply_chain_postinstall_dropper
+- wrg.observed
+- wrg.tactic.command_and_control

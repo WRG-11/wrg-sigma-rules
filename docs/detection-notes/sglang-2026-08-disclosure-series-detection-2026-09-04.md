@@ -2,12 +2,12 @@
 Companion detection note covering SIX sibling Sigma rules from the same coordinated SGLang disclosure
 series (the rules themselves cross-reference each other as siblings, sharing the
 wrg.observed.cluster.sglang_2026_08_disclosure_series tag):
-- resources/examples/execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059.yml
-- resources/examples/execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059.yml
-- resources/examples/execution/observed_sglang_weights_from_disk_pickle_rce_t1059.yml
+- resources/examples/execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059_006.yml
+- resources/examples/execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059_006.yml
+- resources/examples/execution/observed_sglang_weights_from_disk_pickle_rce_t1059_006.yml
 - resources/examples/initial_access/observed_sglang_expert_backup_zeromq_pull_rce_t1190.yml
 - resources/examples/credential_access/observed_sglang_server_info_credential_leak_t1552.yml
-- resources/examples/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041.yml
+- resources/examples/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1048.yml
 Advisory sources: the four SGLang advisories listed under References (read on 2027-01-01). The first version
 of this note cited GHSA-2wvm-gjg7-5jfm / GHSA-h6rf-77vv-9mvj / GHSA-wf98-gv64-5wrf / GHSA-jx7q-p32r-7wx8,
 which still return 404. Also

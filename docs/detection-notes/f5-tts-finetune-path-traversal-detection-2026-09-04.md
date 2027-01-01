@@ -1,6 +1,6 @@
 <!--
 Companion detection note for the F5-TTS finetune project_name path-traversal Sigma rule.
-Accuracy source: resources/examples/collection/observed_f5_tts_finetune_project_name_traversal_t1005.yml
+Accuracy source: resources/examples/initial_access/observed_f5_tts_finetune_project_name_traversal_t1190.yml
 Fix source: https://github.com/SWivid/F5-TTS/pull/1294 (fetched via `gh api repos/SWivid/F5-TTS/pulls/1294`;
 no CVSS score or GHSA exists for this one -- fixed via a direct PR, not a formal advisory).
 Detection/defense only, no exploit/PoC reproduced beyond what the merged fix's own PoC already published.

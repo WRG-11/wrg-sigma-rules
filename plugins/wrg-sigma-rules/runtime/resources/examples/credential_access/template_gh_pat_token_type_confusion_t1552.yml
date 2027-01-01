@@ -33,8 +33,8 @@ description: 'Detects exfiltration or exposure of GitHub OAuth (gho_),
   ghr_) followed by the standard 36+ character base62 body, and the
   stateless installation token form (ghs_APPID_JWT) GitHub began rolling
   out on 2026-04-27, whose body also contains underscores and dots. Related to
-  observed_s1ngularity_nx_npm_token_exfil_t1195_002.yml (npm token form)
-  and observed_clawhavoc_claude_skills_t1195_002.yml (broad credential
+  observed_s1ngularity_nx_npm_token_exfil_t1195_001.yml (npm token form)
+  and observed_clawhavoc_claude_skills_t1195_001.yml (broad credential
   sweep). This rule fills the non-classic-PAT token-prefix coverage gap:
   scanners matching only personal access tokens miss these.'
 references:

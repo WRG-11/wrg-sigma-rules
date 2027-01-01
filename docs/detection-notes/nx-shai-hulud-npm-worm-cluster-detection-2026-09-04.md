@@ -1,10 +1,10 @@
 <!--
 Companion detection note for these Sigma rules:
-- resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml
-- resources/examples/initial_access/observed_nx_console_t1195_002.yml
-- resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_002.yml
-- resources/examples/initial_access/observed_megalodon_github_actions_base64_payload_t1195_002.yml
-- resources/examples/execution/observed_shai_hulud_npm_worm_t1059.yml
+- resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071_001.yml
+- resources/examples/initial_access/observed_nx_console_t1195_001.yml
+- resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_001.yml
+- resources/examples/initial_access/observed_megalodon_github_actions_base64_payload_t1195_001.yml
+- resources/examples/execution/observed_shai_hulud_npm_worm_t1059_003.yml
 - resources/examples/initial_access/template_t1195_supply_chain_compromise_untrusted_installer_execution.yml
 Sources: Microsoft Security Blog (2026-05-20), StepSecurity (nx-console, 2026-05-18, and Megalodon), Docker AI Coding
 Agent Horror Stories blog, Datadog Security Labs, Unit 42.
@@ -46,7 +46,7 @@ renamed copy is not detected; search repository content for it.
 ### What the rules look for
 
 - Mini Shai-Hulud: a DNS query for `m-kosche.com` or a name under it. The address is in the separate rule
-  `observed_mini_shai_hulud_c2_address_t1071.yml`.
+  `observed_mini_shai_hulud_c2_address_t1071_001.yml`.
 - nx-console: a command line with the malicious version, the commit `558b09d7`, or the backdoor file.
 - ClawHavoc: a ClawHub install, then within five minutes on the same Mac a command with `91.92.242.30` or a `curl`
   download piped to a shell.
@@ -61,7 +61,7 @@ renamed copy is not detected; search repository content for it.
 
 ## Part B: one narrow Shai-Hulud rule and one generic shared rule
 
-`observed_shai_hulud_npm_worm_t1059.yml` was a generic PowerShell download rule until
+`observed_shai_hulud_npm_worm_t1059_003.yml` was a generic PowerShell download rule until
 2026-12-26. The four technical reports it cited do not mention PowerShell or the strings it
 looked for, so a hit pointed readers to the wrong place. It now matches one command that
 Datadog published from the code of Shai-Hulud 2.0: on Windows the worm passes `cmd.exe` a line

@@ -1,14 +1,14 @@
 <!--
 Companion detection note covering EIGHT sibling Sigma rules against FlowiseAI/Flowise, all authorization/
 tenant-isolation bugs from the same vendor disclosure round:
-- resources/examples/collection/observed_flowise_upsert_history_server_wide_disclosure_t1005.yml
-- resources/examples/credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1552.yml
+- resources/examples/collection/observed_flowise_upsert_history_server_wide_disclosure_t1213.yml
+- resources/examples/credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1528.yml
 - resources/examples/credential_access/observed_flowise_oauth2_refresh_whitelisted_token_leak_t1528.yml
 - resources/examples/credential_access/observed_flowise_vars_injection_bypasses_permission_t1552.yml
 - resources/examples/impact/observed_flowise_chatflow_delete_resource_type_confusion_t1485.yml
 - resources/examples/impact/observed_flowise_files_endpoint_missing_permission_check_t1485.yml
 - resources/examples/impact/observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001.yml
-- resources/examples/privilege_escalation/observed_flowise_stripe_subscription_idor_t1548.yml
+- resources/examples/privilege_escalation/observed_flowise_stripe_subscription_idor_t1068.yml
 Advisory sources: GHSA-fr6g-7cq8-fg82 / GHSA-wch5-xp77-fxg4 / GHSA-qgvm-j2hm-6m38 / GHSA-8r8h-6vcc-xhrv /
 GHSA-p5w8-m249-4r4v / GHSA-wp74-f5hh-5f3r / GHSA-6vh2-wg4h-4vwj / GHSA-gmmw-qg98-6j6p, all fetched via
 `gh api repos/FlowiseAI/Flowise/security-advisories/<id>`.

@@ -55,7 +55,7 @@ def chat(text: str) -> dict[str, Any]:
 
 # rule file -> (record that must match, record that must not)
 CASES = {
-    "observed_open_webui_automation_recurrence_dos_t1499": (
+    "observed_open_webui_automation_recurrence_dos_t1499_004": (
         record("/api/v1/automations/create", {"data": {"rrule": "FREQ=MINUTELY"}}),
         record("/api/v1/automations/create", {"data": {"rrule": "FREQ=DAILY"}}),
     ),
@@ -63,11 +63,11 @@ CASES = {
         record(CHAT, {"chat_id": "channel:c1", "message_id": "m1"}),
         record(CHAT, {"chat_id": "c1", "message_id": "m1"}),
     ),
-    "observed_open_webui_chat_features_image_gen_permission_bypass_t1548": (
+    "observed_open_webui_chat_features_image_gen_permission_bypass_t1068": (
         record(CHAT, {"features": {"image_generation": True}, "params": {"function_calling": "legacy"}}),
         record(CHAT, {"features": {"image_generation": False}, "params": {"function_calling": "legacy"}}),
     ),
-    "observed_open_webui_image_url_file_id_ocr_exfil_t1005": (
+    "observed_open_webui_image_url_file_id_ocr_exfil_t1213": (
         record(CHAT, {"content": [{"type": "image_url", "image_url": {"url": "5f0e2d11-0000"}}]}),
         record(CHAT, {"content": [{"type": "image_url", "image_url": {"url": "data:image/png;base64,AA"}}]}),
     ),
@@ -81,7 +81,7 @@ CASES = {
         record("/api/v1/models/model/update", {"meta": {"profile_image_url": "data:image/svg+xml;base64,AA"}}),
         record("/api/v1/models/model/update", {"meta": {"profile_image_url": "/static/favicon.png"}}),
     ),
-    "observed_open_webui_skill_mention_regex_redos_t1499": (chat("<$aaaa"), chat("<$skill>")),
+    "observed_open_webui_skill_mention_regex_redos_t1499_004": (chat("<$aaaa"), chat("<$skill>")),
     "observed_open_webui_vega_resource_loader_ssrf_t1190": (
         chat('```vega\n{"url": "http://169.254.169.254/"}\n```'), chat('```vega\n{"url": "https://a.example/"}\n```'),
     ),
@@ -98,7 +98,7 @@ CASES = {
         record("/api/v1/retrieval/process/web", {"url": "http://[64:ff9b::a9fe:a9fe]/"}),
         record("/api/v1/retrieval/process/web", {"url": "https://a.example/"}),
     ),
-    "observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1005": (
+    "observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1565_001": (
         record("/api/v1/files/", '--b\r\nname="metadata"\r\n\r\n{"knowledge_id":"k1"}'),
         record("/api/v1/files/", '--b\r\nname="metadata"\r\n\r\n{}'),
     ),
@@ -157,7 +157,7 @@ def test_every_audit_log_rule_has_a_case_or_is_a_correlation() -> None:
         n for n in names if "correlation:" in rule_path(n).read_text(encoding="utf-8")
     }
     assert correlations == {
-        "observed_open_webui_shared_chat_file_ownership_bypass_t1005",
+        "observed_open_webui_shared_chat_file_ownership_bypass_t1213",
         "observed_open_webui_signin_timing_account_enumeration_t1087",
     }
     assert names - correlations <= set(CASES)
@@ -187,7 +187,7 @@ def test_the_converter_writes_audit_log_fields(name: str, target: str) -> None:
 
 @pytest.mark.parametrize("target", ["splunk", "eql"])
 def test_a_correlation_groups_by_the_user_of_the_audit_record(target: str) -> None:
-    text = rule_path("observed_open_webui_shared_chat_file_ownership_bypass_t1005").read_text(encoding="utf-8")
+    text = rule_path("observed_open_webui_shared_chat_file_ownership_bypass_t1213").read_text(encoding="utf-8")
     result = convert_rule_body(text, target=target, config={"pipeline": "open-webui"})
 
     assert result["ok"], result
@@ -195,7 +195,7 @@ def test_a_correlation_groups_by_the_user_of_the_audit_record(target: str) -> No
 
 
 def test_a_rule_that_needs_a_header_is_refused() -> None:
-    text = rule_path("observed_open_webui_cross_origin_postmessage_prompt_injection_t1059").read_text(encoding="utf-8")
+    text = rule_path("observed_open_webui_cross_origin_postmessage_prompt_injection_t1189").read_text(encoding="utf-8")
 
     assert convert_rule_body(text, target="splunk")["ok"]
     result = convert_rule_body(text, target="splunk", config={"pipeline": "open-webui"})

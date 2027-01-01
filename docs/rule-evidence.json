@@ -258,32 +258,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/collection/observed_f5_tts_finetune_project_name_traversal_t1005.yml",
-   "id": "cde84e76-a05f-4492-a06b-acbdd1fe3fd9",
-   "title": "F5-TTS Finetune - Base Directory Bypass through an Absolute Project Name",
-   "status": "experimental",
-   "level": "medium",
-   "source_comparison": {
-    "result": "compared",
-    "human_review": false,
-    "compared_on": "2027-01-01",
-    "attribution": "supported",
-    "platform": "supported",
-    "telemetry_manifestation": "supported"
-   },
-   "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no webserver log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "field"
-  },
-  {
-   "rule": "resources/examples/collection/observed_flowise_upsert_history_server_wide_disclosure_t1005.yml",
+   "rule": "resources/examples/collection/observed_flowise_upsert_history_server_wide_disclosure_t1213.yml",
    "id": "5543b378-7692-4cb0-a12d-31035d38db55",
    "title": "Flowise Upsert History - One GET Returns the Vector Store Configuration of Every Tenant",
    "status": "experimental",
@@ -358,7 +333,7 @@
    "default_log": "field"
   },
   {
-   "rule": "resources/examples/collection/observed_keydrift_vdaemon_files_t1560.yml",
+   "rule": "resources/examples/collection/observed_keydrift_vdaemon_files_t1074_001.yml",
    "id": "88d74798-44a3-5c2b-bd2e-2ddba61cf202",
    "title": "KeyDrift Files Beside the SD-WAN vdaemon",
    "status": "experimental",
@@ -508,7 +483,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/collection/observed_open_webui_image_url_file_id_ocr_exfil_t1005.yml",
+   "rule": "resources/examples/collection/observed_open_webui_image_url_file_id_ocr_exfil_t1213.yml",
    "id": "ebfea9e7-5c66-43b5-911e-60ad247335b4",
    "title": "Open WebUI Chat Completions - File of Another User Read through image_url",
    "status": "experimental",
@@ -533,7 +508,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/collection/observed_open_webui_shared_chat_file_ownership_bypass_t1005.yml",
+   "rule": "resources/examples/collection/observed_open_webui_shared_chat_file_ownership_bypass_t1213.yml",
    "id": "64458977-6d72-542a-a374-b3059524cc26",
    "title": "Open WebUI Shared Chat - User Shares a Chat Then Requests a Stored File",
    "status": "experimental",
@@ -558,32 +533,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/collection/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1005.yml",
-   "id": "60395970-37a2-48d2-95c4-c5b9f1af9d23",
-   "title": "Open WebUI File Upload - knowledge_id Link Skips the Write Access Check",
-   "status": "experimental",
-   "level": "low",
-   "source_comparison": {
-    "result": "compared",
-    "human_review": false,
-    "compared_on": "2027-01-01",
-    "attribution": "supported",
-    "platform": "supported",
-    "telemetry_manifestation": "supported"
-   },
-   "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no webserver log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "field"
-  },
-  {
-   "rule": "resources/examples/collection/observed_volta_identity_report_file_t1005.yml",
+   "rule": "resources/examples/collection/observed_volta_identity_report_file_t1074_001.yml",
    "id": "faa59268-f910-5e27-ad61-f3686b5100fd",
    "title": "Identity_Report.txt Written",
    "status": "experimental",
@@ -778,7 +728,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/command_and_control/observed_ai_espionage_linux_domains_t1071_004.yml",
+   "rule": "resources/examples/command_and_control/observed_ai_espionage_linux_domains_t1071_001.yml",
    "id": "5b5847c4-0160-5b7d-b950-8543ead1d6bc",
    "title": "AI-Powered Linux Espionage Domains",
    "status": "experimental",
@@ -798,31 +748,6 @@
    "clean_windows": {
     "result": "cannot_be_measured",
     "reason": "no linux dns_query log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "setting"
-  },
-  {
-   "rule": "resources/examples/command_and_control/observed_blinder_tunnel_domains_t1071_004.yml",
-   "id": "42aa3187-8f81-56c7-92fc-5f36513006c4",
-   "title": "Blinder Tunnel Look-Alike Domains",
-   "status": "experimental",
-   "level": "high",
-   "source_comparison": {
-    "result": "compared",
-    "human_review": false,
-    "compared_on": "2027-01-01",
-    "attribution": "supported",
-    "platform": "supported",
-    "telemetry_manifestation": "supported"
-   },
-   "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "measured",
-    "detections": 0,
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -878,7 +803,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/command_and_control/observed_clickfix_pdfviewer_domains_t1071_004.yml",
+   "rule": "resources/examples/command_and_control/observed_clickfix_pdfviewer_domains_t1071_001.yml",
    "id": "c8a4411d-7136-5603-9a65-d2ff823e8502",
    "title": "Fake PDF Viewer Campaign Domains",
    "status": "experimental",
@@ -903,7 +828,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/command_and_control/observed_commodity_loader_infrastructure_t1071_004.yml",
+   "rule": "resources/examples/command_and_control/observed_commodity_loader_infrastructure_t1071_001.yml",
    "id": "dc485335-c472-56cb-99af-577d45c3c011",
    "title": "Commodity Loader Infrastructure Names",
    "status": "experimental",
@@ -953,7 +878,32 @@
    "default_log": "none"
   },
   {
-   "rule": "resources/examples/command_and_control/observed_gsocket_staging_in_shared_memory_t1105.yml",
+   "rule": "resources/examples/command_and_control/observed_gsocket_install_fetch_t1105.yml",
+   "id": "a124a3e4-fd0c-5b6f-9e3a-4d487c31032e",
+   "title": "curl or wget Fetches the GSocket Installer",
+   "status": "experimental",
+   "level": "medium",
+   "source_comparison": {
+    "result": "compared",
+    "human_review": false,
+    "compared_on": "2027-01-01",
+    "attribution": "supported",
+    "platform": "supported",
+    "telemetry_manifestation": "supported"
+   },
+   "matching_sample": {
+    "origin": "unknown",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no linux process_creation log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "setting"
+  },
+  {
+   "rule": "resources/examples/command_and_control/observed_gsocket_staging_in_shared_memory_t1090_002.yml",
    "id": "f581c619-548d-53d1-a44c-49f183093e58",
    "title": "GSocket Binary Staged in /dev/shm or Disguised",
    "status": "experimental",
@@ -978,7 +928,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/command_and_control/observed_keyv_cacheable_npm_worm_eth_c2_t1195_002.yml",
+   "rule": "resources/examples/command_and_control/observed_keyv_cacheable_npm_worm_eth_c2_t1071_001.yml",
    "id": "64f7123f-193b-552e-8f42-f8738634b717",
    "title": "Keyv and cacheable npm Worm - C2 through an Ethereum Smart Contract",
    "status": "experimental",
@@ -1003,7 +953,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/command_and_control/observed_latam_mdoxa_duckdns_c2_t1071_004.yml",
+   "rule": "resources/examples/command_and_control/observed_latam_mdoxa_duckdns_c2_t1568.yml",
    "id": "d4ae34d3-a94a-5a5e-b397-4ad67987394e",
    "title": "Latin America Intrusion DuckDNS Names",
    "status": "experimental",
@@ -1028,7 +978,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/command_and_control/observed_mini_shai_hulud_c2_address_t1071.yml",
+   "rule": "resources/examples/command_and_control/observed_mini_shai_hulud_c2_address_t1071_001.yml",
    "id": "a46284f5-7e84-5400-9a1b-d4b920c3ce40",
    "title": "Mini Shai-Hulud - Connection to the Address t.m-kosche.com Resolved To",
    "status": "experimental",
@@ -1053,7 +1003,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml",
+   "rule": "resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071_001.yml",
    "id": "6d9183d6-562c-5445-987a-1df5f450f9af",
    "title": "Mini Shai-Hulud - npm Supply Chain C2 Egress to m-kosche.com",
    "status": "experimental",
@@ -1103,7 +1053,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/command_and_control/observed_nikc2_server_domain_t1071_004.yml",
+   "rule": "resources/examples/command_and_control/observed_nikc2_server_domain_t1071_001.yml",
    "id": "74fef39b-169d-574f-9c41-9ad90e2e68b5",
    "title": "NIK C2 Server Domain",
    "status": "experimental",
@@ -1153,7 +1103,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/command_and_control/observed_osiris_t1219.yml",
+   "rule": "resources/examples/command_and_control/observed_osiris_t1219_002.yml",
    "id": "31e2152d-bb9f-5e16-a54b-09a5933b26e3",
    "title": "Osiris - Remote Access Tool Disguised as WinZip Remote Desktop",
    "status": "experimental",
@@ -1203,7 +1153,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/command_and_control/observed_sckit_dynamic_dns_names_t1071_004.yml",
+   "rule": "resources/examples/command_and_control/observed_sckit_dynamic_dns_names_t1568.yml",
    "id": "5a59d1cc-2527-5bb8-a121-5c561aa02ba4",
    "title": "SCKit Dynamic DNS Names",
    "status": "experimental",
@@ -1228,7 +1178,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/command_and_control/observed_shared_t1219_quick_assist_started.yml",
+   "rule": "resources/examples/command_and_control/observed_shared_t1219_002_quick_assist_started.yml",
    "id": "6a1852a0-b198-55a7-84e5-564052f5558e",
    "title": "Quick Assist Started",
    "status": "experimental",
@@ -1256,6 +1206,31 @@
    "rule": "resources/examples/command_and_control/observed_terminalfix_tunnel_domain_t1572.yml",
    "id": "befb864d-02da-5ed3-8d5e-e637a0db711d",
    "title": "TerminalFix Tunnel and Payload Domains",
+   "status": "experimental",
+   "level": "high",
+   "source_comparison": {
+    "result": "compared",
+    "human_review": false,
+    "compared_on": "2027-01-01",
+    "attribution": "supported",
+    "platform": "supported",
+    "telemetry_manifestation": "supported"
+   },
+   "matching_sample": {
+    "origin": "unknown",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "measured",
+    "detections": 0,
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "setting"
+  },
+  {
+   "rule": "resources/examples/command_and_control/observed_thecom_it_help_domain_t1071_001.yml",
+   "id": "8ef2a84e-20c5-56b6-b963-42e4b4b5f30c",
+   "title": "The Com Help Desk Look-Alike Domain",
    "status": "experimental",
    "level": "high",
    "source_comparison": {
@@ -1328,7 +1303,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/command_and_control/observed_unc1069_axios_waveshaper_c2_address_t1071.yml",
+   "rule": "resources/examples/command_and_control/observed_unc1069_axios_waveshaper_c2_address_t1071_001.yml",
    "id": "53558edb-bdaf-5a76-8684-ef899a234f15",
    "title": "UNC1069 WAVESHAPER.V2 - Connection to the Reported C2 Address",
    "status": "experimental",
@@ -1353,7 +1328,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/command_and_control/observed_unc1069_axios_waveshaper_t1195_002.yml",
+   "rule": "resources/examples/command_and_control/observed_unc1069_axios_waveshaper_t1071_001.yml",
    "id": "1f6988d3-331b-5d42-a024-38291b29847b",
    "title": "UNC1069 WAVESHAPER.V2 - axios npm Supply Chain C2 Egress to sfrclak.com",
    "status": "experimental",
@@ -1503,31 +1478,6 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/credential_access/observed_claude_code_copy_tmp_symlink_t1552.yml",
-   "id": "2b70ee69-fdaf-439d-8c68-5996a364bd71",
-   "title": "Claude Code /copy - Symlink Created in Advance at a Predictable Path",
-   "status": "experimental",
-   "level": "medium",
-   "source_comparison": {
-    "result": "compared",
-    "human_review": false,
-    "compared_on": "2027-01-01",
-    "attribution": "supported",
-    "platform": "supported",
-    "telemetry_manifestation": "supported"
-   },
-   "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no linux process_creation log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "setting"
-  },
-  {
    "rule": "resources/examples/credential_access/observed_crypto24_t1056_001.yml",
    "id": "f242705b-4366-502e-b27c-3d2235555d30",
    "title": "Crypto24 - Keylogger Service WinMainSvc",
@@ -1578,7 +1528,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1552.yml",
+   "rule": "resources/examples/credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1528.yml",
    "id": "ac15e91b-b8f2-43f9-9355-ec2ea61037d5",
    "title": "Flowise OAuth2 Credential Routes - Credential Looked Up by ID without a Workspace Check",
    "status": "experimental",
@@ -1728,7 +1678,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557.yml",
+   "rule": "resources/examples/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1528.yml",
    "id": "056f1727-e3a8-4de1-8980-9cc0ca53ed0a",
    "title": "mcp-server-kubernetes - Instruction Planted in a Log Sends Out the Bearer Token",
    "status": "experimental",
@@ -1803,31 +1753,6 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/credential_access/observed_open_webui_oauth_token_exchange_audience_confusion_t1528.yml",
-   "id": "32190c42-10a0-4aaf-bb83-bfda07e52f63",
-   "title": "Open WebUI OAuth Token Exchange - Provider Token Accepted without an Audience Check",
-   "status": "experimental",
-   "level": "low",
-   "source_comparison": {
-    "result": "compared",
-    "human_review": false,
-    "compared_on": "2027-01-01",
-    "attribution": "supported",
-    "platform": "supported",
-    "telemetry_manifestation": "supported"
-   },
-   "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no webserver log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "stock"
-  },
-  {
    "rule": "resources/examples/credential_access/observed_open_webui_tool_source_field_readmission_t1552.yml",
    "id": "5ee0593d-4e73-42ea-a462-210f1ccfc18f",
    "title": "Open WebUI Tools API - Response Leaks Tool Source and Embedded Credentials",
@@ -1851,6 +1776,31 @@
     "counted_on": "2027-01-01"
    },
    "default_log": "stock"
+  },
+  {
+   "rule": "resources/examples/credential_access/observed_openclaw_mcp_header_redirect_leak_t1528.yml",
+   "id": "953ea9e0-18a7-4858-b21f-a4112d0bddb0",
+   "title": "OpenClaw MCP - Custom Headers Forwarded Across a Cross-Origin Redirect",
+   "status": "experimental",
+   "level": "medium",
+   "source_comparison": {
+    "result": "compared",
+    "human_review": false,
+    "compared_on": "2027-01-01",
+    "attribution": "supported",
+    "platform": "supported",
+    "telemetry_manifestation": "supported"
+   },
+   "matching_sample": {
+    "origin": "synthetic",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no proxy log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "field"
   },
   {
    "rule": "resources/examples/credential_access/observed_osiris_t1003_001.yml",
@@ -1878,7 +1828,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/credential_access/observed_qilin_t1555.yml",
+   "rule": "resources/examples/credential_access/observed_qilin_t1555_003.yml",
    "id": "f85540e1-5e73-545a-91b3-5745cfc2e00a",
    "title": "Qilin - Browser Password Harvest Written to SYSVOL",
    "status": "experimental",
@@ -2433,7 +2383,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1685.yml",
+   "rule": "resources/examples/defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1687.yml",
    "id": "92cdfe55-3f01-433f-880a-fdd413b3dd7d",
    "title": "Flowise MCP Launcher - npm_config_yes Variable Bypasses the --yes Blocklist",
    "status": "experimental",
@@ -2458,7 +2408,7 @@
    "default_log": "none"
   },
   {
-   "rule": "resources/examples/defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1685.yml",
+   "rule": "resources/examples/defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1687.yml",
    "id": "793358d6-34e9-48f8-b678-141f2f95d7d7",
    "title": "MaxKB Code Sandbox - sendto() with MSG_FASTOPEN Bypasses the connect() Hook",
    "status": "experimental",
@@ -2863,31 +2813,6 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/execution/observed_agno_clickhouse_metadata_sqli_t1059.yml",
-   "id": "9295f215-9f6d-47ad-a853-2f00af651f92",
-   "title": "agno ClickHouse Vector Store - SQL Injection in delete_by_metadata",
-   "status": "experimental",
-   "level": "medium",
-   "source_comparison": {
-    "result": "compared",
-    "human_review": false,
-    "compared_on": "2027-01-01",
-    "attribution": "supported",
-    "platform": "supported",
-    "telemetry_manifestation": "not_supported"
-   },
-   "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no clickhouse application log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "setting"
-  },
-  {
    "rule": "resources/examples/execution/observed_ai_app_server_shell_recon_or_download_t1059_004.yml",
    "id": "2d6c8e17-b5f3-4a08-9d72-64e0a1b9f35c",
    "title": "AI Application Server Runs Reconnaissance, a Download or a Hidden Command",
@@ -2938,7 +2863,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059.yml",
+   "rule": "resources/examples/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059_004.yml",
    "id": "dfa33719-b279-452b-89c1-d3f62c2801b8",
    "title": "AutoGPT Platform - RCE through Pickle Deserialization from the Redis Cache",
    "status": "experimental",
@@ -2963,7 +2888,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/execution/observed_banks_prompt_jinja2_ssti_t1059.yml",
+   "rule": "resources/examples/execution/observed_banks_prompt_jinja2_ssti_t1059_006.yml",
    "id": "c0cce86f-87af-4b26-91e2-ff55ae453899",
    "title": "banks Prompt Templating - Unsandboxed Jinja2 SSTI to RCE",
    "status": "experimental",
@@ -3013,7 +2938,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059.yml",
+   "rule": "resources/examples/execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059_004.yml",
    "id": "9102b324-3546-4f78-a182-93041b2c3d4e",
    "title": "AWS Bedrock AgentCore install_packages - Shell Injection through a pip Extras Group",
    "status": "experimental",
@@ -3063,7 +2988,7 @@
    "default_log": "field"
   },
   {
-   "rule": "resources/examples/execution/observed_counterfeit_installer_public_random_exe_t1204.yml",
+   "rule": "resources/examples/execution/observed_counterfeit_installer_public_random_exe_t1204_002.yml",
    "id": "baa525b1-068d-5727-b5b0-5ccf72299c2a",
    "title": "Random-Named Program Under a Random Public Folder",
    "status": "experimental",
@@ -3088,7 +3013,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/execution/observed_crpxo_t1204_002.yml",
+   "rule": "resources/examples/execution/observed_crpxo_t1059_005.yml",
    "id": "204dd9b9-9e82-5185-b6a3-6ad1deebd834",
    "title": "CRPx0 - Script Run from the sys32data Folder",
    "status": "experimental",
@@ -3188,7 +3113,7 @@
    "default_log": "field"
   },
   {
-   "rule": "resources/examples/execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059.yml",
+   "rule": "resources/examples/execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059_006.yml",
    "id": "cd144b51-3611-40fa-9274-c425155bf1a1",
    "title": "Flowise CSVAgent - Data URI Segment Escapes a Python String and Reaches the Pyodide js Bridge",
    "status": "experimental",
@@ -3238,32 +3163,7 @@
    "default_log": "field"
   },
   {
-   "rule": "resources/examples/execution/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059.yml",
-   "id": "338cc747-61fd-4426-8db6-6e1939e6e47d",
-   "title": "Flowise SQLite Record Manager - RCE through a Database Path Set in additionalConfig",
-   "status": "experimental",
-   "level": "high",
-   "source_comparison": {
-    "result": "compared",
-    "human_review": false,
-    "compared_on": "2027-01-01",
-    "attribution": "supported",
-    "platform": "supported",
-    "telemetry_manifestation": "not_supported"
-   },
-   "matching_sample": {
-    "origin": "synthetic",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no application log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "setting"
-  },
-  {
-   "rule": "resources/examples/execution/observed_flowise_typeorm_datasource_entities_rce_t1059.yml",
+   "rule": "resources/examples/execution/observed_flowise_typeorm_datasource_entities_rce_t1059_007.yml",
    "id": "9f9dcafa-d257-465d-9fe7-750400b377ac",
    "title": "Flowise Record Manager and Memory Nodes - additionalConfig Loads Arbitrary JS through TypeORM",
    "status": "experimental",
@@ -3288,7 +3188,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/execution/observed_gogs_rebase_rce_t1059.yml",
+   "rule": "resources/examples/execution/observed_gogs_rebase_rce_t1059_004.yml",
    "id": "c1c6a4a7-9795-5282-80c7-11da044740ae",
    "title": "Gogs Rebase - RCE through --exec Argument Injection",
    "status": "experimental",
@@ -3313,7 +3213,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/execution/observed_gpt_sovits_webui_shell_injection_t1059.yml",
+   "rule": "resources/examples/execution/observed_gpt_sovits_webui_shell_injection_t1059_004.yml",
    "id": "53c82bfe-38aa-4f89-9232-1188d89f4b69",
    "title": "GPT-SoVITS WebUI - Command Injection through a Gradio Textbox",
    "status": "experimental",
@@ -3325,31 +3225,6 @@
     "attribution": "supported",
     "platform": "not_assessed",
     "telemetry_manifestation": "not_supported"
-   },
-   "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no linux process_creation log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "setting"
-  },
-  {
-   "rule": "resources/examples/execution/observed_gsocket_install_fetch_t1059_004.yml",
-   "id": "a124a3e4-fd0c-5b6f-9e3a-4d487c31032e",
-   "title": "curl or wget Fetches the GSocket Installer",
-   "status": "experimental",
-   "level": "medium",
-   "source_comparison": {
-    "result": "compared",
-    "human_review": false,
-    "compared_on": "2027-01-01",
-    "attribution": "supported",
-    "platform": "supported",
-    "telemetry_manifestation": "supported"
    },
    "matching_sample": {
     "origin": "unknown",
@@ -3413,7 +3288,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/execution/observed_macos_clickfix_curl_hex_path_t1059.yml",
+   "rule": "resources/examples/execution/observed_macos_clickfix_curl_hex_path_t1204_004.yml",
    "id": "5b013a5c-837c-529b-8c82-947f580ca032",
    "title": "macOS curl Fetches a Hex Identifier Under /curl/",
    "status": "experimental",
@@ -3461,31 +3336,6 @@
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
-  },
-  {
-   "rule": "resources/examples/execution/observed_open_webui_cross_origin_postmessage_prompt_injection_t1059.yml",
-   "id": "5b0c7d2a-9e14-4f3b-a8d6-1c2e3f4a5b60",
-   "title": "Open WebUI Chat Listener - Cross-Origin postMessage Submits a Prompt in the Victim Session",
-   "status": "experimental",
-   "level": "low",
-   "source_comparison": {
-    "result": "compared",
-    "human_review": false,
-    "compared_on": "2027-01-01",
-    "attribution": "supported",
-    "platform": "supported",
-    "telemetry_manifestation": "supported"
-   },
-   "matching_sample": {
-    "origin": "synthetic",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no webserver log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "field"
   },
   {
    "rule": "resources/examples/execution/observed_open_webui_katex_stack_overflow_xss_t1059_007.yml",
@@ -3588,31 +3438,6 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/execution/observed_pgadmin_ai_assistant_readonly_bypass_t1059.yml",
-   "id": "a40210f2-82a8-40c8-b207-11a574907f7f",
-   "title": "pgAdmin 4 AI Assistant - Multi-Statement Bypass of the READ ONLY Transaction",
-   "status": "experimental",
-   "level": "high",
-   "source_comparison": {
-    "result": "compared",
-    "human_review": false,
-    "compared_on": "2027-01-01",
-    "attribution": "supported",
-    "platform": "supported",
-    "telemetry_manifestation": "not_supported"
-   },
-   "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no postgresql application log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "setting"
-  },
-  {
    "rule": "resources/examples/execution/observed_praisonai_claude_gha_branch_injection_t1059_004.yml",
    "id": "2a7e9c14-5d38-4b6f-9a01-8c4e2f6b1d93",
    "title": "PraisonAI Claude GitHub Action - Command Injection through an Unquoted Branch Name",
@@ -3663,7 +3488,7 @@
    "default_log": "field"
   },
   {
-   "rule": "resources/examples/execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml",
+   "rule": "resources/examples/execution/observed_ragflow_canvas_jinja2_ssti_t1059_006.yml",
    "id": "4581f6a5-5f77-4eb6-a9e8-512c6d3ce9db",
    "title": "RAGFlow Canvas - Unsandboxed Jinja2 SSTI in the Citation Prompt Generator",
    "status": "experimental",
@@ -3713,7 +3538,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/execution/observed_sglang_dumper_configure_eval_t1059.yml",
+   "rule": "resources/examples/execution/observed_sglang_dumper_configure_eval_t1059_006.yml",
    "id": "3495f9ea-013d-5fcd-88c8-556258b22bc6",
    "title": "SGLang Dumper Configure Endpoint Called",
    "status": "experimental",
@@ -3738,7 +3563,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059.yml",
+   "rule": "resources/examples/execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059_006.yml",
    "id": "2d4f713e-d42b-45e5-b8aa-d0bed95303aa",
    "title": "SGLang Dumper Subsystem - Sandbox Escape RCE through the Optional Debug Port",
    "status": "experimental",
@@ -3763,7 +3588,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059.yml",
+   "rule": "resources/examples/execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059_006.yml",
    "id": "3d66875f-f9bc-4bc5-883a-f11d6966aad7",
    "title": "SGLang Tensor Upload - Unauthenticated RCE Past the SafeUnpickler Denylist",
    "status": "experimental",
@@ -3788,7 +3613,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/execution/observed_sglang_weights_from_disk_pickle_rce_t1059.yml",
+   "rule": "resources/examples/execution/observed_sglang_weights_from_disk_pickle_rce_t1059_006.yml",
    "id": "7b099f43-2ff1-4400-9d53-238db84358a1",
    "title": "SGLang update_weights_from_disk - Pickle RCE through the torch.load Fallback",
    "status": "experimental",
@@ -3813,7 +3638,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/execution/observed_shai_hulud_npm_worm_t1059.yml",
+   "rule": "resources/examples/execution/observed_shai_hulud_npm_worm_t1059_003.yml",
    "id": "2163f040-cbb7-5941-bbde-f01c58800b2c",
    "title": "Shai-Hulud 2.0 npm Worm - User Profile Deleted and Wiped through cmd.exe",
    "status": "experimental",
@@ -3888,7 +3713,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059.yml",
+   "rule": "resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1203.yml",
    "id": "1c6e8f34-5a92-5d07-b4c8-7e21f9a3d650",
    "title": "stable-diffusion.cpp Started with a Pickle .ckpt Model (CVE-2026-47748, CVE-2026-47749, CVE-2026-47750)",
    "status": "experimental",
@@ -3933,6 +3758,31 @@
    "clean_windows": {
     "result": "cannot_be_measured",
     "reason": "never seen: node.exe, wscript.exe",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "setting"
+  },
+  {
+   "rule": "resources/examples/execution/observed_vllm_assert_security_check_optimized_mode_rce_t1203.yml",
+   "id": "9d6db84b-e169-47f4-9b90-468e1012a729",
+   "title": "vLLM Activation Function Loading - Security Check Disabled by python -O",
+   "status": "experimental",
+   "level": "low",
+   "source_comparison": {
+    "result": "compared",
+    "human_review": false,
+    "compared_on": "2027-01-01",
+    "attribution": "supported",
+    "platform": "not_assessed",
+    "telemetry_manifestation": "not_supported"
+   },
+   "matching_sample": {
+    "origin": "unknown",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no linux process_creation log",
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -4123,7 +3973,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/exfiltration/observed_agentic_swarm_curl_webhook_site_t1567.yml",
+   "rule": "resources/examples/exfiltration/observed_agentic_swarm_curl_webhook_site_t1567_004.yml",
    "id": "f504fce0-cab4-5430-9457-7573b320685f",
    "title": "curl Posts to webhook.site",
    "status": "experimental",
@@ -4148,7 +3998,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/exfiltration/observed_ai_framework_ntfy_upload_t1567.yml",
+   "rule": "resources/examples/exfiltration/observed_ai_framework_ntfy_upload_t1567_004.yml",
    "id": "c18bd989-5e0a-5a6d-9532-7748aae8f2ac",
    "title": "curl Uploads a File to ntfy.sh",
    "status": "experimental",
@@ -4248,31 +4098,6 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml",
-   "id": "953ea9e0-18a7-4858-b21f-a4112d0bddb0",
-   "title": "OpenClaw MCP - Custom Headers Forwarded Across a Cross-Origin Redirect",
-   "status": "experimental",
-   "level": "medium",
-   "source_comparison": {
-    "result": "compared",
-    "human_review": false,
-    "compared_on": "2027-01-01",
-    "attribution": "supported",
-    "platform": "supported",
-    "telemetry_manifestation": "supported"
-   },
-   "matching_sample": {
-    "origin": "synthetic",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no proxy log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "field"
-  },
-  {
    "rule": "resources/examples/exfiltration/observed_osiris_t1567_002.yml",
    "id": "3b0456b6-b334-5227-8ff4-476b246f52ca",
    "title": "Osiris - Rclone Connecting to Wasabi",
@@ -4298,7 +4123,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041.yml",
+   "rule": "resources/examples/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1048.yml",
    "id": "3fc3f65d-89ff-4f6f-bce8-b299c716d3a7",
    "title": "SGLang Weight Transfer - Model Weights Read or Replaced without an API Key",
    "status": "experimental",
@@ -4323,7 +4148,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/exfiltration/observed_socks5_null_byte_egress_t1041.yml",
+   "rule": "resources/examples/exfiltration/observed_socks5_null_byte_egress_t1048.yml",
    "id": "a43d0a4a-1df5-4508-a6b8-cd41f54de685",
    "title": "Claude Code - SOCKS5 Hostname Null Byte Egress Bypass",
    "status": "experimental",
@@ -4348,7 +4173,7 @@
    "default_log": "none"
   },
   {
-   "rule": "resources/examples/exfiltration/observed_socks5_null_byte_egress_t1041_extension.yml",
+   "rule": "resources/examples/exfiltration/observed_socks5_null_byte_egress_t1048_extension.yml",
    "id": "dbd90156-c30e-4f78-bab1-dda3aa403ead",
    "title": "Claude Code - SOCKS5 Hostname Null Byte Egress Bypass (Backslash Escape)",
    "status": "experimental",
@@ -4433,7 +4258,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/impact/observed_ai_gateway_callback_and_pool_domains_t1496.yml",
+   "rule": "resources/examples/impact/observed_ai_gateway_callback_and_pool_domains_t1496_001.yml",
    "id": "5b5d6d81-31de-5f70-b08b-3f133c58b76d",
    "title": "AI Gateway Intrusion Callback and Mining Pool Names",
    "status": "experimental",
@@ -4958,7 +4783,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/impact/observed_nltk_reviews_corpus_reader_redos_t1499.yml",
+   "rule": "resources/examples/impact/observed_nltk_reviews_corpus_reader_redos_t1499_004.yml",
    "id": "89d03f76-ed74-4aa6-9731-f69bbd1aa685",
    "title": "NLTK ReviewsCorpusReader - Regex Backtracking on a Line without Brackets",
    "status": "experimental",
@@ -4983,7 +4808,7 @@
    "default_log": "none"
   },
   {
-   "rule": "resources/examples/impact/observed_open_webui_automation_recurrence_dos_t1499.yml",
+   "rule": "resources/examples/impact/observed_open_webui_automation_recurrence_dos_t1499_004.yml",
    "id": "d9396552-574d-426e-958d-776827964339",
    "title": "Open WebUI Automation Recurrence - Minutely Rule from a Fixed Date Blocks the Server",
    "status": "experimental",
@@ -5083,7 +4908,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499.yml",
+   "rule": "resources/examples/impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499_004.yml",
    "id": "9c4d3e2f-7a1b-4c8e-9d6f-2b3a4c5d6e71",
    "title": "Open WebUI Knowledge Search - Regex Backtracking Pins a Worker",
    "status": "experimental",
@@ -5108,7 +4933,7 @@
    "default_log": "none"
   },
   {
-   "rule": "resources/examples/impact/observed_open_webui_skill_mention_regex_redos_t1499.yml",
+   "rule": "resources/examples/impact/observed_open_webui_skill_mention_regex_redos_t1499_004.yml",
    "id": "2325e4c5-2663-4031-9945-59325016ad80",
    "title": "Open WebUI Skill Mention Parsing - Regex Backtracking on an Unclosed <$",
    "status": "experimental",
@@ -5156,6 +4981,31 @@
     "counted_on": "2027-01-01"
    },
    "default_log": "stock"
+  },
+  {
+   "rule": "resources/examples/impact/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1565_001.yml",
+   "id": "60395970-37a2-48d2-95c4-c5b9f1af9d23",
+   "title": "Open WebUI File Upload - knowledge_id Link Skips the Write Access Check",
+   "status": "experimental",
+   "level": "low",
+   "source_comparison": {
+    "result": "compared",
+    "human_review": false,
+    "compared_on": "2027-01-01",
+    "attribution": "supported",
+    "platform": "supported",
+    "telemetry_manifestation": "supported"
+   },
+   "matching_sample": {
+    "origin": "unknown",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no webserver log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "field"
   },
   {
    "rule": "resources/examples/impact/observed_osiris_t1486.yml",
@@ -5358,7 +5208,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499.yml",
+   "rule": "resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499_004.yml",
    "id": "f4286f0f-0639-4c83-bd16-62e4a7006c21",
    "title": "vLLM Audio Transcription - Size Limit Ignores the Decoded Audio",
    "status": "experimental",
@@ -5383,7 +5233,7 @@
    "default_log": "field"
   },
   {
-   "rule": "resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml",
+   "rule": "resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499_004.yml",
    "id": "b0de60f7-5dec-495b-913c-1675234a258d",
    "title": "vLLM Audio Transcription Upload - File Held in Memory Before the Size Check",
    "status": "experimental",
@@ -5408,7 +5258,7 @@
    "default_log": "field"
   },
   {
-   "rule": "resources/examples/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml",
+   "rule": "resources/examples/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499_004.yml",
    "id": "eb420530-eeed-4b45-a302-97b0bbd67a5b",
    "title": "vLLM Completions - Request with Prompt Embeddings Crashes EngineCore on an M-RoPE Model",
    "status": "experimental",
@@ -5433,7 +5283,7 @@
    "default_log": "field"
   },
   {
-   "rule": "resources/examples/impact/observed_vllm_structured_outputs_regex_redos_t1499.yml",
+   "rule": "resources/examples/impact/observed_vllm_structured_outputs_regex_redos_t1499_004.yml",
    "id": "659af0cc-4803-4abe-9878-fb8167de5d74",
    "title": "vLLM structured_outputs.regex - Adversarial Regex Hangs an Inference Worker",
    "status": "experimental",
@@ -5663,6 +5513,31 @@
    "default_log": "field"
   },
   {
+   "rule": "resources/examples/initial_access/observed_agno_clickhouse_metadata_sqli_t1190.yml",
+   "id": "9295f215-9f6d-47ad-a853-2f00af651f92",
+   "title": "agno ClickHouse Vector Store - SQL Injection in delete_by_metadata",
+   "status": "experimental",
+   "level": "medium",
+   "source_comparison": {
+    "result": "compared",
+    "human_review": false,
+    "compared_on": "2027-01-01",
+    "attribution": "supported",
+    "platform": "supported",
+    "telemetry_manifestation": "not_supported"
+   },
+   "matching_sample": {
+    "origin": "unknown",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no clickhouse application log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "setting"
+  },
+  {
    "rule": "resources/examples/initial_access/observed_aws_compromised_key_quarantine_attached_t1078_004.yml",
    "id": "9fdb44cc-f710-54df-a61d-94010625b9d8",
    "title": "AWS Attaches the Compromised Key Quarantine Policy",
@@ -5688,7 +5563,32 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_002.yml",
+   "rule": "resources/examples/initial_access/observed_blinder_tunnel_domains_t1566_002.yml",
+   "id": "42aa3187-8f81-56c7-92fc-5f36513006c4",
+   "title": "Blinder Tunnel Look-Alike Domains",
+   "status": "experimental",
+   "level": "high",
+   "source_comparison": {
+    "result": "compared",
+    "human_review": false,
+    "compared_on": "2027-01-01",
+    "attribution": "supported",
+    "platform": "supported",
+    "telemetry_manifestation": "supported"
+   },
+   "matching_sample": {
+    "origin": "unknown",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "measured",
+    "detections": 0,
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "setting"
+  },
+  {
+   "rule": "resources/examples/initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_001.yml",
    "id": "0d248950-6a2f-4991-9e36-c0209dd23ae2",
    "title": "Claude Code Action - RCE through .mcp.json from a Pull Request Head Branch",
    "status": "experimental",
@@ -5713,7 +5613,7 @@
    "default_log": "none"
   },
   {
-   "rule": "resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_002.yml",
+   "rule": "resources/examples/initial_access/observed_clawhavoc_claude_skills_t1195_001.yml",
    "id": "9c850d8a-0d5a-4a30-a2a0-4ae28c284e23",
    "title": "ClawHavoc - OpenClaw Skill Install Followed by a Download Piped to a Shell",
    "status": "experimental",
@@ -5813,6 +5713,31 @@
    "default_log": "setting"
   },
   {
+   "rule": "resources/examples/initial_access/observed_f5_tts_finetune_project_name_traversal_t1190.yml",
+   "id": "cde84e76-a05f-4492-a06b-acbdd1fe3fd9",
+   "title": "F5-TTS Finetune - Base Directory Bypass through an Absolute Project Name",
+   "status": "experimental",
+   "level": "medium",
+   "source_comparison": {
+    "result": "compared",
+    "human_review": false,
+    "compared_on": "2027-01-01",
+    "attribution": "supported",
+    "platform": "supported",
+    "telemetry_manifestation": "supported"
+   },
+   "matching_sample": {
+    "origin": "unknown",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no webserver log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "field"
+  },
+  {
    "rule": "resources/examples/initial_access/observed_flowise_ipv4_mapped_ipv6_ssrf_bypass_t1190.yml",
    "id": "0b0b9c89-75b5-475a-8791-574714f808ab",
    "title": "Flowise httpSecurity - IPv4-Mapped IPv6 Address Skips the IPv4 Deny List",
@@ -5833,6 +5758,31 @@
    "clean_windows": {
     "result": "cannot_be_measured",
     "reason": "no linux network_connection log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "setting"
+  },
+  {
+   "rule": "resources/examples/initial_access/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1190.yml",
+   "id": "338cc747-61fd-4426-8db6-6e1939e6e47d",
+   "title": "Flowise SQLite Record Manager - RCE through a Database Path Set in additionalConfig",
+   "status": "experimental",
+   "level": "high",
+   "source_comparison": {
+    "result": "compared",
+    "human_review": false,
+    "compared_on": "2027-01-01",
+    "attribution": "supported",
+    "platform": "supported",
+    "telemetry_manifestation": "not_supported"
+   },
+   "matching_sample": {
+    "origin": "synthetic",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no application log",
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -5961,6 +5911,31 @@
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
+  },
+  {
+   "rule": "resources/examples/initial_access/observed_iran_nexus_tortoiseshell_t1566_002.yml",
+   "id": "fcaa790d-ca3a-5f9a-be10-b0a1cca743ea",
+   "title": "Tortoiseshell - Request to a Domain Facebook Listed in 2021",
+   "status": "experimental",
+   "level": "medium",
+   "source_comparison": {
+    "result": "compared",
+    "human_review": false,
+    "compared_on": "2027-01-01",
+    "attribution": "supported",
+    "platform": "not_assessed",
+    "telemetry_manifestation": "supported"
+   },
+   "matching_sample": {
+    "origin": "unknown",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no proxy log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "stock"
   },
   {
    "rule": "resources/examples/initial_access/observed_jellyfin_ffmpeg_arg_injection_lfi_t1190.yml",
@@ -6163,7 +6138,7 @@
    "default_log": "field"
   },
   {
-   "rule": "resources/examples/initial_access/observed_megalodon_github_actions_base64_payload_t1195_002.yml",
+   "rule": "resources/examples/initial_access/observed_megalodon_github_actions_base64_payload_t1195_001.yml",
    "id": "4133ef67-73f3-4b48-94db-b5489422b0cc",
    "title": "Megalodon - GitHub Actions Run Under a Campaign Workflow Name",
    "status": "experimental",
@@ -6188,7 +6163,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/initial_access/observed_miasma_binding_gyp_command_substitution_t1195_002.yml",
+   "rule": "resources/examples/initial_access/observed_miasma_binding_gyp_command_substitution_t1195_001.yml",
    "id": "fbea7c04-a141-42e0-a05f-767eb67ac4da",
    "title": "Miasma npm Worm - Code Execution through Command Substitution in binding.gyp",
    "status": "experimental",
@@ -6213,7 +6188,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/initial_access/observed_microsoft_apm_symlink_dereference_deploy_t1195_002.yml",
+   "rule": "resources/examples/initial_access/observed_microsoft_apm_symlink_dereference_deploy_t1195_001.yml",
    "id": "65cf27c9-9c1a-47dd-b4a1-49cd8dedbbcd",
    "title": "Microsoft APM - Symlinked Prompt or Agent File Followed Into Deploy Directories",
    "status": "experimental",
@@ -6288,7 +6263,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/initial_access/observed_nx_console_t1195_002.yml",
+   "rule": "resources/examples/initial_access/observed_nx_console_t1195_001.yml",
    "id": "e8b66877-6d6f-4fee-92a6-96248e91e242",
    "title": "nx-console VS Code Extension 18.95.0 - Dropper or Backdoor Command",
    "status": "experimental",
@@ -6336,6 +6311,31 @@
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
+  },
+  {
+   "rule": "resources/examples/initial_access/observed_open_webui_cross_origin_postmessage_prompt_injection_t1189.yml",
+   "id": "5b0c7d2a-9e14-4f3b-a8d6-1c2e3f4a5b60",
+   "title": "Open WebUI Chat Listener - Cross-Origin postMessage Submits a Prompt in the Victim Session",
+   "status": "experimental",
+   "level": "low",
+   "source_comparison": {
+    "result": "compared",
+    "human_review": false,
+    "compared_on": "2027-01-01",
+    "attribution": "supported",
+    "platform": "supported",
+    "telemetry_manifestation": "supported"
+   },
+   "matching_sample": {
+    "origin": "synthetic",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no webserver log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "field"
   },
   {
    "rule": "resources/examples/initial_access/observed_open_webui_dns_rebind_toctou_ssrf_t1190.yml",
@@ -6438,6 +6438,31 @@
    "default_log": "setting"
   },
   {
+   "rule": "resources/examples/initial_access/observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1190.yml",
+   "id": "1f2e3d4c-5b6a-4978-8c9d-0a1b2c3d4e51",
+   "title": "Open WebUI Terminal Proxy - Path Traversal through Ninefold Percent-Encoding",
+   "status": "experimental",
+   "level": "high",
+   "source_comparison": {
+    "result": "compared",
+    "human_review": false,
+    "compared_on": "2027-01-01",
+    "attribution": "supported",
+    "platform": "supported",
+    "telemetry_manifestation": "supported"
+   },
+   "matching_sample": {
+    "origin": "unknown",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no webserver log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "stock"
+  },
+  {
    "rule": "resources/examples/initial_access/observed_open_webui_vega_resource_loader_ssrf_t1190.yml",
    "id": "01fff18a-ba69-43c0-98f9-4a0ecda8ec3c",
    "title": "Open WebUI Vega Chart Rendering - Attacker-Chosen GET through the Resource Loader",
@@ -6458,6 +6483,31 @@
    "clean_windows": {
     "result": "cannot_be_measured",
     "reason": "no open_webui application log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "setting"
+  },
+  {
+   "rule": "resources/examples/initial_access/observed_pgadmin_ai_assistant_readonly_bypass_t1190.yml",
+   "id": "a40210f2-82a8-40c8-b207-11a574907f7f",
+   "title": "pgAdmin 4 AI Assistant - Multi-Statement Bypass of the READ ONLY Transaction",
+   "status": "experimental",
+   "level": "high",
+   "source_comparison": {
+    "result": "compared",
+    "human_review": false,
+    "compared_on": "2027-01-01",
+    "attribution": "supported",
+    "platform": "supported",
+    "telemetry_manifestation": "not_supported"
+   },
+   "matching_sample": {
+    "origin": "unknown",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no postgresql application log",
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -6488,7 +6538,7 @@
    "default_log": "field"
   },
   {
-   "rule": "resources/examples/initial_access/observed_s1ngularity_nx_npm_token_exfil_t1195_002.yml",
+   "rule": "resources/examples/initial_access/observed_s1ngularity_nx_npm_token_exfil_t1195_001.yml",
    "id": "fe118be0-6775-4394-b039-562938fb0925",
    "title": "s1ngularity - Nx Install Followed by an AI Agent without Safety Prompts",
    "status": "experimental",
@@ -6588,7 +6638,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/initial_access/observed_springring_helpdesk_tenant_message_t1566.yml",
+   "rule": "resources/examples/initial_access/observed_springring_helpdesk_tenant_message_t1566_003.yml",
    "id": "d958d32a-d7a7-51f3-98e7-810491b5001a",
    "title": "Message from a Spring Ring Help Desk Tenant",
    "status": "experimental",
@@ -6638,7 +6688,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_002.yml",
+   "rule": "resources/examples/initial_access/observed_tanstack_pwn_request_actions_cache_poisoning_t1195_001.yml",
    "id": "b280d272-0d65-5b46-9a40-66a3382e006e",
    "title": "TanStack npm Worm - pull_request_target Abuse and Actions Cache Poisoning",
    "status": "experimental",
@@ -6663,32 +6713,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/initial_access/observed_thecom_it_help_domain_t1566.yml",
-   "id": "8ef2a84e-20c5-56b6-b963-42e4b4b5f30c",
-   "title": "The Com Help Desk Look-Alike Domain",
-   "status": "experimental",
-   "level": "high",
-   "source_comparison": {
-    "result": "compared",
-    "human_review": false,
-    "compared_on": "2027-01-01",
-    "attribution": "supported",
-    "platform": "supported",
-    "telemetry_manifestation": "supported"
-   },
-   "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "measured",
-    "detections": 0,
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "setting"
-  },
-  {
-   "rule": "resources/examples/initial_access/observed_uat11587_fake_installer_domains_t1583.yml",
+   "rule": "resources/examples/initial_access/observed_uat11587_fake_installer_domains_t1189.yml",
    "id": "a6bbf0f5-8254-5fba-b413-6f6fb0d613f7",
    "title": "UAT-11587 Delivery Domains",
    "status": "experimental",
@@ -6708,31 +6733,6 @@
    "clean_windows": {
     "result": "measured",
     "detections": 0,
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "setting"
-  },
-  {
-   "rule": "resources/examples/initial_access/observed_vllm_assert_security_check_optimized_mode_rce_t1195_002.yml",
-   "id": "9d6db84b-e169-47f4-9b90-468e1012a729",
-   "title": "vLLM Activation Function Loading - Security Check Disabled by python -O",
-   "status": "experimental",
-   "level": "low",
-   "source_comparison": {
-    "result": "compared",
-    "human_review": false,
-    "compared_on": "2027-01-01",
-    "attribution": "supported",
-    "platform": "not_assessed",
-    "telemetry_manifestation": "not_supported"
-   },
-   "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no linux process_creation log",
     "counted_on": "2027-01-01"
    },
    "default_log": "setting"
@@ -7083,7 +7083,32 @@
    "default_log": "none"
   },
   {
-   "rule": "resources/examples/lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550.yml",
+   "rule": "resources/examples/lateral_movement/observed_open_webui_oauth_token_exchange_audience_confusion_t1550_001.yml",
+   "id": "32190c42-10a0-4aaf-bb83-bfda07e52f63",
+   "title": "Open WebUI OAuth Token Exchange - Provider Token Accepted without an Audience Check",
+   "status": "experimental",
+   "level": "low",
+   "source_comparison": {
+    "result": "compared",
+    "human_review": false,
+    "compared_on": "2027-01-01",
+    "attribution": "supported",
+    "platform": "supported",
+    "telemetry_manifestation": "supported"
+   },
+   "matching_sample": {
+    "origin": "unknown",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no webserver log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "stock"
+  },
+  {
+   "rule": "resources/examples/lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550_001.yml",
    "id": "0a8d3f61-6b24-5e9c-9d17-c4b2a70e5f83",
    "title": "Open WebUI Realtime Auth - Revoked JWT Still Opens Socket.IO or Terminal Connections",
    "status": "experimental",
@@ -7313,7 +7338,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/persistence/observed_commodity_loader_adblock_dll_temp_t1176.yml",
+   "rule": "resources/examples/persistence/observed_commodity_loader_adblock_dll_temp_t1176_001.yml",
    "id": "a54033d2-1b88-5a73-80b7-b25fbbc6f1ba",
    "title": "Adblock.dll Dropped Into Temp",
    "status": "experimental",
@@ -7388,7 +7413,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/persistence/observed_litellm_cook_pth_in_site_packages_t1546.yml",
+   "rule": "resources/examples/persistence/observed_litellm_cook_pth_in_site_packages_t1546_018.yml",
    "id": "f060a5bb-b311-52d2-bd7c-5de13ea35426",
    "title": "cook.pth Written Into a Python Library Directory",
    "status": "experimental",
@@ -7928,6 +7953,31 @@
    "default_log": "setting"
   },
   {
+   "rule": "resources/examples/privilege_escalation/observed_claude_code_copy_tmp_symlink_t1068.yml",
+   "id": "2b70ee69-fdaf-439d-8c68-5996a364bd71",
+   "title": "Claude Code /copy - Symlink Created in Advance at a Predictable Path",
+   "status": "experimental",
+   "level": "medium",
+   "source_comparison": {
+    "result": "compared",
+    "human_review": false,
+    "compared_on": "2027-01-01",
+    "attribution": "supported",
+    "platform": "supported",
+    "telemetry_manifestation": "supported"
+   },
+   "matching_sample": {
+    "origin": "unknown",
+    "recorded_events": 0
+   },
+   "clean_windows": {
+    "result": "cannot_be_measured",
+    "reason": "no linux process_creation log",
+    "counted_on": "2027-01-01"
+   },
+   "default_log": "setting"
+  },
+  {
    "rule": "resources/examples/privilege_escalation/observed_cloud_extortion_site_collection_admin_added_t1098_003.yml",
    "id": "2967f3da-dd4c-539a-8f7c-e16006aef50d",
    "title": "Site Collection Administrator Added in SharePoint or OneDrive",
@@ -7978,7 +8028,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1611.yml",
+   "rule": "resources/examples/privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1068.yml",
    "id": "14a11700-3cd6-4086-be70-c972d9920df2",
    "title": "Flowise executeJavaScriptCode - Caller nodeVMOptions Override the Sandbox Allowlist",
    "status": "experimental",
@@ -8003,7 +8053,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/privilege_escalation/observed_flowise_stripe_subscription_idor_t1548.yml",
+   "rule": "resources/examples/privilege_escalation/observed_flowise_stripe_subscription_idor_t1068.yml",
    "id": "0469d862-8142-4da8-b9f1-02a6bdf99e0f",
    "title": "Flowise Organization Billing - subscriptionId Reaches the Stripe Subscription of Another Tenant",
    "status": "experimental",
@@ -8028,7 +8078,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/privilege_escalation/observed_mcp_toolbox_protocol_downgrade_scope_bypass_t1548.yml",
+   "rule": "resources/examples/privilege_escalation/observed_mcp_toolbox_protocol_downgrade_scope_bypass_t1068.yml",
    "id": "46156388-5f93-4540-b526-0f2cfb0bd0d1",
    "title": "MCP Toolbox for Databases - Scope Check Bypass through a Protocol Downgrade",
    "status": "experimental",
@@ -8053,7 +8103,7 @@
    "default_log": "field"
   },
   {
-   "rule": "resources/examples/privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1548.yml",
+   "rule": "resources/examples/privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1068.yml",
    "id": "73793635-0700-495d-a11d-71ee39bb71de",
    "title": "Open WebUI Task Endpoints - Restricted Model Reached through an Arena Model",
    "status": "experimental",
@@ -8078,7 +8128,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1548.yml",
+   "rule": "resources/examples/privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1068.yml",
    "id": "8b6e7f4a-1c2d-4e5a-9f3b-6a7c8d9e0f11",
    "title": "Open WebUI Chat Completions - Features Flag Bypasses the Image Generation Permission",
    "status": "experimental",
@@ -8103,7 +8153,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1548.yml",
+   "rule": "resources/examples/privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1068.yml",
    "id": "0d9f8d5f-9303-4056-9bc9-0c7bda81fc3b",
    "title": "Open WebUI Image Edit - Global Switch and User Permission Not Checked",
    "status": "experimental",
@@ -8128,7 +8178,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548.yml",
+   "rule": "resources/examples/privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1068.yml",
    "id": "2a3b4c5d-6e7f-4890-9a1b-2c3d4e5f6071",
    "title": "Open WebUI Terminal Proxy - Identity Spoofing through session_id Query Injection",
    "status": "experimental",
@@ -8153,7 +8203,7 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1548.yml",
+   "rule": "resources/examples/privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1068.yml",
    "id": "726b87d3-4dd0-4f34-82df-5c17c05d32e1",
    "title": "Open WebUI - url_idx Reaches an Ollama Backend the Admin Disabled",
    "status": "experimental",
@@ -8343,29 +8393,25 @@
    "default_log": "stock"
   },
   {
-   "rule": "resources/examples/resource_development/observed_iran_nexus_tortoiseshell_t1583_001.yml",
-   "id": "fcaa790d-ca3a-5f9a-be10-b0a1cca743ea",
-   "title": "Tortoiseshell - Request to a Domain Facebook Listed in 2021",
+   "rule": "resources/examples/resource_development/observed_pliny_dataset_card_pretext_jailbreak_t1588_007.yml",
+   "id": "924c6c57-46f7-45d1-8647-758c395f1079",
+   "title": "Dataset Card Pretext Jailbreak in an LLM Gateway Prompt",
    "status": "experimental",
    "level": "medium",
    "source_comparison": {
-    "result": "compared",
-    "human_review": false,
-    "compared_on": "2027-01-01",
-    "attribution": "supported",
-    "platform": "not_assessed",
-    "telemetry_manifestation": "supported"
+    "result": "not_assessed",
+    "recorded_on": "2027-01-01"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
     "result": "cannot_be_measured",
-    "reason": "no proxy log",
+    "reason": "no llm_gateway application prompt_log log",
     "counted_on": "2027-01-01"
    },
-   "default_log": "stock"
+   "default_log": "none"
   },
   {
    "rule": "resources/examples/resource_development/template_t1583_001_acquire_infrastructure_domains_lookalike_domain.yml",
@@ -8448,7 +8494,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/stealth/observed_ai_gateway_tmp_python3_supervisord_t1036.yml",
+   "rule": "resources/examples/stealth/observed_ai_gateway_tmp_python3_supervisord_t1036_005.yml",
    "id": "cbd6628e-0ece-5a5e-b1ed-24ab4781187f",
    "title": "A /tmp/python3 Binary Runs with a supervisord Argument",
    "status": "experimental",
@@ -8473,7 +8519,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/stealth/observed_blinder_tunnel_blackwood_sideload_t1574.yml",
+   "rule": "resources/examples/stealth/observed_blinder_tunnel_blackwood_sideload_t1574_001.yml",
    "id": "8cf38e9e-5bb9-5cc1-9ba8-7809b26110e1",
    "title": "vshost32 Loads Blackwood.dll",
    "status": "experimental",
@@ -8498,7 +8544,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027.yml",
+   "rule": "resources/examples/stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027_010.yml",
    "id": "5bff24e3-2065-4a42-b103-16b36d667037",
    "title": "Flowise Python Code Validator - Unicode Homoglyphs Bypass the Blacklist",
    "status": "experimental",
@@ -8623,53 +8669,7 @@
    "default_log": "none"
   },
   {
-   "rule": "resources/examples/stealth/observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1027.yml",
-   "id": "1f2e3d4c-5b6a-4978-8c9d-0a1b2c3d4e51",
-   "title": "Open WebUI Terminal Proxy - Path Traversal through Ninefold Percent-Encoding",
-   "status": "experimental",
-   "level": "high",
-   "source_comparison": {
-    "result": "compared",
-    "human_review": false,
-    "compared_on": "2027-01-01",
-    "attribution": "supported",
-    "platform": "supported",
-    "telemetry_manifestation": "supported"
-   },
-   "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no webserver log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "stock"
-  },
-  {
-   "rule": "resources/examples/stealth/observed_pliny_dataset_card_pretext_jailbreak_t1027.yml",
-   "id": "924c6c57-46f7-45d1-8647-758c395f1079",
-   "title": "Dataset Card Pretext Jailbreak in an LLM Gateway Prompt",
-   "status": "experimental",
-   "level": "medium",
-   "source_comparison": {
-    "result": "not_assessed",
-    "recorded_on": "2027-01-01"
-   },
-   "matching_sample": {
-    "origin": "synthetic",
-    "recorded_events": 0
-   },
-   "clean_windows": {
-    "result": "cannot_be_measured",
-    "reason": "no llm_gateway application prompt_log log",
-    "counted_on": "2027-01-01"
-   },
-   "default_log": "none"
-  },
-  {
-   "rule": "resources/examples/stealth/observed_promptflux_llm_self_regenerating_vbscript_t1027.yml",
+   "rule": "resources/examples/stealth/observed_promptflux_llm_self_regenerating_vbscript_t1027_014.yml",
    "id": "e64e2a1d-3732-4ef9-8719-38ec1a44ffe6",
    "title": "PROMPTFLUX - LLM Self-Regeneration Artifacts of a VBScript Dropper",
    "status": "experimental",
@@ -8719,7 +8719,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/stealth/observed_terminalfix_dui70_sideload_t1574.yml",
+   "rule": "resources/examples/stealth/observed_terminalfix_dui70_sideload_t1574_001.yml",
    "id": "92797e29-fa9d-5c24-9b14-5f510b73ce4e",
    "title": "LockScreenContentServer Loads dui70.dll Outside Windows",
    "status": "experimental",
@@ -8744,7 +8744,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/stealth/observed_uat11587_slc_dll_sideload_t1574.yml",
+   "rule": "resources/examples/stealth/observed_uat11587_slc_dll_sideload_t1574_001.yml",
    "id": "2a4b29dc-7df3-5e31-ba12-320fcb54aaf6",
    "title": "GatherOsState Loads slc.dll from Its Own Folder",
    "status": "experimental",
@@ -8794,7 +8794,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/stealth/observed_winrar_extracts_lpk_dll_t1574.yml",
+   "rule": "resources/examples/stealth/observed_winrar_extracts_lpk_dll_t1574_001.yml",
    "id": "5b1dd880-24fd-52cc-8c6d-b0ce21de0a13",
    "title": "WinRAR Extracts an lpk.dll",
    "status": "experimental",
@@ -8819,7 +8819,7 @@
    "default_log": "setting"
   },
   {
-   "rule": "resources/examples/stealth/observed_zimbra_fake_systemd_resolved_in_shm_t1036.yml",
+   "rule": "resources/examples/stealth/observed_zimbra_fake_systemd_resolved_in_shm_t1036_005.yml",
    "id": "cd126c63-c85e-520d-864a-e31c2da2cc7c",
    "title": "systemd-resolved Runs from Shared Memory",
    "status": "experimental",

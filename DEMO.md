@@ -4,7 +4,7 @@ End-to-end demonstration of the `validate_rule` and `convert_rule` MCP tools
 and the coverage resource, using rules from the plugin's published corpus
 (none of them `stable`; see the README's Rule status section). Demos 1-3 use **Mini Shai-Hulud npm supply chain C2 egress**
 (Microsoft Threat Intelligence, 2026-05-20; rule
-`observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml`); demos 4-6 use the
+`observed_mini_shai_hulud_npm_supply_chain_c2_t1071_001.yml`); demos 4-6 use the
 rules named in each section.
 
 Captured with pySigma 2.x (+ `pysigma-backend-splunk`,
@@ -23,7 +23,7 @@ description: 'Campaign-bound sigma detection for Mini Shai-Hulud npm supply chai
   attack (Microsoft Threat Intelligence, 2026-05-20). Detects outbound C2 communication
   to the m-kosche.com domain family (apex + wildcard subdomains; published IOC
   t.m-kosche.com). The address that domain resolved to is covered by the separate
-  rule observed_mini_shai_hulud_c2_address_t1071. Initial infection vector:
+  rule observed_mini_shai_hulud_c2_address_t1071_001. Initial infection vector:
   compromised npm packages (antv family confirmed; Bun preinstall hook activation
   + SLSA provenance forge) -- post-install egress to credential-theft + worm
   propagation C2 endpoint. The rule adds a SIEM-side detection layer for log
@@ -33,9 +33,9 @@ description: 'Campaign-bound sigma detection for Mini Shai-Hulud npm supply chai
   Intelligence).
 
   Related rules: Mini Shai-Hulud is the 1st vector (npm package compromise) of the Nx campaign cluster;
-  cross-reference observed_s1ngularity_nx_npm_token_exfil_t1195_002.yml (2nd
-  vector; CLI installer), observed_nx_console_t1195_002.yml (3rd vector; VS
-  Code extension), and observed_clawhavoc_claude_skills_t1195_002.yml (4th
+  cross-reference observed_s1ngularity_nx_npm_token_exfil_t1195_001.yml (2nd
+  vector; CLI installer), observed_nx_console_t1195_001.yml (3rd vector; VS
+  Code extension), and observed_clawhavoc_claude_skills_t1195_001.yml (4th
   vector; Claude Code Skills) in the same corpus for campaign-wide detection
   coverage.'
 references:
@@ -323,7 +323,7 @@ from tools.validate_rule.validate_rule import validate_rule_body
 from tools.convert_rule.convert_rule import convert_rule_body
 from tools.resources.coverage_resource import coverage_matrix_body
 
-rule = open('resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml', encoding='utf-8').read()
+rule = open('resources/examples/command_and_control/observed_mini_shai_hulud_npm_supply_chain_c2_t1071_001.yml', encoding='utf-8').read()
 
 print(json.dumps(validate_rule_body(rule), indent=2))
 print(json.dumps(convert_rule_body(rule, target='splunk'), indent=2))

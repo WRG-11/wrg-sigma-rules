@@ -1,6 +1,6 @@
 <!--
 Companion detection note for the agno ClickHouse metadata SQL-injection Sigma rule.
-Accuracy source: resources/examples/execution/observed_agno_clickhouse_metadata_sqli_t1059.yml
+Accuracy source: resources/examples/initial_access/observed_agno_clickhouse_metadata_sqli_t1190.yml
 Fix source: https://github.com/agno-agi/agno/issues/7866 (fetched via `gh api repos/agno-agi/agno/issues/7866`),
 fix PR https://github.com/agno-agi/agno/pull/7883. No GHSA exists for this one -- fixed via a direct
 issue+PR, corroborated by VulnCheck.

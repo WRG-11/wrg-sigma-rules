@@ -26,7 +26,7 @@ description: |
   "This is required for proper IDE integration and dependency setup." The
   payload files execute via the Bun runtime rather than Node, for the same
   process-tree evasion reason as the initial `binding.gyp` stage (related
-  rule: `observed_miasma_binding_gyp_command_substitution_t1195_002`).
+  rule: `observed_miasma_binding_gyp_command_substitution_t1195_001`).
 
   Detection logic flags the creation of any of these six specific,
   auto-executing AI-tool config paths inside a project directory,

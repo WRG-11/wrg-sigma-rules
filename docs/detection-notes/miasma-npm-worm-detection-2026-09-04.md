@@ -1,7 +1,7 @@
 <!--
 Companion detection note covering THREE sibling Sigma rules for a single campaign (the "Miasma" /
 "Phantom Gyp" npm supply-chain worm), each covering one stage of the same attack chain:
-- resources/examples/initial_access/observed_miasma_binding_gyp_command_substitution_t1195_002.yml
+- resources/examples/initial_access/observed_miasma_binding_gyp_command_substitution_t1195_001.yml
 - resources/examples/exfiltration/observed_miasma_github_graphql_exfil_t1567_001.yml
 - resources/examples/persistence/observed_miasma_ai_ide_config_poisoning_t1546.yml
 Sources: StepSecurity blog + Snyk blog (independent corroboration), 2026-06-03/04.

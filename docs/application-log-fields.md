@@ -83,7 +83,7 @@ python - <<'PY'
 from pathlib import Path
 from tools.convert_rule import convert_rule_body
 
-rule = Path("rules/impact/observed_open_webui_automation_recurrence_dos_t1499.yml").read_text(encoding="utf-8")
+rule = Path("rules/impact/observed_open_webui_automation_recurrence_dos_t1499_004.yml").read_text(encoding="utf-8")
 for target in ("splunk", "elastic"):
     print(convert_rule_body(rule, target=target, config={"pipeline": "open-webui"})["query"])
 PY
@@ -98,7 +98,7 @@ If you use [sigma-cli](https://github.com/SigmaHQ/sigma-cli) with the Splunk plu
 
 ```bash
 sigma convert -t splunk -p resources/pipelines/open-webui-audit-log.yml \
-  rules/impact/observed_open_webui_automation_recurrence_dos_t1499.yml
+  rules/impact/observed_open_webui_automation_recurrence_dos_t1499_004.yml
 ```
 
 Before you deploy the query:
@@ -112,11 +112,11 @@ Before you deploy the query:
 ### What the audit log cannot show
 
 - **WebSocket connections.** The terminal rule
-  (`observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548`) reads the standard output
+  (`observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1068`) reads the standard output
   instead. Start Open WebUI with `AUDIT_UVICORN_LOGGER_NAMES=uvicorn.access,uvicorn.error`; without it
   v0.9.5 writes no WebSocket line. Put the whole line in `Message` and convert that rule without the
   pipeline.
-- **Request headers.** `observed_open_webui_cross_origin_postmessage_prompt_injection_t1059` needs a
+- **Request headers.** `observed_open_webui_cross_origin_postmessage_prompt_injection_t1189` needs a
   reverse proxy log. The pipeline refuses it.
 - **The address in a sign-in request**, from v0.12.0 on. The sign-in rule needs it as `email`; before
   that version it is inside `request_object`.

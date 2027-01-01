@@ -75,7 +75,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-10105 | [agno ClickHouse Vector Store - SQL Injection in delete\_by\_metadata](../rules/execution/observed_agno_clickhouse_metadata_sqli_t1059.yml) | clickhouse / application |
+| CVE-2026-10105 | [agno ClickHouse Vector Store - SQL Injection in delete\_by\_metadata](../rules/initial_access/observed_agno_clickhouse_metadata_sqli_t1190.yml) | clickhouse / application |
 
 ## ApostropheCMS
 
@@ -87,7 +87,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-33233 | [AutoGPT Platform - RCE through Pickle Deserialization from the Redis Cache](../rules/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059.yml) | linux / process\_creation |
+| CVE-2026-33233 | [AutoGPT Platform - RCE through Pickle Deserialization from the Redis Cache](../rules/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059_004.yml) | linux / process\_creation |
 
 ## AWS API MCP Server
 
@@ -99,22 +99,22 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-16796 | [AWS Bedrock AgentCore install\_packages - Shell Injection through a pip Extras Group](../rules/execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059.yml) | application |
+| CVE-2026-16796 | [AWS Bedrock AgentCore install\_packages - Shell Injection through a pip Extras Group](../rules/execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059_004.yml) | application |
 
 ## banks
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-44209 | [banks Prompt Templating - Unsandboxed Jinja2 SSTI to RCE](../rules/execution/observed_banks_prompt_jinja2_ssti_t1059.yml) | python / application |
+| CVE-2026-44209 | [banks Prompt Templating - Unsandboxed Jinja2 SSTI to RCE](../rules/execution/observed_banks_prompt_jinja2_ssti_t1059_006.yml) | python / application |
 
 ## Claude Code
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2025-66479 | [Claude Code - SOCKS5 Hostname Null Byte Egress Bypass (Backslash Escape)](../rules/exfiltration/observed_socks5_null_byte_egress_t1041_extension.yml) | zeek / proxy |
-| CVE-2025-66479 | [Claude Code - SOCKS5 Hostname Null Byte Egress Bypass](../rules/exfiltration/observed_socks5_null_byte_egress_t1041.yml) | zeek / proxy |
-| CVE-2026-46406 | [Claude Code /copy - Symlink Created in Advance at a Predictable Path](../rules/credential_access/observed_claude_code_copy_tmp_symlink_t1552.yml) | linux / process\_creation |
-| CVE-2026-47751 | [Claude Code Action - RCE through .mcp.json from a Pull Request Head Branch](../rules/initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_002.yml) | github / application |
+| CVE-2025-66479 | [Claude Code - SOCKS5 Hostname Null Byte Egress Bypass (Backslash Escape)](../rules/exfiltration/observed_socks5_null_byte_egress_t1048_extension.yml) | zeek / proxy |
+| CVE-2025-66479 | [Claude Code - SOCKS5 Hostname Null Byte Egress Bypass](../rules/exfiltration/observed_socks5_null_byte_egress_t1048.yml) | zeek / proxy |
+| CVE-2026-46406 | [Claude Code /copy - Symlink Created in Advance at a Predictable Path](../rules/privilege_escalation/observed_claude_code_copy_tmp_symlink_t1068.yml) | linux / process\_creation |
+| CVE-2026-47751 | [Claude Code Action - RCE through .mcp.json from a Pull Request Head Branch](../rules/initial_access/observed_claude_code_action_mcp_json_pr_rce_t1195_001.yml) | github / application |
 | CVE-2026-55607 | [Claude Code Worktree Named .git - Shell Configuration Overwritten Outside the Sandbox](../rules/persistence/observed_claude_code_worktree_git_confusion_t1546_004.yml) | macos / process\_creation |
 
 ## Code Runner MCP Server
@@ -133,7 +133,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-43624 | [F5-TTS Finetune - Base Directory Bypass through an Absolute Project Name](../rules/collection/observed_f5_tts_finetune_project_name_traversal_t1005.yml) | webserver |
+| CVE-2026-43624 | [F5-TTS Finetune - Base Directory Bypass through an Absolute Project Name](../rules/initial_access/observed_f5_tts_finetune_project_name_traversal_t1190.yml) | webserver |
 
 ## FastGPT
 
@@ -146,20 +146,20 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 | CVE or advisory | Rule | Log source |
 |---|---|---|
 | CVE-2025-71336 | [Flowise Custom MCP - Unsandboxed RCE through a Spoofed x-request-from Header](../rules/execution/observed_flowise_custom_mcp_header_spoof_rce_t1059.yml) | webserver |
-| CVE-2026-69251 | [Flowise Record Manager and Memory Nodes - additionalConfig Loads Arbitrary JS through TypeORM](../rules/execution/observed_flowise_typeorm_datasource_entities_rce_t1059.yml) | application |
+| CVE-2026-69251 | [Flowise Record Manager and Memory Nodes - additionalConfig Loads Arbitrary JS through TypeORM](../rules/execution/observed_flowise_typeorm_datasource_entities_rce_t1059_007.yml) | application |
 | CVE-2026-69252 | [Flowise Files API - Files of Other Workspaces Listed or Deleted without a Permission Check](../rules/impact/observed_flowise_files_endpoint_missing_permission_check_t1485.yml) | webserver |
-| CVE-2026-69254 | [Flowise executeJavaScriptCode - Caller nodeVMOptions Override the Sandbox Allowlist](../rules/privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1611.yml) | application |
+| CVE-2026-69254 | [Flowise executeJavaScriptCode - Caller nodeVMOptions Override the Sandbox Allowlist](../rules/privilege_escalation/observed_flowise_nodevm_options_spread_sandbox_escape_t1068.yml) | application |
 | CVE-2026-69257 | [Flowise httpSecurity - IPv4-Mapped IPv6 Address Skips the IPv4 Deny List](../rules/initial_access/observed_flowise_ipv4_mapped_ipv6_ssrf_bypass_t1190.yml) | linux / network\_connection |
 | CVE-2026-69258 | [Flowise Prediction API - overrideConfig Injects Session and Chat History Into the Flow](../rules/impact/observed_flowise_overrideconfig_ungated_flow_context_injection_t1565_001.yml) | application |
-| CVE-2026-69259 | [Flowise SQLite Record Manager - RCE through a Database Path Set in additionalConfig](../rules/execution/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1059.yml) | application |
+| CVE-2026-69259 | [Flowise SQLite Record Manager - RCE through a Database Path Set in additionalConfig](../rules/initial_access/observed_flowise_sqlite_recordmanager_database_path_override_rce_t1190.yml) | application |
 | CVE-2026-69262 | [Flowise Chatflow Delete - Delete Permission for One Flow Type Works on the Other](../rules/impact/observed_flowise_chatflow_delete_resource_type_confusion_t1485.yml) | webserver |
-| CVE-2026-69263 | [Flowise MCP Launcher - npm\_config\_yes Variable Bypasses the --yes Blocklist](../rules/defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1685.yml) | application |
-| CVE-2026-69264 | [Flowise CSVAgent - Data URI Segment Escapes a Python String and Reaches the Pyodide js Bridge](../rules/execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059.yml) | application |
-| CVE-2026-70470 | [Flowise Python Code Validator - Unicode Homoglyphs Bypass the Blacklist](../rules/stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027.yml) | application |
+| CVE-2026-69263 | [Flowise MCP Launcher - npm\_config\_yes Variable Bypasses the --yes Blocklist](../rules/defense_impairment/observed_flowise_mcp_npm_config_yes_env_bypass_t1687.yml) | application |
+| CVE-2026-69264 | [Flowise CSVAgent - Data URI Segment Escapes a Python String and Reaches the Pyodide js Bridge](../rules/execution/observed_flowise_csvagent_datauri_pyodide_bridge_rce_t1059_006.yml) | application |
+| CVE-2026-70470 | [Flowise Python Code Validator - Unicode Homoglyphs Bypass the Blacklist](../rules/stealth/observed_flowise_python_validator_unicode_homoglyph_bypass_t1027_010.yml) | application |
 | CVE-2026-70471 | [Flowise Custom Function Sandbox - $vars Exposes Workspace Secrets without variables:view](../rules/credential_access/observed_flowise_vars_injection_bypasses_permission_t1552.yml) | application |
-| CVE-2026-70473 | [Flowise Upsert History - One GET Returns the Vector Store Configuration of Every Tenant](../rules/collection/observed_flowise_upsert_history_server_wide_disclosure_t1005.yml) | webserver |
-| CVE-2026-70474 | [Flowise OAuth2 Credential Routes - Credential Looked Up by ID without a Workspace Check](../rules/credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1552.yml) | webserver |
-| CVE-2026-70476 | [Flowise Organization Billing - subscriptionId Reaches the Stripe Subscription of Another Tenant](../rules/privilege_escalation/observed_flowise_stripe_subscription_idor_t1548.yml) | webserver |
+| CVE-2026-70473 | [Flowise Upsert History - One GET Returns the Vector Store Configuration of Every Tenant](../rules/collection/observed_flowise_upsert_history_server_wide_disclosure_t1213.yml) | webserver |
+| CVE-2026-70474 | [Flowise OAuth2 Credential Routes - Credential Looked Up by ID without a Workspace Check](../rules/credential_access/observed_flowise_oauth2_credential_workspace_scoping_missing_t1528.yml) | webserver |
+| CVE-2026-70476 | [Flowise Organization Billing - subscriptionId Reaches the Stripe Subscription of Another Tenant](../rules/privilege_escalation/observed_flowise_stripe_subscription_idor_t1068.yml) | webserver |
 | CVE-2026-70478 | [Flowise OAuth2 Credential Refresh - Unauthenticated Endpoint Returns the access\_token](../rules/credential_access/observed_flowise_oauth2_refresh_whitelisted_token_leak_t1528.yml) | webserver |
 
 ## Flyto2 Core
@@ -187,13 +187,13 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| none | [Gogs Rebase - RCE through --exec Argument Injection](../rules/execution/observed_gogs_rebase_rce_t1059.yml) | linux / process\_creation |
+| none | [Gogs Rebase - RCE through --exec Argument Injection](../rules/execution/observed_gogs_rebase_rce_t1059_004.yml) | linux / process\_creation |
 
 ## GPT-SoVITS
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-63766 | [GPT-SoVITS WebUI - Command Injection through a Gradio Textbox](../rules/execution/observed_gpt_sovits_webui_shell_injection_t1059.yml) | linux / process\_creation |
+| CVE-2026-63766 | [GPT-SoVITS WebUI - Command Injection through a Gradio Textbox](../rules/execution/observed_gpt_sovits_webui_shell_injection_t1059_004.yml) | linux / process\_creation |
 
 ## Gradio
 
@@ -244,7 +244,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 | CVE or advisory | Rule | Log source |
 |---|---|---|
 | CVE-2026-42208 | [LiteLLM Key Lookup with Added SQL in the PostgreSQL Log](../rules/initial_access/observed_litellm_key_lookup_carries_added_sql_t1190.yml) | postgresql / application |
-| none | [cook.pth Written Into a Python Library Directory](../rules/persistence/observed_litellm_cook_pth_in_site_packages_t1546.yml) | linux / file\_event |
+| none | [cook.pth Written Into a Python Library Directory](../rules/persistence/observed_litellm_cook_pth_in_site_packages_t1546_018.yml) | linux / file\_event |
 
 ## LM Studio
 
@@ -262,7 +262,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-39418 | [MaxKB Code Sandbox - sendto() with MSG\_FASTOPEN Bypasses the connect() Hook](../rules/defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1685.yml) | linux / network\_connection |
+| CVE-2026-39418 | [MaxKB Code Sandbox - sendto() with MSG\_FASTOPEN Bypasses the connect() Hook](../rules/defense_impairment/observed_maxkb_sendto_fastopen_sandbox_bypass_t1687.yml) | linux / network\_connection |
 | CVE-2026-39419 | [MaxKB Code Sandbox - Tool Result Forged through Frame Introspection](../rules/stealth/observed_maxkb_frame_introspection_result_spoofing_t1036.yml) | python / application |
 
 ## MCP database servers (any)
@@ -283,7 +283,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-11719 | [MCP Toolbox for Databases - Scope Check Bypass through a Protocol Downgrade](../rules/privilege_escalation/observed_mcp_toolbox_protocol_downgrade_scope_bypass_t1548.yml) | webserver |
+| CVE-2026-11719 | [MCP Toolbox for Databases - Scope Check Bypass through a Protocol Downgrade](../rules/privilege_escalation/observed_mcp_toolbox_protocol_downgrade_scope_bypass_t1068.yml) | webserver |
 
 ## mcp-pinot
 
@@ -295,7 +295,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-47250 | [mcp-server-kubernetes - Instruction Planted in a Log Sends Out the Bearer Token](../rules/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1557.yml) | linux / process\_creation |
+| CVE-2026-47250 | [mcp-server-kubernetes - Instruction Planted in a Log Sends Out the Bearer Token](../rules/credential_access/observed_mcp_kubernetes_log_injection_token_exfil_t1528.yml) | linux / process\_creation |
 
 ## mem0
 
@@ -307,7 +307,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-45539 | [Microsoft APM - Symlinked Prompt or Agent File Followed Into Deploy Directories](../rules/initial_access/observed_microsoft_apm_symlink_dereference_deploy_t1195_002.yml) | linux / process\_creation |
+| CVE-2026-45539 | [Microsoft APM - Symlinked Prompt or Agent File Followed Into Deploy Directories](../rules/initial_access/observed_microsoft_apm_symlink_dereference_deploy_t1195_001.yml) | linux / process\_creation |
 
 ## Microsoft SharePoint Server
 
@@ -331,7 +331,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-12061 | [NLTK ReviewsCorpusReader - Regex Backtracking on a Line without Brackets](../rules/impact/observed_nltk_reviews_corpus_reader_redos_t1499.yml) | application |
+| CVE-2026-12061 | [NLTK ReviewsCorpusReader - Regex Backtracking on a Line without Brackets](../rules/impact/observed_nltk_reviews_corpus_reader_redos_t1499_004.yml) | application |
 | CVE-2026-12072 | [NLTK NKJPCorpusReader - Built-in open() Bypasses the pathsec Sandbox](../rules/collection/observed_nltk_nkjp_corpus_reader_path_traversal_t1005.yml) | application |
 | CVE-2026-12074 | [NLTK FramenetCorpusReader - Frame Name Used for Path Traversal Past pathsec](../rules/collection/observed_nltk_framenet_corpus_reader_path_traversal_t1005.yml) | application |
 | CVE-2026-12075 | [NLTK pathsec - Python Invocation That Names NLTK Loading (Base)](../rules/initial_access/observed_nltk_pathsec_dns_rebind_ssrf_bypass_t1190.yml) | linux / process\_creation |
@@ -355,49 +355,49 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 | CVE or advisory | Rule | Log source |
 |---|---|---|
 | CVE-2026-54006 | [Open WebUI Calendar Event Update - Event Moved Into the Calendar of Another Owner](../rules/impact/observed_open_webui_calendar_event_destination_bypass_t1565_001.yml) | webserver |
-| CVE-2026-54007 | [Open WebUI postMessage - Cross-Site Navigation to the Application (Base)](../rules/execution/observed_open_webui_cross_origin_postmessage_prompt_injection_t1059.yml) | webserver |
-| CVE-2026-54009 | [Open WebUI Chat Completions - File of Another User Read through image\_url](../rules/collection/observed_open_webui_image_url_file_id_ocr_exfil_t1005.yml) | open\_webui / application |
-| CVE-2026-54010 | [Open WebUI Shared Chat - Chat Shared (Base)](../rules/collection/observed_open_webui_shared_chat_file_ownership_bypass_t1005.yml) | open\_webui / application |
+| CVE-2026-54007 | [Open WebUI postMessage - Cross-Site Navigation to the Application (Base)](../rules/initial_access/observed_open_webui_cross_origin_postmessage_prompt_injection_t1189.yml) | webserver |
+| CVE-2026-54009 | [Open WebUI Chat Completions - File of Another User Read through image\_url](../rules/collection/observed_open_webui_image_url_file_id_ocr_exfil_t1213.yml) | open\_webui / application |
+| CVE-2026-54010 | [Open WebUI Shared Chat - Chat Shared (Base)](../rules/collection/observed_open_webui_shared_chat_file_ownership_bypass_t1213.yml) | open\_webui / application |
 | CVE-2026-54011 | [Open WebUI Mermaid Preview - Loose Security Level Renders Attacker SVG or JS](../rules/execution/observed_open_webui_mermaid_loose_security_xss_t1059_007.yml) | open\_webui / application |
 | CVE-2026-54013 | [Open WebUI Model Profile Image - Unchecked SVG Enables Account Takeover](../rules/execution/observed_open_webui_model_profile_svg_xss_takeover_t1059_007.yml) | open\_webui / application |
 | CVE-2026-54014 | [Open WebUI Cache File Serving - Path Prefix Check without a Trailing Separator](../rules/collection/observed_open_webui_cache_serve_prefix_traversal_t1005.yml) | webserver |
 | CVE-2026-54018, CVE-2026-70479 | [Open WebUI Playwright Web Loader - Browser Connects to an Internal Address](../rules/initial_access/observed_open_webui_playwright_internal_connection_t1190.yml) | linux / network\_connection |
 | CVE-2026-54019 | [Open WebUI Milvus Multitenancy - Expression Injection through the Collection Name](../rules/initial_access/observed_open_webui_milvus_collection_name_injection_t1190.yml) | webserver |
 | CVE-2026-54020 | [Open WebUI - DNS Answer with a Public Address (Base)](../rules/initial_access/observed_open_webui_dns_rebind_toctou_ssrf_t1190.yml) | dns\_query |
-| CVE-2026-54021 | [Open WebUI - url\_idx Reaches an Ollama Backend the Admin Disabled](../rules/privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1548.yml) | webserver |
-| CVE-2026-59217 | [Open WebUI File Upload - knowledge\_id Link Skips the Write Access Check](../rules/collection/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1005.yml) | webserver |
+| CVE-2026-54021 | [Open WebUI - url\_idx Reaches an Ollama Backend the Admin Disabled](../rules/privilege_escalation/observed_open_webui_url_idx_backend_bypass_t1068.yml) | webserver |
+| CVE-2026-59217 | [Open WebUI File Upload - knowledge\_id Link Skips the Write Access Check](../rules/impact/observed_open_webui_upload_knowledge_id_writeaccess_bypass_t1565_001.yml) | webserver |
 | CVE-2026-59218 | [Open WebUI Sign-in - Request (Base)](../rules/discovery/observed_open_webui_signin_timing_account_enumeration_t1087.yml) | open\_webui / authentication |
-| CVE-2026-59219 | [Open WebUI Realtime Auth - Sign-out (Base)](../rules/lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550.yml) | open\_webui / application |
-| CVE-2026-59220 | [Open WebUI Skill Mention Parsing - Regex Backtracking on an Unclosed \<$](../rules/impact/observed_open_webui_skill_mention_regex_redos_t1499.yml) | open\_webui / application |
-| CVE-2026-59221 | [Open WebUI Terminal Proxy - Path Traversal through Ninefold Percent-Encoding](../rules/stealth/observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1027.yml) | webserver |
-| CVE-2026-59224 | [Open WebUI Terminal Proxy - Identity Spoofing through session\_id Query Injection](../rules/privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1548.yml) | open\_webui / application |
-| CVE-2026-59225 | [Open WebUI Task Endpoints - Restricted Model Reached through an Arena Model](../rules/privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1548.yml) | webserver |
-| CVE-2026-59227 | [Open WebUI Image Edit - Global Switch and User Permission Not Checked](../rules/privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1548.yml) | webserver |
+| CVE-2026-59219 | [Open WebUI Realtime Auth - Sign-out (Base)](../rules/lateral_movement/observed_open_webui_realtime_revoked_jwt_accepted_t1550_001.yml) | open\_webui / application |
+| CVE-2026-59220 | [Open WebUI Skill Mention Parsing - Regex Backtracking on an Unclosed \<$](../rules/impact/observed_open_webui_skill_mention_regex_redos_t1499_004.yml) | open\_webui / application |
+| CVE-2026-59221 | [Open WebUI Terminal Proxy - Path Traversal through Ninefold Percent-Encoding](../rules/initial_access/observed_open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1190.yml) | webserver |
+| CVE-2026-59224 | [Open WebUI Terminal Proxy - Identity Spoofing through session\_id Query Injection](../rules/privilege_escalation/observed_open_webui_terminal_identity_spoofing_unsigned_forward_t1068.yml) | open\_webui / application |
+| CVE-2026-59225 | [Open WebUI Task Endpoints - Restricted Model Reached through an Arena Model](../rules/privilege_escalation/observed_open_webui_arena_task_endpoint_submodel_bypass_t1068.yml) | webserver |
+| CVE-2026-59227 | [Open WebUI Image Edit - Global Switch and User Permission Not Checked](../rules/privilege_escalation/observed_open_webui_image_edit_permission_check_missing_t1068.yml) | webserver |
 | CVE-2026-59714 | [Open WebUI Chat Completions - Message Overwritten in a Channel the Caller Cannot Access](../rules/impact/observed_open_webui_channel_message_cross_channel_overwrite_t1565_001.yml) | open\_webui / application |
 | CVE-2026-70480 | [Open WebUI Vega Chart Rendering - Attacker-Chosen GET through the Resource Loader](../rules/initial_access/observed_open_webui_vega_resource_loader_ssrf_t1190.yml) | open\_webui / application |
-| CVE-2026-70482 | [Open WebUI OAuth Token Exchange - Provider Token Accepted without an Audience Check](../rules/credential_access/observed_open_webui_oauth_token_exchange_audience_confusion_t1528.yml) | webserver |
-| CVE-2026-70484 | [Open WebUI Chat Completions - Features Flag Bypasses the Image Generation Permission](../rules/privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1548.yml) | open\_webui / application |
+| CVE-2026-70482 | [Open WebUI OAuth Token Exchange - Provider Token Accepted without an Audience Check](../rules/lateral_movement/observed_open_webui_oauth_token_exchange_audience_confusion_t1550_001.yml) | webserver |
+| CVE-2026-70484 | [Open WebUI Chat Completions - Features Flag Bypasses the Image Generation Permission](../rules/privilege_escalation/observed_open_webui_chat_features_image_gen_permission_bypass_t1068.yml) | open\_webui / application |
 | CVE-2026-70485 | [Open WebUI URL Ingest - NAT64-Wrapped IPv4 Address Bypasses the SSRF Filter](../rules/initial_access/observed_open_webui_nat64_ipv6_transition_ssrf_t1190.yml) | webserver |
 | CVE-2026-70486 | [Open WebUI Terminal File Preview - Iframe Allows Scripts and Same Origin](../rules/execution/observed_open_webui_terminal_preview_iframe_sandbox_t1059_007.yml) | webserver |
 | CVE-2026-70488 | [Open WebUI Knowledge Sync Cleanup - Write Access to One Knowledge Base Deletes from Another](../rules/impact/observed_open_webui_sync_cleanup_cross_kb_delete_t1485.yml) | webserver |
-| CVE-2026-70489 | [Open WebUI Automation Recurrence - Minutely Rule from a Fixed Date Blocks the Server](../rules/impact/observed_open_webui_automation_recurrence_dos_t1499.yml) | open\_webui / application |
+| CVE-2026-70489 | [Open WebUI Automation Recurrence - Minutely Rule from a Fixed Date Blocks the Server](../rules/impact/observed_open_webui_automation_recurrence_dos_t1499_004.yml) | open\_webui / application |
 | CVE-2026-70491 | [Open WebUI Tools API - Response Leaks Tool Source and Embedded Credentials](../rules/credential_access/observed_open_webui_tool_source_field_readmission_t1552.yml) | webserver |
 | CVE-2026-70492 | [Open WebUI KatexRenderer - Stack Overflow Fallback Renders Math Source as HTML](../rules/execution/observed_open_webui_katex_stack_overflow_xss_t1059_007.yml) | open\_webui / application |
-| CVE-2026-70493 | [Open WebUI Knowledge Search - Regex Backtracking Pins a Worker](../rules/impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499.yml) | open\_webui / application |
+| CVE-2026-70493 | [Open WebUI Knowledge Search - Regex Backtracking Pins a Worker](../rules/impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499_004.yml) | open\_webui / application |
 | CVE-2026-70494 | [Open WebUI Folders - Collaborator with Write Access Deletes Chats of the Owner](../rules/impact/observed_open_webui_folder_delete_ownership_bypass_t1485.yml) | webserver |
 
 ## OpenClaw
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-53840 | [OpenClaw MCP - Custom Headers Forwarded Across a Cross-Origin Redirect](../rules/exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml) | proxy |
-| none | [ClawHavoc - Skill Installed from ClawHub (Base)](../rules/initial_access/observed_clawhavoc_claude_skills_t1195_002.yml) | macos / process\_creation |
+| CVE-2026-53840 | [OpenClaw MCP - Custom Headers Forwarded Across a Cross-Origin Redirect](../rules/credential_access/observed_openclaw_mcp_header_redirect_leak_t1528.yml) | proxy |
+| none | [ClawHavoc - Skill Installed from ClawHub (Base)](../rules/initial_access/observed_clawhavoc_claude_skills_t1195_001.yml) | macos / process\_creation |
 
 ## pgAdmin 4
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-12045 | [pgAdmin 4 AI Assistant - Multi-Statement Bypass of the READ ONLY Transaction](../rules/execution/observed_pgadmin_ai_assistant_readonly_bypass_t1059.yml) | postgresql / application |
+| CVE-2026-12045 | [pgAdmin 4 AI Assistant - Multi-Statement Bypass of the READ ONLY Transaction](../rules/initial_access/observed_pgadmin_ai_assistant_readonly_bypass_t1190.yml) | postgresql / application |
 
 ## PraisonAI
 
@@ -409,7 +409,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-45312 | [RAGFlow Canvas - Unsandboxed Jinja2 SSTI in the Citation Prompt Generator](../rules/execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml) | webserver |
+| CVE-2026-45312 | [RAGFlow Canvas - Unsandboxed Jinja2 SSTI in the Citation Prompt Generator](../rules/execution/observed_ragflow_canvas_jinja2_ssti_t1059_006.yml) | webserver |
 | CVE-2026-58579 | [RAGFlow Agent Pipeline - Stored XSS through a DSL Node Name](../rules/execution/observed_ragflow_agent_node_name_stored_xss_t1059_007.yml) | webserver |
 
 ## Ruflo
@@ -422,32 +422,32 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-111391 | [SGLang Dumper Configure Endpoint Called](../rules/execution/observed_sglang_dumper_configure_eval_t1059.yml) | webserver |
+| CVE-2026-111391 | [SGLang Dumper Configure Endpoint Called](../rules/execution/observed_sglang_dumper_configure_eval_t1059_006.yml) | webserver |
 | CVE-2026-112267 | [SGLang Bootstrap Route Request at a Web Server](../rules/initial_access/observed_sglang_bootstrap_route_probe_t1190.yml) | webserver |
 | CVE-2026-112268 | [SGLang Router HA Mesh Shutdown Requested](../rules/impact/observed_sglang_router_ha_shutdown_t1489.yml) | webserver |
 | CVE-2026-14890 | [SGLang Expert Backup ZeroMQ PULL Socket - Unauthenticated Deserialization](../rules/initial_access/observed_sglang_expert_backup_zeromq_pull_rce_t1190.yml) | linux / network\_connection |
-| CVE-2026-15969, CVE-2026-86793 | [SGLang Tensor Upload - Unauthenticated RCE Past the SafeUnpickler Denylist](../rules/execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059.yml) | webserver |
-| CVE-2026-15971 | [SGLang Dumper Subsystem - Sandbox Escape RCE through the Optional Debug Port](../rules/execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059.yml) | linux / process\_creation |
-| CVE-2026-15976 | [SGLang update\_weights\_from\_disk - Pickle RCE through the torch.load Fallback](../rules/execution/observed_sglang_weights_from_disk_pickle_rce_t1059.yml) | webserver |
+| CVE-2026-15969, CVE-2026-86793 | [SGLang Tensor Upload - Unauthenticated RCE Past the SafeUnpickler Denylist](../rules/execution/observed_sglang_lora_adapter_safeunpickler_bypass_rce_t1059_006.yml) | webserver |
+| CVE-2026-15971 | [SGLang Dumper Subsystem - Sandbox Escape RCE through the Optional Debug Port](../rules/execution/observed_sglang_dumper_subsystem_sandbox_escape_t1059_006.yml) | linux / process\_creation |
+| CVE-2026-15976 | [SGLang update\_weights\_from\_disk - Pickle RCE through the torch.load Fallback](../rules/execution/observed_sglang_weights_from_disk_pickle_rce_t1059_006.yml) | webserver |
 | CVE-2026-15977 | [SGLang /server\_info - API Keys and SSL Keyfile Paths Returned](../rules/credential_access/observed_sglang_server_info_credential_leak_t1552.yml) | webserver |
-| CVE-2026-15978 | [SGLang Weight Transfer - Model Weights Read or Replaced without an API Key](../rules/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1041.yml) | webserver |
+| CVE-2026-15978 | [SGLang Weight Transfer - Model Weights Read or Replaced without an API Key](../rules/exfiltration/observed_sglang_nccl_weight_broadcast_exfil_t1048.yml) | webserver |
 
 ## stable-diffusion.cpp
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
-| CVE-2026-47748, CVE-2026-47749, CVE-2026-47750 | [stable-diffusion.cpp Started with a Pickle .ckpt Model (CVE-2026-47748, CVE-2026-47749, CVE-2026-47750)](../rules/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059.yml) | linux / process\_creation |
+| CVE-2026-47748, CVE-2026-47749, CVE-2026-47750 | [stable-diffusion.cpp Started with a Pickle .ckpt Model (CVE-2026-47748, CVE-2026-47749, CVE-2026-47750)](../rules/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1203.yml) | linux / process\_creation |
 
 ## vLLM
 
 | CVE or advisory | Rule | Log source |
 |---|---|---|
 | CVE-2026-115915 | [vLLM Process Starts Ghostscript](../rules/initial_access/observed_vllm_image_decoder_spawns_ghostscript_t1190.yml) | linux / process\_creation |
-| CVE-2026-41523 | [vLLM Activation Function Loading - Security Check Disabled by python -O](../rules/initial_access/observed_vllm_assert_security_check_optimized_mode_rce_t1195_002.yml) | linux / process\_creation |
-| CVE-2026-54233 | [vLLM Audio Transcription - Size Limit Ignores the Decoded Audio](../rules/impact/observed_vllm_audio_decompression_bomb_t1499.yml) | webserver |
-| CVE-2026-55514 | [vLLM Completions - Request with Prompt Embeddings Crashes EngineCore on an M-RoPE Model](../rules/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml) | webserver |
-| CVE-2026-55574 | [vLLM structured\_outputs.regex - Adversarial Regex Hangs an Inference Worker](../rules/impact/observed_vllm_structured_outputs_regex_redos_t1499.yml) | vllm / application |
-| CVE-2026-55646 | [vLLM Audio Transcription Upload - File Held in Memory Before the Size Check](../rules/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml) | webserver |
+| CVE-2026-41523 | [vLLM Activation Function Loading - Security Check Disabled by python -O](../rules/execution/observed_vllm_assert_security_check_optimized_mode_rce_t1203.yml) | linux / process\_creation |
+| CVE-2026-54233 | [vLLM Audio Transcription - Size Limit Ignores the Decoded Audio](../rules/impact/observed_vllm_audio_decompression_bomb_t1499_004.yml) | webserver |
+| CVE-2026-55514 | [vLLM Completions - Request with Prompt Embeddings Crashes EngineCore on an M-RoPE Model](../rules/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499_004.yml) | webserver |
+| CVE-2026-55574 | [vLLM structured\_outputs.regex - Adversarial Regex Hangs an Inference Worker](../rules/impact/observed_vllm_structured_outputs_regex_redos_t1499_004.yml) | vllm / application |
+| CVE-2026-55646 | [vLLM Audio Transcription Upload - File Held in Memory Before the Size Check](../rules/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499_004.yml) | webserver |
 
 ## WhatsApp MCP bridge
 

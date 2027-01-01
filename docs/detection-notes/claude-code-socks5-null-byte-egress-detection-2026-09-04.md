@@ -2,8 +2,8 @@
 Companion detection note covering TWO sibling Sigma rules for a single disclosed sandbox-bypass in
 Claude Code itself (Anthropic's own CLI product), covering two different log-serialization forms of
 the same underlying bypass:
-- resources/examples/exfiltration/observed_socks5_null_byte_egress_t1041.yml (percent-encoded form)
-- resources/examples/exfiltration/observed_socks5_null_byte_egress_t1041_extension.yml (backslash-escape form)
+- resources/examples/exfiltration/observed_socks5_null_byte_egress_t1048.yml (percent-encoded form)
+- resources/examples/exfiltration/observed_socks5_null_byte_egress_t1048_extension.yml (backslash-escape form)
 Sources: HackerOne report #3646509 (researcher Aonan Guan, closed as duplicate) + multi-outlet
 technical coverage (Cyber Security News, TheRegister, SecurityWeek, ThaiCERT, Cybernews).
 No CVE assigned. Anthropic says Claude Code v2.1.88 (2026-03-31) holds the fix, the researcher says

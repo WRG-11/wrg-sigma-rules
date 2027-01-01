@@ -4,7 +4,7 @@ signature" entries: a named threat actor mapped to ONE generic MITRE technique, 
 from secondary/aggregator threat-intel sites (socradar, ransomware.live, cyberpress) rather than
 CISA/first-party-vendor advisories -- the source-quality difference from this corpus's primary-sourced CVE
 notes is deliberately called out below, not glossed over.
-- resources/examples/execution/observed_crpxo_t1204_002.yml
+- resources/examples/execution/observed_crpxo_t1059_005.yml
 - resources/examples/impact/template_t1657_financial_theft_extortion_crypto_mixer_payout.yml
 - resources/examples/impact/template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete.yml
 - resources/examples/impact/template_t1491_defacement_web_root_content_modification.yml

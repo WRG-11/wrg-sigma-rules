@@ -3,7 +3,7 @@ Companion detection note covering FOUR sibling Sigma rules against the same proj
 - resources/examples/initial_access/observed_nltk_pathsec_dns_rebind_ssrf_bypass_t1190.yml
 - resources/examples/collection/observed_nltk_framenet_corpus_reader_path_traversal_t1005.yml
 - resources/examples/collection/observed_nltk_nkjp_corpus_reader_path_traversal_t1005.yml
-- resources/examples/impact/observed_nltk_reviews_corpus_reader_redos_t1499.yml
+- resources/examples/impact/observed_nltk_reviews_corpus_reader_redos_t1499_004.yml
 Advisory sources: GHSA-qvv7-cg9c-w4x3 / GHSA-xh95-f55m-82fw / GHSA-6hm5-jgcp-p838 / GHSA-fg7f-2386-8897,
 all fetched via `gh api repos/nltk/nltk/security-advisories/<id>`.
 RESOLVED freshness note (2026-09-04): each corpus rule's description originally stated "not yet fixed

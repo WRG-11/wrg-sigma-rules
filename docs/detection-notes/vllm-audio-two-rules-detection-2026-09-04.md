@@ -1,8 +1,8 @@
 <!--
 Companion detection note covering TWO sibling Sigma rules against vllm-project/vllm's audio endpoints,
 both CVSS 6.5, both memory-exhaustion DoS bugs reached through different mechanisms on the same routes:
-- resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499.yml
-- resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml
+- resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499_004.yml
+- resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499_004.yml
 Advisory sources: GHSA-6pr9-rp53-2pmc / GHSA-v82g-2437-67m2, both fetched via
 `gh api repos/vllm-project/vllm/security-advisories/<id>` (CVSS 6.5 confirmed live for both).
 Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.

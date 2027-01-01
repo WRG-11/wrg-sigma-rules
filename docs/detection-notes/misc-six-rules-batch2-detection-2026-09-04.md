@@ -1,11 +1,11 @@
 <!--
 Companion detection note covering six Sigma rules for six vendors. They share no vendor and no mechanism:
 - resources/examples/defense_impairment/observed_aws_api_mcp_server_policy_load_failure_silent_bypass_t1685.yml
-- resources/examples/execution/observed_banks_prompt_jinja2_ssti_t1059.yml
-- resources/examples/execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059.yml
+- resources/examples/execution/observed_banks_prompt_jinja2_ssti_t1059_006.yml
+- resources/examples/execution/observed_bedrock_agentcore_install_packages_extras_metachar_injection_t1059_004.yml
 - resources/examples/execution/observed_fastgpt_sandbox_regex_bypass_import_t1059_007.yml
 - resources/examples/initial_access/observed_kong_konnect_mcp_indirect_prompt_injection_t1190.yml
-- resources/examples/initial_access/observed_microsoft_apm_symlink_dereference_deploy_t1195_002.yml
+- resources/examples/initial_access/observed_microsoft_apm_symlink_dereference_deploy_t1195_001.yml
 Advisory sources: GHSA-29w2-fq35-v728 (awslabs/mcp) / GHSA-gphh-9q3h-jgpp (masci/banks, CVSS 7.5) /
 GHSA-j6g5-3hh3-pgw8 (aws/bedrock-agentcore-sdk-python, CVSS 7.3) / GHSA-f5mq-qxm4-5mvc (labring/FastGPT,
 CVSS 6.3) / GHSA-7767-3m3w-2p44 (Kong/mcp-konnect, CVSS 7.4) / GHSA-q5pp-gvjg-h7v4 (microsoft/apm, CVSS

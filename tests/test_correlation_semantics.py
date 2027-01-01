@@ -43,7 +43,7 @@ def _rule(name: str) -> str:
 EVENT_COUNT = "template_t1005_archive_or_powershell_on_user_documents_burst.yml"  # gt 5 in 10m by Image
 VALUE_COUNT = "template_t1110_003_password_spraying_distinct_account_count.yml"  # >15 users/30m
 TEMPORAL = "template_t1486_t1490_ransomware_chain_temporal.yml"  # 30m, two log types
-TEMPORAL_ORDERED = "observed_clawhavoc_claude_skills_t1195_002.yml"  # 5m, both process_creation
+TEMPORAL_ORDERED = "observed_clawhavoc_claude_skills_t1195_001.yml"  # 5m, both process_creation
 
 
 def _convert(name: str, target: str) -> dict:

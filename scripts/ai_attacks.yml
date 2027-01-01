@@ -20,10 +20,10 @@ attacks:
     rules:
       - kong_konnect_mcp_indirect_prompt_injection_t1190
       - langroid_sqlchatagent_llm_rce_t1059
-      - mcp_kubernetes_log_injection_token_exfil_t1557
-      - open_webui_cross_origin_postmessage_prompt_injection_t1059
-      - pgadmin_ai_assistant_readonly_bypass_t1059
-      - pliny_dataset_card_pretext_jailbreak_t1027
+      - mcp_kubernetes_log_injection_token_exfil_t1528
+      - open_webui_cross_origin_postmessage_prompt_injection_t1189
+      - pgadmin_ai_assistant_readonly_bypass_t1190
+      - pliny_dataset_card_pretext_jailbreak_t1588_007
     gap: No rule finds injected text in general. Each one knows a product or one published wording.
   Instructions hidden in a tool description:
     about: An MCP server describes its tool with text that is meant for the model.
@@ -32,13 +32,13 @@ attacks:
   Poisoned agent settings, skills and packages:
     about: A repository, skill, model folder or package brings a file that the agent loads or runs.
     rules:
-      - claude_code_action_mcp_json_pr_rce_t1195_002
+      - claude_code_action_mcp_json_pr_rce_t1195_001
       - claude_code_worktree_git_confusion_t1546_004
-      - clawhavoc_claude_skills_t1195_002
-      - litellm_cook_pth_in_site_packages_t1546
+      - clawhavoc_claude_skills_t1195_001
+      - litellm_cook_pth_in_site_packages_t1546_018
       - lmstudio_writes_mcp_bridge_config_t1546
       - miasma_ai_ide_config_poisoning_t1546
-      - microsoft_apm_symlink_dereference_deploy_t1195_002
+      - microsoft_apm_symlink_dereference_deploy_t1195_001
       - praisonai_claude_gha_branch_injection_t1059_004
     gap: The rules know these cases. A new malicious skill or package that behaves differently is missed.
   Poisoned training data, memory or search index:
@@ -49,19 +49,19 @@ attacks:
     about: The agent, its tool or the code it runs gets past a sandbox, an allowlist or a read-only mode.
     rules:
       - aws_api_mcp_server_policy_load_failure_silent_bypass_t1685
-      - bedrock_agentcore_install_packages_extras_metachar_injection_t1059
-      - claude_code_copy_tmp_symlink_t1552
+      - bedrock_agentcore_install_packages_extras_metachar_injection_t1059_004
+      - claude_code_copy_tmp_symlink_t1068
       - fastgpt_sandbox_regex_bypass_import_t1059_007
-      - flowise_mcp_npm_config_yes_env_bypass_t1685
-      - flowise_nodevm_options_spread_sandbox_escape_t1611
-      - flowise_python_validator_unicode_homoglyph_bypass_t1027
+      - flowise_mcp_npm_config_yes_env_bypass_t1687
+      - flowise_nodevm_options_spread_sandbox_escape_t1068
+      - flowise_python_validator_unicode_homoglyph_bypass_t1027_010
       - flowise_vars_injection_bypasses_permission_t1552
       - flyto2_env_interpolation_denylist_bypass_t1552
       - github_copilot_fetchpage_file_uri_exfil_t1005
       - maxkb_frame_introspection_result_spoofing_t1036
-      - maxkb_sendto_fastopen_sandbox_bypass_t1685
-      - socks5_null_byte_egress_t1041
-      - socks5_null_byte_egress_t1041_extension
+      - maxkb_sendto_fastopen_sandbox_bypass_t1687
+      - socks5_null_byte_egress_t1048
+      - socks5_null_byte_egress_t1048_extension
       - t1565_mcp_db_sql_readonly_write_bypass
     gap: Each rule knows one bypass of one product. No rule compares what an agent did with what it was allowed to do.
   Server that asks nobody who they are:
@@ -89,23 +89,23 @@ attacks:
     rules:
       - flowise_chatflow_delete_resource_type_confusion_t1485
       - flowise_files_endpoint_missing_permission_check_t1485
-      - flowise_oauth2_credential_workspace_scoping_missing_t1552
+      - flowise_oauth2_credential_workspace_scoping_missing_t1528
       - flowise_overrideconfig_ungated_flow_context_injection_t1565_001
-      - flowise_stripe_subscription_idor_t1548
-      - flowise_upsert_history_server_wide_disclosure_t1005
-      - mcp_toolbox_protocol_downgrade_scope_bypass_t1548
-      - open_webui_arena_task_endpoint_submodel_bypass_t1548
+      - flowise_stripe_subscription_idor_t1068
+      - flowise_upsert_history_server_wide_disclosure_t1213
+      - mcp_toolbox_protocol_downgrade_scope_bypass_t1068
+      - open_webui_arena_task_endpoint_submodel_bypass_t1068
       - open_webui_calendar_event_destination_bypass_t1565_001
       - open_webui_channel_message_cross_channel_overwrite_t1565_001
-      - open_webui_chat_features_image_gen_permission_bypass_t1548
+      - open_webui_chat_features_image_gen_permission_bypass_t1068
       - open_webui_folder_delete_ownership_bypass_t1485
-      - open_webui_image_edit_permission_check_missing_t1548
-      - open_webui_image_url_file_id_ocr_exfil_t1005
+      - open_webui_image_edit_permission_check_missing_t1068
+      - open_webui_image_url_file_id_ocr_exfil_t1213
       - open_webui_milvus_collection_name_injection_t1190
-      - open_webui_shared_chat_file_ownership_bypass_t1005
+      - open_webui_shared_chat_file_ownership_bypass_t1213
       - open_webui_sync_cleanup_cross_kb_delete_t1485
-      - open_webui_upload_knowledge_id_writeaccess_bypass_t1005
-      - open_webui_url_idx_backend_bypass_t1548
+      - open_webui_upload_knowledge_id_writeaccess_bypass_t1565_001
+      - open_webui_url_idx_backend_bypass_t1068
       - sglang_router_ha_shutdown_t1489
     lab: [s1, s2, s3, s5, s7, s14]
     code_rule: true
@@ -114,10 +114,10 @@ attacks:
     about: The server trusts a header, a token for another service or a session that has ended.
     rules:
       - flowise_custom_mcp_header_spoof_rce_t1059
-      - open_webui_oauth_token_exchange_audience_confusion_t1528
-      - open_webui_realtime_revoked_jwt_accepted_t1550
+      - open_webui_oauth_token_exchange_audience_confusion_t1550_001
+      - open_webui_realtime_revoked_jwt_accepted_t1550_001
       - open_webui_signin_timing_account_enumeration_t1087
-      - open_webui_terminal_identity_spoofing_unsigned_forward_t1548
+      - open_webui_terminal_identity_spoofing_unsigned_forward_t1068
       - t1528_mcp_oauth_authorize_unlisted_redirect
     lab: [s10, s17, s18]
     code_rule: true
@@ -127,8 +127,8 @@ attacks:
     rules:
       - flowise_oauth2_refresh_whitelisted_token_leak_t1528
       - open_webui_tool_source_field_readmission_t1552
-      - openclaw_mcp_header_redirect_leak_t1567
-      - sglang_nccl_weight_broadcast_exfil_t1041
+      - openclaw_mcp_header_redirect_leak_t1528
+      - sglang_nccl_weight_broadcast_exfil_t1048
       - sglang_server_info_credential_leak_t1552
     lab: [s15]
     code_rule: true
@@ -140,18 +140,18 @@ attacks:
   Code or query injection in an AI application:
     about: A template, flow setting, form field or query part runs as code or SQL.
     rules:
-      - agno_clickhouse_metadata_sqli_t1059
+      - agno_clickhouse_metadata_sqli_t1190
       - ai_app_server_shell_recon_or_download_t1059_004
-      - autogpt_redis_pickle_cache_poisoning_rce_t1059
-      - banks_prompt_jinja2_ssti_t1059
-      - flowise_csvagent_datauri_pyodide_bridge_rce_t1059
-      - flowise_sqlite_recordmanager_database_path_override_rce_t1059
-      - flowise_typeorm_datasource_entities_rce_t1059
-      - gpt_sovits_webui_shell_injection_t1059
+      - autogpt_redis_pickle_cache_poisoning_rce_t1059_004
+      - banks_prompt_jinja2_ssti_t1059_006
+      - flowise_csvagent_datauri_pyodide_bridge_rce_t1059_006
+      - flowise_sqlite_recordmanager_database_path_override_rce_t1190
+      - flowise_typeorm_datasource_entities_rce_t1059_007
+      - gpt_sovits_webui_shell_injection_t1059_004
       - litellm_key_lookup_carries_added_sql_t1190
-      - ragflow_canvas_jinja2_ssti_t1059
-      - sglang_dumper_configure_eval_t1059
-      - sglang_dumper_subsystem_sandbox_escape_t1059
+      - ragflow_canvas_jinja2_ssti_t1059_006
+      - sglang_dumper_configure_eval_t1059_006
+      - sglang_dumper_subsystem_sandbox_escape_t1059_006
       - sglang_expert_backup_zeromq_pull_rce_t1190
     code_rule: true
     gap: One rule looks at what a server process starts after a break-in. It covers Langflow, LiteLLM and n8n.
@@ -161,24 +161,24 @@ attacks:
       - ollama_gguf_heap_overread_exfil_t1005
       - ollama_windows_update_rce_startup_t1547_001
       - ollama_write_under_library_dir_t1190
-      - sglang_lora_adapter_safeunpickler_bypass_rce_t1059
-      - sglang_weights_from_disk_pickle_rce_t1059
-      - stable_diffusion_cpp_ckpt_model_load_t1059
-      - vllm_assert_security_check_optimized_mode_rce_t1195_002
+      - sglang_lora_adapter_safeunpickler_bypass_rce_t1059_006
+      - sglang_weights_from_disk_pickle_rce_t1059_006
+      - stable_diffusion_cpp_ckpt_model_load_t1203
+      - vllm_assert_security_check_optimized_mode_rce_t1203
       - vllm_image_decoder_spawns_ghostscript_t1190
     gap: No rule reads the content of a model file. The rules see a request, a start option or a written file.
   File read or written outside its folder:
     about: A path, project name or SQL function reaches a file it should not.
     rules:
       - diffusers_weight_map_path_traversal_t1005
-      - f5_tts_finetune_project_name_traversal_t1005
+      - f5_tts_finetune_project_name_traversal_t1190
       - flyto2_image_download_arbitrary_file_write_t1105
       - gradio_fileexplorer_path_traversal_t1005
       - nltk_framenet_corpus_reader_path_traversal_t1005
       - nltk_nkjp_corpus_reader_path_traversal_t1005
       - nvidia_triton_mlflow_model_name_traversal_t1005
       - open_webui_cache_serve_prefix_traversal_t1005
-      - open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1027
+      - open_webui_terminal_proxy_9x_encoding_traversal_bypass_t1190
       - t1005_mcp_db_sql_lfi_local_file_read
       - whatsapp_mcp_bridge_path_traversal_t1005
     code_rule: true
@@ -211,14 +211,14 @@ attacks:
   Denial of service:
     about: One request uses up the memory, time or engine of a model server or chat application.
     rules:
-      - nltk_reviews_corpus_reader_redos_t1499
-      - open_webui_automation_recurrence_dos_t1499
-      - open_webui_knowledge_search_catastrophic_backtrack_dos_t1499
-      - open_webui_skill_mention_regex_redos_t1499
-      - vllm_audio_decompression_bomb_t1499
-      - vllm_audio_upload_pre_limit_memory_exhaustion_t1499
-      - vllm_mrope_prompt_embeds_assertion_crash_t1499
-      - vllm_structured_outputs_regex_redos_t1499
+      - nltk_reviews_corpus_reader_redos_t1499_004
+      - open_webui_automation_recurrence_dos_t1499_004
+      - open_webui_knowledge_search_catastrophic_backtrack_dos_t1499_004
+      - open_webui_skill_mention_regex_redos_t1499_004
+      - vllm_audio_decompression_bomb_t1499_004
+      - vllm_audio_upload_pre_limit_memory_exhaustion_t1499_004
+      - vllm_mrope_prompt_embeds_assertion_crash_t1499_004
+      - vllm_structured_outputs_regex_redos_t1499_004
     gap: No rule covers a caller who runs up cost with many ordinary requests.
 
 # Rules that name an AI term and do not detect an attack on an AI application.
@@ -228,11 +228,11 @@ left_out:
   Malware that calls a model:
     - promptflux_*
   Attackers or package malware whose target is not an AI application:
-    - agentic_swarm_curl_webhook_site_t1567
-    - keyv_cacheable_npm_worm_eth_c2_t1195_002
+    - agentic_swarm_curl_webhook_site_t1567_004
+    - keyv_cacheable_npm_worm_eth_c2_t1071_001
     - linux_web_server_shell_recon_or_download_t1505_003
-    - mini_shai_hulud_npm_supply_chain_c2_t1071
-    - nx_console_t1195_002
-    - s1ngularity_nx_npm_token_exfil_t1195_002
+    - mini_shai_hulud_npm_supply_chain_c2_t1071_001
+    - nx_console_t1195_001
+    - s1ngularity_nx_npm_token_exfil_t1195_001
   Other rules that only mention an AI tool:
     - gh_pat_token_type_confusion_t1552

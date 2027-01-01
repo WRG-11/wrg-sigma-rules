@@ -1,6 +1,6 @@
 <!--
 Companion detection note for the RAGFlow Canvas Jinja2 SSTI Sigma rule.
-Accuracy source: resources/examples/execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml
+Accuracy source: resources/examples/execution/observed_ragflow_canvas_jinja2_ssti_t1059_006.yml
 Advisory source: https://github.com/infiniflow/ragflow/security/advisories/GHSA-wpg4-h5g2-jxm6 (fetched
 via `gh api repos/infiniflow/ragflow/security-advisories/GHSA-wpg4-h5g2-jxm6`; CVSS 9.9 and "no patched
 version" confirmed live -- the advisory's own vulnerabilities[].patched_versions field is empty).
@@ -24,7 +24,7 @@ The advisory's own PoC payload, placed inside `<CITATION_GUIDELINES>` tags in th
 
 ## The detection signal
 
-The corpus rule (`execution/observed_ragflow_canvas_jinja2_ssti_t1059.yml`) requires two things together: a request to `/v1/canvas/set` or `/v1/canvas/completion`, and a body containing one of Jinja2/Python's sandbox-escape idioms — `__globals__`, `__builtins__`, `__import__`, `__subclasses__`, `__mro__`. These dunder-attribute names are what any working Jinja2 SSTI payload needs to reach `os.popen` or equivalent, independent of the exact payload wording; they have no legitimate reason to appear inside a citation-guidelines prompt field.
+The corpus rule (`execution/observed_ragflow_canvas_jinja2_ssti_t1059_006.yml`) requires two things together: a request to `/v1/canvas/set` or `/v1/canvas/completion`, and a body containing one of Jinja2/Python's sandbox-escape idioms — `__globals__`, `__builtins__`, `__import__`, `__subclasses__`, `__mro__`. These dunder-attribute names are what any working Jinja2 SSTI payload needs to reach `os.popen` or equivalent, independent of the exact payload wording; they have no legitimate reason to appear inside a citation-guidelines prompt field.
 
 ## Known limitation
 

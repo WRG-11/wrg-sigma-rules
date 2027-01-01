@@ -1,6 +1,6 @@
 <!--
 Companion detection note for the pgAdmin 4 AI Assistant read-only bypass Sigma rule.
-Accuracy source: resources/examples/execution/observed_pgadmin_ai_assistant_readonly_bypass_t1059.yml
+Accuracy source: resources/examples/initial_access/observed_pgadmin_ai_assistant_readonly_bypass_t1190.yml
 Advisory sources: https://github.com/pgadmin-org/pgadmin4/issues/10022 + fix commit bf4792444 (both
 fetched directly via `gh api`; CVSS 3.1 9.0 / CVSS 4.0 9.4 confirmed from the issue itself -- the YAML's
 "CVSS 9.4" is the CVSS 4.0 score, not 3.1; both are cited here for clarity).
@@ -19,7 +19,7 @@ The delivery mechanism is prompt injection: content the AI Assistant later reads
 
 ## The detection signal
 
-The corpus rule (`execution/observed_pgadmin_ai_assistant_readonly_bypass_t1059.yml`) flags a query containing a transaction-control keyword (`COMMIT;`, `END;`, `ROLLBACK;`, `ABORT;`) followed by a write verb (`INSERT`, `UPDATE`, `DELETE`, `COPY `, `DROP`, `ALTER`) in the same message — the specific shape the vulnerability needs to work, distinct from either keyword appearing alone in a legitimate query.
+The corpus rule (`initial_access/observed_pgadmin_ai_assistant_readonly_bypass_t1190.yml`) flags a query containing a transaction-control keyword (`COMMIT;`, `END;`, `ROLLBACK;`, `ABORT;`) followed by a write verb (`INSERT`, `UPDATE`, `DELETE`, `COPY `, `DROP`, `ALTER`) in the same message — the specific shape the vulnerability needs to work, distinct from either keyword appearing alone in a legitimate query.
 
 ## Known limitation
 

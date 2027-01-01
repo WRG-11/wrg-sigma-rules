@@ -1,7 +1,7 @@
 <!--
 Companion detection note for one Sigma rule covering three parser defects in the same
 project (leejet/stable-diffusion.cpp):
-- resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1059.yml
+- resources/examples/execution/observed_stable_diffusion_cpp_ckpt_model_load_t1203.yml
 Advisory sources: GHSA-v37x-jwp7-mcvc / GHSA-2c29-5hxg-fv9g, both fetched via
 `gh api repos/leejet/stable-diffusion.cpp/security-advisories/<id>`.
 Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.

@@ -1,6 +1,6 @@
 <!--
 Companion detection note for the AutoGPT Platform Redis cache pickle-deserialization RCE Sigma rule.
-Accuracy source: resources/examples/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059.yml
+Accuracy source: resources/examples/execution/observed_autogpt_redis_pickle_cache_poisoning_rce_t1059_004.yml
 Advisory source: https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-rfg2-37xq-w4m9
 (fetched via `gh api repos/Significant-Gravitas/AutoGPT/security-advisories/GHSA-rfg2-37xq-w4m9`; CVSS 7.6
 confirmed live).

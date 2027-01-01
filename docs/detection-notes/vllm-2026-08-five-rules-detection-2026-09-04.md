@@ -1,9 +1,9 @@
 <!--
 Companion detection note covering FIVE CVEs in the same project (vllm-project/vllm).
 Three have a Sigma rule; the rules for the other two were removed on 2026-12-29:
-- resources/examples/impact/observed_vllm_structured_outputs_regex_redos_t1499.yml
-- resources/examples/initial_access/observed_vllm_assert_security_check_optimized_mode_rce_t1195_002.yml
-- resources/examples/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml
+- resources/examples/impact/observed_vllm_structured_outputs_regex_redos_t1499_004.yml
+- resources/examples/execution/observed_vllm_assert_security_check_optimized_mode_rce_t1203.yml
+- resources/examples/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499_004.yml
 Advisory sources: GHSA-mcmc-2m55-j8jj / GHSA-rwxx-mrjm-wc2m / GHSA-q8gq-377p-jq3r / GHSA-33cg-gxv8-3p8g
 (all fetched via `gh api repos/vllm-project/vllm/security-advisories/<id>`) + huntr.com bounty reports for
 the two CVEs sourced there. One CVSS discrepancy noted below (GHSA-mcmc-2m55-j8jj: corpus rule's

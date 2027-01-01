@@ -1,9 +1,9 @@
 <!--
 Companion detection note covering THREE unrelated npm supply-chain worm/campaign Sigma rules, grouped
 by shared mechanism (postinstall-hook credential theft + C2/exfil) rather than shared campaign:
-- resources/examples/command_and_control/observed_keyv_cacheable_npm_worm_eth_c2_t1195_002.yml
-- resources/examples/command_and_control/observed_unc1069_axios_waveshaper_t1195_002.yml
-- resources/examples/initial_access/observed_s1ngularity_nx_npm_token_exfil_t1195_002.yml
+- resources/examples/command_and_control/observed_keyv_cacheable_npm_worm_eth_c2_t1071_001.yml
+- resources/examples/command_and_control/observed_unc1069_axios_waveshaper_t1071_001.yml
+- resources/examples/initial_access/observed_s1ngularity_nx_npm_token_exfil_t1195_001.yml
 Sources: Wiz + The Hacker News (Keyv/cacheable, 2026-08-04) / Google Threat Intelligence Group + Tenable
 (axios/UNC1069, 2026-03-31) / Docker AI Coding Agent Horror Stories blog (s1ngularity/Nx, attack of 2025-08-26).
 Detection/defense only, no exploit/PoC reproduced beyond what the source disclosures already published.
@@ -33,7 +33,7 @@ In all three an install hook runs code before anyone looks at the package. A val
 ## The detection signals
 
 - #1 (dns_query logsource): a DNS query for `npm-cache.com`.
-- #2 (dns_query logsource, plus a network_connection rule): a DNS query for `sfrclak.com`; the connection to `142.11.206.73:8000` is the separate rule `observed_unc1069_axios_waveshaper_c2_address_t1071.yml`.
+- #2 (dns_query logsource, plus a network_connection rule): a DNS query for `sfrclak.com`; the connection to `142.11.206.73:8000` is the separate rule `observed_unc1069_axios_waveshaper_c2_address_t1071_001.yml`.
 - #3 (process_creation logsource): an npm, yarn, pnpm or bun command that installs Nx, followed within five minutes by an AI agent with one of the three switches, or by a command that names `s1ngularity-repository`.
 
 ## Known limitations (per rule)

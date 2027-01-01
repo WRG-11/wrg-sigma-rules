@@ -1,9 +1,9 @@
 <!--
 Companion detection note covering THREE sibling Sigma rules against open-webui/open-webui, all
 whole-instance-DoS bugs sharing one root cause: unbounded computation on the shared asyncio event loop.
-- resources/examples/impact/observed_open_webui_automation_recurrence_dos_t1499.yml
-- resources/examples/impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499.yml
-- resources/examples/impact/observed_open_webui_skill_mention_regex_redos_t1499.yml
+- resources/examples/impact/observed_open_webui_automation_recurrence_dos_t1499_004.yml
+- resources/examples/impact/observed_open_webui_knowledge_search_catastrophic_backtrack_dos_t1499_004.yml
+- resources/examples/impact/observed_open_webui_skill_mention_regex_redos_t1499_004.yml
 Advisory sources: GHSA-73cq-mcgh-379c / GHSA-2f54-p244-32q6 / GHSA-ffpj-xv5c-p3gw, all fetched via
 `gh api repos/open-webui/open-webui/security-advisories/<id>` (CVSS 6.5 confirmed live for all three).
 Detection/defense only, no exploit/PoC reproduced beyond what the vendor advisories already published.
