@@ -445,7 +445,7 @@ The links go to `rules/`, which holds 388 files: the 389 in `resources/examples/
 | CVE-2026-115915 | [vLLM Process Starts Ghostscript](../rules/initial_access/observed_vllm_image_decoder_spawns_ghostscript_t1190.yml) | linux / process\_creation |
 | CVE-2026-41523 | [vLLM Activation Function Loading - Security Check Disabled by python -O](../rules/initial_access/observed_vllm_assert_security_check_optimized_mode_rce_t1195_002.yml) | linux / process\_creation |
 | CVE-2026-54233 | [vLLM Audio Transcription - Size Limit Ignores the Decoded Audio](../rules/impact/observed_vllm_audio_decompression_bomb_t1499.yml) | webserver |
-| CVE-2026-55514 | [vLLM Completions - Request with Only Prompt Embeddings Crashes EngineCore on an M-RoPE Model](../rules/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml) | webserver |
+| CVE-2026-55514 | [vLLM Completions - Request with Prompt Embeddings Crashes EngineCore on an M-RoPE Model](../rules/impact/observed_vllm_mrope_prompt_embeds_assertion_crash_t1499.yml) | webserver |
 | CVE-2026-55574 | [vLLM structured\_outputs.regex - Adversarial Regex Hangs an Inference Worker](../rules/impact/observed_vllm_structured_outputs_regex_redos_t1499.yml) | vllm / application |
 | CVE-2026-55646 | [vLLM Audio Transcription Upload - File Held in Memory Before the Size Check](../rules/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml) | webserver |
 

@@ -1,5 +1,39 @@
 [
-  {"expect_match": true, "event": {"cs-uri-stem": "/api/v1/knowledge/kb-A/sync/cleanup", "cs-method": "DELETE"}},
-  {"expect_match": false, "event": {"cs-uri-stem": "/api/v1/knowledge/kb-A/sync/cleanup", "cs-method": "GET"}},
-  {"expect_match": false, "event": {"cs-uri-stem": "/api/v1/chats/sync", "cs-method": "POST"}}
+  {
+    "expect_match": true,
+    "event": {
+      "cs-uri-stem": "/api/v1/knowledge/kb-A/sync/cleanup",
+      "cs-method": "DELETE"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-uri-stem": "/api/v1/knowledge/kb-A/sync/cleanup",
+      "cs-method": "GET"
+    }
+  },
+  {
+    "expect_match": false,
+    "event": {
+      "cs-uri-stem": "/api/v1/chats/sync",
+      "cs-method": "POST"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/api/v1/knowledge/kb-A/sync/diff",
+      "cs-method": "POST"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-uri-stem": "/api/v1/knowledge/kb-A/sync/cleanup",
+      "cs-method": "POST"
+    }
+  }
 ]

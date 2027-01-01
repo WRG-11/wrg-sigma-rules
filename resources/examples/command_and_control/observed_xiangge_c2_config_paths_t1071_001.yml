@@ -1,16 +1,17 @@
 title: Falcon C2 Stage Path
 id: 5d0a0ecf-8425-561a-b191-1f7a438b9830
 status: experimental
-description: 'Falcon C2 serves its stages from /config/<id>/hta, /html or /wscript style paths.'
+description: 'Falcon C2 serves its stages from /config/<id>/hta, /html and /wscript.'
 references:
 - https://unit42.paloaltonetworks.com/falcon-c2-browser-compromise/
 author: WinstonRedGuard
 date: '2026-12-23'
+modified: '2027-01-01'
 logsource:
   category: proxy
 detection:
   selection:
-    c-uri|re: '/config/[^/?]+/(hta|wscript)(\?|$)'
+    c-uri|re: '/config/[^/?]+/(hta|html|wscript)(\?|$)'
   condition: selection
 falsepositives:
 - 'A web application with the same path layout.'

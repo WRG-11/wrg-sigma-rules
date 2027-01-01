@@ -50,7 +50,7 @@ Every one of these eight is "an identifier or resource reference crossed a tenan
 
 ## The detection signals
 
-- **#1 (webserver logsource):** `GET /api/v1/upsert-history` — flags every call.
+- **#1 (webserver logsource):** `GET /api/v1/upsert-history` without an id — flags every such call. The web interface asks for one flow and does not match.
 - **#2 (webserver logsource):** any request to `/api/v1/oauth2-credential/{authorize,callback,refresh}/`.
 - **#3 (webserver logsource):** `POST` to `/api/v1/oauth2-credential/refresh/`.
 - **#4 (application logsource):** `/api/v1/node-custom-function` request whose body references `$vars`.

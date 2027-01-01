@@ -40,11 +40,13 @@ date: '2026-08-11'
 modified: '2027-01-01'
 logsource:
   category: webserver
-  definition: 'Needs request logging that records in `cs-body` the body of POST /v1/execute and /v1/workflow/run; Flyto2 does not write module parameters itself (read in v2.26.6).'
+  definition: 'Needs request logging that records in `cs-body` the body of POST /v1/workflow/run and /mcp; Flyto2 does not write module parameters itself (read in v2.26.6).'
 detection:
   selection_workflow_run_request:
     cs-method: POST
-    cs-uri-stem|endswith: /v1/workflow/run
+    cs-uri-stem|endswith:
+    - /v1/workflow/run
+    - /mcp
   selection_env_interpolation_syntax:
     cs-body|contains: '${env.'
   condition: all of selection_*

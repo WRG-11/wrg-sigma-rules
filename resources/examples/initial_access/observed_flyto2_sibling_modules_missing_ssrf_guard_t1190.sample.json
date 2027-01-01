@@ -34,5 +34,131 @@
       "cs-uri-stem": "/v1/execute",
       "cs-body": "{\"module_id\": \"core.api.http_get\", \"params\": {\"url\": \"http://172.32.0.5/data\"}}"
     }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/mcp",
+      "cs-body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"execute_module\", \"arguments\": {\"module_id\": \"core.api.http_get\", \"params\": {\"url\": \"http://169.254.169.254/latest/meta-data/\"}}}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/mcp",
+      "cs-body": "{\\x22jsonrpc\\x22: \\x222.0\\x22, \\x22id\\x22: 1, \\x22method\\x22: \\x22tools/call\\x22, \\x22params\\x22: {\\x22name\\x22: \\x22execute_module\\x22, \\x22arguments\\x22: {\\x22module_id\\x22: \\x22core.api.http_get\\x22, \\x22params\\x22: {\\x22url\\x22: \\x22http://169.254.169.254/latest/meta-data/\\x22}}}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"graphql.query\", \"params\": {\"url\": \"http://169.254.169.254/latest/meta-data/\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"graphql.mutation\", \"params\": {\"url\": \"http://169.254.169.254/latest/meta-data/\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"notification.discord.send_message\", \"params\": {\"webhook_url\": \"http://169.254.169.254/latest/meta-data/\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"notification.slack.send_message\", \"params\": {\"webhook_url\": \"http://169.254.169.254/latest/meta-data/\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"notification.teams.send_message\", \"params\": {\"webhook_url\": \"http://169.254.169.254/latest/meta-data/\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"ai.vision.analyze\", \"params\": {\"image_url\": \"http://169.254.169.254/latest/meta-data/\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"verify.visual_diff\", \"params\": {\"dev_url\": \"http://169.254.169.254/latest/meta-data/\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"llm.chat\", \"params\": {\"base_url\": \"http://169.254.169.254/latest/meta-data/\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"llm.agent\", \"params\": {\"base_url\": \"http://169.254.169.254/latest/meta-data/\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"ai.model\", \"params\": {\"base_url\": \"http://169.254.169.254/latest/meta-data/\"}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/mcp",
+      "cs-body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"execute_module\", \"arguments\": {\"module_id\": \"http.get\", \"params\": {\"url\": \"http://169.254.169.254/latest/meta-data/\"}}}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/mcp",
+      "cs-body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"execute_module\", \"arguments\": {\"module_id\": \"core.api.http_get\", \"params\": {\"url\": \"https://api.example.com/data\"}}}}"
+    }
   }
 ]

@@ -23,7 +23,8 @@ description: |
   matches too. With token exchange turned off, a hit is only a probe.
 
   Aggregated from 1 first-party vendor security advisory (open-webui, via
-  GHSA and NVD, citing both fix commits), fixed in 0.11.0.
+  GHSA and NVD, citing both fix commits). The update to 0.11.0 is not enough on
+  its own: the operator also has to set `OAUTH_TOKEN_EXCHANGE_TRUSTED_CLIENT_IDS`.
 
   A match is not an alert on its own: read it together with the
   installed version and the source of the request.
@@ -44,8 +45,8 @@ detection:
     cs-method: POST
   condition: selection_token_exchange_endpoint and selection_method_post
 falsepositives:
-- A deployment already upgraded to 0.11.0+, where the endpoint validates
-  the token's issuing client before exchanging it -- a matching request
+- A deployment on 0.11.0+ with `OAUTH_TOKEN_EXCHANGE_TRUSTED_CLIENT_IDS` set,
+  where the endpoint checks the issuing client -- a matching request
   bearing a foreign-client token on a fixed deployment would be rejected
 - A deployment where `ENABLE_OAUTH_TOKEN_EXCHANGE` is not set (default
   off) -- this endpoint is unreachable and this rule is moot in that

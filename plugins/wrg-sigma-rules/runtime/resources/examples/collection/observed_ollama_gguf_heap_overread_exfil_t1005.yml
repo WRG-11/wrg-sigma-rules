@@ -37,6 +37,7 @@ description: |
   A match is not an alert on its own: read it together with the
   installed version and the source of the request.
 references:
+- https://nvd.nist.gov/vuln/detail/CVE-2026-7482
 - https://github.com/ollama/ollama/pull/14406
 - https://github.com/ollama/ollama/releases/tag/v0.17.1
 - https://attack.mitre.org/techniques/T1005/

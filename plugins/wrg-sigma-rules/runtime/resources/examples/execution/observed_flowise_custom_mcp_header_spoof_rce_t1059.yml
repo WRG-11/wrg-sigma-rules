@@ -51,12 +51,14 @@ falsepositives:
   trusts the `x-request-from` header for internal-request classification
   -- a matching request on a fixed deployment reflects a rejected attempt,
   not successful exploitation
-- Legitimate internal service-to-service calls that happen to set this
-  header for unrelated reasons on an unpatched deployment -- if the log
+- The Flowise web interface. It sends this header and value with every
+  call (read in the source of 3.0.5), so a signed-in user who edits a Custom
+  MCP node matches. Look for a session cookie on the request
+- Other internal calls that set this header on an unpatched deployment -- if the log
   source can capture the request body, correlate with a
   `mcpServerConfig.command` value outside a known-safe allow-list to
   confirm exploitation rather than routine internal traffic
-level: high
+level: medium
 tags:
 - attack.t1059
 - wrg.observed.cve.cve_2025_71336

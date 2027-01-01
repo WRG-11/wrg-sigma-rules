@@ -43,5 +43,104 @@
       "cs-uri-stem": "/v1/execute",
       "cs-body": "{\"module_id\": \"text.write\", \"params\": {\"output_path\": \"/etc/app.conf\"}}"
     }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/mcp",
+      "cs-body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"execute_module\", \"arguments\": {\"module_id\": \"image.download\", \"params\": {\"url\": \"http://files.example/a\", \"output_dir\": \"/\", \"output_path\": \"/home/u/.profile\"}}}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/mcp",
+      "cs-body": "{\\x22jsonrpc\\x22: \\x222.0\\x22, \\x22id\\x22: 1, \\x22method\\x22: \\x22tools/call\\x22, \\x22params\\x22: {\\x22name\\x22: \\x22execute_module\\x22, \\x22arguments\\x22: {\\x22module_id\\x22: \\x22image.download\\x22, \\x22params\\x22: {\\x22url\\x22: \\x22http://files.example/a\\x22, \\x22output_dir\\x22: \\x22/\\x22, \\x22output_path\\x22: \\x22/home/u/.profile\\x22}}}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"image.crop\", \"params\": {\"output_path\": \"/etc/x\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"image.compress\", \"params\": {\"output_path\": \"/etc/x\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"image.rotate\", \"params\": {\"output_path\": \"/etc/x\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"image.watermark\", \"params\": {\"output_path\": \"/etc/x\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"image.qrcode_generate\", \"params\": {\"output_path\": \"/etc/x\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"word.to_pdf\", \"params\": {\"output_path\": \"/etc/x\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"pdf.to_word\", \"params\": {\"output_path\": \"/etc/x\"}}"
+    }
+  },
+  {
+    "expect_match": true,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/v1/execute",
+      "cs-body": "{\"module_id\": \"browser.pagination\", \"params\": {\"checkpoint_path\": \"/etc/x\"}}"
+    }
+  },
+  {
+    "expect_match": false,
+    "origin": "synthetic",
+    "event": {
+      "cs-method": "POST",
+      "cs-uri-stem": "/mcp",
+      "cs-body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"execute_module\", \"arguments\": {\"module_id\": \"image.download\", \"params\": {\"url\": \"http://cdn.example/a.png\", \"output_path\": \"/tmp/a.png\"}}}}"
+    }
   }
 ]

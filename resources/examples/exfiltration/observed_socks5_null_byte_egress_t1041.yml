@@ -2,8 +2,8 @@ title: Claude Code - SOCKS5 Hostname Null Byte Egress Bypass
 id: a43d0a4a-1df5-4508-a6b8-cd41f54de685
 status: experimental
 description: 'Tool-bound sigma detection for the SOCKS5 hostname null-byte injection
-  bypass affecting Claude Code v2.0.24 through v2.1.89 (silent fix at v2.1.90
-  on 2026-04-01; no CVE assigned, no GitHub Security Advisory, no release-note
+  bypass affecting Claude Code from v2.0.24. Anthropic says v2.1.88 (2026-03-31)
+  holds the fix, the researcher says v2.1.90 (no CVE assigned, no GitHub Security Advisory, no release-note
   mention; HackerOne report #3646509 by researcher Aonan Guan closed as
   duplicate). Attack chain:
 
@@ -17,7 +17,7 @@ description: 'Tool-bound sigma detection for the SOCKS5 hostname null-byte injec
   (4) Data exfiltrates to the attacker host while HTTP-level egress logs show
   only the benign trailing suffix.
 
-  Detection logic flags DNS resolver log entries OR SOCKS5 proxy CONNECT request
+  Detection logic flags SOCKS5 proxy CONNECT request
   log entries whose target hostname contains a percent-encoded null-byte
   indicator (%00). YAML cannot safely encode literal backslash-x or backslash-u
   unicode-escape forms in detection strings (sigma parser strictness; corpus
@@ -27,6 +27,11 @@ description: 'Tool-bound sigma detection for the SOCKS5 hostname null-byte injec
   specific detection entries via the resources/examples extension flow.
   SOCKS5 raw connection logs (typically port 1080 CONNECT payload) are the
   primary detection surface; HTTP-level egress logs miss the bypass by design.
+
+  A DNS log does not show this attack: the name is cut at the null byte before
+  the query is sent, so the query holds only the attacker host. The sources show
+  the hostname, but no log line of a proxy. CVE-2025-66479 in the references is
+  an earlier and different bypass of the same sandbox.
 
   Context: a 5.5-month silent
   fix window (2025-10-20 to 2026-04-01) elapsed before public disclosure.
@@ -47,6 +52,7 @@ references:
 - https://attack.mitre.org/techniques/T1071/
 - https://nvd.nist.gov/vuln/detail/CVE-2025-66479
 - https://cybersecuritynews.com/claude-codes-network-sandbox-vulnerability/
+- https://www.securityweek.com/anthropic-silently-patches-claude-code-sandbox-bypass/
 - https://hackerone.com/reports/3646509
 author: WinstonRedGuard
 date: '2026-05-24'
@@ -54,22 +60,12 @@ modified: '2027-01-01'
 logsource:
   category: proxy
   product: zeek
-  definition: 'Needs a proxy log that records dest_port, query, request_host, request_method and socks5_request_host; the standard Sigma proxy fields do not include them.'
+  definition: 'Needs a proxy log that records dest_port, request_host, request_method and socks5_request_host; the standard Sigma proxy fields do not include them.'
 detection:
-  selection_dns_null_byte_percent_encoded:
-    query|contains:
-    - '%00'
-    - '%2500'
   selection_socks5_connect_null_byte_percent_encoded:
     socks5_request_host|contains:
     - '%00'
     - '%2500'
-  selection_double_suffix_pattern:
-    query|contains:
-    - .com%00.
-    - .net%00.
-    - .org%00.
-    - .io%00.
   selection_socks5_anomalous_port_egress:
     dest_port: 1080
     request_method: CONNECT
@@ -77,7 +73,7 @@ detection:
     - '%00'
   condition: 1 of selection_*
 falsepositives:
-- Resolver telemetry that escapes null bytes literally as percent-encoded sequences from legitimate test harnesses (not actual attack traffic) -- correlate with downstream connection logs and connection-success indicators to filter
+- Proxy telemetry that escapes null bytes literally as percent-encoded sequences from legitimate test harnesses (not actual attack traffic) -- correlate with downstream connection logs and connection-success indicators to filter
 - Penetration-testing harness emitting deliberately crafted hostnames with embedded null bytes for sandbox-bypass evaluation -- exclude known internal test infrastructure source identity
 - Custom application protocols that intentionally embed binary markers in hostname fields (rare; usually proprietary internal tooling) -- whitelist by source application identity
 - Review for environment-specific tuning before deployment; environment-specific backslash-x or backslash-u serialization forms require additional detection entries

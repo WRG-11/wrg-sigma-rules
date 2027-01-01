@@ -22,8 +22,9 @@ description: |
   `{% set g = cycler.__init__.__globals__ %}{% set bl = g.__builtins__ %}
   {% set os = bl.__import__('os') %}{{ os.popen('id > /tmp/pwned').read() }}`
   -- placed inside `<CITATION_GUIDELINES>` tags in the `sys_prompt` field.
-  No patched version exists as of this rule's authoring (advisory lists
-  "Patched versions: None").
+  The advisory lists no patched version. The source of 0.25.0 (2026-04-21)
+  renders these prompts in a sandboxed Jinja2 environment; the source of
+  0.24.0 does not.
 
   Detection logic flags the specific object-graph-traversal primitives
   that make Jinja2 SSTI payloads work regardless of exact payload wording
@@ -32,9 +33,7 @@ description: |
   reason to appear inside a citation-guidelines prompt field.
 
   Aggregated from 1 first-party vendor security advisory (infiniflow, via
-  GHSA and NVD). No fix available at authoring time -- deployers should
-  restrict Canvas creation to trusted users or disable self-registration
-  until a patch ships.
+  GHSA and NVD).
 references:
 - https://github.com/infiniflow/ragflow/security/advisories/GHSA-wpg4-h5g2-jxm6
 - https://attack.mitre.org/techniques/T1059/
@@ -58,10 +57,8 @@ detection:
     - __mro__
   condition: selection_canvas_endpoint and selection_jinja2_ssti_idiom
 falsepositives:
-- No patched version exists at authoring time, so this rule cannot rely
-  on a fixed-deployment negative case the way most rules in this corpus
-  do -- treat every match as needing manual review until infiniflow ships
-  a fix, rather than assuming a specific version range is safe
+- RAGFlow 0.25.0 or later, where the prompt environment is sandboxed. A match
+  there shows an attempt. That the sandbox stops every payload was not tested
 - A security researcher's own authorized testing of this exact
   vulnerability on a lab instance -- indistinguishable from real
   exploitation by log content alone

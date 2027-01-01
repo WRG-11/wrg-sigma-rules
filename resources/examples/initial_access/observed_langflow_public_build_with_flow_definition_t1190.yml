@@ -5,9 +5,10 @@ status: experimental
 description: |
   CVE-2026-33017. Before 1.9.0 the public build endpoint of Langflow ran the flow definition found in
   the request instead of the stored one. A script that uses a public flow has no need to send a
-  definition; the shared playground sends one, from a browser. The second branch is the cookie of the
-  public nuclei template, seen by Sysdig in the first attacks together with changing browser names.
-  An attacker who sends a browser name and another cookie is missed.
+  definition; the shared playground sends one, from a browser. The second branch is a cookie that
+  Sysdig saw in the first attacks, in nuclei scans with changing browser names and a template that was
+  not public. The template in the public nuclei repository has no such cookie. A scan or attacker that
+  sends a browser name without the cookie is missed.
 references:
 - https://github.com/langflow-ai/langflow/security/advisories/GHSA-vwmf-pq79-vjvx
 - https://www.sysdig.com/blog/cve-2026-33017-how-attackers-compromised-langflow-ai-pipelines-in-20-hours
