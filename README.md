@@ -61,7 +61,8 @@ A stock installation writes the log for 117 of the 389 rules. 29 of those read a
 | Question | Answer |
 |---|---|
 | Does each rule match an event it should? | A test checks every rule that has a sample event. 383 of the 389 rules have one |
-| Was the event recorded in a real log? | For 32 rules. The other samples were written by hand or do not say where they come from |
+| Was the matching event recorded in a real log? | For 31 rules. The other samples were written by hand or do not say where they come from |
+| Do the Flowise and Open WebUI rules match what those programs log? | We sent harmless test requests to Flowise 3.0.13 and Open WebUI v0.9.5 on our own machine. 43 of the 47 rules were tried, and 42 matched every line they should. The [log settings](docs/application-log-fields.md) matter: by default some of these lines are not written |
 | How noisy are the rules on clean Windows machines? | 422 detections from 17 rules, all `low` or `medium`, in the logs of seven machines. 230 come from one rule about unsigned programs in Temp, Downloads and Installers folders |
 | How noisy are they on Linux, web server, proxy, cloud or application logs? | Not measured. We have no clean recordings of these |
 | Were the queries run in Splunk, Elastic or another SIEM? | No |

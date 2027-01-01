@@ -29,9 +29,13 @@ def test_readme_counts_the_rules_with_a_sample() -> None:
 
 
 def test_readme_counts_the_rules_with_a_recorded_event() -> None:
-    claim = re.search(r"recorded in a real log\? \| For (\d+) rules", README)
+    claim = re.search(r"matching event recorded in a real log\? \| For (\d+) rules", README)
     assert claim, "README no longer says how many samples come from a real log"
-    recorded = [name for name, cases in _samples().items() if any(case.get("origin") == "capture" for case in cases)]
+    recorded = [
+        name
+        for name, cases in _samples().items()
+        if any(case.get("origin") == "capture" and case["expect_match"] for case in cases)
+    ]
     assert int(claim[1]) == len(recorded)
 
 
