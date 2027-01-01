@@ -27,13 +27,13 @@ All three are the same root cause in three different features: user-controlled i
 
 ## The detection signals
 
-- **#1 (application logsource):** an automation-creation event with `FREQ=MINUTELY` or `FREQ=HOURLY`.
+- **#1 (application logsource):** an automation-creation event with `FREQ=MINUTELY`. The advisory measured 18.9 s for a minutely rule and 0.34 s for an hourly one, so hourly rules are left out.
 - **#2 (application logsource):** a `grep_knowledge_files` tool call whose pattern argument matches an alternation-with-repetition shape (e.g. `(x|x)*`).
 - **#3 (application logsource):** a chat message containing `<$` with no closing `>` within a reasonable span.
 
 ## Known limitations (shared)
 
-**#1** is closer to a configuration-risk signal than an attack-only one: on an unpatched deployment, EVERY minutely/hourly automation is expensive by construction, not only malicious ones — this rule cannot distinguish intent from recurrence granularity alone.
+**#1** is closer to a configuration-risk signal than an attack-only one: on an unpatched deployment, EVERY minutely automation is expensive by construction, not only malicious ones — this rule cannot distinguish intent from recurrence granularity alone.
 
 **#2** cannot confirm actual catastrophic cost from the pattern shape alone — not every alternation-plus-quantifier pattern is exponential against every subject line; correlate with sustained high CPU on the serving worker to confirm real impact rather than treating every match as a successful attack.
 

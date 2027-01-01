@@ -44,7 +44,7 @@ Every single one of these six is the same audit failure in a different feature: 
 
 ## The detection signals
 
-- #1 (application logsource): a terminal WebSocket connect whose `session_id` contains a percent-encoded query delimiter (`%3F`/`%26`).
+- #1 (application logsource): a terminal WebSocket connect whose `session_id` contains a percent-encoded query delimiter (`%3F`/`%26`, or `%253F`/`%2526` when it is encoded twice).
 - #2: no rule. Open WebUI writes no line that holds both the terminal connection and the account's role, so the rule was removed on 2026-12-29.
 - #3 (webserver logsource): a request to an indexed Ollama proxy route (`/ollama/api/{chat,generate,embed,embeddings,show}/<n>`); flags every such request.
 - #4 (webserver logsource): a request to `/api/v1/tasks/*/completions`; flags every such request.
@@ -57,7 +57,7 @@ Every single one of these six is the same audit failure in a different feature: 
 
 **#1** needs application-level logging of terminal WebSocket connect parameters specifically, and its impact additionally depends on the upstream terminal server actually trusting the unsigned identity it receives — a deployment using signed claims or non-`user_id`-scoped containers is unaffected regardless of the injection succeeding.
 
-**#5** flags every legacy-mode request carrying the flag, including from users who genuinely hold the permission — correlate against the account's actual permission grant.
+**#5** misses 0.9.x and earlier, where legacy was the default and the request does not name it. It flags every legacy-mode request carrying the flag, including from users who genuinely hold the permission — correlate against the account's actual permission grant.
 
 All five: on a deployment upgraded past its fix, a matching event reflects rejected/inert behavior.
 

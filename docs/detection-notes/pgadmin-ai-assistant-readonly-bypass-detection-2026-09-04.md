@@ -9,7 +9,7 @@ Detection/defense only, no exploit/PoC reproduced beyond what the vendor issue a
 
 # Detecting the pgAdmin 4 AI Assistant Read-Only Bypass (CVE-2026-12045, CVSS 9.0 / 9.4)
 
-pgAdmin 4's AI Assistant wraps LLM-generated SQL in a `BEGIN TRANSACTION READ ONLY` block specifically so the model cannot modify data. Versions 9.13 through 9.16 sent the query to the database as-is, which let one crafted multi-statement payload defeat that wrapper entirely.
+pgAdmin 4's AI Assistant wraps LLM-generated SQL in a `BEGIN TRANSACTION READ ONLY` block specifically so the model cannot modify data. Versions from 9.13 up to, but not including, 9.16 sent the query to the database as-is, which let one crafted multi-statement payload defeat that wrapper entirely.
 
 ## What the flaw actually does
 

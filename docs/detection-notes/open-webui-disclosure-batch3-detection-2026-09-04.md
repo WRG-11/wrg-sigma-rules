@@ -32,7 +32,7 @@ Every one of these four is a variant of "one side of an operation was checked, t
 
 ## The detection signals
 
-- #1 (application logsource): a chat-completions request with a `channel:`-prefixed `chat_id` together with a caller-supplied `message_id`/`message_ids`.
+- #1 (application logsource): a chat-completions request with a `channel:`-prefixed `chat_id` together with a caller-supplied `id`, `message_id` or `message_ids`.
 - #2 (webserver logsource): a file-upload request whose body carries `knowledge_id`; flags every such request since access logs can't determine the caller's actual permission level.
 - #3 (webserver logsource): an event-update request carrying a `calendar_id` field; flags every request to the endpoint for the same reason.
 - #4 (webserver logsource): a `POST`/`DELETE` to a knowledge sync-cleanup endpoint; flags every request to the endpoint for the same reason.
