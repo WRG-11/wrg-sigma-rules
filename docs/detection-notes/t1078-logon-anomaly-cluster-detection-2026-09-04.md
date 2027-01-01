@@ -1,15 +1,14 @@
 <!--
-Companion detection note covering ONE shared Sigma rule: a generic per-user cross-host
-logon-anomaly burst correlation attributed to three named actors. It was added 2026-09-04 from
-sigma_rule_farmer's queue as three single-actor files with identical logic, and merged into one
-rule on 2026-09-30 (its `related` field lists their ids):
+Companion detection note covering ONE shared Sigma rule: a burst of network or RDP
+logons for one account. It was added on 2026-09-04 as three single-actor files with identical
+logic, and merged into one rule on 2026-09-30 (its `related` field lists their ids):
 - resources/examples/initial_access/template_t1078_remote_logon_burst_per_account.yml
 The rule is a Sigma correlation pair (a base event-match rule + a `type: event_count`
 correlation document).
 Detection/defense only, no exploit/PoC reproduced.
 -->
 
-# One Shared Signature, Three Actors: Per-User Cross-Host Logon-Anomaly Burst
+# One Shared Signature, Three Actors: Logon Burst for One Account
 
 > **Changed on 2027-01-01.** These rules are generic patterns. They lost the `observed_` prefix and the
 > tags and reports of threat actors; their detection is the same. Where this note names an actor for
@@ -18,21 +17,20 @@ Detection/defense only, no exploit/PoC reproduced.
 >
 > - `template_t1078_remote_logon_burst_per_account`
 
-Same shape as this corpus's other generic-template clusters (T1567, T1486, T1110, T1071 already documented in sibling notes) — the three single-actor files this rule replaced had the same `detection:` block, down to a shared inline authoring comment block, which the shared rule keeps. This is worth reading closely, though, because that comment block is unusually informative about how this specific filter came to exist — a rare, direct window into this corpus's own false-positive-fixing history.
+Like the T1567, T1486, T1110 and T1071 rules covered in other notes here, this rule replaced single-actor files with the same `detection:` block. There were three.
 
 ## The shared detection logic
 
 Base rule (`security` service logsource): `EventID` 4624 (successful logon) or 4625 (failed logon) with `LogonType` 3 (network) or 10 (RemoteInteractive/RDP), for every account except computer accounts with a source address and the local anonymous logon.
 
-**Correlation rule**: the alert fires when the SAME `TargetUserName` produces 4+ of these events within a **15-minute window** — the same account logging on/failing to log on across this volume in this window, which the base rule's own filter comment (see below) frames as a cross-host credential-reuse signature.
+**Correlation rule**: the alert fires when the SAME `TargetUserName` produces 4+ of these events within a **15-minute window**. It counts logons. It does not check how many hosts they reach.
 
-## An unusually candid inline comment, worth reading directly
+## What the filter leaves out
 
-The base-event `detection:` block carries an inline authoring comment (identical in all three files the rule replaced), attributing the admin-RDP exclusion filter to a specific internal fix cycle:
+- **Computer accounts with a source address.** Computers log on to each other all the time. A computer logon without a source address stays in, because it cannot be told from a service account.
+- **The local anonymous logon.** Windows records it on its own host at start-up.
 
-> No account is excluded by name. Earlier `svc_` and `admin_` exclusions were removed on 2026-12-22 because a stolen account with such a name looks exactly like the excluded event. The correlation below counts events per account and does not require distinct hosts.
-
-Two things worth flagging about this comment, read plainly rather than edited into third-person distance: **first**, it names the pattern's ORIGIN as LAPSUS$'s tradecraft specifically (multi-host admin-credential reuse), yet the resulting rule is attributed to THREE different actors (ShinyHunters, TeamPCP/UNC6780, and an unnamed 2025-03 supply-chain actor) who have no documented connection to LAPSUS$ — the underlying technique (credential reuse across hosts, detected via a per-account correlation) is genuinely generic enough to apply broadly, but the comment's own framing shows the filter was originally reasoned about for one specific actor's TTP, not derived independently for each of the three it now ships under. **Second**, the comment is explicit that the correlation counts events per account without requiring distinct hosts, so it only approximates that cross-host signature — this rule openly documents its own known limitation, not a hidden gap this note had to discover.
+No account is excluded by its name. Earlier versions left out names that start with `svc_` or `admin_`. Those exclusions were removed on 2026-12-22, because a stolen account with such a name looks exactly like the excluded event.
 
 ## Per-actor attribution
 
@@ -42,19 +40,21 @@ Two things worth flagging about this comment, read plainly rather than edited in
 
 ## Known limitations
 
-**The filter's own documented tradeoff (from the comment above)**: this is explicitly a single-event precision narrow, not the multi-host aggregation the underlying technique actually needs — the correlation groups by `TargetUserName` alone, which catches repeated logon activity for one account but does not distinguish "same account, same host, legitimately busy" from "same account, many DIFFERENT hosts, credential reuse" the way a host-aware correlation would. A legitimate account performing routine cross-application authentication (a service-desk operator touching several systems in sequence, a monitoring tool authenticating to multiple hosts) could cross the 4-in-15-minutes threshold.
+**The rule does not see hosts.** It groups by `TargetUserName` alone. Many logons of one account on one server and logons of a stolen account on many servers look the same to it. An administrator who works through several servers, or a monitoring tool that logs on to many hosts, can pass four logons in 15 minutes.
 
-Service accounts are not filtered, so ordinary scheduled logons by them will be reported as anomalous.
+**A stolen computer account is missed**, because the filter leaves out computer accounts with a source address.
 
-**All three actor attributions are borrowed from a shared template originally reasoned about for LAPSUS$'s specific tradecraft** (per the inline comment) — a hit does not indicate the SPECIFIC named actor any more than the T1110/T1071/T1567/T1486 clusters' shared signatures do; treat it as "cross-host credential-reuse-shaped activity for one account," not actor attribution.
+Service accounts are not filtered, so their ordinary scheduled logons can pass the threshold.
+
+**A hit does not point to an actor.** The rule cites no incident and carries no actor tag. The actors above only tell why the three older files were written.
 
 ## What to do with a hit
 
 1. Treat any hit as "one account authenticated (or failed to) an unusual number of times within 15 minutes": investigate the account's actual activity across hosts before assuming compromise; this could be legitimate but unusual behavior (an admin doing a multi-server maintenance sweep) as easily as credential reuse.
 2. List the service accounts and source hosts you expect before deploying, and tune on that exact list rather than on a name prefix.
-3. If your correlation engine supports it, extend this rule's grouping to include host/`ComputerName` diversity (not just `TargetUserName` volume) to get closer to the cross-host signature the filter's own comment says is the actual goal.
-4. Deploy the rule once against `security`-service Windows logon telemetry (EventID 4624/4625); the three actor tags sit on the one rule.
+3. If your correlation engine supports it, extend this rule's grouping to include host/`ComputerName` diversity (not just `TargetUserName` volume) to tell one account on many hosts from one busy account.
+4. Deploy the rule once against `security`-service Windows logon telemetry (EventID 4624/4625).
 
 ---
 
-*Detection content from WinstonRedGuard (WRG-11). Defensive detection of a generic, actor-attributed logon-anomaly signature. References: [FBI PSA I-051526-PSA (ShinyHunters)](https://www.ic3.gov/PSA/2026/PSA260515), [StepSecurity: Megalodon mass GitHub Actions secret exfiltration](https://www.stepsecurity.io/blog/megalodon-mass-github-actions-secret-exfiltration-across-5-500-public-repositories), [Unit42: GitHub Actions supply chain attack](https://unit42.paloaltonetworks.com/github-actions-supply-chain-attack/), [Wiz: tj-actions/changed-files supply chain attack](https://www.wiz.io/blog/github-action-tj-actions-changed-files-supply-chain-attack-cve-2025-30066), [CISA: tj-actions/changed-files compromise alert](https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-tj-actionschanged-files-cve-2025-30066-and-reviewdogaction).*
+*Detection content from WinstonRedGuard (WRG-11). Defensive detection of a generic logon burst. References: [FBI PSA I-051526-PSA (ShinyHunters)](https://www.ic3.gov/PSA/2026/PSA260515), [StepSecurity: Megalodon mass GitHub Actions secret exfiltration](https://www.stepsecurity.io/blog/megalodon-mass-github-actions-secret-exfiltration-across-5-500-public-repositories), [Unit42: GitHub Actions supply chain attack](https://unit42.paloaltonetworks.com/github-actions-supply-chain-attack/), [Wiz: tj-actions/changed-files supply chain attack](https://www.wiz.io/blog/github-action-tj-actions-changed-files-supply-chain-attack-cve-2025-30066), [CISA: tj-actions/changed-files compromise alert](https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-tj-actionschanged-files-cve-2025-30066-and-reviewdogaction).*
