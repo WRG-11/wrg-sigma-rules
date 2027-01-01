@@ -20,6 +20,7 @@ you turn it on. What was tested, and what was not, is [listed below](#what-was-t
 | An attack on an AI application, agent or MCP server | [AI attack index](docs/ai-attack-index.md), which also says where a rule is missing |
 | A MITRE ATLAS technique | [ATLAS mapping](docs/atlas-mapping.md) |
 | A tactic, or you want all files | [`rules/`](rules/), <!-- METRIC:tactic_category_count -->16<!-- /METRIC:tactic_category_count --> directories, mostly one per ATT&CK tactic |
+| What we know about one rule | [Evidence for each rule](docs/rule-evidence.md): source, sample, false alerts and log, with the gaps |
 | Rule metadata for a script | [`INDEX.json`](resources/examples/INDEX.json) |
 
 ## Use the rules
@@ -64,7 +65,7 @@ A stock installation writes the log for 117 of the 389 rules. 29 of those read a
 | Do the `observed_*` rules say what their source says? | 263 of the 264 were compared with the text of a source they cite, and the errors found were corrected. This was not a human review. The [records](docs/source-reviews/) say what each source supports |
 | Was the matching event recorded in a real log? | For 31 rules. The other samples were written by hand or do not say where they come from |
 | Do the Flowise and Open WebUI rules match what those programs log? | We sent harmless test requests to Flowise 3.0.13 and Open WebUI v0.9.5 on our own machine. 43 of the 47 rules were tried, and 42 matched every line they should. The [log settings](docs/application-log-fields.md) matter: by default some of these lines are not written |
-| How noisy are the rules on clean Windows machines? | 422 detections from 17 rules, all `low` or `medium`, in the logs of seven machines. 230 come from one rule about unsigned programs in Temp, Downloads and Installers folders |
+| How noisy are the rules on clean Windows machines? | 422 detections from 17 rules, all `low` or `medium`, in the logs of seven machines. 136 other rules stayed silent, and 236 could not be measured there. 230 detections come from one rule about unsigned programs in Temp, Downloads and Installers folders |
 | How noisy are they on Linux, web server, proxy, cloud or application logs? | Not measured. We have no clean recordings of these |
 | Were the queries run in Splunk, Elastic or another SIEM? | No |
 | Did a rule catch an attack in production? | We know of no case |
@@ -96,6 +97,9 @@ You edit rules in [`resources/examples/`](resources/examples/). `rules/` is the 
 holds 388 files: the 389 in [`resources/examples/`](resources/examples/) minus 1 template that repeats
 the detection of an `observed_*` rule. The rules hold 388 different detections: 1 `observed_*` rule
 uses the same logic as a `template_*` rule.
+
+Where a rule skips a known program, it checks the full path if that program has one. If it can only check
+the name, its description says so.
 
 Some rules have a longer explanation in [`docs/detection-notes/`](docs/detection-notes/).
 

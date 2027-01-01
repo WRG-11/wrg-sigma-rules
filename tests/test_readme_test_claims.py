@@ -1,6 +1,6 @@
 """README says what was tested. The counts that can be read from this repository are read here.
 
-Not checked: the detections on the clean Windows logs. That needs the logs and Hayabusa.
+Not checked: the count of detections on the wrong event type. That needs the logs and Hayabusa.
 """
 
 import json
@@ -54,6 +54,15 @@ def test_readme_counts_the_rules_compared_with_a_source() -> None:
                 human.add(record["rule"])
     assert (int(claim[1]), int(claim[2])) == (len(compared), len(list(EXAMPLES.rglob("observed_*.yml"))))
     assert not human, "README says that no human reviewed the rules"
+
+
+def test_readme_counts_the_clean_windows_detections() -> None:
+    claim = re.search(r"(\d+) detections from (\d+) rules.*?(\d+) other rules stayed silent, and (\d+) could", README)
+    assert claim, "README no longer gives the counts on the clean Windows logs"
+    page = " ".join((ROOT / "docs" / "rule-evidence.md").read_text(encoding="utf-8").split())
+    card = re.search(r"(\d+) from (\d+) rules\. (\d+) rules had 0\. (\d+) cannot be measured there, 0 not measured, 0 ", page)
+    assert card, "docs/rule-evidence.md has no counts, or some of them are missing or old"
+    assert claim.groups() == card.groups()
 
 
 def test_readme_sigma_cli_command_gives_the_query_it_shows() -> None:
