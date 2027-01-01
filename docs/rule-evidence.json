@@ -85,7 +85,7 @@
   {
    "rule": "resources/examples/code_review/observed_ai_fingerprint_hallucinated_cvss.yml",
    "id": "f6df2c93-3e57-5bf7-b3c4-0aa7322c7423",
-   "title": "AI-Generated Code with Hallucinated CVSS Reference",
+   "title": "CVSS Score or CVE ID in a Python Comment or Docstring",
    "status": "experimental",
    "level": "medium",
    "source_comparison": {

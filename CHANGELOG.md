@@ -286,6 +286,17 @@ of 52. The rules now use the detector name and match all of them.
 - `unicode_watermark` moved from `medium` to `low`, because one curly quote is enough to match.
 - The samples are scanner output for test files we wrote, so they stay `synthetic`.
 
+### Changed: the nine AI-fingerprint rules claim only what has a source
+
+We compared each description and false-positive list with the scanner's code and with the cited page.
+
+- Claims without a source or a measurement are gone, such as a false-flag rate of about 30% and "near-zero
+  false positives".
+- Every description now says what the detector looks for, that the rule matches every finding, and that one
+  finding does not prove that a model wrote the code.
+- Four templates cited a Google report that does not mention their pattern. They now cite a source that does.
+- `hallucinated_cvss` has a new title, because the scanner does not check whether the score is real.
+
 ### Changed: 106 template samples say where they come from
 
 80 template sample files had 288 entries without an `origin`. 106 entries have one now:

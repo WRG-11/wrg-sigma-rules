@@ -1,12 +1,13 @@
 title: Unicode Watermarking / Homoglyph Signature in Source Code
 id: 9e486fcf-547e-5ff7-815d-8c5b78d9eabc
 status: experimental
-description: 'Detects zero-width characters (U+200B/200C/200D, or a mid-file U+FEFF), a curated set of Cyrillic/Greek characters
-  substituted inside an otherwise-Latin identifier (homoglyph/IDN-homograph pattern), or curly/smart quotes (a Python
-  SyntaxError as a string delimiter, so any occurrence sits inside a string literal''s content or a comment). Mechanical,
-  high-precision signals typical of text copy-pasted from a chat UI or a deliberate steganographic watermark.'
+description: 'Detects three kinds of characters in a Python file: zero-width characters, Cyrillic or Greek letters
+  inside a Latin word, and curly quotes. Look-alike letters can hide a second function behind a familiar name
+  (CVE-2021-42694). Zero-width characters and curly quotes can simply come from copied text. The detector does not
+  look for bidirectional control characters. The rule matches every finding this detector writes. One finding does not
+  prove that a model wrote the code.'
 references:
-- https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
+- https://trojansource.codes/
 author: WinstonRedGuard
 date: '2026-08-04'
 modified: '2027-01-01'
@@ -18,9 +19,8 @@ detection:
     detector: unicode_watermark
   condition: selection
 falsepositives:
-- Genuine multilingual comments/strings in non-Latin script (flagged only when a confusable character is embedded inside
-  an otherwise-Latin word, not for bare non-Latin text)
-- Copy-pasted text from a word processor (smart quotes) with no AI involvement
+- Text copied from a word processor or a web page
+- Joined emoji, and scripts that need zero-width joiners
 level: low
 tags:
 - attack.t1027
