@@ -44,7 +44,7 @@ event.
 To scan Windows event log files, use a tool that reads a rule's `logsource`.
 [Zircolite's rule packages](https://github.com/wagga40/Zircolite-Rules-v2) already include our Windows
 and Linux rules. Hayabusa does not read `logsource`, so do not point it at `rules/` directly: version
-4.6.1 ran our rules on other events too, and that caused 7,680 of 8,102 detections on the clean logs
+4.6.1 ran our rules on other events too, and that caused 7,680 of 8,103 detections on the clean logs
 described below. Hayabusa's authors have a
 [converter](https://github.com/Yamato-Security/sigma-to-hayabusa-converter) for this. We have not tried
 it on these rules.
@@ -65,14 +65,14 @@ A stock installation writes the log for 117 of the 389 rules. 29 of those read a
 | Do the `observed_*` rules say what their source says? | 263 of the 264 were compared with the text of a source they cite, and the errors found were corrected. This was not a human review. The [records](docs/source-reviews/) say what each source supports |
 | Was the matching event recorded in a real log? | For 34 rules. For 6 more, the cited source prints the command or request. The other samples were written by hand or do not say where they come from |
 | Do the Flowise and Open WebUI rules match what those programs log? | We sent harmless test requests to Flowise 3.0.13 and Open WebUI v0.9.5 on our own machine. 43 of the 47 rules were tried, and 42 matched every line they should. The [log settings](docs/application-log-fields.md) matter: by default some of these lines are not written |
-| How noisy are the rules on clean Windows machines? | 422 detections from 17 rules, all `low` or `medium`, in the logs of seven machines. 136 other rules stayed silent, and 236 could not be measured there. 230 detections come from one rule about unsigned programs in Temp, Downloads and Installers folders |
+| How noisy are the rules on clean Windows machines? | 423 detections from 17 rules, all `low` or `medium`, in the logs of seven machines. 136 other rules stayed silent, and 236 could not be measured there. 230 detections come from one rule about unsigned programs in Temp, Downloads and Installers folders |
 | How noisy are they on Linux, web server, proxy, cloud or application logs? | Not measured. We have no clean recordings of these |
 | Were the queries run in Splunk, Elastic or another SIEM? | No |
 | Did a rule catch an attack in production? | We know of no case |
 
 The clean logs are the seven machines of the [Nextron EVTX
 baseline](https://github.com/NextronSystems/evtx-baseline/releases/tag/v0.8.5) v0.8.5, scanned on
-2027-01-01. Two programs gave the same 422 detections: our own evaluator, and Hayabusa 4.6.1 after we
+2027-01-02. Two programs gave the same 423 detections: our own evaluator, and Hayabusa 4.6.1 after we
 removed detections on the wrong event type.
 
 ### Rule status

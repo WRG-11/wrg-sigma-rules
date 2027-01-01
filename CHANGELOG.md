@@ -135,7 +135,7 @@ name, level or detection.
   `observed_*` rule, so that one event is not reported twice.
 - [Rule evidence](docs/rule-evidence.md) has one line per rule: was it compared with its source, where does
   its sample come from, and how many detections did it give on clean Windows logs. 153 rules could be
-  measured there: 17 gave 422 detections and 136 gave none. The other 236 could not be measured.
+  measured there: 17 gave 423 detections and 136 gave none. The other 236 could not be measured.
 - [Rules by product](docs/rules-by-product.md), [attacks on AI applications](docs/ai-attack-index.md),
   [log sources](docs/log-sources.md) and a [MITRE ATLAS mapping](docs/atlas-mapping.md).
 - [Log settings for AI application rules](docs/application-log-fields.md): what to turn on in Open WebUI,

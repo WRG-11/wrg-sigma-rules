@@ -313,9 +313,9 @@
    "cannot_be_measured": "no webserver log"
   },
   "22af9155-9f19-5832-b16a-d080f494ea99": {
-   "counted_on": "2027-01-01",
-   "detection_sha256": "2b9418a550de89ea0dee1102ee6094f6ad048e6b54feff08b5ca88f05e75cf9e",
-   "detections": 4
+   "counted_on": "2027-01-02",
+   "detection_sha256": "2f0deb9d20785257d3b3e9e292d92f2e2fb5528ec02d4fd3f47c5d242ca09c87",
+   "detections": 5
   },
   "2325e4c5-2663-4031-9945-59325016ad80": {
    "counted_on": "2027-01-01",
@@ -443,8 +443,8 @@
    "detections": 0
   },
   "3c5e55c0-da74-59b5-96ab-fc6ca37e996b": {
-   "counted_on": "2027-01-01",
-   "detection_sha256": "804485e9b6dbf40dd09495d3de97f54bd3fa4735693fd97b22c99138bde23e26",
+   "counted_on": "2027-01-02",
+   "detection_sha256": "4d5eeec1d2dc84c7c52e921e081dfd2073b43d4828f450fffdc708c51c8c4d09",
    "cannot_be_measured": "no proxy log"
   },
   "3d66875f-f9bc-4bc5-883a-f11d6966aad7": {
@@ -503,8 +503,8 @@
    "cannot_be_measured": "no webserver log"
   },
   "4659824d-ffbf-5b50-be35-892b4f5b763b": {
-   "counted_on": "2027-01-01",
-   "detection_sha256": "ff91872d0b2f05ffe560a6d9c2ae49478bf9db97a1a330b37cba5b0f45ef1756",
+   "counted_on": "2027-01-02",
+   "detection_sha256": "ce4c1c6202f0b495105a61ba9273ce2d19b0bdf03533917e44bef1a1926c0f8c",
    "cannot_be_measured": "no proxy log"
   },
   "4697aab6-f752-5dcf-b9f2-f1e654416387": {
@@ -718,8 +718,8 @@
    "detections": 0
   },
   "61f1903a-7227-5dc0-882c-95522d071115": {
-   "counted_on": "2027-01-01",
-   "detection_sha256": "7043dc03ce317468569d7904e25d00beb9581d869ea8776a4771c3e4ef5ae900",
+   "counted_on": "2027-01-02",
+   "detection_sha256": "acfcf1138ffd65c58d3a98bf2e9800cfb7227a16bdba0b3d729c5fdf32990abc",
    "detections": 1
   },
   "6222440e-564d-40a6-9898-abfac69943db": {
@@ -743,8 +743,8 @@
    "cannot_be_measured": "no macos process_creation log"
   },
   "638088a7-254d-5bfe-86d0-87d91c20c319": {
-   "counted_on": "2027-01-01",
-   "detection_sha256": "7bc29aa00c1114620810dc9aebddb330a1eaf65dff1ed11e4139e2e899689a58",
+   "counted_on": "2027-01-02",
+   "detection_sha256": "8d5d19034a9cf52521ef4d0c0ac49d56edad803ce54362959bae3e75260b74ab",
    "detections": 0
   },
   "63b6ba50-eb67-5076-bade-690ce0ff0993": {
@@ -803,8 +803,8 @@
    "cannot_be_measured": "no mcp_db_server application log"
   },
   "67677963-fa59-43c3-ac46-a70db515e83a": {
-   "counted_on": "2027-01-01",
-   "detection_sha256": "244c1cfbc1cfd2da57c7f2ed934ccd53b6f740d5dd10f22f1e9f5dbf0eb30f70",
+   "counted_on": "2027-01-02",
+   "detection_sha256": "61c7be8f655dc97b5eef6176b9da810475455aba7be8f591eb8bf7a2991e8d80",
    "detections": 0
   },
   "67764bde-a15e-58a9-b8b0-c7a2cdf84762": {
@@ -853,8 +853,8 @@
    "detections": 0
   },
   "6c2104c1-a153-53f9-adf7-649e0c180d3a": {
-   "counted_on": "2027-01-01",
-   "detection_sha256": "6322e01d8b280b210eee543e1343e547dd2e8da16db2030df80da5c3dc2b7b04",
+   "counted_on": "2027-01-02",
+   "detection_sha256": "289000d1f4fe148962df20a04c8ee12a40c35a4801da303ab181a1a30f495f92",
    "cannot_be_measured": "no webserver log"
   },
   "6d84818c-d8b7-4cce-8f10-b86e8d2e07d9": {
@@ -1413,8 +1413,8 @@
    "cannot_be_measured": "no azure auditlogs log"
   },
   "b8dc85b5-b548-543e-b98f-f6fbcf8d6978": {
-   "counted_on": "2027-01-01",
-   "detection_sha256": "c4e6a73907ac5750e0f956f16a475edcf2d0a94787dd63d198e62583f10a1ba8",
+   "counted_on": "2027-01-02",
+   "detection_sha256": "14d1e1f41b6fa9d80e6d46539c456f91cc55919c25703f67052786809085ce94",
    "detections": 1
   },
   "b8e2f1a4-3c7d-4e9f-9a2b-5d8c1f7e4b3a": {
@@ -1603,8 +1603,8 @@
    "cannot_be_measured": "no webserver log"
   },
   "d4723922-d107-5327-af14-fac7c50ba104": {
-   "counted_on": "2027-01-01",
-   "detection_sha256": "2f98a4de887e283c169558b81bd63337c0ba3591613f82274d069947d763ad6d",
+   "counted_on": "2027-01-02",
+   "detection_sha256": "f6d16643a9e87bb212bfb1a850cd551227661673ef3c1abef71ac490ad157bbf",
    "cannot_be_measured": "no proxy log"
   },
   "d4a5b6c7-5e9f-4b2d-9c4e-7f1a3b9c6d5e": {
@@ -1668,8 +1668,8 @@
    "detections": 0
   },
   "dd85979f-4400-558d-ba48-c3655c20beb0": {
-   "counted_on": "2027-01-01",
-   "detection_sha256": "b5a96f9afccdea4a81b82e50f19aa1a52d77407521ea31b0a972cfcd24bf77d3",
+   "counted_on": "2027-01-02",
+   "detection_sha256": "547f259234f66cde5a9f864d1916439520134ee35c70ae81c0fcf2d2b0a0ba69",
    "cannot_be_measured": "field never filled: DestinationHostname"
   },
   "de2a3947-3d12-5baa-9f6d-2a26cd9712cc": {
@@ -1783,8 +1783,8 @@
    "cannot_be_measured": "no linux file_event log"
   },
   "eec23eae-8ab5-51ca-ab6d-d2719e710732": {
-   "counted_on": "2027-01-01",
-   "detection_sha256": "e3cac16a39abd62422b7a813b5933ae99d4010c6052c9df4afb492d877c7ff53",
+   "counted_on": "2027-01-02",
+   "detection_sha256": "00227bc3cab35dedcbe4dfcb1cafc2c344bc6e5fbc3877733c6a0eeb11058935",
    "detections": 0
   },
   "f060a5bb-b311-52d2-bd7c-5de13ea35426": {
