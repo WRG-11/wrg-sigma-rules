@@ -8,7 +8,7 @@ There is no score, because one number would hide which part is missing.
 |---|---|
 | Was it compared with the source it cites? | 263 of the 264 `observed_*` rules. 1 has a record that answers none of the three questions, 0 have no record. The other 125 are pattern rules, which claim no incident |
 | Did a human review that comparison? | 0 rules |
-| Where does the event it must match come from? | Recorded log: 31. Copied from a document: 7. Written by hand: 98. Origin not stated: 247. No such sample: 6 |
+| Where does the event it must match come from? | Recorded log: 31. Copied from a document: 5. Written by hand: 98. Origin not stated: 249. No such sample: 6 |
 | How many detections on clean Windows logs? | 422 from 17 rules. 136 rules had 0. 236 cannot be measured there, 0 not measured, 0 measured on an older version |
 | Does a stock installation write its log? | Yes: 88. Yes, but a field is missing: 29. Needs a setting or an agent: 238. No standard log: 34 |
 
@@ -265,7 +265,7 @@ There is no score, because one number would hide which part is missing.
 | [BlackNevas - File Renamed with the .-encrypted Extension](../resources/examples/impact/observed_blacknevas_t1486_dash_encrypted_extension.yml) | experimental, high | yes / yes / yes | origin not stated | 0 | needs a setting or an agent |
 | [Booba Project - Ransom Note or .booba Extension Written](../resources/examples/impact/observed_booba_project_t1486.yml) | experimental, high | yes / yes / yes | origin not stated | 0 | needs a setting or an agent |
 | [BravoX - 00\_Recovery\_Notes.txt Ransom Note Written](../resources/examples/impact/observed_bravox_t1486_recovery_notes_ransom_note.yml) | experimental, high | yes / yes / yes | origin not stated | 0 | needs a setting or an agent |
-| [Chaos - Encryptor Started with /lkey and /encrypt\_step Arguments](../resources/examples/impact/observed_chaos_t1486_encryptor_lkey_encrypt_step_arguments.yml) | experimental, critical | yes / yes / yes | copied from a document | 0 | needs a setting or an agent |
+| [Chaos - Encryptor Started with /lkey and /encrypt\_step Arguments](../resources/examples/impact/observed_chaos_t1486_encryptor_lkey_encrypt_step_arguments.yml) | experimental, critical | yes / yes / yes | origin not stated | 0 | needs a setting or an agent |
 | [Crypto24 - File Renamed with the .crypto24 Extension](../resources/examples/impact/observed_crypto24_t1486.yml) | experimental, high | yes / yes / yes | written by hand | 0 | needs a setting or an agent |
 | [DeadLock - DefaultIcon Registered for the .dlock Extension](../resources/examples/impact/observed_deadlock_t1486_dlock_extension_icon_registry.yml) | experimental, high | yes / yes / yes | origin not stated | 0 | needs a setting or an agent |
 | [Doommageddon - File Renamed with the .doomag Extension](../resources/examples/impact/observed_doommageddon_t1486.yml) | experimental, high | yes / open / yes | written by hand | 0 | needs a setting or an agent |
@@ -403,7 +403,7 @@ There is no score, because one number would hide which part is missing.
 | [Run Key SystemLock Added](../resources/examples/persistence/observed_nikc2_systemlock_run_key_t1547_001.yml) | experimental, medium | yes / yes / yes | origin not stated | 0 | needs a setting or an agent |
 | [Ollama for Windows - Unsigned Update Written to Startup through Path Traversal](../resources/examples/persistence/observed_ollama_windows_update_rce_startup_t1547_001.yml) | experimental, high | yes / yes / yes | origin not stated | cannot be measured: never seen: ollama | needs a setting or an agent |
 | [Fake Solidity Extension - Run Key for a Script Under Users Public](../resources/examples/persistence/observed_openvsx_solidity_extensions_t1547_001.yml) | experimental, high | yes / yes / yes | written by hand | 0 | needs a setting or an agent |
-| [Payouts King - SYSTEM Scheduled Task Under the Mozilla Folder Name Used by the Encryptor](../resources/examples/persistence/observed_payoutsking_t1053_005_mozilla_named_system_task.yml) | experimental, medium | yes / yes / yes | copied from a document | 0 | needs a setting or an agent |
+| [Payouts King - SYSTEM Scheduled Task Under the Mozilla Folder Name Used by the Encryptor](../resources/examples/persistence/observed_payoutsking_t1053_005_mozilla_named_system_task.yml) | experimental, medium | yes / yes / yes | origin not stated | 0 | needs a setting or an agent |
 | [Photo ZIP Campaign - Node.js Implant Persistence through an HKCU Run Key](../resources/examples/persistence/observed_photo_zip_nodejs_run_key_persistence_t1547_001.yml) | experimental, medium | yes / yes / yes | origin not stated | 0 | needs a setting or an agent |
 | [TA456 LEMPO - Run Key Starts Schedule.vbs from the Perflog Folder](../resources/examples/persistence/observed_ta456_lempo_run_key_t1547_001.yml) | experimental, high | yes / yes / yes | written by hand | 0 | needs a setting or an agent |
 | [Vortex - Authenticator Registered Under the Device Name Pixel 10a](../resources/examples/persistence/observed_vortex_t1098_005.yml) | experimental, medium | yes / yes / yes | origin not stated | cannot be measured: no azure auditlogs log | yes |

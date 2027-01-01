@@ -45,8 +45,8 @@ We went through 220 `observed_` rules whose samples did not all say where they c
 - **`synthetic`, 161 samples.** A detection note says the samples were written from the report, or the event
   holds a value no real system logs: a reserved name such as `example.org`, a documentation address, a cut-off
   hash or user id, or a made-up user name.
-- **`documented`, 10 samples for seven rules.** The source prints the command or request in full and says it ran
-  or was received. Six of these samples are new. Where the source does not print the program path, we added it
+- **`documented`, 7 samples for five rules.** The source prints the command or request in full and says it ran
+  or was received. Three of these samples are new. A command with a placeholder does not count. Where the source does not print the program path, we added it
   and `origin_ref` says so.
 - **No origin, 447 samples.** Nothing shows whether they were recorded or written by hand.
 

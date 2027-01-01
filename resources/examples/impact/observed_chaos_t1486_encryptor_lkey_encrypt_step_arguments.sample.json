@@ -1,5 +1,4 @@
 [
   {"expect_match": true, "event": {"Image": "C:\\Users\\Public\\enc.exe", "CommandLine": "enc.exe /lkey:abcd /encrypt_step:40"}},
-  {"expect_match": false, "event": {"Image": "C:\\Users\\Public\\enc.exe", "CommandLine": "enc.exe /encrypt_step:40"}},
-  {"expect_match": true, "origin": "documented", "origin_ref": "https://blog.talosintelligence.com/new-chaos-ransomware/", "event": {"CommandLine": "Enc.exe /lkey:\"\" /encrypt_step:40 /work_mode:local_network"}}
+  {"expect_match": false, "event": {"Image": "C:\\Users\\Public\\enc.exe", "CommandLine": "enc.exe /encrypt_step:40"}}
 ]

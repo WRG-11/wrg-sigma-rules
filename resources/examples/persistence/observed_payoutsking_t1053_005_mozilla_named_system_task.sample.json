@@ -1,6 +1,4 @@
 [
   {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\schtasks.exe", "CommandLine": "schtasks \\create \\tn \\Mozilla\\UpdateTask \\ru system"}},
-  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\schtasks.exe", "CommandLine": "schtasks \\create \\tn \\Vendor\\UpdateTask \\ru system"}},
-  {"expect_match": true, "origin": "documented", "origin_ref": "https://www.zscaler.com/blogs/security-research/payouts-king-takes-aim-ransomware-throne (command line; the image path is added)", "event": {"Image": "C:\\Windows\\System32\\schtasks.exe", "CommandLine": "schtasks.exe /s \"localhost\" /ru \"SYSTEM\" /create /f /sc ONSTART /TN \\Mozilla\\UpdateTask /TR \"\""}},
-  {"expect_match": true, "origin": "documented", "origin_ref": "https://www.zscaler.com/blogs/security-research/payouts-king-takes-aim-ransomware-throne (command line; the image path is added)", "event": {"Image": "C:\\Windows\\System32\\schtasks.exe", "CommandLine": "schtasks.exe /s \"localhost\" /ru \"SYSTEM\" /create /f /sc ONSTART /TN \\Mozilla\\ElevateTask /TR \"\""}}
+  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\schtasks.exe", "CommandLine": "schtasks \\create \\tn \\Vendor\\UpdateTask \\ru system"}}
 ]
