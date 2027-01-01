@@ -29,6 +29,8 @@
   },
   {
     "expect_match": false,
+    "origin": "capture",
+    "origin_ref": "https://github.com/NextronSystems/evtx-baseline/releases/tag/v0.8.5 (win11-client-2023.tgz, Sysmon operational log, record 154490)",
     "event": {
       "Image": "C:\\Windows\\SysWOW64\\cmd.exe",
       "CommandLine": "cmd.exe /c rmdir /s /q \"C:\\Program Files (x86)\\VideoLAN\\VLC\""

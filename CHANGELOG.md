@@ -275,6 +275,53 @@ alert rate of a company network.
 - Three rules for npm and skill attacks had `status: test` on their base events without a recording.
   They say `experimental` now, like the rule that alerts.
 
+### Fixed: five AI-fingerprint templates now match what the scanner writes
+
+`ai_prose`, `ai_provenance`, `hallucinated_import`, `prompt_artifacts` and `unicode_watermark` looked for one
+fixed text. We compared them with real scanner output, 2,698 findings in 778 Python files: `prompt_artifacts`
+and `unicode_watermark` matched none of their 76 and 51 findings, `ai_prose` 5 of 240 and `ai_provenance` 15
+of 52. The rules now use the detector name and match all of them.
+
+- **Expect more matches.** To get only some findings, add a condition on `evidence`.
+- `unicode_watermark` moved from `medium` to `low`, because one curly quote is enough to match.
+- The samples are scanner output for test files we wrote, so they stay `synthetic`.
+
+### Changed: the nine AI-fingerprint rules claim only what has a source
+
+We compared each description and false-positive list with the scanner's code and with the cited page.
+
+- Claims without a source or a measurement are gone, such as a false-flag rate of about 30% and "near-zero
+  false positives".
+- Every description now says what the detector looks for, that the rule matches every finding, and that one
+  finding does not prove that a model wrote the code.
+- Four templates cited a Google report that does not mention their pattern. They now cite a source that does.
+- `hallucinated_cvss` has a new title, because the scanner does not check whether the score is real.
+
+### Changed: 106 template samples say where they come from
+
+80 template sample files had 288 entries without an `origin`. 106 entries have one now:
+
+- 102 are `synthetic`. The notes of the people who added them say so, or the entry itself shows it, for
+  example with an address reserved for documentation.
+- 4 are `capture`. Three are harmless events that were found again, field by field, in the clean Windows
+  logs. One is an Entra audit event from splunk/attack_data, and its rule,
+  `template_entra_audit_service_principal_credential_t1098_001`, is `test` now.
+- 182 have no proof either way and stay without a label.
+
+Labelling changed no event. The entries of the five AI-fingerprint templates above were replaced after that.
+
+### Added: recorded samples for two more templates
+
+Seven rules matched a recorded attack but had no sample from one. Two have it now and are `test`:
+
+- `template_t1218_011_rundll32_user_writable_dll`: rundll32 opens a control panel file from
+  `C:\ProgramData`.
+- `template_t1620_dotnet_reflection_assembly_load`: PowerShell loads an assembly from memory. The
+  payload is cut out of the command line, and the sample says so.
+
+The other five matched for a different reason than the rule describes, so they got no sample. The
+SharePoint rule (CVE-2026-58644) matched an attack on Exchange.
+
 ### Changed: two discovery templates cover more tools
 
 - `template_t1046_nmap_network_service_discovery` now finds NetExec, masscan, Advanced IP Scanner and

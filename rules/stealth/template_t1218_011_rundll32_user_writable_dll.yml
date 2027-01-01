@@ -1,6 +1,6 @@
 title: Rundll32 Loading a DLL from a User-Writable Path
 id: bfa09052-9fcb-58a6-9801-328bbb75c092
-status: experimental
+status: test
 description: >-
   Canonical Sigma detection template for MITRE ATT&CK T1218.011 (System
   Binary Proxy Execution: Rundll32). Detects rundll32 loading a DLL from a

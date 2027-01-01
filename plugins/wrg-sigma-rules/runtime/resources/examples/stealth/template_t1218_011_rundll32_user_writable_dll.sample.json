@@ -1,8 +1,9 @@
 [
-  {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\rundll32.exe", "CommandLine": "rundll32.exe C:\\Users\\alice\\AppData\\Local\\Temp\\x.dll,Start"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\rundll32.exe", "CommandLine": "rundll32.exe C:\\Users\\alice\\AppData\\Local\\Temp\\x.dll,Start"}},
   {"expect_match": true, "event": {"Image": "C:\\Windows\\System32\\rundll32.exe", "CommandLine": "rundll32.exe C:\\ProgramData\\cache\\y.dll,DllRegisterServer"}},
   {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\rundll32.exe", "CommandLine": "rundll32.exe C:\\Windows\\System32\\shell32.dll,Control_RunDLL"}},
-  {"expect_match": false, "event": {"Image": "C:\\Windows\\System32\\rundll32.exe", "CommandLine": "rundll32.exe C:\\Users\\alice\\AppData\\Local\\Temp\\x.dll"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\rundll32.exe", "CommandLine": "rundll32.exe C:\\Users\\alice\\AppData\\Local\\Temp\\x.dll"}},
   {"expect_match": false, "origin": "capture", "origin_ref": "https://github.com/NextronSystems/evtx-baseline/releases/tag/v0.8.5 (win7-x86.tgz, Sysmon operational log, record 18186)", "event": {"Image": "C:\\Windows\\System32\\rundll32.exe", "CommandLine": "\"C:\\Windows\\system32\\rundll32.exe\" C:\\Windows\\system32\\shell32.dll,OpenAs_RunDLL C:\\Users\\evtx\\Downloads\\windows6.1-kb4474419-v3-x86_0f687d50402790f340087c576886501b3223bec6.msu", "ParentImage": "C:\\Windows\\explorer.exe"}},
-  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\rundll32.exe", "CommandLine": "\"C:\\Windows\\system32\\rundll32.exe\" C:\\Users\\alice\\AppData\\Local\\Temp\\shell32.dll,OpenAs_RunDLL x"}}
+  {"expect_match": true, "origin": "synthetic", "event": {"Image": "C:\\Windows\\System32\\rundll32.exe", "CommandLine": "\"C:\\Windows\\system32\\rundll32.exe\" C:\\Users\\alice\\AppData\\Local\\Temp\\shell32.dll,OpenAs_RunDLL x"}},
+  {"expect_match": true, "origin": "capture", "origin_ref": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/defense_evasion/host/psh_control_panel_execution.zip", "event": {"Image": "C:\\Windows\\System32\\rundll32.exe", "CommandLine": "\"C:\\windows\\system32\\rundll32.exe\" Shell32.dll,Control_RunDLL C:\\ProgramData\\calc.cpl", "ParentImage": "C:\\Windows\\System32\\control.exe"}}
 ]

@@ -1,6 +1,6 @@
 [
-  {"expect_match": true, "event": {"cs-uri-stem": "/authorize", "cs-uri-query": "response_type=code&client_id=x&redirect_uri=https%3A%2F%2Fevil.example%2Fcb"}},
-  {"expect_match": true, "event": {"cs-uri-stem": "/authorize", "cs-uri-query": "response_type=code&client_id=x&redirect_uri=http://127.0.0.2.evil.example/"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"cs-uri-stem": "/authorize", "cs-uri-query": "response_type=code&client_id=x&redirect_uri=https%3A%2F%2Fevil.example%2Fcb"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"cs-uri-stem": "/authorize", "cs-uri-query": "response_type=code&client_id=x&redirect_uri=http://127.0.0.2.evil.example/"}},
   {"expect_match": false, "event": {"cs-uri-stem": "/authorize", "cs-uri-query": "response_type=code&client_id=x&redirect_uri=https%3A%2F%2Fclaude.ai%2Fapi%2Fmcp%2Fauth_callback&state=1"}},
-  {"expect_match": false, "event": {"cs-uri-stem": "/oauth2/auth", "cs-uri-query": "response_type=code&client_id=x&redirect_uri=https%3A%2F%2Fapp.company.example%2Fcallback"}}
+  {"expect_match": false, "origin": "synthetic", "event": {"cs-uri-stem": "/oauth2/auth", "cs-uri-query": "response_type=code&client_id=x&redirect_uri=https%3A%2F%2Fapp.company.example%2Fcallback"}}
 ]

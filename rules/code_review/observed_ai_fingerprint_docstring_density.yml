@@ -1,8 +1,10 @@
 title: LLM-Typical Tutorial Density in Production Code
 id: c8a1802e-65ee-5331-bd9e-3b4946c97cdc
 status: experimental
-description: 'Detects abnormally high docstring + inline-comment density for a production-grade source file. LLM output tends
-  to explain every line in tutorial-grade prose where human-authored code defers to identifiers.'
+description: 'Detects a Python file where more than 35% of the non-empty lines are comments or docstrings and at least
+  three lines use tutorial wording such as "Step 1:" or "Note that". Google lists an abundance of educational
+  docstrings among the signs that an exploit script was written with an AI model. The rule matches every finding this
+  detector writes. One finding does not prove that a model wrote the code.'
 references:
 - https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
 author: WinstonRedGuard
@@ -16,8 +18,8 @@ detection:
     detector: docstring_density
   condition: selection
 falsepositives:
-- Heavily documented public libraries
-- Pedagogical / example code
+- Well documented libraries
+- Tutorials and example code
 level: low
 tags:
 - attack.t1027

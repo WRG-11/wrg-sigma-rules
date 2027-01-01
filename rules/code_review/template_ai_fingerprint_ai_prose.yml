@@ -1,14 +1,13 @@
 title: LLM-Typical AI-Prose / Linguistic Tells
 id: c84b8abd-c7e6-50bf-b227-20b88ae60224
 status: experimental
-description: 'Detects linguistic AI-prose tells in code comments, docstrings, and string literals: em-dash density excess
-  above the human-prose baseline (3.83/1k words; Claude ~9/1k), AI-vocabulary words (delve, tapestry, meticulous, ...),
-  multi-word boilerplate phrases (at its core, it is worth noting, ...), rule-of-three structural patterns, and inline-bold-list
-  items. Fires only on dense co-occurrence (2+ distinct tell kinds) to suppress single-signal false positives. Weight
-  0.20 / max-confidence 0.80 -- linguistic tells are inherently low-certainty and are best interpreted together with
-  structural detector signals.'
+description: 'Detects writing habits often linked to AI text in a Python file: many em dashes, words such as "delve"
+  or "meticulous", stock phrases such as "it is worth noting", lists of three, and lists with bold labels. Em dashes
+  count when there are more than 3.83 per 1,000 words, the median of the human texts in the cited study. The detector
+  writes findings only when a file shows at least two of these habits, one finding for each habit. The rule matches
+  every finding this detector writes. One finding does not prove that a model wrote the code.'
 references:
-- https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
+- https://arxiv.org/abs/2603.27006
 author: WinstonRedGuard
 date: '2026-06-22'
 modified: '2027-01-01'
@@ -18,14 +17,10 @@ logsource:
 detection:
   selection:
     detector: ai_prose
-    evidence|contains:
-    - 'ai_phrase: ''it is worth noting'''
-    - 'ai_vocab: delve, meticulous'
   condition: selection
 falsepositives:
-- Human-authored prose that uses em-dashes or AI-adjacent vocabulary
-- Non-native English technical writing (higher false-flag rate ~30%)
-- Heavily documented repositories (high docstring/comment density)
+- People who use em dashes, lists of three or these words in their own writing
+- Files with long comments or docstrings
 level: low
 tags:
 - attack.t1027

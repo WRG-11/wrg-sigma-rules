@@ -1,16 +1,5 @@
 [
-  {
-    "expect_match": true,
-    "event": {
-      "detector": "prompt_artifacts",
-      "evidence": "System prompt starts: Core Judgment Rules:"
-    }
-  },
-  {
-    "expect_match": false,
-    "event": {
-      "detector": "prompt_artifacts",
-      "evidence": "Configuration key: review rules"
-    }
-  }
+  {"expect_match": true, "origin": "synthetic", "event": {"detector": "prompt_artifacts", "evidence": "Core Judgment Rules"}},
+  {"expect_match": true, "origin": "synthetic", "event": {"detector": "prompt_artifacts", "evidence": "You are an expert in"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"detector": "ai_prose", "evidence": "ai_vocab: delve, meticulous"}}
 ]

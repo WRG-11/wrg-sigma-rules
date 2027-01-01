@@ -85,7 +85,7 @@
   {
    "rule": "resources/examples/code_review/observed_ai_fingerprint_hallucinated_cvss.yml",
    "id": "f6df2c93-3e57-5bf7-b3c4-0aa7322c7423",
-   "title": "AI-Generated Code with Hallucinated CVSS Reference",
+   "title": "CVSS Score or CVE ID in a Python Comment or Docstring",
    "status": "experimental",
    "level": "medium",
    "source_comparison": {
@@ -117,7 +117,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -137,7 +137,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -157,7 +157,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -177,7 +177,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -192,12 +192,12 @@
    "id": "9e486fcf-547e-5ff7-815d-8c5b78d9eabc",
    "title": "Unicode Watermarking / Homoglyph Signature in Source Code",
    "status": "experimental",
-   "level": "medium",
+   "level": "low",
    "source_comparison": {
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -667,7 +667,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -1412,7 +1412,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2087,7 +2087,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2107,7 +2107,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2127,7 +2127,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2147,7 +2147,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2167,7 +2167,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2327,7 +2327,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2537,7 +2537,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -2557,7 +2557,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -5507,7 +5507,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -6852,7 +6852,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -6872,7 +6872,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7072,7 +7072,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7717,7 +7717,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7737,7 +7737,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7757,7 +7757,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -7811,14 +7811,14 @@
    "rule": "resources/examples/persistence/template_entra_audit_service_principal_credential_t1098_001.yml",
    "id": "88f7db50-d83b-4b2b-8caa-5e9301fd0ca2",
    "title": "Azure Auditlogs Service Principal Credential Added",
-   "status": "experimental",
+   "status": "test",
    "level": "medium",
    "source_comparison": {
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
+    "origin": "capture",
+    "recorded_events": 1
    },
    "clean_windows": {
     "result": "cannot_be_measured",
@@ -7877,7 +7877,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -8207,7 +8207,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -8227,7 +8227,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -8417,7 +8417,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -8933,7 +8933,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {
@@ -8987,14 +8987,14 @@
    "rule": "resources/examples/stealth/template_t1218_011_rundll32_user_writable_dll.yml",
    "id": "bfa09052-9fcb-58a6-9801-328bbb75c092",
    "title": "Rundll32 Loading a DLL from a User-Writable Path",
-   "status": "experimental",
+   "status": "test",
    "level": "medium",
    "source_comparison": {
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
+    "origin": "capture",
+    "recorded_events": 1
    },
    "clean_windows": {
     "result": "measured",
@@ -9027,14 +9027,14 @@
    "rule": "resources/examples/stealth/template_t1620_dotnet_reflection_assembly_load.yml",
    "id": "39e96b25-7d32-4ac6-ae07-1f007a1bf8c2",
    "title": "PowerShell .NET Reflection Assembly Load",
-   "status": "experimental",
+   "status": "test",
    "level": "medium",
    "source_comparison": {
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
-    "recorded_events": 0
+    "origin": "capture",
+    "recorded_events": 1
    },
    "clean_windows": {
     "result": "measured",
@@ -9093,7 +9093,7 @@
     "result": "pattern_rule"
    },
    "matching_sample": {
-    "origin": "unknown",
+    "origin": "synthetic",
     "recorded_events": 0
    },
    "clean_windows": {

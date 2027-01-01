@@ -1,4 +1,4 @@
 [
-  {"expect_match": true, "event": {"ActivityDisplayName": "Add a partner to cross-tenant access setting", "Result": "success"}},
-  {"expect_match": false, "event": {"ActivityDisplayName": "Delete partner specific cross-tenant access setting", "Result": "success"}}
+  {"expect_match": true, "origin": "synthetic", "event": {"ActivityDisplayName": "Add a partner to cross-tenant access setting", "Result": "success"}},
+  {"expect_match": false, "origin": "synthetic", "event": {"ActivityDisplayName": "Delete partner specific cross-tenant access setting", "Result": "success"}}
 ]
