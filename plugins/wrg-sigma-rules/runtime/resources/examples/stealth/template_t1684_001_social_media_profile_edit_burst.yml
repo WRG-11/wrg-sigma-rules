@@ -44,16 +44,16 @@ detection:
   condition: (selection_profile_host or selection_profile_subdomain) and selection_brand_persona_profile_edit and not filter_corporate_brand_tooling
 level: informational
 tags:
-- attack.t1684.001
+- attack.t1585.001
 ---
 title: Repeated Profile Edits with a Senior or Press Job Title
 id: 0406f2bb-4bd0-5d83-84a0-f5f3ef9c989e
 status: experimental
 description: >-
-  Generic pattern for MITRE ATT&CK T1684.001. One social media host gets six profile edits with
+  Generic pattern for MITRE ATT&CK T1585.001. One social media host gets six profile edits with
   a senior or press job title in 30 minutes. It cites no incident and names no actor.
 references:
-- https://attack.mitre.org/techniques/T1684/001/
+- https://attack.mitre.org/techniques/T1585/001/
 author: WinstonRedGuard
 date: '2026-08-23'
 modified: '2027-01-01'
@@ -70,6 +70,6 @@ falsepositives:
 - Approved branding, software deployment, or security-validation workflows can produce the same profile or execution-path telemetry.
 level: medium
 tags:
-- attack.t1684.001
+- attack.t1585.001
 - wrg.correlation
 - wrg.template

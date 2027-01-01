@@ -2,13 +2,13 @@ title: Unsigned Executable Launched from Temp, Downloads or Installers
 id: 002bd902-f6ee-54dc-9693-235badec6aaf
 status: test
 description: >-
-  Generic pattern for MITRE ATT&CK T1195. An unsigned program or library is loaded from a Temp,
+  Generic pattern for MITRE ATT&CK T1204.002. An unsigned program or library is loaded from a Temp,
   Downloads or Installers folder. Files in installer unpack folders under Temp are skipped
   unless a Windows program loads them, so an attacker who starts their own program from a folder
   with such a name is missed. It cites no incident and names no actor. The id of the observed_
   rule that had the same detection is listed under related.
 references:
-- https://attack.mitre.org/techniques/T1195/
+- https://attack.mitre.org/techniques/T1204/002/
 author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
@@ -54,6 +54,6 @@ falsepositives:
 - Developer tooling installed per-user, which is unsigned or signed by a small publisher
 level: low
 tags:
-- attack.t1195
+- attack.t1204.002
 - wrg.template
 - wrg.tactic.initial_access

@@ -2,11 +2,11 @@ title: Persona or Fake-Profile Generator Run from a Script Host
 id: 601b9767-137e-52c0-9886-88600e27383c
 status: experimental
 description: >-
-  Generic pattern for MITRE ATT&CK T1684.001. A script host runs a tool that generates fake
+  Generic pattern for MITRE ATT&CK T1585. A script host runs a tool that generates fake
   people or portraits. It cites no incident and names no actor. The id of the observed_ rule
   that had the same detection is listed under related.
 references:
-- https://attack.mitre.org/techniques/T1684/001/
+- https://attack.mitre.org/techniques/T1585/
 author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
@@ -38,6 +38,6 @@ falsepositives:
 - Design or marketing tooling generating placeholder avatars and bios for mockups
 level: medium
 tags:
-- attack.t1684.001
+- attack.t1585
 - wrg.template
 - wrg.tactic.stealth

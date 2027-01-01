@@ -1,12 +1,12 @@
 title: Unsigned DLL Loaded from a User-Writable Path
 id: ce82f814-68e6-5d95-ab82-d716bf98759d
 status: experimental
-description: Canonical sigma detection template for MITRE ATT&CK T1574 (Hijack Execution Flow (DLL search-order hijack / side-loading)).
+description: Canonical sigma detection template for MITRE ATT&CK T1574.001 (DLL).
   Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
   before deployment. Files in installer unpack folders under Temp are skipped unless a Windows program loads them, so an attacker who starts their own program from a folder with such a name is missed.
   A match shows an unsigned DLL loaded from Temp, Downloads or Public, not that a search order was abused.
 references:
-- https://attack.mitre.org/techniques/T1574/
+- https://attack.mitre.org/techniques/T1574/001/
 author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
@@ -38,6 +38,6 @@ falsepositives:
 - Sensors that never populate the Signed field, which leaves filter_signed inert and makes every load in these paths match -- confirm the field is mapped before trusting the filter to carry the rule
 level: low
 tags:
-- attack.t1574
+- attack.t1574.001
 - wrg.template
 - wrg.tactic.stealth

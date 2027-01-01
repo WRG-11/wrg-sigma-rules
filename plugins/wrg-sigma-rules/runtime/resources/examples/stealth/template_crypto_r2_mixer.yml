@@ -4,7 +4,7 @@ status: experimental
 description: Template for detecting wallet interactions with known cryptocurrency mixer services (Tornado Cash, Blender.io,
   Sinbad, ChipMixer, etc.). Bind to your blockchain telemetry before deployment.
 references:
-- https://attack.mitre.org/techniques/T1027/
+- https://attack.mitre.org/techniques/T1657/
 author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
@@ -18,9 +18,7 @@ detection:
   condition: selection
 level: medium
 tags:
-- attack.stealth
 - attack.impact
-- attack.t1027.013
 - attack.t1657
 - wrg.template
 - wrg.tactic.stealth

@@ -1,11 +1,11 @@
 title: Downloaded File Run by the User
 id: 682df058-4191-5746-b355-b0e8bfccde5a
 status: test
-description: Canonical sigma detection template for MITRE ATT&CK T1204 (User Execution (downloaded-file follow-through)).
+description: Canonical sigma detection template for MITRE ATT&CK T1204.002 (Malicious File).
   Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment
   before deployment.
 references:
-- https://attack.mitre.org/techniques/T1204/
+- https://attack.mitre.org/techniques/T1204/002/
 author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
@@ -53,6 +53,6 @@ falsepositives:
 - Portable applications that users keep in Downloads and launch repeatedly instead of installing
 level: low
 tags:
-- attack.t1204
+- attack.t1204.002
 - wrg.template
 - wrg.tactic.execution

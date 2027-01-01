@@ -22,16 +22,18 @@ detection:
   condition: selection_repo_access
 level: informational
 tags:
-- attack.t1213
+- attack.t1213.001
+- attack.t1213.002
 ---
 title: Burst of SharePoint or Confluence Requests to One Path
 id: 50949fc1-d03a-53e8-9a10-5a92039c911c
 status: experimental
 description: >-
-  Generic pattern for MITRE ATT&CK T1213. One SharePoint or Confluence path is requested more
+  Generic pattern for MITRE ATT&CK T1213.001 and T1213.002. One SharePoint or Confluence path is requested more
   than ten times in ten minutes. It cites no incident and names no actor.
 references:
-- https://attack.mitre.org/techniques/T1213/
+- https://attack.mitre.org/techniques/T1213/001/
+- https://attack.mitre.org/techniques/T1213/002/
 author: WinstonRedGuard
 date: '2026-08-19'
 modified: '2027-01-01'
@@ -49,7 +51,8 @@ falsepositives:
   during business hours
 level: medium
 tags:
-- attack.t1213
+- attack.t1213.001
+- attack.t1213.002
 - wrg.correlation
 - wrg.tactic.collection
 - wrg.template

@@ -5,7 +5,7 @@ description: >-
   Detects execution of commonly abused remote-access software that can grant
   an operator interactive control of a host.
 references:
-  - https://attack.mitre.org/techniques/T1219/
+  - https://attack.mitre.org/techniques/T1219/002/
   - https://github.com/magicsword-io/LOLRMM/blob/main/yaml/screenconnect.yaml
   - https://github.com/SigmaHQ/sigma/pull/4467
 author: WinstonRedGuard
@@ -28,6 +28,6 @@ falsepositives:
   - Organization-approved remote support software
 level: medium
 tags:
-  - attack.t1219
+  - attack.t1219.002
   - wrg.template
   - wrg.tactic.command_and_control

@@ -9,6 +9,7 @@ description: >-
   your environment before deployment.
 references:
 - https://attack.mitre.org/techniques/T1489/
+- https://attack.mitre.org/techniques/T1685/
 author: WinstonRedGuard
 date: '2026-09-16'
 modified: '2027-01-01'
@@ -40,5 +41,6 @@ falsepositives:
 level: high
 tags:
 - attack.t1489
+- attack.t1685
 - wrg.template
 - wrg.tactic.impact

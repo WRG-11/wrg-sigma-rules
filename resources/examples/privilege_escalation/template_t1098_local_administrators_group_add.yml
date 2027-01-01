@@ -5,7 +5,7 @@ description: >-
   Detects net.exe adding an account to the local Administrators group, a
   common account-manipulation action used to grant elevated access.
 references:
-  - https://attack.mitre.org/techniques/T1098/
+  - https://attack.mitre.org/techniques/T1098/007/
 author: WinstonRedGuard
 date: '2026-09-17'
 modified: '2027-01-01'
@@ -24,6 +24,6 @@ falsepositives:
   - Approved administrator provisioning through documented endpoint management
 level: medium
 tags:
-  - attack.t1098
+  - attack.t1098.007
   - wrg.template
   - wrg.tactic.privilege_escalation

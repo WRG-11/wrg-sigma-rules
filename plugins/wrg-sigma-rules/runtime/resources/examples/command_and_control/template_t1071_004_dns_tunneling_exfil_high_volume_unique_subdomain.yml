@@ -35,7 +35,6 @@ description: 'Detects potential DNS tunneling: one process resolving a
 references:
   - https://attack.mitre.org/techniques/T1071/004/
   - https://attack.mitre.org/techniques/T1048/003/
-  - https://attack.mitre.org/techniques/T1041/
 author: WinstonRedGuard
 date: '2026-05-25'
 modified: '2027-01-01'

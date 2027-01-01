@@ -1,11 +1,11 @@
 title: Node.js, Bun or a Package Script Shell Starts a LOLBin
 id: 95bd227d-bc9c-5327-a115-41dedd14f12f
 status: experimental
-description: Canonical sigma detection template for MITRE ATT&CK T1195.002 (Compromise Software Supply Chain (CI/package-manager
-  LOLBin spawn)). Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to
+description: Canonical sigma detection template for MITRE ATT&CK T1195.001 (Compromise Software Dependencies and
+  Development Tools). Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to
   your environment before deployment.
 references:
-- https://attack.mitre.org/techniques/T1195/002/
+- https://attack.mitre.org/techniques/T1195/001/
 author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
@@ -34,6 +34,6 @@ falsepositives:
 - Build agents, where the parent list matches nearly every job; this rule earns its keep on developer endpoints and servers rather than on CI runners
 level: medium
 tags:
-- attack.t1195.002
+- attack.t1195.001
 - wrg.template
 - wrg.tactic.initial_access

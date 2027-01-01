@@ -2,10 +2,10 @@ title: Windows Security Event Log Cleared
 id: 6241b4e4-ab74-59df-811d-2982ddac3cfb
 status: test
 description: >-
-  Generic pattern for MITRE ATT&CK T1070. The Windows Security event log was cleared. It cites
+  Generic pattern for MITRE ATT&CK T1685.005. The Windows Security event log was cleared. It cites
   no incident and names no actor.
 references:
-- https://attack.mitre.org/techniques/T1070/
+- https://attack.mitre.org/techniques/T1685/005/
 - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102
 author: WinstonRedGuard
 date: '2026-12-24'
@@ -21,7 +21,7 @@ falsepositives:
   clearing only, not other forms of indicator removal.
 level: medium
 tags:
-- attack.t1070
-- attack.stealth
+- attack.t1685.005
+- attack.defense-impairment
 - wrg.template
 modified: '2027-01-01'

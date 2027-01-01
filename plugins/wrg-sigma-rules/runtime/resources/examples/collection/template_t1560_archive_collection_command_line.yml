@@ -2,13 +2,13 @@ title: Archive Collection through Command-Line Tooling
 id: 9dc32a89-4de2-562f-b473-cc6fb1d0500d
 status: experimental
 description: >-
-  Canonical Sigma detection template for MITRE ATT&CK T1560 (Archive Collected
-  Data). Detects common archive utilities creating password-protected or high
+  Canonical Sigma detection template for MITRE ATT&CK T1560.001 (Archive via
+  Utility). Detects common archive utilities creating password-protected or high
   compression archives from the command line, a useful precursor signal before
   exfiltration. Synthetic exemplar from the WinstonRedGuard threat-intel corpus
   -- no actor binding; review and bind to your environment before deployment.
 references:
-- https://attack.mitre.org/techniques/T1560/
+- https://attack.mitre.org/techniques/T1560/001/
 author: WinstonRedGuard
 date: '2026-09-16'
 modified: '2027-01-01'
@@ -38,6 +38,6 @@ falsepositives:
 - A user encrypting a personal archive under an allowed business process
 level: medium
 tags:
-- attack.t1560
+- attack.t1560.001
 - wrg.template
 - wrg.tactic.collection

@@ -34,26 +34,19 @@ description: 'Detects malicious PR pattern designed to crash or
   Related to template_gh_pat_token_type_confusion_t1552.yml (the credential
   surface that survives the evasion).
 
-  Threat intel context: T1027 (Obfuscated Files / Information) typically
-  covers payload obfuscation; this rule extends T1027 to cover
-  scanner-evasion-via-crash as a defense-impairment sub-pattern. The related
-  alphv T1027 obfuscation rule in the same category
-  (template_t1027_obfuscated_files_or_information_encoded_payload.yml) covers payload-encoding form;
-  this rule covers control-flow-disruption form.
+  ATT&CK context: T1685 (Disable or Modify Tools) covers making a security
+  tool stop working. Nothing here is obfuscated, so T1027 is not tagged.
 
   Cross-link: template_gh_pat_token_type_confusion_t1552 (this rule covers
   the evasion mechanism; the PAT-confusion rule covers the credential
   vector enabled by the evasion).'
 references:
-  - https://attack.mitre.org/techniques/T1027/
   - https://attack.mitre.org/techniques/T1685/
 author: WinstonRedGuard
 date: '2026-05-25'
 modified: '2027-01-01'
 tags:
-  - attack.stealth
   - attack.defense-impairment
-  - attack.t1027
   - attack.t1685
   - wrg.template
   - wrg.tactic.defense_impairment

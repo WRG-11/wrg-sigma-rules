@@ -38,21 +38,17 @@ description: 'Detects deliberate disk-exhaustion attack pattern that causes
   pressure events (which usually trigger only signal 1 OR signal 2
   alone, not both with timestamp gap).
 
-  Related: stealth via indicator removal (T1070 base
-  technique) extends to T1685.005 (clear Windows event logs) and
-  T1070.002 (clear Linux/Mac system logs); this rule is the disk-
-  exhaustion-induced variant.'
+  ATT&CK context: T1685 (Disable or Modify Tools) covers a logger that
+  stops working. Clearing logs that were already written is T1685.005 on
+  Windows and T1685.006 on Linux and macOS.'
 references:
-  - https://attack.mitre.org/techniques/T1070/
-  - https://attack.mitre.org/techniques/T1565/
+  - https://attack.mitre.org/techniques/T1685/
 author: WinstonRedGuard
 date: '2026-05-25'
 modified: '2027-01-01'
 tags:
-  - attack.stealth
-  - attack.impact
-  - attack.t1070
-  - attack.t1565
+  - attack.defense-impairment
+  - attack.t1685
   - wrg.template
   - wrg.tactic.stealth
 logsource:

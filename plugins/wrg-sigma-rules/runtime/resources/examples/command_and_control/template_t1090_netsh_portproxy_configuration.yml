@@ -5,7 +5,7 @@ description: >-
   Detects netsh portproxy configuration, which can relay traffic through a
   compromised Windows host and support proxy-based command and control.
 references:
-  - https://attack.mitre.org/techniques/T1090/
+  - https://attack.mitre.org/techniques/T1090/001/
 author: WinstonRedGuard
 date: '2026-09-17'
 modified: '2027-01-01'
@@ -24,6 +24,6 @@ falsepositives:
   - Approved port-forwarding configuration for a documented service
 level: high
 tags:
-  - attack.t1090
+  - attack.t1090.001
   - wrg.template
   - wrg.tactic.command_and_control

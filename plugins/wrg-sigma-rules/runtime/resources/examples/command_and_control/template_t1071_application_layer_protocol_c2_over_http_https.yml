@@ -2,7 +2,7 @@ title: Script Host Making Repeated Web Connections (Base)
 name: c2_http_application_layer_base
 id: 638088a7-254d-5bfe-86d0-87d91c20c319
 status: test
-description: Base event match for the T1071 C2-over-HTTP burst correlation below --
+description: Base event match for the T1071.001 C2-over-HTTP burst correlation below --
   a single script-interpreter web connection, on its own, is not the alert.
 author: WinstonRedGuard
 date: '2026-05-21'
@@ -35,17 +35,17 @@ detection:
   condition: selection_c2_http
 level: informational
 tags:
-- attack.t1071
+- attack.t1071.001
 ---
 title: Script Host Making Repeated Web Connections
 id: 2ed4ce19-84bc-5e84-988d-e2d2111aff26
 status: test
 description: >-
-  Generic pattern for MITRE ATT&CK T1071. A shell or script host connects to one web destination
+  Generic pattern for MITRE ATT&CK T1071.001. A shell or script host connects to one web destination
   more than 30 times in 30 minutes. It cites no incident and names no actor. The id of the
   observed_ rule that had the same detection is listed under related.
 references:
-- https://attack.mitre.org/techniques/T1071/
+- https://attack.mitre.org/techniques/T1071/001/
 author: WinstonRedGuard
 date: '2026-05-21'
 modified: '2027-01-01'
@@ -73,7 +73,7 @@ falsepositives:
 - rundll32 loading a legitimate COM component that performs its own HTTP update check
 level: medium
 tags:
-- attack.t1071
+- attack.t1071.001
 - wrg.template
 - wrg.tactic.command_and_control
 - wrg.correlation
